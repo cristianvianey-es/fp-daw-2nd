@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diseño de Interfaces Web</title>
+<meta name="theme-color" content="#2447d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="claude:search" content="Página de estudio interactiva de Diseño de Interfaces Web (2º DAW). Resume la teoría de tres unidades: planificación de interfaces, usabilidad y accesibilidad, hojas de estilo CSS (selectores, flexbox, grid, Bootstrap, Sass), formularios accesibles y HTML accesible. Incluye preguntas con corrección inmediata, tarjetas de vocabulario, respuestas modelo y una chuleta de plantillas HTML y CSS listas para copiar. Se usa en móvil y ordenador y guarda el progreso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -45,7 +49,7 @@ p{margin:6px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .grow{flex:1 1 180px;min-width:0}
-.btn{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:9px;font-weight:600;cursor:pointer}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:9px;font-weight:600;cursor:pointer}
 .btn:hover{border-color:var(--acc)}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:var(--card)}
 .btn.sm{padding:5px 10px;font-size:.85rem}
@@ -1463,6 +1467,10 @@ function thFix(sub,a,b){for(const u of UNITS)for(const t of u.theory)if(t.html.i
 function thAppend(sub,html){for(const u of UNITS)for(const t of u.theory)if(t.html.includes(sub)||t.h.includes(sub)){t.html+=html;return;}console.warn("thAppend",sub);}
 function chFix(title,a,b){if(typeof CHULETA==="undefined")return;for(const g of CHULETA)for(const it of g.items)if(it[0].includes(title)){it[1]=it[1].split(a).join(b);return;}console.warn("chFix",title);}
 function addCh(h,items){if(typeof CHULETA!=="undefined")CHULETA.push({h,items});}
+/* QFIX: mejora de preguntas por clave "unidad.set.índice": o = opciones (la correcta primero), e = explicación */
+function QFIX(map){let n=0;for(const u of UNITS)for(const s of u.sets)s.qs.forEach((q,k)=>{const f=map[u.id+"."+s.id+"."+k];if(!f)return;n++;
+  if(q[0]==="m"){if(f.o&&f.o.length>=2&&!q[2].some(o=>XFIX.includes(o))){const ok=f.o[0];const a=XSH(f.o.slice());q[2]=a;q[3]=a.indexOf(ok);}if(f.e)q[4]=f.e;}
+  else if(f.e)q[3]=f.e;});return n;}
 
 /* ===== Interfaces: correcciones de la auditoría ===== */
 chFix("Fuente propia (@font-face)","@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300&display=swap');","/* (el @import va arriba del todo) */");
@@ -1682,7 +1690,7 @@ try{const r=JSON.parse(localStorage.getItem(LS)||"null");if(r&&r.k)S={k:r.k||{},
 const now=()=>Math.floor(Date.now()/1000);
 let ref=null,dirty=false,saving=false,timer=null;
 function setSync(on,txt){const el=document.getElementById("sync");el.className="sync"+(on?" on":"");el.textContent=txt;}
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){try{setSync(false,"¡No se pudo guardar el progreso!");}catch(x){}}}
 function save(){saveLocal();if(!ref)return;dirty=true;clearTimeout(timer);timer=setTimeout(push,1500);}
 async function push(){if(!ref||saving||!dirty)return;saving=true;dirty=false;
   try{await ref.set({k:S.k,d:S.d,ts:now()});setSync(true,"Progreso guardado en la nube");}
@@ -1769,7 +1777,7 @@ function flash(u,p){
     if(!queue.length||i>=queue.length){p.innerHTML=`<div class="card"><b>${known} de ${cards.length}</b> conceptos sabidos.${meter(known,cards.length)}<div class="row" style="margin-top:10px"><button class="btn pri" id="again">${known===cards.length?"Repasar todas":"Otra vuelta a las pendientes"}</button></div></div>`;
       document.getElementById("again").onclick=()=>{queue=shuffle(known===cards.length?cards:cards.filter(c=>!good(c.key)));i=0;rev=false;draw();};return;}
     const c=queue[i];
-    p.innerHTML=`<div class="mut">Tarjeta ${i+1} de ${queue.length} · sabidas ${known}/${cards.length}</div><div class="card flash" id="fc" tabindex="0" role="button"><div class="w">${esc(c.v[0])}</div>${rev?`<div class="t">${esc(c.v[1])}</div>`:`<div class="mut">Toca para ver la traducción</div>`}</div>${rev?`<div class="row"><button class="btn grow" id="no">Repasar</button><button class="btn pri grow" id="yes">La sé</button></div>`:""}`;
+    p.innerHTML=`<div class="mut">Tarjeta ${i+1} de ${queue.length} · sabidas ${known}/${cards.length}</div><div class="card flash" id="fc" tabindex="0" role="button"><div class="w">${esc(c.v[0])}</div>${rev?`<div class="t">${esc(c.v[1])}</div>`:`<div class="mut">Toca para ver la definición</div>`}</div>${rev?`<div class="row"><button class="btn grow" id="no">Repasar</button><button class="btn pri grow" id="yes">La sé</button></div>`:""}`;
     const f=document.getElementById("fc");f.onclick=()=>{rev=true;draw();};f.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();rev=true;draw();}};
     if(rev){document.getElementById("yes").onclick=()=>{mark(c.key,true);i++;rev=false;draw();};document.getElementById("no").onclick=()=>{mark(c.key,false);i++;rev=false;draw();};}
   };draw();
@@ -1784,18 +1792,18 @@ function run(items,title,exit){
   const show=()=>{const it=items[i],q=it.q,key="q:"+it.id,s=it.set;
     app.innerHTML=`<div class="row"><button class="btn sm" id="out">Salir</button><div class="grow mut">${esc(title)} · ${i+1}/${items.length}</div></div>${meter(i,items.length)}
       ${s.text?`<details class="th" ${i===0||!items[i-1]||items[i-1].set!==s?"open":""}><summary>Texto: ${esc(s.name)}</summary><div class="in"><div class="read">${s.text}</div></div></details>`:""}
-      <div class="card">${s.ins?`<div class="mut">${esc(s.ins)}</div>`:""}<div id="qb"></div><div id="fb"></div><div class="row" style="margin-top:12px" id="act"></div></div>`;
+      <div class="card">${s.ins?`<div class="mut">${esc(s.ins)}</div>`:""}<div id="qb"></div><div id="fb" role="status" aria-live="polite"></div><div class="row" style="margin-top:12px" id="act"></div></div>`;
     document.getElementById("out").onclick=()=>{running=false;exit();};
     const qb=document.getElementById("qb"),fb=document.getElementById("fb"),act=document.getElementById("act");
-    const done=(ok,html)=>{mark(key,ok);if(ok)okc++;fb.innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Correcto":"Incorrecto"}</b>${html?"<br>"+html:""}</div>`;
+    const done=(ok,html)=>{mark(key,ok);if(ok)okc++;fb.innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"✓ Correcto":"✗ Incorrecto"}</b>${html?"<br>"+html:(ok?"":`<br><a href="#${it.u.id}">Repasa la teoría de ${esc(it.u.n)}</a>`)}</div>`;
       act.innerHTML=`<button class="btn pri" id="nx">${i+1<items.length?"Siguiente":"Ver resultado"}</button>`;const b=document.getElementById("nx");b.onclick=next;b.focus();};
     if(q[0]==="m"){
       qb.innerHTML=`<div class="q">${esc(q[1])}</div><div class="opts">${q[2].map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join("")}</div>`;
-      qb.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;qb.querySelectorAll(".opts button").forEach((x,k)=>{x.disabled=true;if(k===q[3])x.classList.add("ok");else if(k===j)x.classList.add("bad");});done(j===q[3],q[4]?esc(q[4]):"");});
+      qb.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;qb.querySelectorAll(".opts button").forEach((x,k)=>{x.disabled=true;if(k===q[3]){x.classList.add("ok");x.insertAdjacentText("afterbegin","✓ ");}else if(k===j){x.classList.add("bad");x.insertAdjacentText("afterbegin","✗ ");}});done(j===q[3],q[4]?esc(q[4]):"");});
     }else if(q[0]==="g"){
       let n=0;qb.innerHTML=`<div class="q">${esc(q[1]).replace(/_{3}/g,()=>{const a=q[2][n]||"";const w=a.split("|")[0].length>10;return `<input id="g${n++}" class="${w?"wide":""}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="hueco ${n}">`;})}</div>`;
       const ins=[...qb.querySelectorAll("input")];
-      const check=()=>{let ok=true;ins.forEach((x,k)=>{const r=match(x.value,q[2][k]);x.classList.add(r?"ok":"bad");x.disabled=true;if(!r)ok=false;});
+      const check=()=>{let ok=true;ins.forEach((x,k)=>{const r=match(x.value,q[2][k]);x.classList.add(r?"ok":"bad");x.setAttribute("aria-invalid",String(!r));x.disabled=true;if(!r)ok=false;});
         done(ok,(ok?"":`Respuesta: <code>${esc(q[2].map(a=>a.split("|")[0]).join(" · "))}</code>`)+(q[3]?(ok?"":"<br>")+esc(q[3]):""));};
       act.innerHTML=`<button class="btn pri" id="ck">Comprobar</button>`;document.getElementById("ck").onclick=check;
       ins.forEach((x,k)=>x.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(ins[k+1])ins[k+1].focus();else check();}});if(ins[0])ins[0].focus();
@@ -1845,7 +1853,7 @@ function chuleta(){
     if(!cl.children.length)cl.innerHTML='<div class="mut">Sin resultados.</div>';};
   q.oninput=draw;draw();
 }
-window.addEventListener("hashchange",route);
+window.addEventListener("hashchange",()=>route());
 route();cloud();
 </script>
 <script>/*PLUGIN-START*/
@@ -2030,6 +2038,8 @@ window.PLUS=PLUS;
 (function(){
 "use strict";
 const P=window.PLUS||{};
+const LSg=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
+const LSs=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 const SUBJ=P.subj||"materia";
 const DAY=86400, INT=[0,1,3,7,16,35];
 const $id=id=>document.getElementById(id);
@@ -2043,7 +2053,7 @@ st.textContent=`
 .tile b{display:block;font:800 1.05rem var(--disp)}
 .tile .big{font:800 1.6rem/1.1 var(--disp);color:var(--acc)}
 .tile.hot{border-color:var(--acc);background:var(--acc-soft)}
-.timer{position:sticky;top:96px;z-index:4;align-self:flex-end;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font:700 .95rem var(--mono)}
+.timer{position:fixed;top:72px;right:16px;z-index:12;box-shadow:0 2px 10px rgba(0,0,0,.15);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font:700 .95rem var(--mono)}
 .timer.low{color:var(--bad);border-color:var(--bad)}
 .exq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
 .exq .q{white-space:pre-wrap}
@@ -2072,18 +2082,45 @@ pre.cz input.bad{border:1px solid var(--bad);background:var(--bad-soft)}
 .esq .tt{font-weight:700}
 main p,main li,main td,main th,main summary,main .q,main .mut,main h1,main h2,main h3{overflow-wrap:anywhere}
 main :not(pre)>code{overflow-wrap:anywhere;word-break:break-word}
+.dlg{border:1px solid var(--line);border-radius:14px;padding:18px;max-width:420px;background:var(--card);color:var(--ink)}
+.dlg::backdrop{background:rgba(0,0,0,.45)}
+@media (max-width:979px){.timer{top:auto;bottom:84px}}
+@media (pointer:coarse){.btn.sm{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none!important}*{scroll-behavior:auto!important}}
+.plan{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--acc-soft);border:1px solid var(--acc);border-radius:14px;padding:14px 16px}
+.plan b{display:block;font:800 1.05rem var(--disp)}
+.plan .grow{flex:1 1 220px}
+.tema{background:none;border:1px solid var(--line);border-radius:9px;padding:6px 10px;font:600 .8rem var(--body);color:var(--mut);cursor:pointer}
+@media print{.sidenav,.tabbar,header,.pie,.btn,.tiles,.plan,.timer,.sheet,.sheet-bg{display:none!important}body{padding:0!important}details>*{display:block!important}details{break-inside:avoid}}
 .pie{max-width:760px;margin:0 auto;padding:6px 16px 28px;text-align:center;color:var(--mut);font-size:.85rem}
 .pie a{color:var(--acc);font-weight:600}
 `;
 document.head.appendChild(st);
-const DEFS=`<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor" style="fill:var(--mut)"/></marker></defs>`;
+/* tema: automático / claro / oscuro */
+const TEMAS=[["auto","Tema: automático"],["light","Tema: claro"],["dark","Tema: oscuro"]];
+const aplicarTema=v=>{if(v==="light"||v==="dark")document.documentElement.setAttribute("data-theme",v);else document.documentElement.removeAttribute("data-theme");};
+let tema=LSg("tema-daw")||"auto";aplicarTema(tema);
+const botonTema=()=>{const b=document.createElement("button");b.type="button";b.className="tema";b.textContent=TEMAS.find(t=>t[0]===tema)[1];
+  b.onclick=()=>{const i=(TEMAS.findIndex(t=>t[0]===tema)+1)%TEMAS.length;tema=TEMAS[i][0];LSs("tema-daw",tema);aplicarTema(tema);document.querySelectorAll(".tema").forEach(x=>x.textContent=TEMAS[i][1]);};return b;};
+window.addEventListener("storage",e=>{if(e.key==="tema-daw"){tema=e.newValue||"auto";aplicarTema(tema);}});
+
+const DEFS="";
+const DEFS_G=`<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor" style="fill:var(--mut)"/></marker></defs>`;
+
+document.body.insertAdjacentHTML("afterbegin",'<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">'+DEFS_G+'</svg>');
+/* diálogo propio (alert/confirm pueden estar bloqueados dentro de claude.ai) */
+const dlg=document.createElement("dialog");dlg.className="dlg";dlg.setAttribute("aria-labelledby","dlg-t");document.body.appendChild(dlg);
+function ask(msg,ok,cancel){return new Promise(res=>{dlg.innerHTML=`<p id="dlg-t">${esc(msg)}</p><div class="row" style="justify-content:flex-end;margin-top:12px">${cancel?`<button class="btn" data-r="0">${esc(cancel)}</button>`:""}<button class="btn pri" data-r="1">${esc(ok||"Aceptar")}</button></div>`;
+  dlg.querySelectorAll("button").forEach(b=>b.onclick=()=>{dlg.close();res(b.dataset.r==="1");});dlg.oncancel=()=>res(false);
+  try{dlg.showModal();}catch(e){res(cancel?window.confirm(msg):true);}dlg.querySelector('[data-r="1"]').focus();});}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});}catch(e){}
 
 /* ---------- repaso espaciado ---------- */
 function lv(){if(!S.d.srs||!S.d.srs.l)S.d.srs={ts:now(),l:{}};return S.d.srs.l;}
 let shadow=Object.assign({},S.k);
 const _save=save;
 save=function(){const L=lv();let ch=false;
-  for(const k in S.k){if(k.startsWith("q:")&&S.k[k]!==shadow[k]){L[k]=S.k[k]>0?Math.min((L[k]||0)+1,5):0;ch=true;}}
+  for(const k in S.k){if(k.startsWith("q:")&&S.k[k]!==shadow[k]){const prev=shadow[k],lv0=L[k]===undefined?1:L[k];if(S.k[k]>0){const tocaba=prev===undefined||prev<0||Math.abs(prev)+INT[lv0]*DAY<=now();L[k]=tocaba?Math.min((prev===undefined?0:(L[k]||0))+1,5):lv0;}else L[k]=0;ch=true;}}
   shadow=Object.assign({},S.k);if(ch)S.d.srs.ts=now();_save();resumen();};
 function dueAt(k){if(!(k in S.k))return Infinity;const v=S.k[k];if(v<0)return 0;const L=lv();const l=L[k]===undefined?1:L[k];return Math.abs(v)+INT[l]*DAY;}
 const allItems=()=>UNITS.flatMap(allQ);
@@ -2094,10 +2131,14 @@ function newItems(){return allItems().filter(x=>!seen("q:"+x.id));}
 function resumen(){try{const a=allItems();const ok=a.filter(x=>good("q:"+x.id)).length;
   const f=(S.d.final&&S.d.final.h)||[];const best=f.length?Math.max(...f.map(x=>x.nota)):null;
   const th=UNITS.reduce((n,u)=>n+u.theory.length,0),thok=UNITS.reduce((n,u)=>n+u.theory.filter(t=>good("t:"+u.id+"."+t.id)).length,0);
-  localStorage.setItem("resumen-"+SUBJ,JSON.stringify({n:a.length,ok,due:dueItems().length,nuevas:newItems().length,best,ultima:f.length?f[f.length-1].nota:null,th,thok,ts:Date.now()}));}catch(e){}}
+  const tn=now();const next=a.map(x=>dueAt("q:"+x.id)).filter(t=>isFinite(t)&&t>tn).sort((x,y)=>x-y).slice(0,3000);
+  LSs("resumen-"+SUBJ,JSON.stringify({next,n:a.length,ok,due:dueItems().length,nuevas:newItems().length,best,ultima:f.length?f[f.length-1].nota:null,th,thok,ts:Date.now()}));}catch(e){}}
 
 /* ---------- vistas nuevas ---------- */
-let tick=null;
+let tick=null,examOn=false;
+window.addEventListener("hashchange",e=>{if(!examOn)return;e.stopImmediatePropagation();const back=e.oldURL;
+  ask("¿Abandonar el examen? Se perderán las respuestas.","Abandonar","Seguir en el examen").then(ok=>{if(ok){examOn=false;clearInterval(tick);running=false;route();}else history.replaceState(null,"",back);});},true);
+window.addEventListener("beforeunload",e=>{if(examOn){e.preventDefault();e.returnValue="";}});
 function vHoy(){
   const d=dueItems(),n=newItems();
   app.innerHTML=`<h1>Repaso de hoy</h1>
@@ -2139,17 +2180,17 @@ function exam(list,timed,pen){
   running=true;clearInterval(tick);window.scrollTo(0,0);
   // ordenar por unidad como un examen real
   list=list.slice().sort((a,b)=>a.u.localeCompare(b.u));
-  let left=list.length*60;
-  app.innerHTML=`<div class="row"><h1 class="grow">Examen final · ${list.length} preguntas</h1>${timed?`<div class="timer" id="tm"></div>`:""}</div>
+  let left=list.length*60;const fin_t=Date.now()+left*1000;examOn=true;
+  app.innerHTML=`${timed?`<div class="timer" id="tm" role="timer" aria-live="off"></div>`:""}<h1>Examen final · ${list.length} preguntas</h1>
   <div class="card" id="xq">${list.map((p,k)=>{const q=p.q;
     if(q[0]==="m")return `<div class="exq" data-k="${k}"><div class="mut">Pregunta ${k+1} · ${esc(p.u)}</div><div class="q"><b>${esc(q[1])}</b></div>${q[2].map((o,j)=>`<label><input type="radio" name="x${k}" value="${j}"> <span>${esc(o)}</span></label>`).join("")}<div class="fbx"></div></div>`;
     let g=0;return `<div class="exq" data-k="${k}"><div class="mut">Pregunta ${k+1} · ${esc(p.u)}</div><div class="q"><b>${esc(q[1]).replace(/_{3}/g,()=>`<input class="gap" data-g="${g++}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="hueco">`)}</b></div><div class="fbx"></div></div>`;}).join("")}
   <div class="row" style="margin-top:16px"><button class="btn pri" id="xend">Entregar examen</button><button class="btn" id="xout">Salir sin entregar</button></div></div>`;
-  const fin=()=>{clearInterval(tick);running=false;grade(list,pen);};
-  $id("xend").onclick=()=>{const blank=list.filter((p,k)=>!answered(k,p)).length;if(blank&&!confirm(`Tienes ${blank} sin contestar. ¿Entregar igualmente?`))return;fin();};
-  $id("xout").onclick=()=>{if(confirm("¿Salir sin entregar?")){clearInterval(tick);running=false;vExamen();}};
+  const fin=()=>{clearInterval(tick);examOn=false;running=false;grade(list,pen);};
+  $id("xend").onclick=async()=>{const blank=list.filter((p,k)=>!answered(k,p)).length;if(blank&&!(await ask(`Tienes ${blank} sin contestar. ¿Entregar igualmente?`,"Entregar","Seguir contestando")))return;fin();};
+  $id("xout").onclick=async()=>{if(await ask("¿Salir sin entregar? Se perderán las respuestas.","Salir","Seguir en el examen")){clearInterval(tick);examOn=false;running=false;vExamen();}};
   if(timed){const tm=$id("tm");const draw=()=>{const m=Math.floor(left/60),s=left%60;tm.textContent=`${m}:${String(s).padStart(2,"0")}`;tm.classList.toggle("low",left<120);};
-    draw();tick=setInterval(()=>{left--;draw();if(left<=0){alert("Se acabó el tiempo: se entrega el examen.");fin();}},1000);}
+    draw();tick=setInterval(()=>{left=Math.max(0,Math.round((fin_t-Date.now())/1000));draw();if(left<=0){fin();ask("Se acabó el tiempo: el examen se ha entregado y corregido.","Ver la nota");}},1000);}
 }
 function answered(k,p){const box=document.querySelector(`.exq[data-k="${k}"]`);if(!box)return false;
   if(p.q[0]==="m")return !!box.querySelector("input:checked");return [...box.querySelectorAll("input.gap")].some(x=>x.value.trim());}
@@ -2209,24 +2250,24 @@ function vComp(){
   const C=P.completa||[];const okn=C.filter((c,i)=>good("c:"+i)).length;
   app.innerHTML=`<h1>Completa el código</h1><div class="card"><b>${okn} de ${C.length}</b> completados ${meter(okn,C.length)}<p class="mut">Código de tus tareas y de la chuleta con las líneas clave borradas. Escribe lo que falta (sin mirar) y pulsa Comprobar. Es la mejor práctica para el examen en ordenador.</p></div>`;
   C.forEach((c,i)=>{const key="c:"+i;const ans=[];
-    const html=esc(c.code).replace(/\[\[(.+?)\]\]/g,(m,a)=>{const k=ans.length;const raw=a.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");ans.push(raw);const w=Math.max(3,raw.split("|")[0].length+1);return `<input data-k="${k}" style="width:${w}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="hueco ${k+1}">`;});
+    const html=esc(c.code).replace(/\[\[(.+?)\]\]/g,(m,a)=>{const k=ans.length;const raw=a.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");ans.push(raw);const w=Math.max(3,raw.split("|")[0].length+1);return `<input data-k="${k}" style="width:${Math.max(6,Math.min(w,14))}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="hueco ${k+1}">`;});
     const d=$(`<details class="th" ${i===0?"open":""}><summary>${esc(c.t)}${c.u?` <span class="mut">· ${esc(c.u)}</span>`:""}${good(key)?'<span class="done">Hecho</span>':""}</summary><div class="in">${c.ins?`<p class="mut">${esc(c.ins)}</p>`:""}<pre class="cz">${html}</pre>
-      <div class="row"><button class="btn pri sm" data-a="ck">Comprobar</button><button class="btn sm" data-a="sol">Ver solución</button><button class="btn sm" data-a="rs">Borrar</button></div><div class="fbc"></div></div></details>`);
+      <div class="row"><button class="btn pri sm" data-a="ck">Comprobar</button><button class="btn sm" data-a="sol">Ver solución</button><button class="btn sm" data-a="rs">Borrar</button></div><div class="fbc" role="status" aria-live="polite"></div></div></details>`);
     const ins=[...d.querySelectorAll("pre.cz input")];
     const exact=v=>v.trim().replace(/\s+/g," ");
     const okv=(v,a)=>a.split("|").some(x=>exact(x)===exact(v));
-    d.querySelector('[data-a="ck"]').onclick=()=>{let all=true;ins.forEach((x,k)=>{const r=okv(x.value,ans[k]);x.classList.toggle("ok",r);x.classList.toggle("bad",!r);if(!r)all=false;});
+    d.querySelector('[data-a="ck"]').onclick=()=>{let all=true;ins.forEach((x,k)=>{const r=okv(x.value,ans[k]);x.classList.toggle("ok",r);x.classList.toggle("bad",!r);x.setAttribute("aria-invalid",String(!r));if(!r)all=false;});
       mark(key,all);d.querySelector(".fbc").innerHTML=`<div class="fb ${all?"ok":"bad"}"><b>${all?"¡Todo correcto!":"Revisa los huecos en rojo"}</b>${c.why?"<br>"+esc(c.why):""}</div>`;};
     d.querySelector('[data-a="sol"]').onclick=()=>{ins.forEach((x,k)=>{x.value=ans[k].split("|")[0];x.classList.remove("ok","bad");});mark(key,false);};
-    d.querySelector('[data-a="rs"]').onclick=()=>{ins.forEach(x=>{x.value="";x.classList.remove("ok","bad");});d.querySelector(".fbc").innerHTML="";};
-    ins.forEach((x,k)=>x.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();(ins[k+1]||x).focus();}});
+    d.querySelector('[data-a="rs"]').onclick=()=>{ins.forEach(x=>{x.value="";x.style.width="6ch";x.classList.remove("ok","bad");x.removeAttribute("aria-invalid");});d.querySelector(".fbc").innerHTML="";if(good(key))mark(key,false);};
+    ins.forEach((x,k)=>{x.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();(ins[k+1]||x).focus();}};x.oninput=()=>{x.style.width=Math.max(6,x.value.length+2)+"ch";};});
     app.appendChild(d);});
 }
 
 /* ---------- navegación ---------- */
 const MY={hoy:vHoy,examen:vExamen,esquemas:vEsq,errores:vErr};
 if((P.completa||[]).length)MY.completa=vComp;
-const add=[["hoy","Hoy"]];
+const add=[["hoy","Repaso de hoy"]];
 if(MY.completa)add.push(["completa","Completa"]);
 add.push(["esquemas","Esquemas"],["errores","Errores"]);
 const ui=NAV.findIndex(n=>n[0]!=="inicio"&&!/^u\d+$/.test(n[0]));
@@ -2235,7 +2276,7 @@ NAV.push(["examen","Examen final"]);
 const _route=route;
 route=function(){clearInterval(tick);shadow=Object.assign({},S.k);const h=(location.hash||"").slice(1);
   if(MY[h]){running=false;nav(h);window.scrollTo(0,0);MY[h]();}else _route();resumen();};
-window.addEventListener("hashchange",()=>{const h=(location.hash||"").slice(1);if(MY[h])route();else clearInterval(tick);});
+
 
 /* ---------- menú: lateral en PC, barra inferior tipo app en móvil ---------- */
 const IC={
@@ -2307,27 +2348,30 @@ document.head.appendChild(st2);
 const side=document.createElement("nav");side.className="sidenav";side.setAttribute("aria-label","Menú");
 const tab=document.createElement("nav");tab.className="tabbar";tab.setAttribute("aria-label","Menú principal");
 const sbg=document.createElement("div");sbg.className="sheet-bg";
-const sheet=document.createElement("div");sheet.className="sheet";sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");
+const sheet=document.createElement("div");sheet.className="sheet";sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");sheet.setAttribute("aria-labelledby","sh-t");sheet.inert=true;let opener=null;
 document.body.append(side,tab,sbg,sheet);
-const closeSheet=()=>{sheet.classList.remove("open");sbg.classList.remove("open");};
+const closeSheet=()=>{if(!sheet.classList.contains("open"))return;sheet.classList.remove("open");sbg.classList.remove("open");sheet.inert=true;document.body.style.overflow="";if(opener){opener.setAttribute("aria-expanded","false");if(document.body.contains(opener))opener.focus();}};
+sheet.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...sheet.querySelectorAll("a,button")];if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}});
 sbg.onclick=closeSheet;document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
 const openSheet=kind=>{
-  if(kind==="temas")sheet.innerHTML=`<div class="grab"></div><h3>Unidades</h3><div class="list">${UN.map(id=>`<a href="#${id}" class="${cur===id?"on":""}">${uname(id)}</a>`).join("")}</div>`;
+  if(kind==="temas")sheet.innerHTML=`<div class="grab"></div><h3 id="sh-t">Unidades</h3><div class="list">${UN.map(id=>`<a href="#${id}" class="${cur===id?"on":""}">${uname(id)}</a>`).join("")}</div>`;
   else{const it=["completa","esquemas","errores","chuleta","respuestas","writing","simulacro"].filter(has);
-    sheet.innerHTML=`<div class="grab"></div><h3>Más</h3><div class="grid">${it.map(h=>`<a href="#${h}" class="${cur===h?"on":""}">${ico(h)}<span>${esc(LBL[h])}</span></a>`).join("")}</div>`;}
+    sheet.innerHTML=`<div class="grab"></div><h3 id="sh-t">Más</h3><div class="grid">${it.map(h=>`<a href="#${h}" class="${cur===h?"on":""}">${ico(h)}<span>${esc(LBL[h])}</span></a>`).join("")}</div>`;}
   sheet.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeSheet));
-  sheet.classList.add("open");sbg.classList.add("open");const f=sheet.querySelector("a");if(f)f.focus();};
+  sheet.inert=false;sheet.classList.add("open");sbg.classList.add("open");document.body.style.overflow="hidden";opener=tab.querySelector(`[data-s="${kind}"]`);if(opener)opener.setAttribute("aria-expanded","true");const f=sheet.querySelector("a");if(f)f.focus();};
 let cur="inicio";
 const drawMenus=()=>{
   side.innerHTML=`<div class="sb-brand">${brandEl?brandEl.innerHTML.replace(/<small>/,"<small>"):""}</div><div class="sb-sync-slot"></div>`+
     GR.map(([g,items])=>`<div class="sb-g">${g}</div>`+items.map(h=>`<a href="#${h}" class="${cur===h?"on":""}" ${cur===h?'aria-current="page"':""}>${ico(UN.includes(h)?"unidad":h)}<span class="lbl">${UN.includes(h)?uname(h):esc(LBL[h]||h)}</span></a>`).join("")).join("")+
-    `<div class="sb-foot">Material de estudio de 2º DAW · <a href="https://github.com/cristianvianey-es" target="_blank" rel="noopener">Cristian Cáceres Labrador</a></div>`;
+    `<div class="sb-tema"></div><div class="sb-foot">Material de estudio de 2º DAW · <a href="https://github.com/cristianvianey-es" target="_blank" rel="noopener">Cristian Cáceres Labrador</a></div>`;
+  const st=side.querySelector(".sb-tema");if(st){st.style.cssText="padding:12px 10px 0";st.appendChild(botonTema());}
+  const bar=document.querySelector("header .bar");if(bar&&!bar.querySelector(".tema"))bar.appendChild(botonTema());
   const sync=document.getElementById("sync");if(sync&&window.matchMedia("(min-width:980px)").matches){sync.classList.add("sb-sync");side.querySelector(".sb-sync-slot").replaceWith(sync);}
   else if(sync&&!document.querySelector("header .bar #sync")){const bar=document.querySelector("header .bar");if(bar){sync.classList.remove("sb-sync");bar.appendChild(sync);}}
   const inMore=["completa","esquemas","errores","chuleta","respuestas","writing","simulacro"].includes(cur);
   tab.innerHTML=[["inicio","Inicio","inicio"],["temas","Temas","temas"],["hoy","Repaso","hoy"],["examen","Examen","examen"],["mas","Más","mas"]].map(([h,t,ic])=>{
     const on=h==="temas"?UN.includes(cur):h==="mas"?inMore:cur===h;
-    return h==="temas"||h==="mas"?`<button type="button" data-s="${h}" class="${on?"on":""}" aria-haspopup="dialog">${ico(ic)}<span>${t}</span></button>`:`<a href="#${h}" class="${on?"on":""}" ${on?'aria-current="page"':""}>${ico(ic)}<span>${t}</span></a>`;}).join("");
+    return h==="temas"||h==="mas"?`<button type="button" data-s="${h}" class="${on?"on":""}" aria-haspopup="dialog" aria-expanded="false">${ico(ic)}<span>${t}</span></button>`:`<a href="#${h}" class="${on?"on":""}" ${on?'aria-current="page"':""}>${ico(ic)}<span>${t}</span></a>`;}).join("");
   tab.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>openSheet(b.dataset.s));
 };
 const _nav=nav;
@@ -2344,7 +2388,23 @@ home=function(){_home();
     ${MY.completa?`<a class="tile" href="#completa"><span class="big">${(P.completa||[]).filter((c,i)=>good("c:"+i)).length}/${(P.completa||[]).length}</span><b>Completa el código</b><span class="mut">práctica para el examen</span></a>`:""}
     <a class="tile" href="#esquemas"><span class="big">${(P.esquemas||[]).length}</span><b>Esquemas</b><span class="mut">lo difícil, en dibujo</span></a>
     <a class="tile" href="#errores"><span class="big">${(P.errores||[]).length}</span><b>Errores típicos</b><span class="mut">para la noche antes</span></a></div>`);
-  const h1=app.querySelector("h1");if(h1)h1.after(t);else app.prepend(t);};
+  const h1=app.querySelector("h1");if(h1)h1.after(t);else app.prepend(t);
+  t.before(planHoy());};
+/* tarjeta "Tu plan de hoy": una sola acción clara según el estado */
+function planHoy(){
+  const all=allItems(),vistas=all.filter(x=>seen("q:"+x.id)).length,due=dueItems().length;
+  let dias=null;try{const f=JSON.parse(LSg("fechas-examen")||"{}")[SUBJ];if(f){const h=new Date();h.setHours(0,0,0,0);dias=Math.round((new Date(f+"T00:00:00")-h)/86400000);}}catch(e){}
+  const pct=u=>{const it=allQ(u);return it.length?Math.round(it.filter(x=>good("q:"+x.id)).length/it.length*100):0;};
+  const flojo=UNITS.slice().sort((a,b)=>pct(a)-pct(b))[0];
+  let txt,sub,href,btn;
+  if(!vistas){txt="Empieza por "+UNITS[0].n+": "+UNITS[0].title;sub="Lee la teoría (unos 10 min) y luego pulsa Practicar.";href="#"+UNITS[0].id;btn="Empezar";}
+  else if(due){txt="Repasa "+due+" pregunta"+(due>1?"s":"");sub="Unos "+Math.max(1,Math.round(due*0.5))+" min. Son las que fallaste o las que toca repasar para no olvidarlas.";href="#hoy";btn="Repasar ahora";}
+  else if(dias!==null&&dias>=0&&dias<=7){txt="Tu examen es en "+dias+" día"+(dias===1?"":"s");sub="Haz un examen final cronometrado y repasa las unidades con la barra más corta.";href="#examen";btn="Examen final";}
+  else{txt="Sigue con "+flojo.n+": "+flojo.title+" ("+pct(flojo)+" %)";sub="Es la unidad que menos dominas. Teoría y luego Practicar.";href="#"+flojo.id;btn="Continuar";}
+  return $(`<div class="plan" role="region" aria-label="Tu plan de hoy"><div class="grow"><span class="mut">Tu plan de hoy${dias!==null&&dias>=0?" · examen en "+dias+" días":""}</span><b>${esc(txt)}</b><span class="mut">${esc(sub)}</span></div><a class="btn pri" href="${href}">${esc(btn)}</a></div>`);
+}
+/* modo sin conexión (solo en la web publicada) */
+if("serviceWorker" in navigator&&location.protocol==="https:"&&/.netlify.app$|.github.io$/.test(location.hostname)){navigator.serviceWorker.register("/sw.js").catch(()=>{});}
 
 document.body.insertAdjacentHTML("beforeend",'<footer class="pie">Material de estudio de 2º DAW · <a href="https://github.com/cristianvianey-es" target="_blank" rel="noopener">Cristian Cáceres Labrador</a></footer>');
 route();

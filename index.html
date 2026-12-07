@@ -4,15 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estudio 2º DAW</title>
+<meta name="description" content="Material de estudio de 2º DAW: Inglés, Despliegue, Interfaces, Cliente y Servidor con teoría, test, repaso espaciado, examen final y ejercicios resueltos.">
+<meta name="theme-color" content="#2447d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
 <style>
 /* Layout: barra superior con las materias, el resto del alto lo ocupa la página elegida. */
+:root[data-theme="dark"]{--bg:#10141c;--card:#19202c;--ink:#e8ecf4;--mut:#9aa6ba;--line:#2b3545;--acc:#8ea2ff;color-scheme:dark}
 :root{--bg:#f3f5f9;--card:#fff;--ink:#17202e;--mut:#5b6677;--line:#d9dfe8;--acc:#2447d6}
-@media (prefers-color-scheme:dark){:root{--bg:#10141c;--card:#19202c;--ink:#e8ecf4;--mut:#9aa6ba;--line:#2b3545;--acc:#8ea2ff;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--card:#19202c;--ink:#e8ecf4;--mut:#9aa6ba;--line:#2b3545;--acc:#8ea2ff;color-scheme:dark}}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.4 "Segoe UI",system-ui,sans-serif}
 header{background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-h1{font-size:1rem;margin:0 8px 0 0;font-weight:800}
+h1{font-weight:800}.tit{font-size:1rem;margin:0 8px 0 0;font-weight:800}
 button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:9px;font-weight:600;cursor:pointer}
 button:hover{border-color:var(--acc)}
 button.on{background:var(--acc);border-color:var(--acc);color:var(--card)}
@@ -34,12 +40,13 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 .bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
 .side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-left:auto}
 .fx{font-size:.75rem;color:var(--mut);display:flex;gap:4px;align-items:center}.fx input{font:inherit;font-size:.8rem;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.copia{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;display:grid;gap:6px}.copia span{color:var(--mut);font-size:.85rem}.btnf{font:600 15px/1.4 inherit;border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:9px;cursor:pointer;display:inline-block}
 .pie{text-align:center;color:var(--mut);font-size:.85rem;padding:8px 0 16px}.pie a{color:var(--acc);font-weight:600}
 .dl{font-size:.75rem;font-weight:700;color:var(--acc)}.nota{color:var(--mut);font-size:.8rem}
 .back .m{display:none}
 @media (max-width:700px){
   header{flex-wrap:nowrap;padding:8px 10px}
-  header h1{flex:1;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header .tit{flex:1;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   header button:not(.back),header .sp,.open{display:none}
   .back .m{display:inline}.back .d{display:none}
   body:not(.en-materia) .back{display:none}
@@ -51,7 +58,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 </style>
 </head>
 <body>
-<header id="bar"><h1 id="tit">Estudio 2º DAW</h1></header>
+<header id="bar"><p id="tit" class="tit">Estudio 2º DAW</p></header>
 <main>
   <div id="home"></div>
   <iframe id="fr" title="Material de estudio" hidden></iframe>
@@ -81,7 +88,7 @@ function pintarInicio(){
     const f=fechas[m.id]?new Date(fechas[m.id]+"T00:00:00"):null;const dias=f?Math.round((f-hoy)/86400000):null;return {m,r,av,rest,dias};});
   const total=datos.reduce((s,d)=>s+d.rest,0);
   const urg=datos.filter(d=>d.av<0.9).sort((x,y)=>(x.dias??999)-(y.dias??999)||x.av-y.av)[0];
-  const due=datos.reduce((s,d)=>s+(d.r&&d.r.due||0),0);
+  const ahora=Date.now()/1000;datos.forEach(d=>{if(d.r)d.r.due=(d.r.due||0)+((d.r.next||[]).filter(t=>t<=ahora).length);});const due=datos.reduce((s,d)=>s+(d.r&&d.r.due||0),0);
   home.innerHTML=`<h1 style="font-size:1.6rem;margin:0 0 12px">¿Qué estudias hoy?</h1>
   <div class="panel"><div><b>${total.toFixed(0)} h</b><span>de estudio pendientes (estimación)</span></div>
   <div><b>${due}</b><span>preguntas para repasar hoy</span></div>
@@ -92,24 +99,34 @@ function pintarInicio(){
       <div class="bar"><i style="width:${pct}%"></i></div>
       <span>${r?`${r.ok}/${r.n} preguntas · ${r.due} para hoy · examen final: ${r.best===null||r.best===undefined?"sin hacer":r.best.toFixed(1)}`:"Aún no has empezado"} · quedan ~${rest} h${plan?" · "+plan:""}</span></div>
       <div class="side"><div class="tag ${pct>=90?"ok":""}">${pct}%</div>
-      <label class="fx" title="Fecha del examen">Examen <input type="date" value="${fechas[m.id]||""}"></label>${dias!==null?`<span class="dl">${dias>=0?dias+" días":"pasado"}</span>`:""}</div>`;
+      <label class="fx">Fecha del examen <input type="date"></label>${dias!==null?`<span class="dl">${dias>=0?dias+" días":"pasado"}</span>`:""}</div>`;
     c.querySelector("b").textContent=m.n;c.querySelector(".d").textContent=m.d;
-    const inp=c.querySelector("input");inp.onclick=e=>e.stopPropagation();
+    const inp=c.querySelector("input");inp.value=fechas[m.id]||"";inp.onclick=e=>e.stopPropagation();inp.onkeydown=e=>e.stopPropagation();
     inp.onchange=()=>{const f=leer("fechas-examen")||{};if(inp.value)f[m.id]=inp.value;else delete f[m.id];localStorage.setItem("fechas-examen",JSON.stringify(f));pintarInicio();};
     c.querySelector(".side").onclick=e=>e.stopPropagation();
-    c.onclick=()=>go(m.id);home.appendChild(c);});
-  home.insertAdjacentHTML("beforeend",`<p class="nota">El avance combina preguntas dominadas (60 %), teoría repasada (20 %) y la nota del examen final (20 %). Pon la fecha de cada examen y te digo cuántas horas al día necesitas. El progreso se guarda en este navegador.</p><footer class="pie">Material de estudio de 2º DAW · <a href="https://github.com/cristianvianey-es" target="_blank" rel="noopener">Cristian Cáceres Labrador</a></footer>`);
+    c.tabIndex=0;c.setAttribute("role","link");c.setAttribute("aria-label","Abrir "+m.n);c.onclick=()=>go(m.id);c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(m.id);}};home.appendChild(c);});
+  home.insertAdjacentHTML("beforeend",`<p class="nota">El avance combina preguntas dominadas (60 %), teoría repasada (20 %) y la nota del examen final (20 %). Pon la fecha de cada examen y te digo cuántas horas al día necesitas. El progreso se guarda en este navegador.</p><div class="copia"><b>Copia de seguridad</b><span>Guarda tu progreso en un archivo para pasarlo a otro dispositivo o no perderlo.</span><div><button type="button" onclick="exportar()">Descargar copia</button> <label class="btnf">Importar copia<input type="file" accept="application/json" hidden onchange="this.files[0]&&importar(this.files[0])"></label> <span id="imp-msg" role="status"></span></div></div><footer class="pie">Material de estudio de 2º DAW · <a href="https://github.com/cristianvianey-es" target="_blank" rel="noopener">Cristian Cáceres Labrador</a></footer>`);
 }
 pintarInicio();
 function go(id){
   const m=MATERIAS.find(x=>x.id===id);
   Object.values(btns).forEach(b=>b.classList.remove("on"));homeBtn.classList.toggle("on",!m);
   document.getElementById("tit").textContent=m?m.n:"Estudio 2º DAW";document.body.classList.toggle("en-materia",!!m);
-  if(!m){pintarInicio();home.hidden=false;fr.hidden=true;op.hidden=true;history.replaceState(null,"","#");return;}
+  if(!m){pintarInicio();home.hidden=false;fr.hidden=true;op.hidden=true;try{if(location.hash)history.pushState(null,"",location.pathname);}catch(e){}return;}
   btns[id].classList.add("on");home.hidden=true;fr.hidden=false;
-  if(fr.dataset.id!==id){fr.src=m.path;fr.dataset.id=id;}
-  op.href=m.path;op.hidden=false;try{history.replaceState(null,"","#"+id);}catch(e){}
+  if(fr.dataset.id!==id){fr.src=m.path;fr.dataset.id=id;fr.title="Material de "+m.n;}
+  op.href=m.path;op.hidden=false;try{if(location.hash!=="#"+id)history.pushState(null,"","#"+id);}catch(e){}
 }
+window.addEventListener("popstate",()=>go((location.hash||"").slice(1)));
+/* tema guardado y modo sin conexión */
+(()=>{const t=localStorage.getItem("tema-daw");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);
+  window.addEventListener("storage",e=>{if(e.key==="tema-daw"){const v=e.newValue;if(v==="light"||v==="dark")document.documentElement.setAttribute("data-theme",v);else document.documentElement.removeAttribute("data-theme");}});
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
+  if("serviceWorker" in navigator&&location.protocol==="https:"&&/.netlify.app$|.github.io$/.test(location.hostname))navigator.serviceWorker.register("/sw.js").catch(()=>{});})();
+/* copia de seguridad del progreso */
+function exportar(){const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);d[k]=localStorage.getItem(k);}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"fp-daw-2nd",fecha:new Date().toISOString(),datos:d})],{type:"application/json"}));a.download="progreso-2daw-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+function importar(f){const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result);if(j.app!=="fp-daw-2nd"||!j.datos)throw 0;Object.entries(j.datos).forEach(([k,v])=>localStorage.setItem(k,v));pintarInicio();document.getElementById("imp-msg").textContent="Progreso importado.";}catch(e){document.getElementById("imp-msg").textContent="Ese archivo no es una copia válida.";}};rd.readAsText(f);}
 go((location.hash||"").slice(1));
 </script>
 </body>

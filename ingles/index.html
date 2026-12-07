@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inglés Profesional DAW</title>
+<meta name="description" content="Material de estudio de Inglés Profesional DAW (2º DAW): teoría resumida, test con explicación, repaso espaciado, examen final y ejercicios resueltos.">
+<meta name="theme-color" content="#2447d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="claude:search" content="Página de estudio interactiva de Inglés Profesional para 2º de DAW. Resume la teoría de cuatro unidades (tiempos verbales, adjetivos -ed/-ing, futuro, condicionales, wish, CV, cover letter, entrevistas) y permite practicar con preguntas tipo test, huecos, reescritura, lecturas, tarjetas de vocabulario y modelos de redacción. Guarda el progreso de cada pregunta. Se usa en móvil y ordenador, como un cuaderno de repaso con autocorrección.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -45,7 +50,7 @@ p{margin:6px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .grow{flex:1 1 180px;min-width:0}
-.btn{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:9px;font-weight:600;cursor:pointer}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:9px;font-weight:600;cursor:pointer}
 .btn:hover{border-color:var(--acc)}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:var(--card)}
 .btn.sm{padding:5px 10px;font-size:.85rem}
@@ -852,6 +857,10 @@ function thFix(sub,a,b){for(const u of UNITS)for(const t of u.theory)if(t.html.i
 function thAppend(sub,html){for(const u of UNITS)for(const t of u.theory)if(t.html.includes(sub)||t.h.includes(sub)){t.html+=html;return;}console.warn("thAppend",sub);}
 function chFix(title,a,b){if(typeof CHULETA==="undefined")return;for(const g of CHULETA)for(const it of g.items)if(it[0].includes(title)){it[1]=it[1].split(a).join(b);return;}console.warn("chFix",title);}
 function addCh(h,items){if(typeof CHULETA!=="undefined")CHULETA.push({h,items});}
+/* QFIX: mejora de preguntas por clave "unidad.set.índice": o = opciones (la correcta primero), e = explicación */
+function QFIX(map){let n=0;for(const u of UNITS)for(const s of u.sets)s.qs.forEach((q,k)=>{const f=map[u.id+"."+s.id+"."+k];if(!f)return;n++;
+  if(q[0]==="m"){if(f.o&&f.o.length>=2&&!q[2].some(o=>XFIX.includes(o))){const ok=f.o[0];const a=XSH(f.o.slice());q[2]=a;q[3]=a.indexOf(ok);}if(f.e)q[4]=f.e;}
+  else if(f.e)q[3]=f.e;});return n;}
 
 /* ===== Inglés: correcciones de la auditoría ===== */
 (function(){const q=qFind("never / be) ___ to a conference before");if(q){q[2][0]="had never been|'d never been";q[3]="Past perfect: es anterior a otra acción pasada (last year she attended one).";}})();
@@ -1080,6 +1089,411 @@ addSet("u4","tar4q","Tarea U4: Reading Daniel",[
 ["g","I wanted to express my ___ for the opportunity to interview for the position.",["gratitude|appreciation|thanks"]]
 ]);
 
+QFIX({
+"u1.ps.0":{e:"Present simple con usually (rutina); con she (3ª persona) se añade -es porque go termina en -o: goes."},
+"u1.ps.1":{e:"Hábito o hecho general → present simple; our team equivale a it (3ª persona singular), así que lleva -s: develops."},
+"u1.ps.2":{e:"Negativa de present simple en 3ª persona: doesn't + infinitivo sin -s (doesn't store, nunca doesn't stores)."},
+"u1.ps.4":{e:"Hecho general sobre lo que hace la función → present simple; this function = it, por eso returns con -s."},
+"u1.ps.5":{e:"Costumbre negativa con we → don't + infinitivo: don't deploy."},
+"u1.ps.6":{e:"How often pregunta por frecuencia (present simple); con you se usa el auxiliar do + sujeto + infinitivo: do you back up."},
+"u1.ps.7":{e:"always indica rutina → present simple; the project manager = he/she, por eso checks con -s."},
+"u1.ps.9":{e:"En la negativa el auxiliar doesn't ya lleva la marca de 3ª persona, así que visits vuelve a infinitivo: doesn't visit."},
+"u1.ps.10":{e:"Pregunta en present simple con sujeto de 3ª persona: Does + sujeto + infinitivo sin -s (Does the train arrive…?)."},
+"u1.ps.11":{e:"Negativa con adverbio de frecuencia: doesn't + often + infinitivo; plays pierde la -s porque la lleva doesn't."},
+"u1.pc.0":{e:"Right now indica una acción en curso → present continuous: am + debugging (se dobla la g: debug → debugging)."},
+"u1.pc.1":{e:"this week marca una acción temporal en progreso → present continuous: are creating (create pierde la -e al añadir -ing)."},
+"u1.pc.2":{e:"at the moment → present continuous negativo: isn't + responding."},
+"u1.pc.3":{e:"now pide present continuous; en la pregunta se invierte el auxiliar: Why are you changing…?"},
+"u1.pc.5":{e:"today como periodo temporal en curso → present continuous negativo: am not working."},
+"u1.pc.6":{e:"at the moment → present continuous; pregunta con Are + sujeto plural + -ing: Are the interns installing…?"},
+"u1.pc.7":{e:"Right now → present continuous; study termina en consonante + y y conserva la y: studying."},
+"u1.pc.8":{e:"Reglas de -ing: se quita la -e muda (coming), se dobla la consonante final tras vocal tónica (sitting), -ie pasa a -y (lying) y -ee se mantiene (agreeing)."},
+"u1.sc.1":{e:"Listen! indica que la acción ocurre en este momento → present continuous: are discussing."},
+"u1.sc.2":{e:"every Monday es una rutina → present simple; watch termina en -ch y en 3ª persona añade -es: watches."},
+"u1.sc.3":{e:"on weekends expresa una costumbre general, no algo temporal → present simple negativo: don't work."},
+"u1.fr.0":{e:"Los adverbios de frecuencia de una palabra (regularly) van delante del verbo principal y nunca entre el verbo y su objeto."},
+"u1.fr.1":{e:"frequently, como adverbio de frecuencia, va justo antes del verbo principal (frequently meets), no detrás."},
+"u1.fr.2":{e:"always va entre el sujeto y el verbo principal (Sarah always completes); no se coloca al principio de la frase."},
+"u1.fr.4":{e:"Las expresiones de frecuencia de varias palabras (once a month) van al principio (seguidas de coma) o al final, no entre sujeto y verbo."},
+"u1.fr.5":{e:"Las expresiones largas como every term van al final de la frase, nunca entre el verbo y su objeto."},
+"u1.fr.6":{e:"twice a month es una expresión de varias palabras: va al principio (con coma) o al final, no delante del verbo como un adverbio simple."},
+"u1.fr.8":{e:"occasionally va delante del verbo principal (occasionally organizes); no puede separar el verbo de su objeto."},
+"u1.pa.0":{e:"Yesterday pide past simple: finish es regular (finished) y go es irregular (went)."},
+"u1.pa.1":{e:"last Monday es un momento terminado del pasado → past simple; launch es regular: launched."},
+"u1.pa.2":{e:"yesterday → past simple; send es irregular: sent."},
+"u1.pa.3":{e:"last night → past simple negativo: didn't + infinitivo (didn't attend)."},
+"u1.pa.4":{e:"Pregunta en past simple: did + sujeto + infinitivo (When did you discover…?), sin -ed en el verbo."},
+"u1.pa.5":{e:"El verbo be no usa did en el pasado: la negativa es wasn't (was not), nunca didn't be."},
+"u1.pa.6":{e:"in 2023 es un año terminado → past simple; write es irregular: wrote."},
+"u1.pa.7":{e:"yesterday → pregunta en past simple: Did + sujeto + infinitivo (Did Sara fix…?)."},
+"u1.pa.8":{e:"on Friday (pasado) → past simple negativo con have como verbo principal: didn't have."},
+"u1.pa.9":{e:"last week → past simple; have es irregular: had."},
+"u1.pa.10":{e:"admit dobla la t (sílaba final tónica), travel dobla la l en inglés británico, worry cambia y por i (consonante + y) y play solo añade -ed (vocal + y)."},
+"u1.pp.0":{e:"Acción reciente con resultado en el presente (ya pueden entrar) → present perfect; already va entre have y el participio."},
+"u1.pp.1":{e:"yet en negativa va con present perfect: hasn't + participio (finished)."},
+"u1.pp.2":{e:"ever pregunta por la experiencia en toda la vida → present perfect: Have you ever + participio (built, irregular de build)."},
+"u1.pp.3":{e:"this week es un periodo que aún no ha terminado → present perfect: has given (participio irregular de give)."},
+"u1.pp.4":{e:"since 2022 y todavía lo usa: acción que empezó en el pasado y continúa → present perfect (has used)."},
+"u1.pp.5":{e:"so far (hasta ahora) pide present perfect; en la pregunta: has + sujeto + participio."},
+"u1.pp.6":{e:"just indica algo que acaba de ocurrir → present perfect con just entre have y el participio."},
+"u1.pp.7":{e:"never … before habla de experiencia hasta ahora → present perfect: has never visited."},
+"u1.pp.8":{e:"this year no ha terminado → present perfect negativo; have es el verbo principal: haven't had."},
+"u1.mix.0":{e:"Last month es un tiempo terminado → past simple: completed."},
+"u1.mix.2":{e:"since + momento pasado: la acción principal sigue hasta hoy (has expanded) y tras since va past simple para el momento concreto (joined)."},
+"u1.mix.3":{e:"just indica algo recién terminado → present perfect: have just completed."},
+"u1.mix.4":{e:"Over the years conecta el pasado con el presente (experiencia acumulada) → present perfect: have worked."},
+"u1.mix.5":{e:"in 2017 es un momento concreto → past simple (joined); since then llega hasta hoy → present perfect (have witnessed)."},
+"u1.mix.6":{e:"last week es un momento terminado → past simple: returned."},
+"u1.mix.8":{e:"in 2008 es una fecha concreta terminada → past simple (left); el present perfect no se usa con fechas pasadas."},
+"u1.mix.9":{e:"since + el momento en que empezó (she left…) con present perfect."},
+"u1.mix.10":{e:"for + duración (three weeks); since iría con un punto de inicio."},
+"u1.mix.11":{e:"How long pregunta por la duración de algo que continúa, con present perfect."},
+"u1.mix.12":{e:"ago va detrás de la cantidad de tiempo (ten years ago) y se usa con past simple."},
+"u1.mix.13":{e:"When pregunta por un momento concreto del pasado → past simple (did you start); How long iría con present perfect."},
+"u1.mix.14":{e:"yet se usa al final de negativas y preguntas con present perfect (todavía no)."},
+"u1.mix.15":{e:"since + punto de inicio (2015); for iría con una duración."},
+"u1.mix.16":{e:"already (ya) y just (acabar de) van entre has y el participio en afirmativas con present perfect."},
+"u1.voc.0":{e:"Se usa an delante de sonido vocálico (an accountant) y a delante de sonido consonántico (a teacher)."},
+"u1.voc.1":{e:"Con tareas y trabajos rutinarios se usa do: do the paperwork, do the homework."},
+"u1.voc.2":{e:"Colocación fija: make a decision (tomar una decisión); do no se combina con decision."},
+"u1.voc.3":{e:"Colocación fija: make a phone call (hacer una llamada)."},
+"u1.voc.4":{e:"work as + profesión (trabajar como); like se usaría para comparar."},
+"u1.voc.5":{e:"graduate from + centro y a degree in + materia, introducido con with (graduated … with a degree)."},
+"u1.voc.6":{e:"keen on + sustantivo o -ing significa ser aficionado a algo."},
+"u1.voc.7":{e:"fluent in + idioma (con fluidez en)."},
+"u1.voc.9":{e:"Present perfect continuous (have been + -ing) para algo que empezó y sigue, y for + duración (three years)."},
+"u1.voc.10":{e:"come from = proceder de (I come from a family of four)."},
+"u1.voc.11":{e:"reliable = fiable, alguien en quien se puede confiar para cumplir lo prometido."},
+"u1.voc.12":{e:"resourceful = ingenioso, que encuentra soluciones creativas a los problemas."},
+"u1.voc.13":{e:"outgoing = extrovertido, sociable; detail-oriented y analytical describen otras cualidades."},
+"u1.voc.14":{o:["assertive","aggressive","talkative","sensitive"],e:"assertive = asertivo: defiende su opinión con firmeza pero con respeto (aggressive no es respetuoso)."},
+"u1.voc.15":{o:["conscientious","enthusiastic","competitive","independent"],e:"conscientious = concienzudo: hace su trabajo con cuidado y a fondo."},
+"u1.rd.0":{o:["Most staff work from home two days a week","Marta forgets the deadlines of the week","The client asks for notes after meetings","The meetings are too short to remember"],e:"El texto dice que trabajan desde casa los lunes y viernes, so they write clear notes after every meeting."},
+"u1.rd.1":{o:["Testing the pages on mobile phones","Designing the registration form","Connecting the payment system","Writing the weekly progress report"],e:"El texto dice: Chloe is testing the pages on mobile phones (el formulario lo diseña Iván)."},
+"u1.rd.2":{o:["Connected the payment system","Finished the home page","Fixed the upload problem","Started the booking website"],e:"they have not connected the payment system yet: yet en negativa indica lo que aún no han hecho."},
+"u1.rd.3":{o:["The form rejected large files","The server was offline for hours","The students used old mobile phones","The payment system stopped working"],e:"Iván found the cause: the form rejected large files."},
+"u1.rd.4":{o:["A colleague reviewed the code","The client tested the new form","Marta sent a progress report","The school approved the change"],e:"Orden del texto: He changed the limit, a colleague reviewed his code, and they published the fix."},
+"u1.rd.5":{o:["a fixed future arrangement","a temporary daily routine","a spontaneous decision now","a general truth about work"],e:"Present continuous + tiempo futuro (next Wednesday) expresa un plan ya concertado."},
+"u1.rd.10":{e:"deadlines = fechas límite; el texto dice que Marta checks the deadlines for the week."},
+"u1.rd.11":{e:"colleague = compañero de trabajo (a colleague reviewed his code)."},
+"u1.rd.12":{e:"progress report = informe de avance; Marta lo envía al cliente cada viernes."},
+"u1.xu1.0":{e:"task = una tarea concreta; project es un trabajo más amplio y deadline es la fecha límite."},
+"u1.xu1.1":{o:["project","schedule","meeting","contract"],e:"project = trabajo planificado con un objetivo que realiza un equipo; task es solo una parte."},
+"u1.xu1.2":{o:["work environment","working schedule","company policies","job description"],e:"work environment = el entorno o las condiciones en que trabajas."},
+"u1.xu1.3":{e:"Orden de adjetivos/modificadores: weekly (frecuencia) va antes del sustantivo compuesto department meeting."},
+"u1.xu1.4":{e:"Present perfect con for para una acción que empezó en el pasado y continúa ahora: have worked here for a day."},
+"u1.xu1.5":{e:"Past perfect negativo (hadn't had) para una situación anterior a otro momento pasado (until last year)."},
+"u1.xu1.6":{o:["What you love / your job and experience","Your salary / the jobs you want next","Your address / your date of birth","Your family / your marital status"],e:"En un perfil breve, tras saludar y decir tu nombre, se cuenta qué te apasiona, a qué te dedicas y tu experiencia."},
+"u1.tar1q.0":{o:["To describe routines and progress at a web agency","To advertise a new web development course to students","To compare the work of front-end and back-end teams","To explain how to start an online sports business"],e:"El texto describe el día a día de PixelBridge, una agencia web: reuniones, tareas y avances del proyecto."},
+"u1.tar1q.1":{o:["Most employees work from home part of the week","All the employees work from different countries","The client never joins any of the online meetings","The team stopped using video calls this month"],e:"Most employees work from home three days a week, por eso la comunicación escrita clara es esencial."},
+"u1.tar1q.2":{e:"Antes de hacer merge, a colleague reviews the code (revisión por un compañero)."},
+"u1.tar1q.3":{o:["To make the website usable by more people","To make the website load faster on phones","To replace the final security review","To reduce the number of progress reports"],e:"Accesibilidad (teclado y alternative text) sirve para que más personas puedan usar la web."},
+"u1.tar1q.4":{e:"Ya han fixed several broken links, pero no han terminado la final security review."},
+"u1.tar1q.5":{e:"Leo primero reproduced the problem on a test version y no tocó la web real hasta que pasaron las pruebas."},
+"u1.tar1q.6":{o:["made the correction available on the live website","tested the correction on a separate test version","explained the correction to the client by email","saved the correction to fix it later in the week"],e:"deploy = desplegar: publicar la corrección en la web real (live website)."},
+"u1.tar1q.7":{o:["It depends on the remaining checks being successful","It will take place before the client demonstration","It does not need any more testing or security checks","It already happened yesterday after the fix was made"],e:"El lanzamiento es next week provided that the remaining checks are successful: depende de que pasen las pruebas."},
+"u1.tar1q.8":{e:"Amira is improving the mobile layout esta semana (Leo prueba el checkout)."},
+"u1.tar1q.14":{e:"checkout process = proceso de pago donde el cliente completa la compra en una tienda online."},
+"u1.tar1q.15":{e:"accessibility = accesibilidad, que la web la puedan usar personas con necesidades distintas."},
+"u1.tar1q.16":{e:"employees = empleados, las personas que trabajan para una empresa."},
+"u1.tar1q.17":{e:"Present perfect continuous (have been + -ing) para algo que empezó y sigue, con for + duración."},
+"u1.tar1q.18":{e:"How long pregunta por la duración de una acción que continúa, aquí con present perfect continuous."},
+"u1.tar1q.19":{e:"El pasado de be en negativa es wasn't / was not; be no usa el auxiliar did."},
+"u2.ei.0":{e:"-ing describe lo que causa la sensación (the job is boring); -ed describe cómo se siente la persona (he is bored)."},
+"u2.ei.1":{e:"La persona que despierta interés es interesting; quien siente el interés está interested (interested in)."},
+"u2.ei.2":{e:"El hecho que sorprende es surprising; la persona que siente sorpresa está surprised."},
+"u2.ei.3":{e:"El tiempo es la causa (depressing) y la gente siente el efecto (depressed)."},
+"u2.ei.4":{e:"Ella siente la emoción (excited about); la experiencia es la que la provoca (an exciting experience)."},
+"u2.ei.5":{e:"El trabajo agota (exhausting) y él acaba agotado (exhausted)."},
+"u2.ei.6":{e:"La situación causa vergüenza (embarrassing); la persona siente vergüenza (embarrassed)."},
+"u2.ei.7":{e:"La gente siente el impacto (shocked) y la escena lo provoca (a shocking sight)."},
+"u2.ei.8":{e:"Yo siento asombro (amazed); las cualificaciones son las que asombran (amazing)."},
+"u2.ei.9":{e:"El proceso es la causa del cansancio (exhausting) y los candidatos lo sienten (exhausted)."},
+"u2.ei.10":{e:"Las instrucciones causan confusión (confusing) y los empleados están confundidos (confused)."},
+"u2.ei.11":{e:"La entrevista produce relajación (relaxing) y la persona se siente relajada (relaxed)."},
+"u2.ei.12":{e:"Los cambios causan frustración (frustrating) y el equipo la siente (frustrated)."},
+"u2.ei.13":{e:"La historia inspira (inspiring) y los alumnos se sienten inspirados (inspired to apply)."},
+"u2.cm.0":{e:"Se habla de cómo se siente la persona (I am…) → adjetivo en -ed: motivated."},
+"u2.cm.1":{e:"El feedback es lo que anima (causa) → adjetivo en -ing: encouraging."},
+"u2.cm.2":{e:"Las preguntas son la causa de la dificultad → challenging (-ing describe lo que provoca la sensación)."},
+"u2.cm.3":{e:"Ella siente la sorpresa → surprised (-ed); surprised by + causa."},
+"u2.cm.4":{e:"Las tareas repetitivas provocan aburrimiento → boring; bored sería la persona."},
+"u2.cm.5":{e:"El equipo siente la frustración → frustrated (-ed); la causa es el software."},
+"u2.cm.6":{e:"Nosotros sentimos la impresión → impressed with your résumé."},
+"u2.cm.7":{e:"Una tarea que supone un reto se describe con -ing: a challenging task."},
+"u2.cm.8":{e:"La persona siente la emoción → excited about; exciting describiría la oportunidad."},
+"u2.cm.9":{e:"Buscar trabajo es lo que causa la emoción → exciting, en paralelo con worrying."},
+"u2.hs.0":{e:"Los lenguajes de programación son conocimientos técnicos que se aprenden con formación: hard skill."},
+"u2.hs.1":{e:"Comunicarse bien es una cualidad personal para trabajar con otros: soft skill."},
+"u2.hs.2":{e:"El análisis de datos es una competencia técnica concreta que se aprende estudiando: hard skill."},
+"u2.hs.3":{e:"Gestionar el tiempo es una cualidad personal que se desarrolla con la práctica: soft skill."},
+"u2.hs.4":{e:"Trabajar en equipo es una habilidad interpersonal: soft skill."},
+"u2.hs.5":{e:"El diseño gráfico es un conocimiento técnico ligado a herramientas y formación: hard skill."},
+"u2.hs.6":{e:"Resolver problemas es una cualidad personal transversal: soft skill."},
+"u2.hs.7":{e:"Liderar personas es una cualidad personal e interpersonal: soft skill."},
+"u2.hs.8":{e:"Hard skills se aprenden con education or training; las soft skills se desarrollan con experience and practice."},
+"u2.hs.9":{o:["personal qualities that help you work well with others","technical knowledge you need for one specific job","certificates you obtain through formal education","skills that are less important than technical ones"],e:"Soft skills son cualidades personales (comunicación, trabajo en equipo…) que ayudan a trabajar con otros."},
+"u2.hs.10":{e:"SMART = Specific, Measurable, Achievable, Relevant, Timely: objetivos concretos, medibles, alcanzables, relevantes y con plazo."},
+"u2.hs.11":{o:["Breaking long-term goals into smaller steps","Keeping your goals secret from your team","Setting targets that are almost impossible","Changing your main goals every single week"],e:"Dividir un objetivo grande en pasos pequeños permite ver avances y mantener la motivación."},
+"u2.vw.0":{e:"adaptability = capacidad de adaptarse a cambios inesperados."},
+"u2.vw.1":{e:"Programar o analizar hojas de cálculo son conocimientos técnicos: hard skills."},
+"u2.vw.2":{e:"work under pressure = trabajar bajo presión."},
+"u2.vw.3":{e:"El résumé presenta de forma concisa la experiencia y habilidades relevantes."},
+"u2.vw.4":{e:"measurable = medible, la M de SMART: se puede comprobar con datos."},
+"u2.vw.5":{e:"Escuchar y resolver desacuerdos son habilidades interpersonales: soft skills."},
+"u2.vw.6":{e:"tailor = adaptar el résumé a cada oferta concreta."},
+"u2.vw.7":{e:"time management = gestión del tiempo, clave para cumplir plazos."},
+"u2.vw.8":{e:"work experience = experiencia laboral."},
+"u2.vw.9":{e:"achievement = logro, un resultado concreto que conviene destacar en el résumé."},
+"u2.vb.0":{e:"communication skills = habilidad para explicar ideas con claridad a otros."},
+"u2.vb.1":{e:"meet a deadline = cumplir un plazo."},
+"u2.vb.2":{e:"leadership = liderazgo, la capacidad de guiar a un equipo."},
+"u2.vb.3":{e:"academic qualifications = titulaciones académicas."},
+"u2.vb.4":{e:"networking = crear una red de contactos profesionales."},
+"u2.vb.5":{e:"professional objective = objetivo profesional, sección típica al inicio del résumé."},
+"u2.vb.6":{e:"portfolio = colección de trabajos que muestra lo que sabes hacer."},
+"u2.vb.7":{e:"adaptability = capacidad de adaptarse a cambios repentinos."},
+"u2.vb.8":{e:"reference = referencia, valoración de un antiguo responsable sobre ti."},
+"u2.vb.9":{e:"constructive feedback = comentarios constructivos para mejorar."},
+"u2.cv.0":{e:"El C.V. es el formato largo y completo típico de Europa, el mundo académico y la investigación."},
+"u2.cv.1":{e:"El résumé es breve (una o dos páginas); el C.V. puede ocupar muchas con todas las publicaciones."},
+"u2.cv.2":{e:"El résumé se adapta a cada oferta; el C.V. es más completo y estable."},
+"u2.cv.3":{e:"Date of birth = fecha de nacimiento."},
+"u2.cv.4":{e:"Address = dirección postal."},
+"u2.cv.5":{e:"Un título universitario va en Education (formación)."},
+"u2.cv.6":{e:"Un puesto y una empresa van en Work experience (experiencia laboral)."},
+"u2.cv.7":{e:"Capacidades como resolver problemas o trabajar en equipo van en Skills."},
+"u2.cv.8":{e:"Available upon request es la fórmula típica del apartado References."},
+"u2.cv.9":{e:"Dominar un software concreto es un conocimiento técnico: hard skill."},
+"u2.cv.10":{o:["stand out in a competitive job market","avoid attending any job interviews","replace the written résumé completely","hide their personality from recruiters"],e:"El vídeo CV permite mostrar personalidad y destacar frente a otros candidatos."},
+"u2.cv.11":{o:["tailored rather than overloaded","as long and detailed as possible","the same for every company","full of every job you have had"],e:"La unidad recomienda adaptar el résumé a la oferta (tailored) en vez de llenarlo de todo (overloaded)."},
+"u2.rd.4":{e:"Según la orientadora, los empleadores dedican menos de un minuto a cada candidatura, así que hay que adaptarlo."},
+"u2.rd.5":{e:"El texto dice: Lucas reorganised the tasks and the team still met the deadline."},
+"u2.rd.6":{e:"Añadió un logro medible: his project had reduced page loading time by 40%."},
+"u2.rd.7":{e:"Se marcó el objetivo realista de sending three tailored applications a week."},
+"u2.xu2.0":{o:["businesswoman","receptionist","chiropractor","biologist"],e:"Hacer cálculos (crunch numbers) y cerrar acuerdos (close deals) son skills de una businesswoman."},
+"u2.xu2.1":{e:"Seguir normas de seguridad alimentaria es un conocimiento técnico propio de un chef."},
+"u2.xu2.2":{e:"Las hard skills se aprenden mediante educación o formación; la personalidad corresponde a las soft skills."},
+"u2.xu2.3":{e:"Nosotros sentimos la impresión → adjetivo en -ed: impressed with."},
+"u2.xu2.4":{e:"La tarea supone un reto (challenging) y me resulta motivadora (motivating): -ing describe lo que causa la sensación."},
+"u2.xu2.5":{o:["chronological","combination","functional","creative"],e:"chronological = cronológico (inverso): empieza por el trabajo más reciente."},
+"u2.xu2.6":{e:"El résumé functional organiza el contenido por habilidades, no por fechas."},
+"u2.xu2.7":{e:"En un vídeo CV no se incluye información personal irrelevante como el estado civil (marital status)."},
+"u2.xu2.8":{o:["overwhelmed","overworked","overjoyed","overpaid"],e:"overwhelmed = desbordado, agobiado por tener demasiado que hacer."},
+"u2.tar2q.4":{o:["She divided tasks, prioritised essential features and communicated honestly.","She asked for a new deadline and finished the whole project by herself.","She added extra features to impress the client before the deadline.","She left the project to a senior developer and changed teams."],e:"El texto dice que ayudó a divide responsibilities, identify essential features and communicate delays honestly."},
+"u2.tar2q.5":{o:["They may find it hard to explain decisions to clients.","They usually lack basic knowledge of programming.","They often have too many professional certificates.","They rarely manage to meet any project deadlines."],e:"Un técnico competente puede struggle to explain decisions to clients si le faltan soft skills."},
+"u2.tar2q.6":{o:["Breaking them into smaller, measurable steps.","Keeping them secret from the rest of the team.","Changing them completely every single week.","Making them as ambitious as you possibly can."],e:"Dividir un objetivo grande en smaller, measurable steps permite controlar el progreso."},
+"u2.tar2q.7":{o:["Relevant experiences and their impact.","Every temporary job they have had.","Their salary expectations and hobbies.","All the certificates they have earned."],e:"El résumé debe ser tailored: elegir experiencias relevantes y explicar su impacto."},
+"u2.tar2q.8":{e:"Yo siento la impresión (impressed by) y el enfoque de la empresa es lo que impresiona (impressive approach)."},
+"u3.fu.6":{e:"Los horarios fijos de transporte se expresan con present simple aunque sean futuros: leaves."},
+"u3.fu.7":{e:"Ya han reservado sala e invitado a la gente: plan concertado → present continuous (are holding)."},
+"u3.fu.8":{e:"Decisión espontánea tomada en el momento de hablar → will (I'll turn the heating on)."},
+"u3.fu.9":{e:"Intención ya decidida antes de hablar (por eso necesita la furgoneta) → be going to."},
+"u3.fu.10":{e:"Decisión instantánea al sonar el teléfono → will: I'll get it!"},
+"u3.fu.11":{e:"Decisión tomada en el momento de pedir → will: I'll have the steak."},
+"u3.fu.12":{e:"Plan ya decidido (llevo todo el día planeándolo) → be going to."},
+"u3.fu.13":{e:"Intención previa (ya está escribiendo el CV para ello) → be going to."},
+"u3.fu.15":{e:"Decisión espontánea al surgir la idea → will: I'll phone."},
+"u3.fu.16":{e:"Intención decidida para el futuro (next time) → be going to; el present continuous exige un plan concertado concreto."},
+"u3.fu.17":{e:"Ya está acordado tras aprobar la entrevista: plan concertado → present continuous (I'm getting)."},
+"u3.rw.0":{e:"Un acuerdo ya cerrado con fecha se expresa con present continuous: are meeting."},
+"u3.rw.1":{e:"Una intención ya decidida se expresa con be going to + infinitivo."},
+"u3.rw.2":{e:"Las predicciones basadas en opinión van con I think + will."},
+"u3.rw.3":{e:"Horarios y programas fijos usan present simple: starts."},
+"u3.rw.4":{e:"Un ofrecimiento espontáneo en el momento de hablar se expresa con will: I'll send…"},
+"u3.rw.6":{e:"Un plan o intención decidida se expresa con be going to: is going to reduce."},
+"u3.rw.7":{e:"Firm arrangement = plan concertado → present continuous: are interviewing."},
+"u3.mv.0":{e:"clarify = aclarar lo que alguien quiere decir."},
+"u3.mv.1":{e:"postpone = aplazar una reunión a una fecha posterior."},
+"u3.mv.2":{e:"agenda = orden del día, la lista de puntos que se tratarán."},
+"u3.mv.3":{e:"take turns = turnarse para hablar."},
+"u3.mv.4":{e:"action points = tareas acordadas al final de la reunión."},
+"u3.mv.5":{e:"deadline = fecha límite para terminar el trabajo."},
+"u3.mv.6":{e:"minutes = acta de la reunión que se envía después a los participantes."},
+"u3.mv.7":{e:"chair = presidir y moderar la reunión."},
+"u3.mv.8":{e:"brainstorm = proponer ideas libremente antes de elegir una."},
+"u3.mv.9":{e:"follow-up email = correo de seguimiento que confirma lo acordado."},
+"u3.mv.10":{e:"get the ball rolling = poner algo en marcha, empezar."},
+"u3.mv.11":{e:"wrap up = terminar, concluir (útil cuando falta tiempo)."},
+"u3.mv.12":{e:"pre-meeting = reunión previa para preparar otra más importante."},
+"u3.mv.13":{e:"take the minutes = levantar acta, tomar nota de las decisiones."},
+"u3.mv.14":{e:"call a meeting = convocar una reunión; adjourn es levantarla y attend asistir."},
+"u3.mv.15":{o:["reschedule","chair","attend","conduct"],e:"reschedule = cambiar la fecha de una reunión a la que no puedes ir."},
+"u3.mv.17":{e:"conduct an interview = realizar o dirigir una entrevista."},
+"u3.mv.18":{e:"adjourn = levantar o suspender la reunión para continuar en otro momento."},
+"u3.mv.19":{o:["cancel","adjourn","chair","attend"],e:"Si todos están de baja, la reunión no se puede celebrar: cancel = cancelar."},
+"u3.mp.0":{o:["Interrupting / asking for clarification","Opening the meeting / welcoming everyone","Assigning action points / giving deadlines","Concluding / summarising the main points"],e:"Pardon me, I didn't catch that… se usa para interrumpir y pedir que repitan o aclaren."},
+"u3.mp.1":{o:["Establishing the agenda","Concluding the meeting","Introducing yourself","Assigning action points"],e:"We have three items on the agenda. Firstly… presenta el orden del día."},
+"u3.mp.2":{o:["Concluding a presentation","Opening a presentation","Asking for clarification","Welcoming the attendees"],e:"Before we conclude, let's recap… resume los puntos principales para cerrar."},
+"u3.mp.3":{o:["Assigning action points","Interrupting politely","Establishing the agenda","Asking for opinions"],e:"Pedir que se terminen tareas antes de la próxima reunión es asignar action points."},
+"u3.mp.4":{o:["Participant introductions","Establishing the agenda","Addressing final questions","Assigning action points"],e:"Go around the table and introduce ourselves = ronda de presentaciones de los participantes."},
+"u3.mp.5":{o:["Addressing final questions","Establishing the agenda","Interrupting politely","Opening the meeting"],e:"Any final thoughts before we adjourn? invita a las últimas preguntas antes de cerrar."},
+"u3.mp.6":{o:["Excuse me for interrupting.","Wait, you're wrong about that.","Stop talking, it's my turn.","Be quiet, I have a question."],e:"Excuse me for interrupting es una fórmula educada; las demás son bruscas o descorteses."},
+"u3.mp.7":{e:"kick off = empezar, dar comienzo (let's begin)."},
+"u3.cv.0":{e:"Expresión fija: in response to (en respuesta a); respond es verbo y no va con for."},
+"u3.cv.1":{e:"apply for a position = solicitar un puesto; apply to se usa con la empresa (apply to a company)."},
+"u3.cv.2":{e:"Please find … attached: participio con valor de adjetivo (adjunto)."},
+"u3.cv.3":{e:"match / meet your requirements = ajustarse a los requisitos; coincide no se construye con to así."},
+"u3.cv.4":{e:"Colocación habitual: be grateful for the opportunity to…"},
+"u3.cv.5":{e:"develop skills = desarrollar habilidades; make up significa inventar."},
+"u3.cv.6":{e:"interested in + -ing / sustantivo."},
+"u3.cv.7":{e:"look forward to + -ing (to es preposición): hearing."},
+"u3.cv.8":{e:"candidate = candidato a un puesto; customer es cliente."},
+"u3.cv.9":{e:"Tras your se necesita un sustantivo: consideration."},
+"u3.cv.10":{e:"inquire about = informarse o preguntar sobre algo de forma formal."},
+"u3.cv.11":{e:"Tras I am va un adjetivo (confident in); confidence es sustantivo."},
+"u3.cv.12":{e:"Expresión fija: in addition to (además de)."},
+"u3.cv.13":{e:"excited about + sustantivo (the opportunity); excited to va seguido de un verbo."},
+"u3.cv.14":{o:["Yours sincerely","Lots of love","See you soon","Cheers, mate"],e:"Yours sincerely es el cierre formal de una carta; los otros son informales."},
+"u3.cv.15":{e:"have experience = tener experiencia (have + over ten years of experience)."},
+"u3.cv.16":{e:"interest in + puesto o tema."},
+"u3.cv.17":{e:"look forward to + -ing: to es preposición, por eso learning."},
+"u3.cv.18":{e:"graduate from + centro y a degree in + materia."},
+"u3.cv.19":{e:"Thank you for + sustantivo o -ing."},
+"u3.cv.20":{e:"grateful = agradecido (I would be grateful if…)."},
+"u3.cv.21":{e:"vacancies = vacantes, puestos libres en una empresa."},
+"u3.cs.0":{o:["One page, three to four short paragraphs","Two pages, with a paragraph for each job","As long as necessary to repeat the CV","Half a page, with a single short paragraph"],e:"La carta de presentación ocupa una página con 3 o 4 párrafos breves."},
+"u3.cs.1":{o:["Dear Sir or Madam","Dear Mr Smith","Hi there, team","To my friend"],e:"Si no sabes el nombre del destinatario, el saludo formal es Dear Sir or Madam."},
+"u3.cs.2":{e:"Ms. no indica estado civil, por eso es la opción más segura; Mrs. es para mujeres casadas."},
+"u3.cs.3":{o:["Why you are writing and the job you are applying for","What you know about the company and its values","Your availability for an interview and contact details","A summary of your skills and your salary expectations"],e:"El primer párrafo explica por qué escribes y a qué puesto te presentas."},
+"u3.cs.4":{o:["What you can offer the employer","Why you are writing the letter","Your contact information","Your request for an interview"],e:"El segundo párrafo muestra lo que puedes aportar a la empresa."},
+"u3.cs.5":{o:["Third paragraph","First paragraph","Subject line","Closing line"],e:"En el tercer párrafo demuestras que conoces la empresa."},
+"u3.cs.6":{o:["summarise your value and suggest next steps","repeat the main points of your whole CV","explain your salary and holiday expectations","apologise for any gaps in your experience"],e:"El cierre resume lo que aportas y propone el siguiente paso, como una entrevista."},
+"u3.cs.7":{o:["your name and the job you're applying for","a friendly greeting such as Hello there","your full postal address and phone number","the name of the company and today's date"],e:"El asunto debe permitir identificar quién escribe y para qué puesto."},
+"u3.cs.8":{o:["at the top right-hand corner","at the bottom left-hand corner","in the middle of the second paragraph","only after the signature at the end"],e:"En la carta, tus datos de contacto van arriba a la derecha."},
+"u3.cs.9":{e:"Un email profesional usa nombre y apellido, sin apodos ni números informales."},
+"u3.rd.6":{e:"Primera norma: nadie convoca una reunión sin sending an agenda the day before."},
+"u3.rd.7":{e:"Cada action point se envía with a name and a deadline next to each task."},
+"u3.rd.8":{e:"Some team leaders felt that short meetings would leave important questions unanswered."},
+"u3.rd.9":{e:"Northgate now holds half as many meetings, and most projects finish on time."},
+"u3.xu3.0":{e:"Decisión ya tomada antes de hablar (I know…) → be going to: am going to get."},
+"u3.xu3.1":{e:"Ofrecimiento espontáneo → will: I'll give you a hand."},
+"u3.xu3.2":{e:"Pregunta por un plan concertado → present continuous: What are you doing…?"},
+"u3.xu3.3":{o:["I appreciate everyone taking the time to join us today.","OK everyone, let's just start, we don't have much time.","Right, sit down and stop talking so we can begin.","So, who's going to say something first today?"],e:"Agradecer la asistencia es la forma educada y formal de abrir una reunión."},
+"u3.xu3.4":{o:["Could you elaborate on that?","Repeat that again, please.","What? I don't get it.","Say that again, louder."],e:"Could you elaborate on that? pide más detalles de forma cortés."},
+"u3.xu3.5":{o:["action point","agenda item","opening greeting","closing remark"],e:"Fija una tarea con un plazo (prior to our next meeting): es un action point."},
+"u3.xu3.6":{e:"El reading de The Independent señala 40 minutes como la duración óptima."},
+"u3.xu3.7":{o:["Yours sincerely","Cheers, mate","See you soon","Lots of love"],e:"Yours sincerely es el cierre formal de una carta de presentación."},
+"u3.tar3q.6":{o:["Its purpose, an agenda and the decisions to be made","A short presentation and a list of all participants","Only the time, the room and the length of the meeting","A written report of the previous meeting's results"],e:"The organiser must explain its purpose, share an agenda and identify the decisions."},
+"u3.tar3q.7":{o:["They postponed an optional feature and focused on testing essential functions","They cancelled the product launch and asked the client for a new deadline","They ignored the junior employee and kept the original plan unchanged","They worked overtime every day to add all the features before the launch"],e:"Aplazaron una función opcional (postpone one optional feature) y se centraron en probar las esenciales."},
+"u3.tar3q.9":{e:"Fórmula formal: I would be grateful for the opportunity to…"},
+"u4.c1.0":{e:"Condicional tipo 0 (verdades generales): if + present simple, present simple."},
+"u4.c1.1":{e:"Tipo 0 para resultados que siempre se cumplen: if + present simple en ambas partes."},
+"u4.c1.2":{e:"Tipo 1 (situación posible en el futuro): if + present simple, will + infinitivo."},
+"u4.c1.3":{e:"Tipo 1: la condición es real y probable → will be en la oración principal."},
+"u4.c1.4":{e:"Tipo 1: if + present simple (continues), will + infinitivo (will arise)."},
+"u4.c1.5":{e:"Tipo 2 (situación hipotética en el presente): if + past simple (were), would + infinitivo."},
+"u4.c1.6":{e:"Tipo 2: if + past simple (listened), would + infinitivo (would change)."},
+"u4.c1.7":{e:"Tipo 2: condición imaginaria con past simple (provided) → would increase."},
+"u4.c1.8":{e:"Tipo 3 (pasado irreal): if + past perfect, would have + participio."},
+"u4.c1.9":{e:"Tipo 3: la parte con if lleva past perfect (had recognized) porque habla de algo que no ocurrió."},
+"u4.c1.10":{e:"Tipo 3: if + past perfect (had communicated), could have + participio."},
+"u4.c1.11":{e:"Tipo 3: had invested en la condición → would have improved en el resultado."},
+"u4.c2.1":{e:"Tipo 1 (tomorrow, algo posible): if + present simple, will + infinitivo."},
+"u4.c2.2":{e:"Tipo 2 (situación imaginaria): if + were/was, would + infinitivo."},
+"u4.c2.3":{e:"yesterday indica pasado irreal → tipo 3: had researched / would have answered."},
+"u4.c2.6":{e:"Tipo 3 por el yesterday: if + past perfect negativo (hadn't interrupted), would have finished."},
+"u4.c2.7":{e:"Provided that funciona como if en tipo 1: present simple (meets) + will invite."},
+"u4.c2.8":{e:"Unless = if not: si no ofrece buenos sueldos, tendrá problemas; as long as y provided that significan lo contrario."},
+"u4.c2.9":{o:["providing that","unless","otherwise","in case"],e:"providing that = siempre que: puedes asistir con la condición de que envíes el formulario."},
+"u4.c2.10":{e:"otherwise = de lo contrario; va tras punto y coma, con su propia oración."},
+"u4.c2.11":{e:"Supposing = supongamos que, para plantear una hipótesis y su plan alternativo."},
+"u4.c2.12":{o:["would be running","will be running","would have run","am running"],e:"Mixta 3 → 2: condición pasada (had studied) con consecuencia en el presente (by now) → would be + -ing."},
+"u4.rp.0":{e:"wish + past simple para desear que el presente fuera distinto: I wish I had…"},
+"u4.rp.1":{e:"If only + past perfect expresa arrepentimiento por algo del pasado."},
+"u4.rp.3":{e:"Unless = if not: unless + afirmativa (practise) sustituye a or / if you don't."},
+"u4.rp.5":{e:"provided (that) = only if: introduce la condición necesaria, en present simple como en tipo 1."},
+"u4.rp.6":{e:"Pasado irreal → tipo 3: if + past perfect, would have been + participio (pasiva)."},
+"u4.rp.7":{e:"Situación irreal en el presente → tipo 2: if + past simple (had), could / would be able to."},
+"u4.wi.1":{e:"If only + past perfect para lamentar algo del pasado (antes de decidir venir)."},
+"u4.wi.2":{e:"wish + past simple (were) para desear que una situación presente fuera diferente."},
+"u4.wi.3":{e:"If only + past simple (had) para un deseo sobre el presente."},
+"u4.wi.5":{e:"when I arrived es pasado → If only + past perfect (had made)."},
+"u4.wi.6":{e:"Deseo sobre una situación presente → wish + past simple: lived."},
+"u4.wi.7":{e:"Deseo sobre el presente → wish + past simple: offered."},
+"u4.wi.8":{e:"wish + past simple (had) para algo que no tienes ahora."},
+"u4.wi.9":{e:"Arrepentimiento por el pasado (during the interview) → wish + past perfect: had negotiated."},
+"u4.wi.10":{e:"La elección fue en el pasado → If only + past perfect (had chosen), con consecuencia en el presente."},
+"u4.wi.11":{e:"Deseo sobre el presente → If only + past simple; con be se prefiere were."},
+"u4.wi.12":{e:"earlier y could have applied indican pasado → If only + past perfect (had known)."},
+"u4.wi.13":{e:"would have skyrocketed indica pasado irreal → If only + past perfect (had invested)."},
+"u4.v1.0":{e:"recruiter = reclutador, la persona que selecciona candidatos."},
+"u4.v1.1":{e:"shortlisted = preseleccionado para la fase final."},
+"u4.v1.2":{e:"strengths = puntos fuertes (one of my greatest strengths)."},
+"u4.v1.3":{e:"meet a tight deadline = cumplir un plazo ajustado."},
+"u4.v1.4":{e:"qualifications = titulaciones o cualificaciones que exige el puesto."},
+"u4.v1.5":{e:"achievement = logro concreto y medible (reducir quejas un 20 %)."},
+"u4.v1.6":{e:"adaptable = capaz de adaptarse cuando cambian los planes."},
+"u4.v1.7":{e:"educational background = formación académica."},
+"u4.v1.8":{e:"take responsibility for = asumir la responsabilidad de algo."},
+"u4.v1.9":{e:"constructive feedback = comentarios para mejorar."},
+"u4.v2.0":{e:"experience in + campo o área (experience in customer relations)."},
+"u4.v2.1":{e:"make a first impression = causar una primera impresión."},
+"u4.v2.2":{e:"confident in + capacidad (confident in his ability)."},
+"u4.v2.3":{e:"Colocación: give an example (no do ni make an example)."},
+"u4.v2.4":{e:"interested in + sustantivo o -ing."},
+"u4.v2.5":{e:"look for = buscar; look at es mirar."},
+"u4.v2.6":{e:"tell someone about something = hablar sobre algo."},
+"u4.v2.7":{e:"look forward to + -ing: to es preposición, por eso hearing."},
+"u4.v2.8":{e:"Colocación: take the time to do something (tomarse el tiempo)."},
+"u4.v2.9":{o:["position","job title","workplace","employ"],e:"current position = puesto actual; start a position es la colocación natural."},
+"u4.v2.10":{o:["accomplishments","accommodations","announcements","appointments"],e:"accomplishments = logros; si no reconocen tus logros es un motivo para irte."},
+"u4.v2.11":{e:"bring something up = sacar un tema; se espera a que el entrevistador lo mencione."},
+"u4.v2.12":{o:["expectations","preferences","wishes","dreams"],e:"Colocación fija: salary expectations (expectativas salariales)."},
+"u4.v2.13":{o:["handle","carry","raise","solve"],e:"handle = gestionar, manejar bien una situación de presión."},
+"u4.v2.14":{e:"deal with = gestionar u ocuparse de algo; sin with (dealt) no tiene ese sentido."},
+"u4.v2.15":{o:["responsible","responsive","respectful","reliable"]},
+"u4.v2.16":{e:"duties = funciones o tareas propias de un puesto."},
+"u4.v2.17":{e:"meet deadlines = cumplir los plazos."},
+"u4.v2.18":{o:["to do more than is necessary","to travel a long way to work","to work until you are exhausted","to run a long distance every day"],e:"go the extra mile = esforzarse más de lo que se exige."},
+"u4.v2.19":{e:"Tras be + not … enough se necesita un adjetivo: qualified (cualificado)."},
+"u4.tp.0":{e:"STAR = Situation, Task, Action, Result: método para estructurar respuestas con ejemplos."},
+"u4.tp.1":{e:"Llegar 10–15 minutos antes demuestra puntualidad sin presionar al entrevistador."},
+"u4.tp.2":{e:"El correo de agradecimiento se envía en las 24 horas siguientes a la entrevista."},
+"u4.tp.3":{e:"firm handshake = apretón de manos firme; make eye contact = mirar a los ojos."},
+"u4.tp.4":{e:"fidget = moverse nerviosamente; tras avoid va -ing (avoid fidgeting)."},
+"u4.tp.5":{e:"Conviene probar cámara, micro y conexión unos días antes para evitar sorpresas."},
+"u4.tp.6":{e:"El fondo debe estar en silencio; el ruido distrae y da mala imagen."},
+"u4.tp.7":{e:"Mirar a la cámara equivale al contacto visual, así que se recomienda."},
+"u4.tp.8":{e:"Aunque sea online, se recomienda ropa formal, como en una entrevista presencial."},
+"u4.tp.9":{e:"Tener notas delante es una ventaja de las entrevistas online."},
+"u4.tp.10":{e:"Un nombre y una foto de perfil profesionales forman parte de la primera impresión."},
+"u4.tp.11":{o:["To tailor responses and show genuine interest","To memorise facts and repeat them word for word","To fill the interview time with extra information","To find reasons to ask about the salary first"],e:"Investigar la empresa permite adaptar las respuestas y mostrar interés real."},
+"u4.te.0":{e:"Fórmula de apertura: I hope this message finds you well."},
+"u4.te.1":{e:"express my gratitude / appreciation / thanks for = expresar agradecimiento por."},
+"u4.te.2":{e:"excited about + sustantivo (the possibility)."},
+"u4.te.3":{e:"interest in this role = interés en el puesto."},
+"u4.te.4":{e:"further information = más información (incontable, sin -s)."},
+"u4.te.5":{e:"look forward to + sustantivo, y possibility of + -ing (working)."},
+"u4.te.6":{e:"Best regards / Best wishes son cierres semiformales habituales en emails."},
+"u4.te.7":{e:"Thank you for + -ing: taking the time."},
+"u4.te.8":{e:"greatest strength = mayor punto fuerte (responde con una cualidad positiva)."},
+"u4.te.9":{e:"weakness = punto débil; la respuesta describe un defecto."},
+"u4.te.10":{e:"Where do you see yourself in five years? pregunta clásica por tus planes de futuro."},
+"u4.te.11":{e:"be in touch / in contact = ponerse en contacto."},
+"u4.te.12":{e:"look forward to hearing from you = espero tener noticias suyas."},
+"u4.rd.6":{e:"She had researched its products, practised answers… and tested her camera the night before."},
+"u4.rd.7":{e:"Since then, she has always agreed on priorities before starting."},
+"u4.rd.8":{e:"Sofia apologised, closed the window and continued calmly."},
+"u4.rd.9":{e:"Envió un thank-you email mentioning the company's new mobile app."},
+"u4.xu4.0":{e:"Deseo sobre el presente → wish + past simple (implemented), o wish + would para pedir un cambio de otra persona."},
+"u4.xu4.1":{e:"If only + could (pasado de can) para un deseo sobre el presente."},
+"u4.xu4.2":{e:"wish + past simple; con be se usa were (o was en registro informal)."},
+"u4.xu4.3":{e:"Para habilidades se usa wish + could; would no va con el mismo sujeto (I wish I would)."},
+"u4.xu4.4":{e:"a good fit = alguien que encaja bien en el equipo."},
+"u4.xu4.5":{e:"La entrevista grupal (group) permite ver rápido la compatibilidad entre candidatos."},
+"u4.xu4.6":{e:"En lenguaje corporal, las manos abiertas transmiten honestidad."},
+"u4.xu4.7":{o:["Could you please let me know what the next steps are?","Tell me the next steps now, I'm waiting for an answer.","When do I start? I need to know before Friday.","Answer me soon, I have other job offers too."],e:"Could you please let me know… es una petición indirecta y cortés."},
+"u4.xu4.8":{o:["I hope this message finds you well / gratitude","Best regards / your full name and phone number","The subject of the email / the job title","See you soon / thanks for everything"],e:"Tras el saludo se suele escribir una frase cortés (I hope this message finds you well) y el agradecimiento."},
+"u4.tar4q.6":{e:"Usó el método STAR: situation, task, action and result."},
+"u4.tar4q.7":{o:["He was willing to ask questions before making promises","He promised to accept every change the client asked for","He refused to change the requirements of the project","He said the client was wrong and should pay for changes"],e:"La reclutadora valoró que asked questions before making promises: la confianza no es fingir que se sabe todo."},
+"u4.tar4q.8":{o:["He apologised briefly, switched to his phone connection and carried on","He ended the interview politely and asked the company for a new date","He turned off his camera and microphone and answered by chat instead","He blamed the company's video platform and waited for it to work again"],e:"Se disculpó brevemente, cambió a la conexión del móvil y continuó (había preparado una alternativa)."},
+"u4.tar4q.9":{o:["A discussion about international projects and his continued interest","A complete copy of his résumé and his salary expectations","A complaint about the internet problem during the interview","A list of other job offers he had received that week"],e:"Mencionó la conversación sobre international projects y confirmó su interés, sin repetir el résumé."},
+"u4.tar4q.10":{e:"Colocación: give an example (no make ni do an example)."},
+"u4.tar4q.11":{e:"be in touch = ponerse en contacto (We'll be in touch soon)."},
+"u4.tar4q.12":{e:"express my gratitude for = expresar mi agradecimiento por."}
+});
+
 /*EXTRA-END*/
 /* ============ ESTADO Y GUARDADO ============ */
 const LS="ingles-daw-v1";
@@ -1088,7 +1502,7 @@ try{const r=JSON.parse(localStorage.getItem(LS)||"null");if(r&&r.k)S={k:r.k||{},
 const now=()=>Math.floor(Date.now()/1000);
 let ref=null,dirty=false,saving=false,timer=null;
 function setSync(on,txt){const el=document.getElementById("sync");el.className="sync"+(on?" on":"");el.textContent=txt;}
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){try{setSync(false,"¡No se pudo guardar el progreso!");}catch(x){}}}
 function save(){saveLocal();if(!ref)return;dirty=true;clearTimeout(timer);timer=setTimeout(push,1500);}
 async function push(){if(!ref||saving||!dirty)return;saving=true;dirty=false;
   try{await ref.set({k:S.k,d:S.d,ts:now()});setSync(true,"Progreso guardado en la nube");}
@@ -1173,7 +1587,7 @@ function flash(u,p){
     if(!queue.length||i>=queue.length){p.innerHTML=`<div class="card"><b>${known} de ${cards.length}</b> palabras sabidas.${meter(known,cards.length)}<div class="row" style="margin-top:10px"><button class="btn pri" id="again">${known===cards.length?"Repasar todas":"Otra vuelta a las pendientes"}</button></div></div>`;
       document.getElementById("again").onclick=()=>{queue=shuffle(known===cards.length?cards:cards.filter(c=>!good(c.key)));i=0;rev=false;draw();};return;}
     const c=queue[i];
-    p.innerHTML=`<div class="mut">Tarjeta ${i+1} de ${queue.length} · sabidas ${known}/${cards.length}</div><div class="card flash" id="fc" tabindex="0" role="button"><div class="w">${esc(c.v[0])}</div>${rev?`<div class="t">${esc(c.v[1])}</div>`:`<div class="mut">Toca para ver la traducción</div>`}</div>${rev?`<div class="row"><button class="btn grow" id="no">Repasar</button><button class="btn pri grow" id="yes">La sé</button></div>`:""}`;
+    p.innerHTML=`<div class="mut">Tarjeta ${i+1} de ${queue.length} · sabidas ${known}/${cards.length}</div><div class="card flash" id="fc" tabindex="0" role="button"><div class="w" lang="en">${esc(c.v[0])}</div>${rev?`<div class="t">${esc(c.v[1])}</div>`:`<div class="mut">Toca para ver la traducción</div>`}</div>${rev?`<div class="row"><button class="btn grow" id="no">Repasar</button><button class="btn pri grow" id="yes">La sé</button></div>`:""}`;
     const f=document.getElementById("fc");f.onclick=()=>{rev=true;draw();};f.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();rev=true;draw();}};
     if(rev){document.getElementById("yes").onclick=()=>{mark(c.key,true);i++;rev=false;draw();};document.getElementById("no").onclick=()=>{mark(c.key,false);i++;rev=false;draw();};}
   };draw();
@@ -1188,23 +1602,23 @@ function run(items,title,exit){
   const show=()=>{const it=items[i],q=it.q,key="q:"+it.id,s=it.set;
     app.innerHTML=`<div class="row"><button class="btn sm" id="out">Salir</button><div class="grow mut">${esc(title)} · ${i+1}/${items.length}</div></div>${meter(i,items.length)}
       ${s.text?`<details class="th" ${i===0||!items[i-1]||items[i-1].set!==s?"open":""}><summary>Texto: ${esc(s.name)}</summary><div class="in"><div class="read">${s.text}</div></div></details>`:""}
-      <div class="card">${s.ins?`<div class="mut">${esc(s.ins)}</div>`:""}<div id="qb"></div><div id="fb"></div><div class="row" style="margin-top:12px" id="act"></div></div>`;
+      <div class="card">${s.ins?`<div class="mut">${esc(s.ins)}</div>`:""}<div id="qb"></div><div id="fb" role="status" aria-live="polite"></div><div class="row" style="margin-top:12px" id="act"></div></div>`;
     document.getElementById("out").onclick=()=>{running=false;exit();};
     const qb=document.getElementById("qb"),fb=document.getElementById("fb"),act=document.getElementById("act");
-    const done=(ok,html)=>{mark(key,ok);if(ok)okc++;fb.innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Correcto":"Incorrecto"}</b>${html?"<br>"+html:""}</div>`;
+    const done=(ok,html)=>{mark(key,ok);if(ok)okc++;fb.innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"✓ Correcto":"✗ Incorrecto"}</b>${html?"<br>"+html:(ok?"":`<br><a href="#${it.u.id}">Repasa la teoría de ${esc(it.u.n)}</a>`)}</div>`;
       act.innerHTML=`<button class="btn pri" id="nx">${i+1<items.length?"Siguiente":"Ver resultado"}</button>`;const b=document.getElementById("nx");b.onclick=next;b.focus();};
     if(q[0]==="m"){
-      qb.innerHTML=`<div class="q">${esc(q[1])}</div><div class="opts">${q[2].map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join("")}</div>`;
-      qb.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;qb.querySelectorAll(".opts button").forEach((x,k)=>{x.disabled=true;if(k===q[3])x.classList.add("ok");else if(k===j)x.classList.add("bad");});done(j===q[3],q[4]?esc(q[4]):"");});
+      qb.innerHTML=`<div class="q" lang="en">${esc(q[1])}</div><div class="opts">${q[2].map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join("")}</div>`;
+      qb.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;qb.querySelectorAll(".opts button").forEach((x,k)=>{x.disabled=true;if(k===q[3]){x.classList.add("ok");x.insertAdjacentText("afterbegin","✓ ");}else if(k===j){x.classList.add("bad");x.insertAdjacentText("afterbegin","✗ ");}});done(j===q[3],q[4]?esc(q[4]):"");});
     }else if(q[0]==="g"){
       let n=0;qb.innerHTML=`<div class="q">${esc(q[1]).replace(/_{3}/g,()=>{const a=q[2][n]||"";const w=a.split("|")[0].length>10;return `<input id="g${n++}" class="${w?"wide":""}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="hueco ${n}">`;})}</div>`;
       const ins=[...qb.querySelectorAll("input")];
-      const check=()=>{let ok=true;ins.forEach((x,k)=>{const r=match(x.value,q[2][k]);x.classList.add(r?"ok":"bad");x.disabled=true;if(!r)ok=false;});
+      const check=()=>{let ok=true;ins.forEach((x,k)=>{const r=match(x.value,q[2][k]);x.classList.add(r?"ok":"bad");x.setAttribute("aria-invalid",String(!r));x.disabled=true;if(!r)ok=false;});
         done(ok,(ok?"":`Respuesta: <code>${esc(q[2].map(a=>a.split("|")[0]).join(" · "))}</code>`)+(q[3]?(ok?"":"<br>")+esc(q[3]):""));};
       act.innerHTML=`<button class="btn pri" id="ck">Comprobar</button>`;document.getElementById("ck").onclick=check;
       ins.forEach((x,k)=>x.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(ins[k+1])ins[k+1].focus();else check();}});if(ins[0])ins[0].focus();
     }else{
-      qb.innerHTML=`<div class="q">${esc(q[1])}</div><textarea id="wa" aria-label="Tu respuesta" autocapitalize="sentences" spellcheck="false"></textarea>`;
+      qb.innerHTML=`<div class="q" lang="en">${esc(q[1])}</div><textarea id="wa" aria-label="Tu respuesta" autocapitalize="sentences" spellcheck="false"></textarea>`;
       const ta=document.getElementById("wa");ta.focus();
       act.innerHTML=`<button class="btn pri" id="ck">Comprobar</button>`;
       document.getElementById("ck").onclick=()=>{ta.disabled=true;
@@ -1227,7 +1641,7 @@ function writing(){
   WRITING.forEach((w,i)=>{
     const d=$(`<details class="th" ${i===0?"open":""}><summary>${esc(w.title)}</summary><div class="in">
       <h3>Debe incluir</h3><ul>${w.req.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
-      <h3>Modelo ${w.max?`<span class="wc">(${words(w.model)} palabras)</span>`:""}</h3><pre class="model"></pre>
+      <h3>Modelo ${w.max?`<span class="wc">(${words(w.model)} palabras)</span>`:""}</h3><pre class="model" lang="en"></pre>
       <div class="row"><button class="btn sm" data-c>Copiar modelo</button><button class="btn sm" data-u>Usar como base</button></div>
       <h3>Tu versión <span class="wc" data-wc></span></h3><textarea class="big" id="ta-${w.id}" aria-label="Tu versión" spellcheck="false"></textarea></div></details>`);
     d.querySelector("pre").textContent=w.model;
@@ -1239,7 +1653,7 @@ function writing(){
     d.querySelector("[data-c]").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(w.model);b.textContent="Copiado";}catch(x){const r=document.createRange();r.selectNodeContents(d.querySelector("pre"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Seleccionado: pulsa copiar";}setTimeout(()=>b.textContent="Copiar modelo",1800);};
     app.appendChild(d);});
 }
-window.addEventListener("hashchange",route);
+window.addEventListener("hashchange",()=>route());
 route();cloud();
 </script>
 <script>/*PLUGIN-START*/
@@ -1387,6 +1801,8 @@ window.PLUS=PLUS;
 (function(){
 "use strict";
 const P=window.PLUS||{};
+const LSg=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
+const LSs=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 const SUBJ=P.subj||"materia";
 const DAY=86400, INT=[0,1,3,7,16,35];
 const $id=id=>document.getElementById(id);
@@ -1400,7 +1816,7 @@ st.textContent=`
 .tile b{display:block;font:800 1.05rem var(--disp)}
 .tile .big{font:800 1.6rem/1.1 var(--disp);color:var(--acc)}
 .tile.hot{border-color:var(--acc);background:var(--acc-soft)}
-.timer{position:sticky;top:96px;z-index:4;align-self:flex-end;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font:700 .95rem var(--mono)}
+.timer{position:fixed;top:72px;right:16px;z-index:12;box-shadow:0 2px 10px rgba(0,0,0,.15);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font:700 .95rem var(--mono)}
 .timer.low{color:var(--bad);border-color:var(--bad)}
 .exq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
 .exq .q{white-space:pre-wrap}
@@ -1429,18 +1845,45 @@ pre.cz input.bad{border:1px solid var(--bad);background:var(--bad-soft)}
 .esq .tt{font-weight:700}
 main p,main li,main td,main th,main summary,main .q,main .mut,main h1,main h2,main h3{overflow-wrap:anywhere}
 main :not(pre)>code{overflow-wrap:anywhere;word-break:break-word}
+.dlg{border:1px solid var(--line);border-radius:14px;padding:18px;max-width:420px;background:var(--card);color:var(--ink)}
+.dlg::backdrop{background:rgba(0,0,0,.45)}
+@media (max-width:979px){.timer{top:auto;bottom:84px}}
+@media (pointer:coarse){.btn.sm{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none!important}*{scroll-behavior:auto!important}}
+.plan{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--acc-soft);border:1px solid var(--acc);border-radius:14px;padding:14px 16px}
+.plan b{display:block;font:800 1.05rem var(--disp)}
+.plan .grow{flex:1 1 220px}
+.tema{background:none;border:1px solid var(--line);border-radius:9px;padding:6px 10px;font:600 .8rem var(--body);color:var(--mut);cursor:pointer}
+@media print{.sidenav,.tabbar,header,.pie,.btn,.tiles,.plan,.timer,.sheet,.sheet-bg{display:none!important}body{padding:0!important}details>*{display:block!important}details{break-inside:avoid}}
 .pie{max-width:760px;margin:0 auto;padding:6px 16px 28px;text-align:center;color:var(--mut);font-size:.85rem}
 .pie a{color:var(--acc);font-weight:600}
 `;
 document.head.appendChild(st);
-const DEFS=`<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor" style="fill:var(--mut)"/></marker></defs>`;
+/* tema: automático / claro / oscuro */
+const TEMAS=[["auto","Tema: automático"],["light","Tema: claro"],["dark","Tema: oscuro"]];
+const aplicarTema=v=>{if(v==="light"||v==="dark")document.documentElement.setAttribute("data-theme",v);else document.documentElement.removeAttribute("data-theme");};
+let tema=LSg("tema-daw")||"auto";aplicarTema(tema);
+const botonTema=()=>{const b=document.createElement("button");b.type="button";b.className="tema";b.textContent=TEMAS.find(t=>t[0]===tema)[1];
+  b.onclick=()=>{const i=(TEMAS.findIndex(t=>t[0]===tema)+1)%TEMAS.length;tema=TEMAS[i][0];LSs("tema-daw",tema);aplicarTema(tema);document.querySelectorAll(".tema").forEach(x=>x.textContent=TEMAS[i][1]);};return b;};
+window.addEventListener("storage",e=>{if(e.key==="tema-daw"){tema=e.newValue||"auto";aplicarTema(tema);}});
+
+const DEFS="";
+const DEFS_G=`<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor" style="fill:var(--mut)"/></marker></defs>`;
+
+document.body.insertAdjacentHTML("afterbegin",'<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">'+DEFS_G+'</svg>');
+/* diálogo propio (alert/confirm pueden estar bloqueados dentro de claude.ai) */
+const dlg=document.createElement("dialog");dlg.className="dlg";dlg.setAttribute("aria-labelledby","dlg-t");document.body.appendChild(dlg);
+function ask(msg,ok,cancel){return new Promise(res=>{dlg.innerHTML=`<p id="dlg-t">${esc(msg)}</p><div class="row" style="justify-content:flex-end;margin-top:12px">${cancel?`<button class="btn" data-r="0">${esc(cancel)}</button>`:""}<button class="btn pri" data-r="1">${esc(ok||"Aceptar")}</button></div>`;
+  dlg.querySelectorAll("button").forEach(b=>b.onclick=()=>{dlg.close();res(b.dataset.r==="1");});dlg.oncancel=()=>res(false);
+  try{dlg.showModal();}catch(e){res(cancel?window.confirm(msg):true);}dlg.querySelector('[data-r="1"]').focus();});}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});}catch(e){}
 
 /* ---------- repaso espaciado ---------- */
 function lv(){if(!S.d.srs||!S.d.srs.l)S.d.srs={ts:now(),l:{}};return S.d.srs.l;}
 let shadow=Object.assign({},S.k);
 const _save=save;
 save=function(){const L=lv();let ch=false;
-  for(const k in S.k){if(k.startsWith("q:")&&S.k[k]!==shadow[k]){L[k]=S.k[k]>0?Math.min((L[k]||0)+1,5):0;ch=true;}}
+  for(const k in S.k){if(k.startsWith("q:")&&S.k[k]!==shadow[k]){const prev=shadow[k],lv0=L[k]===undefined?1:L[k];if(S.k[k]>0){const tocaba=prev===undefined||prev<0||Math.abs(prev)+INT[lv0]*DAY<=now();L[k]=tocaba?Math.min((prev===undefined?0:(L[k]||0))+1,5):lv0;}else L[k]=0;ch=true;}}
   shadow=Object.assign({},S.k);if(ch)S.d.srs.ts=now();_save();resumen();};
 function dueAt(k){if(!(k in S.k))return Infinity;const v=S.k[k];if(v<0)return 0;const L=lv();const l=L[k]===undefined?1:L[k];return Math.abs(v)+INT[l]*DAY;}
 const allItems=()=>UNITS.flatMap(allQ);
@@ -1451,10 +1894,14 @@ function newItems(){return allItems().filter(x=>!seen("q:"+x.id));}
 function resumen(){try{const a=allItems();const ok=a.filter(x=>good("q:"+x.id)).length;
   const f=(S.d.final&&S.d.final.h)||[];const best=f.length?Math.max(...f.map(x=>x.nota)):null;
   const th=UNITS.reduce((n,u)=>n+u.theory.length,0),thok=UNITS.reduce((n,u)=>n+u.theory.filter(t=>good("t:"+u.id+"."+t.id)).length,0);
-  localStorage.setItem("resumen-"+SUBJ,JSON.stringify({n:a.length,ok,due:dueItems().length,nuevas:newItems().length,best,ultima:f.length?f[f.length-1].nota:null,th,thok,ts:Date.now()}));}catch(e){}}
+  const tn=now();const next=a.map(x=>dueAt("q:"+x.id)).filter(t=>isFinite(t)&&t>tn).sort((x,y)=>x-y).slice(0,3000);
+  LSs("resumen-"+SUBJ,JSON.stringify({next,n:a.length,ok,due:dueItems().length,nuevas:newItems().length,best,ultima:f.length?f[f.length-1].nota:null,th,thok,ts:Date.now()}));}catch(e){}}
 
 /* ---------- vistas nuevas ---------- */
-let tick=null;
+let tick=null,examOn=false;
+window.addEventListener("hashchange",e=>{if(!examOn)return;e.stopImmediatePropagation();const back=e.oldURL;
+  ask("¿Abandonar el examen? Se perderán las respuestas.","Abandonar","Seguir en el examen").then(ok=>{if(ok){examOn=false;clearInterval(tick);running=false;route();}else history.replaceState(null,"",back);});},true);
+window.addEventListener("beforeunload",e=>{if(examOn){e.preventDefault();e.returnValue="";}});
 function vHoy(){
   const d=dueItems(),n=newItems();
   app.innerHTML=`<h1>Repaso de hoy</h1>
@@ -1496,17 +1943,17 @@ function exam(list,timed,pen){
   running=true;clearInterval(tick);window.scrollTo(0,0);
   // ordenar por unidad como un examen real
   list=list.slice().sort((a,b)=>a.u.localeCompare(b.u));
-  let left=list.length*60;
-  app.innerHTML=`<div class="row"><h1 class="grow">Examen final · ${list.length} preguntas</h1>${timed?`<div class="timer" id="tm"></div>`:""}</div>
+  let left=list.length*60;const fin_t=Date.now()+left*1000;examOn=true;
+  app.innerHTML=`${timed?`<div class="timer" id="tm" role="timer" aria-live="off"></div>`:""}<h1>Examen final · ${list.length} preguntas</h1>
   <div class="card" id="xq">${list.map((p,k)=>{const q=p.q;
     if(q[0]==="m")return `<div class="exq" data-k="${k}"><div class="mut">Pregunta ${k+1} · ${esc(p.u)}</div><div class="q"><b>${esc(q[1])}</b></div>${q[2].map((o,j)=>`<label><input type="radio" name="x${k}" value="${j}"> <span>${esc(o)}</span></label>`).join("")}<div class="fbx"></div></div>`;
     let g=0;return `<div class="exq" data-k="${k}"><div class="mut">Pregunta ${k+1} · ${esc(p.u)}</div><div class="q"><b>${esc(q[1]).replace(/_{3}/g,()=>`<input class="gap" data-g="${g++}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="hueco">`)}</b></div><div class="fbx"></div></div>`;}).join("")}
   <div class="row" style="margin-top:16px"><button class="btn pri" id="xend">Entregar examen</button><button class="btn" id="xout">Salir sin entregar</button></div></div>`;
-  const fin=()=>{clearInterval(tick);running=false;grade(list,pen);};
-  $id("xend").onclick=()=>{const blank=list.filter((p,k)=>!answered(k,p)).length;if(blank&&!confirm(`Tienes ${blank} sin contestar. ¿Entregar igualmente?`))return;fin();};
-  $id("xout").onclick=()=>{if(confirm("¿Salir sin entregar?")){clearInterval(tick);running=false;vExamen();}};
+  const fin=()=>{clearInterval(tick);examOn=false;running=false;grade(list,pen);};
+  $id("xend").onclick=async()=>{const blank=list.filter((p,k)=>!answered(k,p)).length;if(blank&&!(await ask(`Tienes ${blank} sin contestar. ¿Entregar igualmente?`,"Entregar","Seguir contestando")))return;fin();};
+  $id("xout").onclick=async()=>{if(await ask("¿Salir sin entregar? Se perderán las respuestas.","Salir","Seguir en el examen")){clearInterval(tick);examOn=false;running=false;vExamen();}};
   if(timed){const tm=$id("tm");const draw=()=>{const m=Math.floor(left/60),s=left%60;tm.textContent=`${m}:${String(s).padStart(2,"0")}`;tm.classList.toggle("low",left<120);};
-    draw();tick=setInterval(()=>{left--;draw();if(left<=0){alert("Se acabó el tiempo: se entrega el examen.");fin();}},1000);}
+    draw();tick=setInterval(()=>{left=Math.max(0,Math.round((fin_t-Date.now())/1000));draw();if(left<=0){fin();ask("Se acabó el tiempo: el examen se ha entregado y corregido.","Ver la nota");}},1000);}
 }
 function answered(k,p){const box=document.querySelector(`.exq[data-k="${k}"]`);if(!box)return false;
   if(p.q[0]==="m")return !!box.querySelector("input:checked");return [...box.querySelectorAll("input.gap")].some(x=>x.value.trim());}
@@ -1566,24 +2013,24 @@ function vComp(){
   const C=P.completa||[];const okn=C.filter((c,i)=>good("c:"+i)).length;
   app.innerHTML=`<h1>Completa el código</h1><div class="card"><b>${okn} de ${C.length}</b> completados ${meter(okn,C.length)}<p class="mut">Código de tus tareas y de la chuleta con las líneas clave borradas. Escribe lo que falta (sin mirar) y pulsa Comprobar. Es la mejor práctica para el examen en ordenador.</p></div>`;
   C.forEach((c,i)=>{const key="c:"+i;const ans=[];
-    const html=esc(c.code).replace(/\[\[(.+?)\]\]/g,(m,a)=>{const k=ans.length;const raw=a.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");ans.push(raw);const w=Math.max(3,raw.split("|")[0].length+1);return `<input data-k="${k}" style="width:${w}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="hueco ${k+1}">`;});
+    const html=esc(c.code).replace(/\[\[(.+?)\]\]/g,(m,a)=>{const k=ans.length;const raw=a.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");ans.push(raw);const w=Math.max(3,raw.split("|")[0].length+1);return `<input data-k="${k}" style="width:${Math.max(6,Math.min(w,14))}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="hueco ${k+1}">`;});
     const d=$(`<details class="th" ${i===0?"open":""}><summary>${esc(c.t)}${c.u?` <span class="mut">· ${esc(c.u)}</span>`:""}${good(key)?'<span class="done">Hecho</span>':""}</summary><div class="in">${c.ins?`<p class="mut">${esc(c.ins)}</p>`:""}<pre class="cz">${html}</pre>
-      <div class="row"><button class="btn pri sm" data-a="ck">Comprobar</button><button class="btn sm" data-a="sol">Ver solución</button><button class="btn sm" data-a="rs">Borrar</button></div><div class="fbc"></div></div></details>`);
+      <div class="row"><button class="btn pri sm" data-a="ck">Comprobar</button><button class="btn sm" data-a="sol">Ver solución</button><button class="btn sm" data-a="rs">Borrar</button></div><div class="fbc" role="status" aria-live="polite"></div></div></details>`);
     const ins=[...d.querySelectorAll("pre.cz input")];
     const exact=v=>v.trim().replace(/\s+/g," ");
     const okv=(v,a)=>a.split("|").some(x=>exact(x)===exact(v));
-    d.querySelector('[data-a="ck"]').onclick=()=>{let all=true;ins.forEach((x,k)=>{const r=okv(x.value,ans[k]);x.classList.toggle("ok",r);x.classList.toggle("bad",!r);if(!r)all=false;});
+    d.querySelector('[data-a="ck"]').onclick=()=>{let all=true;ins.forEach((x,k)=>{const r=okv(x.value,ans[k]);x.classList.toggle("ok",r);x.classList.toggle("bad",!r);x.setAttribute("aria-invalid",String(!r));if(!r)all=false;});
       mark(key,all);d.querySelector(".fbc").innerHTML=`<div class="fb ${all?"ok":"bad"}"><b>${all?"¡Todo correcto!":"Revisa los huecos en rojo"}</b>${c.why?"<br>"+esc(c.why):""}</div>`;};
     d.querySelector('[data-a="sol"]').onclick=()=>{ins.forEach((x,k)=>{x.value=ans[k].split("|")[0];x.classList.remove("ok","bad");});mark(key,false);};
-    d.querySelector('[data-a="rs"]').onclick=()=>{ins.forEach(x=>{x.value="";x.classList.remove("ok","bad");});d.querySelector(".fbc").innerHTML="";};
-    ins.forEach((x,k)=>x.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();(ins[k+1]||x).focus();}});
+    d.querySelector('[data-a="rs"]').onclick=()=>{ins.forEach(x=>{x.value="";x.style.width="6ch";x.classList.remove("ok","bad");x.removeAttribute("aria-invalid");});d.querySelector(".fbc").innerHTML="";if(good(key))mark(key,false);};
+    ins.forEach((x,k)=>{x.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();(ins[k+1]||x).focus();}};x.oninput=()=>{x.style.width=Math.max(6,x.value.length+2)+"ch";};});
     app.appendChild(d);});
 }
 
 /* ---------- navegación ---------- */
 const MY={hoy:vHoy,examen:vExamen,esquemas:vEsq,errores:vErr};
 if((P.completa||[]).length)MY.completa=vComp;
-const add=[["hoy","Hoy"]];
+const add=[["hoy","Repaso de hoy"]];
 if(MY.completa)add.push(["completa","Completa"]);
 add.push(["esquemas","Esquemas"],["errores","Errores"]);
 const ui=NAV.findIndex(n=>n[0]!=="inicio"&&!/^u\d+$/.test(n[0]));
@@ -1592,7 +2039,7 @@ NAV.push(["examen","Examen final"]);
 const _route=route;
 route=function(){clearInterval(tick);shadow=Object.assign({},S.k);const h=(location.hash||"").slice(1);
   if(MY[h]){running=false;nav(h);window.scrollTo(0,0);MY[h]();}else _route();resumen();};
-window.addEventListener("hashchange",()=>{const h=(location.hash||"").slice(1);if(MY[h])route();else clearInterval(tick);});
+
 
 /* ---------- menú: lateral en PC, barra inferior tipo app en móvil ---------- */
 const IC={
@@ -1664,27 +2111,30 @@ document.head.appendChild(st2);
 const side=document.createElement("nav");side.className="sidenav";side.setAttribute("aria-label","Menú");
 const tab=document.createElement("nav");tab.className="tabbar";tab.setAttribute("aria-label","Menú principal");
 const sbg=document.createElement("div");sbg.className="sheet-bg";
-const sheet=document.createElement("div");sheet.className="sheet";sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");
+const sheet=document.createElement("div");sheet.className="sheet";sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");sheet.setAttribute("aria-labelledby","sh-t");sheet.inert=true;let opener=null;
 document.body.append(side,tab,sbg,sheet);
-const closeSheet=()=>{sheet.classList.remove("open");sbg.classList.remove("open");};
+const closeSheet=()=>{if(!sheet.classList.contains("open"))return;sheet.classList.remove("open");sbg.classList.remove("open");sheet.inert=true;document.body.style.overflow="";if(opener){opener.setAttribute("aria-expanded","false");if(document.body.contains(opener))opener.focus();}};
+sheet.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...sheet.querySelectorAll("a,button")];if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}});
 sbg.onclick=closeSheet;document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
 const openSheet=kind=>{
-  if(kind==="temas")sheet.innerHTML=`<div class="grab"></div><h3>Unidades</h3><div class="list">${UN.map(id=>`<a href="#${id}" class="${cur===id?"on":""}">${uname(id)}</a>`).join("")}</div>`;
+  if(kind==="temas")sheet.innerHTML=`<div class="grab"></div><h3 id="sh-t">Unidades</h3><div class="list">${UN.map(id=>`<a href="#${id}" class="${cur===id?"on":""}">${uname(id)}</a>`).join("")}</div>`;
   else{const it=["completa","esquemas","errores","chuleta","respuestas","writing","simulacro"].filter(has);
-    sheet.innerHTML=`<div class="grab"></div><h3>Más</h3><div class="grid">${it.map(h=>`<a href="#${h}" class="${cur===h?"on":""}">${ico(h)}<span>${esc(LBL[h])}</span></a>`).join("")}</div>`;}
+    sheet.innerHTML=`<div class="grab"></div><h3 id="sh-t">Más</h3><div class="grid">${it.map(h=>`<a href="#${h}" class="${cur===h?"on":""}">${ico(h)}<span>${esc(LBL[h])}</span></a>`).join("")}</div>`;}
   sheet.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeSheet));
-  sheet.classList.add("open");sbg.classList.add("open");const f=sheet.querySelector("a");if(f)f.focus();};
+  sheet.inert=false;sheet.classList.add("open");sbg.classList.add("open");document.body.style.overflow="hidden";opener=tab.querySelector(`[data-s="${kind}"]`);if(opener)opener.setAttribute("aria-expanded","true");const f=sheet.querySelector("a");if(f)f.focus();};
 let cur="inicio";
 const drawMenus=()=>{
   side.innerHTML=`<div class="sb-brand">${brandEl?brandEl.innerHTML.replace(/<small>/,"<small>"):""}</div><div class="sb-sync-slot"></div>`+
     GR.map(([g,items])=>`<div class="sb-g">${g}</div>`+items.map(h=>`<a href="#${h}" class="${cur===h?"on":""}" ${cur===h?'aria-current="page"':""}>${ico(UN.includes(h)?"unidad":h)}<span class="lbl">${UN.includes(h)?uname(h):esc(LBL[h]||h)}</span></a>`).join("")).join("")+
-    `<div class="sb-foot">Material de estudio de 2º DAW · <a href="https://github.com/cristianvianey-es" target="_blank" rel="noopener">Cristian Cáceres Labrador</a></div>`;
+    `<div class="sb-tema"></div><div class="sb-foot">Material de estudio de 2º DAW · <a href="https://github.com/cristianvianey-es" target="_blank" rel="noopener">Cristian Cáceres Labrador</a></div>`;
+  const st=side.querySelector(".sb-tema");if(st){st.style.cssText="padding:12px 10px 0";st.appendChild(botonTema());}
+  const bar=document.querySelector("header .bar");if(bar&&!bar.querySelector(".tema"))bar.appendChild(botonTema());
   const sync=document.getElementById("sync");if(sync&&window.matchMedia("(min-width:980px)").matches){sync.classList.add("sb-sync");side.querySelector(".sb-sync-slot").replaceWith(sync);}
   else if(sync&&!document.querySelector("header .bar #sync")){const bar=document.querySelector("header .bar");if(bar){sync.classList.remove("sb-sync");bar.appendChild(sync);}}
   const inMore=["completa","esquemas","errores","chuleta","respuestas","writing","simulacro"].includes(cur);
   tab.innerHTML=[["inicio","Inicio","inicio"],["temas","Temas","temas"],["hoy","Repaso","hoy"],["examen","Examen","examen"],["mas","Más","mas"]].map(([h,t,ic])=>{
     const on=h==="temas"?UN.includes(cur):h==="mas"?inMore:cur===h;
-    return h==="temas"||h==="mas"?`<button type="button" data-s="${h}" class="${on?"on":""}" aria-haspopup="dialog">${ico(ic)}<span>${t}</span></button>`:`<a href="#${h}" class="${on?"on":""}" ${on?'aria-current="page"':""}>${ico(ic)}<span>${t}</span></a>`;}).join("");
+    return h==="temas"||h==="mas"?`<button type="button" data-s="${h}" class="${on?"on":""}" aria-haspopup="dialog" aria-expanded="false">${ico(ic)}<span>${t}</span></button>`:`<a href="#${h}" class="${on?"on":""}" ${on?'aria-current="page"':""}>${ico(ic)}<span>${t}</span></a>`;}).join("");
   tab.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>openSheet(b.dataset.s));
 };
 const _nav=nav;
@@ -1701,7 +2151,23 @@ home=function(){_home();
     ${MY.completa?`<a class="tile" href="#completa"><span class="big">${(P.completa||[]).filter((c,i)=>good("c:"+i)).length}/${(P.completa||[]).length}</span><b>Completa el código</b><span class="mut">práctica para el examen</span></a>`:""}
     <a class="tile" href="#esquemas"><span class="big">${(P.esquemas||[]).length}</span><b>Esquemas</b><span class="mut">lo difícil, en dibujo</span></a>
     <a class="tile" href="#errores"><span class="big">${(P.errores||[]).length}</span><b>Errores típicos</b><span class="mut">para la noche antes</span></a></div>`);
-  const h1=app.querySelector("h1");if(h1)h1.after(t);else app.prepend(t);};
+  const h1=app.querySelector("h1");if(h1)h1.after(t);else app.prepend(t);
+  t.before(planHoy());};
+/* tarjeta "Tu plan de hoy": una sola acción clara según el estado */
+function planHoy(){
+  const all=allItems(),vistas=all.filter(x=>seen("q:"+x.id)).length,due=dueItems().length;
+  let dias=null;try{const f=JSON.parse(LSg("fechas-examen")||"{}")[SUBJ];if(f){const h=new Date();h.setHours(0,0,0,0);dias=Math.round((new Date(f+"T00:00:00")-h)/86400000);}}catch(e){}
+  const pct=u=>{const it=allQ(u);return it.length?Math.round(it.filter(x=>good("q:"+x.id)).length/it.length*100):0;};
+  const flojo=UNITS.slice().sort((a,b)=>pct(a)-pct(b))[0];
+  let txt,sub,href,btn;
+  if(!vistas){txt="Empieza por "+UNITS[0].n+": "+UNITS[0].title;sub="Lee la teoría (unos 10 min) y luego pulsa Practicar.";href="#"+UNITS[0].id;btn="Empezar";}
+  else if(due){txt="Repasa "+due+" pregunta"+(due>1?"s":"");sub="Unos "+Math.max(1,Math.round(due*0.5))+" min. Son las que fallaste o las que toca repasar para no olvidarlas.";href="#hoy";btn="Repasar ahora";}
+  else if(dias!==null&&dias>=0&&dias<=7){txt="Tu examen es en "+dias+" día"+(dias===1?"":"s");sub="Haz un examen final cronometrado y repasa las unidades con la barra más corta.";href="#examen";btn="Examen final";}
+  else{txt="Sigue con "+flojo.n+": "+flojo.title+" ("+pct(flojo)+" %)";sub="Es la unidad que menos dominas. Teoría y luego Practicar.";href="#"+flojo.id;btn="Continuar";}
+  return $(`<div class="plan" role="region" aria-label="Tu plan de hoy"><div class="grow"><span class="mut">Tu plan de hoy${dias!==null&&dias>=0?" · examen en "+dias+" días":""}</span><b>${esc(txt)}</b><span class="mut">${esc(sub)}</span></div><a class="btn pri" href="${href}">${esc(btn)}</a></div>`);
+}
+/* modo sin conexión (solo en la web publicada) */
+if("serviceWorker" in navigator&&location.protocol==="https:"&&/.netlify.app$|.github.io$/.test(location.hostname)){navigator.serviceWorker.register("/sw.js").catch(()=>{});}
 
 document.body.insertAdjacentHTML("beforeend",'<footer class="pie">Material de estudio de 2º DAW · <a href="https://github.com/cristianvianey-es" target="_blank" rel="noopener">Cristian Cáceres Labrador</a></footer>');
 route();
