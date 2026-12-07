@@ -2399,7 +2399,7 @@ function run(items,title,exit){
       <div class="card">${s.ins?`<div class="mut">${esc(s.ins)}</div>`:""}<div id="qb"></div><div id="fb" role="status" aria-live="polite"></div><div class="row" style="margin-top:12px" id="act"></div></div>`;
     document.getElementById("out").onclick=()=>{running=false;exit();};
     const qb=document.getElementById("qb"),fb=document.getElementById("fb"),act=document.getElementById("act");
-    const done=(ok,html)=>{mark(key,ok);if(ok)okc++;fb.innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"✓ Correcto":"✗ Incorrecto"}</b>${html?"<br>"+html:(ok?"":`<br><a href="#${it.u.id}">Repasa la teoría de ${esc(it.u.n)}</a>`)}</div>`;
+    const done=(ok,html)=>{mark(key,ok);if(ok)okc++;fb.innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"✓ Correcto":"✗ Incorrecto"}</b>${html?"<br>"+html:""}${ok?`<br><button type="button" class="btn sm" data-suerte="${key}" style="margin-top:6px">Ha sido suerte</button>`:`<br><a href="#${it.u.id}${window.THQ&&THQ(it)?"/"+THQ(it):""}">Repasa esta teoría →</a>`}</div>`;
       act.innerHTML=`<button class="btn pri" id="nx">${i+1<items.length?"Siguiente":"Ver resultado"}</button>`;const b=document.getElementById("nx");b.onclick=next;b.focus();};
     if(q[0]==="m"){
       qb.innerHTML=`<div class="q">${esc(q[1])}</div><div class="opts">${q[2].map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join("")}</div>`;
@@ -3014,10 +3014,10 @@ st2.textContent=`
 }`;
 document.head.appendChild(st2);
 const side=document.createElement("nav");side.className="sidenav";side.setAttribute("aria-label","Menú");
-const tab=document.createElement("nav");tab.className="tabbar";tab.setAttribute("aria-label","Menú principal");
+const tbar=document.createElement("nav");tbar.className="tabbar";tbar.setAttribute("aria-label","Menú principal");
 const sbg=document.createElement("div");sbg.className="sheet-bg";
 const sheet=document.createElement("div");sheet.className="sheet";sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");sheet.setAttribute("aria-labelledby","sh-t");sheet.inert=true;let opener=null;
-document.body.append(side,tab,sbg,sheet);
+document.body.append(side,tbar,sbg,sheet);
 const closeSheet=()=>{if(!sheet.classList.contains("open"))return;sheet.classList.remove("open");sbg.classList.remove("open");sheet.inert=true;document.body.style.overflow="";if(opener){opener.setAttribute("aria-expanded","false");if(document.body.contains(opener))opener.focus();}};
 sheet.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...sheet.querySelectorAll("a,button")];if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}});
 sbg.onclick=closeSheet;document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
@@ -3026,7 +3026,7 @@ const openSheet=kind=>{
   else{const it=["completa","practico","esquemas","errores","chuleta","respuestas","writing","simulacro"].filter(has);
     sheet.innerHTML=`<div class="grab"></div><h3 id="sh-t">Más</h3><div class="grid">${it.map(h=>`<a href="#${h}" class="${cur===h?"on":""}">${ico(h)}<span>${esc(LBL[h])}</span></a>`).join("")}</div>`;}
   sheet.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeSheet));
-  sheet.inert=false;sheet.classList.add("open");sbg.classList.add("open");document.body.style.overflow="hidden";opener=tab.querySelector(`[data-s="${kind}"]`);if(opener)opener.setAttribute("aria-expanded","true");const f=sheet.querySelector("a");if(f)f.focus();};
+  sheet.inert=false;sheet.classList.add("open");sbg.classList.add("open");document.body.style.overflow="hidden";opener=tbar.querySelector(`[data-s="${kind}"]`);if(opener)opener.setAttribute("aria-expanded","true");const f=sheet.querySelector("a");if(f)f.focus();};
 let cur="inicio";
 const drawMenus=()=>{
   side.innerHTML=`<div class="sb-brand">${brandEl?brandEl.innerHTML.replace(/<small>/,"<small>"):""}</div><div class="sb-sync-slot"></div>`+
@@ -3037,10 +3037,10 @@ const drawMenus=()=>{
   const sync=document.getElementById("sync");if(sync&&window.matchMedia("(min-width:980px)").matches){sync.classList.add("sb-sync");side.querySelector(".sb-sync-slot").replaceWith(sync);}
   else if(sync&&!document.querySelector("header .bar #sync")){const bar=document.querySelector("header .bar");if(bar){sync.classList.remove("sb-sync");bar.appendChild(sync);}}
   const inMore=["completa","practico","esquemas","errores","chuleta","respuestas","writing","simulacro"].includes(cur);
-  tab.innerHTML=[["inicio","Inicio","inicio"],["temas","Temas","temas"],["hoy","Repaso","hoy"],["examen","Examen","examen"],["mas","Más","mas"]].map(([h,t,ic])=>{
+  tbar.innerHTML=[["inicio","Inicio","inicio"],["temas","Temas","temas"],["hoy","Repaso","hoy"],["examen","Examen","examen"],["mas","Más","mas"]].map(([h,t,ic])=>{
     const on=h==="temas"?UN.includes(cur):h==="mas"?inMore:cur===h;
     return h==="temas"||h==="mas"?`<button type="button" data-s="${h}" class="${on?"on":""}" aria-haspopup="dialog" aria-expanded="false">${ico(ic)}<span>${t}</span></button>`:`<a href="#${h}" class="${on?"on":""}" ${on?'aria-current="page"':""}>${ico(ic)}<span>${t}</span></a>`;}).join("");
-  tab.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>openSheet(b.dataset.s));
+  tbar.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>openSheet(b.dataset.s));
 };
 const _nav=nav;
 nav=function(c){cur=c||"inicio";_nav(c);drawMenus();};
