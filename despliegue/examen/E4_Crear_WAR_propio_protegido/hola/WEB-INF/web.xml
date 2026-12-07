@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="5.0">
+  <welcome-file-list><welcome-file>index.jsp</welcome-file></welcome-file-list>
+  <security-role><role-name>usuario</role-name></security-role>
+  <security-constraint>
+    <web-resource-collection>
+      <web-resource-name>Todo</web-resource-name>
+      <url-pattern>/*</url-pattern>
+    </web-resource-collection>
+    <auth-constraint><role-name>usuario</role-name></auth-constraint>
+  </security-constraint>
+  <login-config><auth-method>BASIC</auth-method><realm-name>Hola</realm-name></login-config>
+</web-app>

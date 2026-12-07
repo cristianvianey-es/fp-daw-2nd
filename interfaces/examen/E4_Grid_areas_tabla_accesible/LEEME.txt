@@ -1,0 +1,4 @@
+ENUNCIADO (Grid por áreas + tabla de datos accesible)
+Página de horario de un gimnasio: cabecera, menú, contenido a 3/4 y lateral a 1/4, y pie, con
+grid-template-areas; en móvil una sola columna. Tabla con caption, cabeceras th en thead, filas alternas
+(nth-child(even)) y resaltado al pasar el ratón.

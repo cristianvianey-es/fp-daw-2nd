@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tomcat-users xmlns="http://tomcat.apache.org/xml" version="1.0">
+  <role rolename="manager-gui"/>
+  <role rolename="manager-script"/>
+  <user username="admin"  password="admin"  roles="manager-gui"/>
+  <user username="sadmin" password="sadmin" roles="manager-script"/>
+</tomcat-users>

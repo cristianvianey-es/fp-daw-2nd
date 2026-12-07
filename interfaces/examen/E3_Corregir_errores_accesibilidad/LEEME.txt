@@ -1,0 +1,20 @@
+ENUNCIADO (detecta y corrige los errores de accesibilidad, estilo U3)
+Código de partida:
+<html><head><title>Inicio</title></head><body>
+<div id="cabecera"><img src="logo.png"><font size="6"><b>Librería Lorca</b></font></div>
+<div id="menu"><a href="#">Inicio</a> | <a href="#">Libros</a></div>
+<h3>Novedades</h3>
+- La casa de Bernarda Alba<br>- Romancero gitano<br>
+<p>Para comprar <a href="tienda.html" style="color:red;text-decoration:none">haz clic aquí</a></p>
+<img src="separador.png">
+<div id="pie">(c) Librería Lorca</div></body></html>
+
+ERRORES A SEÑALAR
+- Falta DOCTYPE, lang, charset y viewport; el title no es descriptivo.
+- div en lugar de header, nav, main y footer (no semánticos).
+- Logo sin alt; separador decorativo sin alt="".
+- font y b para dar formato (eso es CSS) y no hay h1; salto de h1 a h3.
+- Enlaces vacíos href="#"; lista hecha con guiones y <br>.
+- "Haz clic aquí" (texto de enlace no descriptivo) y enlace que solo se distingue por el color.
+- (c) en lugar de &copy;.
+La solución corregida está en index.html.

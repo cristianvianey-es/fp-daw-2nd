@@ -1,0 +1,5 @@
+[
+  { "nombre": "Lucía", "curso": "DAW2", "nota": 8 },
+  { "nombre": "Pablo", "curso": "DAW2", "nota": 4.5 },
+  { "nombre": "Marta", "curso": "DAW2", "nota": 6.75 }
+]

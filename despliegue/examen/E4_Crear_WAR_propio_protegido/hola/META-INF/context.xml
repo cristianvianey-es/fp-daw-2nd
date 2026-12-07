@@ -1,0 +1,4 @@
+<Context>
+  <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs"
+         prefix="hola_access_log" suffix=".txt" pattern="%h %l %u %t &quot;%r&quot; %s %b"/>
+</Context>

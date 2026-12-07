@@ -1,0 +1,7 @@
+ENUNCIADO (formulario accesible)
+Formulario de reserva del Café Alhambra:
+- fieldset y legend; label en todos los campos; obligatorios indicados con TEXTO (no solo color).
+- Teléfono de 9 cifras que empiece por 6-9 (pattern) con ayuda asociada (aria-describedby).
+- Hora entre 8:00 y 20:00, de 1 a 10 personas; radios de zona; select; textarea; privacidad obligatoria.
+- autocomplete; foco visible; marca de error tras usar el campo (:user-invalid; si el navegador es
+  antiguo, usar :invalid).

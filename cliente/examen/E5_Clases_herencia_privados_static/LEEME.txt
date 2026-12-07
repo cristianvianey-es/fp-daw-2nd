@@ -1,0 +1,11 @@
+ENUNCIADO (clases ES6+: privados, get/set, static, herencia, factoría, excepciones)
+Clase Vehiculo (marca, matrícula validada por regex, km >= 0, contador estático) con hijas Coche
+(puertas) y Moto (cilindrada) que sobrescriben toString() y ruedas(). Factoría crearVehiculo(tipo...).
+Desde un formulario se añaden al garaje, que se pinta ordenado por km. Los errores de validación se
+capturan (try/catch) y se muestran.
+
+PASOS
+1. index.html + script.js. Funciona con doble clic.
+2. Claves: #privado, get/set con nombre distinto (evita recursividad infinita), super(...) antes de
+   usar this, static, class ValidacionError extends Error, instanceof, finally.
+   Vehiculo.total solo sube si el constructor llega al final (con matrícula inválida no suma).

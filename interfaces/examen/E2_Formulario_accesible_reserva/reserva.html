@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservar mesa | Café Alhambra</title>
+  <link rel="stylesheet" href="reserva.css">
+</head>
+<body>
+<main>
+  <h1>Reservar mesa</h1>
+  <form action="#" method="post">
+    <fieldset>
+      <legend>Datos de contacto</legend>
+      <div class="campo">
+        <label for="nombre">Nombre y apellidos <span class="obligatorio">(obligatorio)</span></label>
+        <input type="text" id="nombre" name="nombre" autocomplete="name" minlength="3" maxlength="60" required>
+      </div>
+      <div class="campo">
+        <label for="telefono">Teléfono <span class="obligatorio">(obligatorio)</span></label>
+        <input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="numeric"
+               pattern="[6789][0-9]{8}" title="9 cifras que empiecen por 6, 7, 8 o 9"
+               aria-describedby="ayuda-tel" required>
+        <small id="ayuda-tel">9 cifras sin espacios. Ejemplo: 612345678</small>
+      </div>
+      <div class="campo">
+        <label for="email">Correo electrónico <span class="obligatorio">(obligatorio)</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Datos de la reserva</legend>
+      <div class="fila">
+        <div class="campo"><label for="fecha">Fecha <span class="obligatorio">(obligatorio)</span></label>
+          <input type="date" id="fecha" name="fecha" required></div>
+        <div class="campo"><label for="hora">Hora <span class="obligatorio">(obligatorio)</span></label>
+          <input type="time" id="hora" name="hora" min="08:00" max="20:00" required></div>
+        <div class="campo"><label for="personas">Personas <span class="obligatorio">(obligatorio)</span></label>
+          <input type="number" id="personas" name="personas" min="1" max="10" value="2" required></div>
+      </div>
+      <fieldset>
+        <legend>Zona <span class="obligatorio">(obligatorio)</span></legend>
+        <input type="radio" id="interior" name="zona" value="interior" required>
+        <label for="interior">Interior</label>
+        <input type="radio" id="terraza" name="zona" value="terraza">
+        <label for="terraza">Terraza</label>
+      </fieldset>
+      <div class="campo">
+        <label for="ocasion">Ocasión</label>
+        <select id="ocasion" name="ocasion">
+          <option value="">Ninguna en especial</option>
+          <option value="cumple">Cumpleaños</option>
+          <option value="trabajo">Reunión de trabajo</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="comentarios">Comentarios</label>
+        <textarea id="comentarios" name="comentarios" rows="4" maxlength="300"></textarea>
+      </div>
+    </fieldset>
+    <div class="campo">
+      <input type="checkbox" id="privacidad" name="privacidad" required>
+      <label for="privacidad">Acepto la política de privacidad <span class="obligatorio">(obligatorio)</span></label>
+    </div>
+    <button type="submit">Reservar mesa</button>
+  </form>
+</main>
+</body>
+</html>

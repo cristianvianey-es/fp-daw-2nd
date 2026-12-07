@@ -1,0 +1,11 @@
+ENUNCIADO (formulario + eventos + expresiones regulares)
+Valida nombre, email, DNI (formato y letra), teléfono, contraseña y su confirmación, ciclo (select),
+turno (radio) y aceptar condiciones (checkbox). Cada campo se valida al salir (blur) y se corrige en
+vivo (input). En el submit NO se envía si hay errores: foco en el primer campo erróneo; si todo está
+bien, muestra un resumen.
+
+PASOS
+1. index.html + script.js en la misma carpeta. Abrir con Live Server.
+2. Claves: e.preventDefault() en submit, regex.test(), form.elements[name], radio con
+   querySelector('input[name="turno"]:checked'), checkbox con .checked, select con .value,
+   letra del DNI = "TRWAGMYFPDXBNJZSQVHLCKE"[numero % 23], new FormData(form).

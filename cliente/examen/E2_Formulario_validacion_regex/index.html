@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro</title>
+  <style>.error{color:red;font-size:.8em}.invalido{border:2px solid red}.valido{border:2px solid green}</style>
+</head>
+<body>
+<form id="registro" novalidate>
+  <p>Nombre <input type="text" name="nombre"> <span class="error" id="error-nombre"></span></p>
+  <p>Email <input type="email" name="email"> <span class="error" id="error-email"></span></p>
+  <p>DNI <input type="text" name="dni"> <span class="error" id="error-dni"></span></p>
+  <p>Teléfono <input type="text" name="telefono"> <span class="error" id="error-telefono"></span></p>
+  <p>Contraseña <input type="password" name="password"> <span class="error" id="error-password"></span></p>
+  <p>Repetir <input type="password" name="confirmar"> <span class="error" id="error-confirmar"></span></p>
+  <p>Ciclo <select name="ciclo">
+      <option value="">-- Elige --</option><option>DAW</option><option>DAM</option><option>ASIR</option>
+    </select> <span class="error" id="error-ciclo"></span></p>
+  <p>Turno <label><input type="radio" name="turno" value="mañana">Mañana</label>
+     <label><input type="radio" name="turno" value="tarde">Tarde</label>
+     <span class="error" id="error-turno"></span></p>
+  <p><label><input type="checkbox" name="acepto"> Acepto las condiciones</label>
+     <span class="error" id="error-acepto"></span></p>
+  <button type="submit">Enviar</button>
+  <p id="resultado"></p>
+</form>
+<script src="script.js"></script>
+</body>
+</html>

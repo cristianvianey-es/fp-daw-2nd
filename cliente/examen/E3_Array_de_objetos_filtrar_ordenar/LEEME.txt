@@ -1,0 +1,9 @@
+ENUNCIADO (arrays de objetos + métodos funcionales + DOM)
+A partir de un array de productos de la cafetería, pinta una tabla. Filtra por texto (en vivo), por
+categoría y por "solo disponibles", y ordena por precio o nombre. Muestra el número de productos,
+el precio medio y el más caro.
+
+PASOS
+1. index.html + script.js. Funciona con doble clic.
+2. Claves: filter encadenado, sort con (a, b) => a.precio - b.precio (números) y (a.nombre < b.nombre ? -1 : 1) (texto),
+   reduce para suma/máximo/agrupar, toFixed(2), eventos input y change.

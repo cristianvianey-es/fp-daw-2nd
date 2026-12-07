@@ -1,0 +1,9 @@
+ENUNCIADO (Bootstrap 5 por CDN + Sass)
+Página de talleres con Bootstrap: fila de 8/4 columnas; tarjetas a 1 columna en móvil, 2 en tablet (md)
+y 3 en escritorio (lg); botón con el color acento propio. Después, los estilos propios en Sass
+(variables, anidamiento, mixins con @if/@else, @each con mapa y @for).
+
+PASOS
+1. talleres.html funciona con conexión a Internet (CDN de Bootstrap).
+2. estilos.scss: compílalo con la extensión Live Sass Compiler de VS Code (genera estilos.css).
+   Recuerda: @for ... through 3 incluye el 3; ... to 3 NO lo incluye.

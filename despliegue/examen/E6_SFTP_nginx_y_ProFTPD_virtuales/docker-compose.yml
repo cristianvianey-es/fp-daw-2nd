@@ -1,0 +1,14 @@
+services:
+  sftp:
+    image: atmoz/sftp
+    container_name: sftp-ud3
+    ports: ["2222:22"]
+    command: ana:1234:1001
+    volumes: ["webvol:/home/ana/web"]
+  web:
+    image: nginx
+    container_name: nginx-ud3
+    ports: ["8080:80"]
+    volumes: ["webvol:/usr/share/nginx/html:ro"]
+volumes:
+  webvol:

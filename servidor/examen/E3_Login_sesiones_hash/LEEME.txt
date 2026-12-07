@@ -1,0 +1,10 @@
+ENUNCIADO (sesiones + password_hash + página privada + inactividad)
+Registro de usuarios (solo se guarda el hash), login con consulta preparada y password_verify,
+página privada protegida que cierra la sesión tras 10 minutos sin actividad, y logout completo.
+
+PASOS
+1. Necesita la tabla usuarios de E2 (biblioteca.sql) y el conexion.php de E2: cópialo en esta carpeta.
+2. Abre registro.php, crea un usuario, entra por login.php.
+3. Claves: session_start() ANTES de cualquier salida; session_regenerate_id(true) tras el login;
+   mensaje genérico; header('Location: ...') + exit; logout = $_SESSION = [] + borrar cookie
+   de sesión + session_destroy(). Código 23000 = clave duplicada (usuario UNIQUE).

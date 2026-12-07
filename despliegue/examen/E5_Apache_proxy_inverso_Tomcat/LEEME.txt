@@ -1,0 +1,6 @@
+ENUNCIADO
+Apache (Debian) como proxy inverso de Tomcat (mismo equipo, puerto 8080) en la ruta /pedidos, y que
+Tomcat no sea accesible directamente desde fuera.
+
+PASOS: comandos.sh + fragmento de 000-default.conf + Connector de server.xml (SOLO en instalación nativa:
+en Docker, address="127.0.0.1" rompe el -p 8080:8080). Variante con los dos en Docker al final.

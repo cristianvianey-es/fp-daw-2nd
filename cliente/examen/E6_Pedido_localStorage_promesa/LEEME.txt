@@ -1,0 +1,10 @@
+ENUNCIADO (data-*, delegación, localStorage, promesa propia, async/await)
+Desde la carta (atributos data-*) se añaden productos al pedido, sumando cantidades. Se pueden quitar
+unidades y vaciar el pedido con confirmación. El pedido se guarda en localStorage y sobrevive a
+recargar. "Enviar" simula la cocina con una promesa de 2 s que puede fallar, consumida con
+async/await. Además cuenta las visitas.
+
+PASOS
+1. index.html + script.js. Funciona con doble clic (localStorage) pero mejor Live Server.
+2. Claves: dataset.id, find / filter, JSON.stringify / JSON.parse, getItem devuelve null si no existe,
+   new Promise((resolve, reject) => setTimeout(...)), try/catch/finally.

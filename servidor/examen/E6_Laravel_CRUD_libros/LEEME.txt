@@ -1,0 +1,15 @@
+ENUNCIADO (Laravel: migración, modelo Eloquent, seeder, controlador, rutas con nombre y vistas Blade)
+Proyecto "libreria" con listado, ficha, alta validada y borrado de libros.
+
+PASOS (PowerShell)
+1. phpMyAdmin: crea la BD vacía "libreria" (utf8mb4_unicode_ci).
+2. laravel new libreria   (sin starter kit, Blade)  ->  cd libreria
+3. .env: DB_CONNECTION=mariadb  DB_HOST=127.0.0.1  DB_PORT=3306  DB_DATABASE=libreria  DB_USERNAME=root  DB_PASSWORD=
+4. php artisan make:model Libro -m        (pega la migración y el modelo)
+   php artisan make:controller LibroController
+   php artisan make:seeder LibroSeeder
+5. Pega web.php y las vistas en resources/views (layout.blade.php y carpeta libros/).
+6. php artisan migrate   ->   php artisan db:seed --class=LibroSeeder   ->   php artisan serve
+7. Abre http://127.0.0.1:8000/libros
+NOTAS: la ruta /libros/crear va ANTES de /libros/{libro}. Los formularios POST llevan @csrf.
+$request->validate([...]) comprueba los datos (si fallan, Laravel vuelve al formulario).

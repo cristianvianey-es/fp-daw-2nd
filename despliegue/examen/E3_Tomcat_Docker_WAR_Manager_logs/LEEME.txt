@@ -1,0 +1,10 @@
+ENUNCIADO
+Tomcat 10.1 en Docker: desplegar sample.war, habilitar el Manager (la imagen trae webapps VACÍA:
+las apps de ejemplo y el manager están en webapps.dist), crear usuarios con roles y ver el log de accesos.
+
+PASOS: comandos.sh. tomcat-users.xml y context.xml se escriben en el anfitrión y se copian con docker cp.
+RESPUESTAS TEÓRICAS TÍPICAS
+- 404 al arrancar: webapps viene vacía (ejemplos en webapps.dist).
+- Al copiar un WAR se despliega en caliente: Tomcat lo descomprime en webapps/sample y lo sirve en /sample.
+- web.xml = descriptor de despliegue: mapeo de URLs (servlet-mapping), seguridad, páginas de inicio.
+- El context.xml por defecto del Manager solo permite 127.0.0.1: desde el anfitrión (172.17.x.x) da 403.

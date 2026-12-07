@@ -1,0 +1,19 @@
+body{margin:0;font-family:Arial,Helvetica,sans-serif;font-size:1rem;line-height:1.5;color:#1a1a1a;background:#fff;}
+main{max-width:700px;margin:0 auto;padding:1rem;}
+fieldset{border:1px solid #555;margin:0 0 1rem;padding:.5rem 1rem 1rem;min-width:0;}
+legend{font-weight:bold;padding:0 .3rem;}
+.campo{margin-bottom:.8rem;}
+.campo label{display:block;margin-bottom:.2rem;}
+.campo input[type="checkbox"] + label{display:inline;}
+input,select,textarea,button{font:inherit;}
+input:not([type="radio"]):not([type="checkbox"]),select,textarea{
+  width:100%;padding:.4rem;border:1px solid #555;border-radius:4px;box-sizing:border-box;}
+.fila{display:flex;flex-wrap:wrap;gap:1rem;}
+.fila .campo{flex:1 1 150px;}                 /* flex: grow shrink basis */
+.obligatorio{color:#b00020;font-size:.9rem;} /* 7,33:1 y además con texto, no solo color */
+small{color:#444;}
+:focus-visible{outline:3px solid #d97706;outline-offset:2px;}
+input:user-invalid,textarea:user-invalid{border:2px solid #b00020;}
+input:user-invalid + small::after{content:" Revisa este dato.";color:#b00020;font-weight:bold;}
+button{background-color:#2E7D32;color:#fff;border:0;border-radius:4px;padding:.6rem 1.4rem;cursor:pointer;}
+button:hover{background-color:#1B5E20;}

@@ -1,0 +1,8 @@
+ENUNCIADO
+Sucursal granada.cadena.com en Debian/Ubuntu con Apache: HTTPS con certificado autofirmado,
+redirección permanente de HTTP a HTTPS, /admin protegido con usuario (Basic) Y por IP (192.168.200.x),
+logs propios y rotación diaria del log de accesos.
+
+PASOS: comandos.sh (instalación, certificado, usuarios, módulos) -> granada.conf en
+/etc/apache2/sites-available/ -> activar y probar (final de comandos.sh).
+Comprobaciones: http -> 301; /admin sin usuario -> 401; con usuario desde la red -> 200.

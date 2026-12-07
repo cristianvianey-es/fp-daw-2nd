@@ -1,0 +1,10 @@
+ENUNCIADO (asincronía: fetch + async/await + try/catch/finally)
+El botón carga alumnos.json (o la ruta escrita) y pinta cada alumno en verde o rojo según su nota,
+con la media. Mientras carga muestra "Cargando..." y desactiva el botón. Si falla, enseña el error
+(prueba con noexiste.json). Además, busca un usuario de jsonplaceholder por id con then/catch/finally.
+
+PASOS
+1. index.html + script.js + alumnos.json en la misma carpeta.
+2. OBLIGATORIO abrir con Live Server: con file:// el navegador bloquea fetch.
+3. Claves: fetch NO rechaza con 404 -> comprobar respuesta.ok; await respuesta.json();
+   "Código síncrono" sale ANTES que los datos.

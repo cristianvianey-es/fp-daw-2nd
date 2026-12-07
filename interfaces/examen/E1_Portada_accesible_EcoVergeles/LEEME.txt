@@ -1,0 +1,10 @@
+ENUNCIADO (HTML5 semántico + CSS: variables, flexbox, grid, responsive, foco visible)
+Maqueta la portada de EcoVergeles con HTML5 semántico y una hoja externa:
+- Variables CSS con la paleta (principal #2E7D32, secundario #6D4C41, acento #F9A825,
+  fondo #FAF8F2, texto #263238, enlaces #1B5E20).
+- Menú horizontal con flexbox; bloque principal a 2 columnas con grid que se apila a <= 640 px.
+- Botón principal en color acento con texto oscuro (contraste 6,7:1); foco visible; tarjetas responsive.
+
+PASOS
+1. index.html + estilos.css en la misma carpeta (las imágenes pueden faltar: el alt las describe).
+2. Validar en validator.w3.org y comprobar con Lighthouse / WAVE.

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Garaje</title><style>.error{color:red}</style></head>
+<body>
+<form id="formVehiculo">
+  <select name="tipo"><option value="coche">Coche</option><option value="moto">Moto</option></select>
+  <input name="marca" placeholder="Marca">
+  <input name="matricula" placeholder="1234BCD">
+  <input name="km" type="number" placeholder="Km">
+  <input name="extra" type="number" placeholder="Puertas / cilindrada">
+  <button>Añadir</button>
+</form>
+<p id="error" class="error"></p>
+<ul id="garaje"></ul>
+<p id="total"></p>
+<script src="script.js"></script>
+</body>
+</html>

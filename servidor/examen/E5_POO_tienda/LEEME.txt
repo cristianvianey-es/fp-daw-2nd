@@ -1,0 +1,10 @@
+ENUNCIADO (POO: abstract, interface, trait, herencia, static, readonly, excepciones)
+Tienda con Producto (abstracta) y las hijas Libro (IVA 4 %, descontable) y Electronico (final).
+Un Carrito suma los precios con IVA usando polimorfismo. Validar precios y descuentos con excepciones.
+
+PASOS
+1. Ejecuta en la terminal de VS Code:  php tienda.php
+2. Salida esperada: Error: Precio no válido para Cable / Libro ... 18,72 € / Electrónico ... 18,15 € /
+   Total: 36.87 / [Libro] El Quijote / bool(true) bool(false) bool(true) / Productos creados: 2 /
+   Cannot modify readonly property Producto::$codigo
+3. En el examen se puede separar en un archivo por clase con require_once (primero el padre).

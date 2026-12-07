@@ -1,0 +1,31 @@
+*{box-sizing:border-box;}
+body{margin:0;font:1rem/1.5 Arial,Helvetica,sans-serif;color:#222;}
+.pagina{
+  display:grid; min-height:100vh; gap:10px;
+  grid-template-columns:3fr 1fr;
+  grid-template-rows:auto auto 1fr auto;
+  grid-template-areas:
+    "cabecera cabecera"
+    "menu     menu"
+    "principal lateral"
+    "pie      pie";
+}
+header{grid-area:cabecera;background-color:#1565C0;color:#fff;padding:0 1rem;}
+nav{grid-area:menu;background-color:#E3F2FD;}
+main{grid-area:principal;padding:0 1rem;overflow-x:auto;}
+aside{grid-area:lateral;background-color:#FFF8E1;padding:0 1rem;}
+footer{grid-area:pie;background-color:#263238;color:#fff;text-align:center;}
+nav ul{display:flex;gap:1rem;margin:0;padding:.5rem 1rem;list-style:none;}
+nav a{color:#0D47A1;font-weight:bold;}
+a:focus-visible{outline:3px solid #d97706;outline-offset:2px;}
+table{width:100%;border-collapse:collapse;}
+caption{caption-side:top;font-weight:bold;text-align:left;margin-bottom:.5rem;}
+th,td{border:1px solid #999;padding:.5rem;text-align:center;}
+thead th{background-color:#1565C0;color:#fff;}
+tbody tr:nth-child(even){background-color:#f2f2f2;}
+tbody td:hover{background-color:#FFF59D;}
+@media screen and (max-width:640px){
+  .pagina{grid-template-columns:1fr;
+          grid-template-areas:"cabecera" "menu" "principal" "lateral" "pie";}
+  nav ul{flex-direction:column;gap:.25rem;}
+}

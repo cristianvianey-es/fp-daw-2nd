@@ -1,0 +1,6 @@
+ENUNCIADO
+Publicar una web por SFTP (usuario ana enjaulado) y servirla con nginx compartiendo un volumen.
+Variante: ProFTPD con usuarios virtuales enjaulados y modo pasivo.
+
+PASOS: docker-compose.yml -> comandos.sh. El chown es necesario: el volumen montado pertenece a root y
+sin él "put" da "Permission denied".

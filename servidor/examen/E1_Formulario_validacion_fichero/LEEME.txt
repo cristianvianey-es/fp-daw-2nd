@@ -1,0 +1,11 @@
+ENUNCIADO (formularios + validación en PHP + ficheros)
+Formulario que se envía a sí mismo con nombre, e-mail, DNI, edad (16-99), curso (select), modalidad
+(radio), intereses (checkbox) y comentario. Valida en PHP, conserva lo escrito, guarda cada
+inscripción en inscripciones.txt y lista lo guardado.
+
+PASOS
+1. Copia inscripcion.php en C:\xampp\htdocs\examen\ (Apache arrancado) o ejecuta en la carpeta:
+   php -S localhost:8081   y abre http://localhost:8081/inscripcion.php
+2. Claves: $_SERVER['REQUEST_METHOD'], trim, filter_var(... ) === false, preg_match con ^ $,
+   checkbox name="intereses[]" llega como array, radio no llega si no se marca (?? ''),
+   htmlspecialchars al MOSTRAR, file_put_contents(FILE_APPEND | LOCK_EX).

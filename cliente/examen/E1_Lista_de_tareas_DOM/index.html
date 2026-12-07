@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tareas</title>
+  <style>.completada{text-decoration:line-through;color:gray}.error{color:red}</style>
+</head>
+<body>
+  <h1>Lista de tareas</h1>
+  <input type="text" id="nuevaTarea" placeholder="Nueva tarea">
+  <button id="btnAgregar">Agregar</button>
+  <p id="aviso" class="error"></p>
+  <ul id="lista"></ul>
+  <p>Pendientes: <span id="contador">0</span></p>
+  <button id="btnLimpiar">Borrar completadas</button>
+  <script src="script.js"></script>
+</body>
+</html>

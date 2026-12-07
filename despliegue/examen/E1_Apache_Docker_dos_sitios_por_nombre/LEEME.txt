@@ -1,0 +1,7 @@
+ENUNCIADO
+Servir www.empresa1.com (alias empresa1.com) y www.empresa2.com desde un contenedor httpd:2.4 con
+hosts virtuales por nombre, y comprobarlo.
+
+PASOS: ejecuta comandos.sh paso a paso (el bloque cat > ... EOF crea el fichero de vhosts dentro del
+contenedor). En Windows edita C:\Windows\System32\drivers\etc\hosts como administrador.
+El primer VirtualHost es el sitio por defecto si el Host no coincide con ninguno.

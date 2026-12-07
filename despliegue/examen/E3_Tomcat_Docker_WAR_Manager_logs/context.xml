@@ -1,0 +1,5 @@
+<!-- webapps/manager/META-INF/context.xml : permite el anfitrión a través de la red de Docker -->
+<Context antiResourceLocking="false" privileged="true">
+  <Valve className="org.apache.catalina.valves.RemoteAddrValve"
+         allow="127\.\d+\.\d+\.\d+|::1|0:0:0:0:0:0:0:1|172\.17\.\d+\.\d+"/>
+</Context>

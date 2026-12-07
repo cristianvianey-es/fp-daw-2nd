@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio 2º DAW</title>
+<style>
+/* Layout: barra superior con las materias, el resto del alto lo ocupa la página elegida. */
+:root{--bg:#f3f5f9;--card:#fff;--ink:#17202e;--mut:#5b6677;--line:#d9dfe8;--acc:#2447d6}
+@media (prefers-color-scheme:dark){:root{--bg:#10141c;--card:#19202c;--ink:#e8ecf4;--mut:#9aa6ba;--line:#2b3545;--acc:#8ea2ff;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.4 "Segoe UI",system-ui,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h1{font-size:1rem;margin:0 8px 0 0;font-weight:800}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:9px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.on{background:var(--acc);border-color:var(--acc);color:var(--card)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[disabled]{opacity:.45;cursor:not-allowed}
+.sp{flex:1}
+.open{font-size:.85rem;color:var(--mut);text-decoration:none;border:1px solid var(--line);padding:6px 10px;border-radius:9px}
+main{flex:1;min-height:0;position:relative}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+#home{position:absolute;inset:0;overflow:auto;padding:20px 16px;max-width:760px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.card.off{opacity:.55;cursor:default}
+.card b{font-size:1.05rem}.card span{color:var(--mut);font-size:.9rem;display:block}
+.tag{margin-left:auto;font-size:.75rem;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--mut);white-space:nowrap}
+.tag.ok{background:#dff5ec;color:#12805c}
+.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.panel>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.panel b{display:block;font-size:1.4rem;color:var(--acc)}.panel span{color:var(--mut);font-size:.85rem}
+.bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-left:auto}
+.fx{font-size:.75rem;color:var(--mut);display:flex;gap:4px;align-items:center}.fx input{font:inherit;font-size:.8rem;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.dl{font-size:.75rem;font-weight:700;color:var(--acc)}.nota{color:var(--mut);font-size:.8rem}
+</style>
+</head>
+<body>
+<header id="bar"><h1>Estudio 2º DAW</h1></header>
+<main>
+  <div id="home"></div>
+  <iframe id="fr" title="Material de estudio" hidden></iframe>
+</main>
+<script>
+"use strict";
+/* Para añadir una materia: cambia ready a true cuando exista su carpeta con index.html. */
+const MATERIAS=[
+ {id:"ingles",   n:"Inglés",     d:"4 unidades · test, huecos, writing y examen final", path:"ingles/index.html",   ready:true},
+ {id:"despliegue",n:"Despliegue",d:"Apache, Docker, Tomcat, FTP/SFTP · chuleta de comandos",   path:"despliegue/index.html",ready:true},
+ {id:"cliente",  n:"Cliente",    d:"JavaScript · 6 unidades, chuleta de código",   path:"cliente/index.html",   ready:true},
+ {id:"servidor", n:"Servidor",   d:"PHP y Laravel · 5 unidades, chuleta de código", path:"servidor/index.html",  ready:true},
+ {id:"interfaces",n:"Interfaces",d:"CSS, accesibilidad, usabilidad · chuleta HTML y CSS", path:"interfaces/index.html",ready:true}
+];
+const bar=document.getElementById("bar"),home=document.getElementById("home"),fr=document.getElementById("fr");
+const homeBtn=document.createElement("button");homeBtn.textContent="Inicio";homeBtn.onclick=()=>go("");bar.appendChild(homeBtn);
+const btns={};
+MATERIAS.forEach(m=>{const b=document.createElement("button");b.textContent=m.n;b.disabled=!m.ready;b.onclick=()=>go(m.id);bar.appendChild(b);btns[m.id]=b;});
+const sp=document.createElement("span");sp.className="sp";bar.appendChild(sp);
+const op=document.createElement("a");op.className="open";op.textContent="Abrir sola";op.target="_blank";op.hidden=true;bar.appendChild(op);
+const HORAS={ingles:11,despliegue:21,interfaces:19,cliente:21,servidor:17};
+const leer=k=>{try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}};
+function avance(r){if(!r||!r.n)return 0;const q=r.ok/r.n,t=r.th?r.thok/r.th:0,f=r.best===null||r.best===undefined?0:r.best/10;return Math.min(1,q*0.6+t*0.2+f*0.2);}
+function pintarInicio(){
+  const fechas=leer("fechas-examen")||{};const hoy=new Date();hoy.setHours(0,0,0,0);
+  const datos=MATERIAS.map(m=>{const r=leer("resumen-"+m.id);const av=avance(r);const rest=Math.round(HORAS[m.id]*(1-av)*10)/10;
+    const f=fechas[m.id]?new Date(fechas[m.id]+"T00:00:00"):null;const dias=f?Math.round((f-hoy)/86400000):null;return {m,r,av,rest,dias};});
+  const total=datos.reduce((s,d)=>s+d.rest,0);
+  const urg=datos.filter(d=>d.av<0.9).sort((x,y)=>(x.dias??999)-(y.dias??999)||x.av-y.av)[0];
+  const due=datos.reduce((s,d)=>s+(d.r&&d.r.due||0),0);
+  home.innerHTML=`<h1 style="font-size:1.6rem;margin:0 0 12px">¿Qué estudias hoy?</h1>
+  <div class="panel"><div><b>${total.toFixed(0)} h</b><span>de estudio pendientes (estimación)</span></div>
+  <div><b>${due}</b><span>preguntas para repasar hoy</span></div>
+  <div><b>${urg?urg.m.n:"¡Todo listo!"}</b><span>${urg?(urg.dias!==null?"examen en "+urg.dias+" días":"la que menos llevas"):"repasa con simulacros"}</span></div></div>`;
+  datos.forEach(d=>{const {m,r,av,rest,dias}=d;const c=document.createElement("div");c.className="card";
+    const pct=Math.round(av*100);const plan=dias!==null&&dias>0?Math.max(0.5,Math.round(rest/dias*10)/10)+" h/día":"";
+    c.innerHTML=`<div style="flex:1;min-width:0"><b></b><span class="d"></span>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <span>${r?`${r.ok}/${r.n} preguntas · ${r.due} para hoy · examen final: ${r.best===null||r.best===undefined?"sin hacer":r.best.toFixed(1)}`:"Aún no has empezado"} · quedan ~${rest} h${plan?" · "+plan:""}</span></div>
+      <div class="side"><div class="tag ${pct>=90?"ok":""}">${pct}%</div>
+      <label class="fx" title="Fecha del examen">Examen <input type="date" value="${fechas[m.id]||""}"></label>${dias!==null?`<span class="dl">${dias>=0?dias+" días":"pasado"}</span>`:""}</div>`;
+    c.querySelector("b").textContent=m.n;c.querySelector(".d").textContent=m.d;
+    const inp=c.querySelector("input");inp.onclick=e=>e.stopPropagation();
+    inp.onchange=()=>{const f=leer("fechas-examen")||{};if(inp.value)f[m.id]=inp.value;else delete f[m.id];localStorage.setItem("fechas-examen",JSON.stringify(f));pintarInicio();};
+    c.querySelector(".side").onclick=e=>e.stopPropagation();
+    c.onclick=()=>go(m.id);home.appendChild(c);});
+  home.insertAdjacentHTML("beforeend",`<p class="nota">El avance combina preguntas dominadas (60 %), teoría repasada (20 %) y la nota del examen final (20 %). Pon la fecha de cada examen y te digo cuántas horas al día necesitas. El progreso se guarda en este navegador.</p>`);
+}
+pintarInicio();
+function go(id){
+  const m=MATERIAS.find(x=>x.id===id);
+  Object.values(btns).forEach(b=>b.classList.remove("on"));homeBtn.classList.toggle("on",!m);
+  if(!m){pintarInicio();home.hidden=false;fr.hidden=true;op.hidden=true;history.replaceState(null,"","#");return;}
+  btns[id].classList.add("on");home.hidden=true;fr.hidden=false;
+  if(fr.dataset.id!==id){fr.src=m.path;fr.dataset.id=id;}
+  op.href=m.path;op.hidden=false;try{history.replaceState(null,"","#"+id);}catch(e){}
+}
+go((location.hash||"").slice(1));
+</script>
+</body>
+</html>

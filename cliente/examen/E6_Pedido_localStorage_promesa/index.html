@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Pedido</title></head>
+<body>
+  <h1>Cafetería</h1>
+  <p id="visitas"></p>
+  <ul id="carta">
+    <li data-id="1" data-nombre="Café" data-precio="1.20">Café 1,20 € <button class="anadir">Añadir</button></li>
+    <li data-id="2" data-nombre="Tostada" data-precio="2.00">Tostada 2,00 € <button class="anadir">Añadir</button></li>
+    <li data-id="3" data-nombre="Zumo" data-precio="2.50">Zumo 2,50 € <button class="anadir">Añadir</button></li>
+  </ul>
+  <h2>Tu pedido</h2>
+  <ul id="pedido"></ul>
+  <p>Total: <span id="total">0.00</span> €</p>
+  <button id="btnVaciar">Vaciar</button>
+  <button id="btnEnviar">Enviar pedido</button>
+  <p id="estado"></p>
+  <script src="script.js"></script>
+</body>
+</html>

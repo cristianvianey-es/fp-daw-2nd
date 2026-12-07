@@ -1,0 +1,10 @@
+ENUNCIADO (base de datos con PDO: CRUD completo + búsqueda + paginación)
+Tabla libros (titulo, autor, anio, precio). Listado con búsqueda por autor y paginación de 5 en 5,
+alta y modificación en el mismo formulario (con ?id= edita), borrado por POST con confirmación.
+
+PASOS
+1. XAMPP: arranca Apache y MySQL. En phpMyAdmin (pestaña SQL) ejecuta biblioteca.sql como root.
+2. Copia la carpeta en C:\xampp\htdocs\libros\ y abre http://localhost/libros/index.php
+3. Claves: conexión PDO con ERRMODE_EXCEPTION, FETCH_ASSOC, EMULATE_PREPARES false; consultas
+   preparadas siempre; LIMIT con bindValue(..., PDO::PARAM_INT); header('Location: ...') + exit
+   tras guardar (patrón PRG); rowCount(); htmlspecialchars al mostrar.

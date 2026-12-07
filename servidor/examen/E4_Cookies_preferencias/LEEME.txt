@@ -1,0 +1,9 @@
+ENUNCIADO (cookies: crear, leer, modificar, borrar + contador)
+Página que guarda en cookies el idioma, el tema (claro/oscuro) y el nombre durante 30 días, cuenta
+las visitas y permite borrar las preferencias.
+
+PASOS
+1. Un solo archivo preferencias.php (en htdocs o con php -S localhost:8081).
+2. Claves: setcookie ANTES de cualquier salida; la cookie nueva aparece en $_COOKIE en la SIGUIENTE
+   petición (por eso header('Location') tras guardar = PRG); borrar = caducidad en el pasado;
+   validar lo que llega en $_COOKIE (el usuario puede editarlo); htmlspecialchars al mostrar.

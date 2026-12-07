@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inglés Profesional DAW</title>
+<meta name="claude:search" content="Página de estudio interactiva de Inglés Profesional para 2º de DAW. Resume la teoría de cuatro unidades (tiempos verbales, adjetivos -ed/-ing, futuro, condicionales, wish, CV, cover letter, entrevistas) y permite practicar con preguntas tipo test, huecos, reescritura, lecturas, tarjetas de vocabulario y modelos de redacción. Guarda el progreso de cada pregunta. Se usa en móvil y ordenador, como un cuaderno de repaso con autocorrección.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: una columna de lectura (máx. 760px), barra superior fija con unidades, tarjetas planas. */
+:root{
+  --bg:#f3f5f9; --card:#ffffff; --ink:#17202e; --mut:#5b6677; --line:#d9dfe8;
+  --acc:#2447d6; --acc-soft:#e6ebff; --ok:#12805c; --ok-soft:#dff5ec; --bad:#c0362c; --bad-soft:#fde8e5; --warn:#8a5a00; --warn-soft:#fff2d6;
+  --disp:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#10141c; --card:#19202c; --ink:#e8ecf4; --mut:#9aa6ba; --line:#2b3545;
+  --acc:#8ea2ff; --acc-soft:#232d52; --ok:#5fd0a4; --ok-soft:#173428; --bad:#ff8f84; --bad-soft:#3d1e1b; --warn:#f0c264; --warn-soft:#3a2f14; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#10141c; --card:#19202c; --ink:#e8ecf4; --mut:#9aa6ba; --line:#2b3545;
+  --acc:#8ea2ff; --acc-soft:#232d52; --ok:#5fd0a4; --ok-soft:#173428; --bad:#ff8f84; --bad-soft:#3d1e1b; --warn:#f0c264; --warn-soft:#3a2f14; color-scheme:dark; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:760px;margin:0 auto;padding:10px 16px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font:800 1.15rem/1 var(--disp);letter-spacing:-.01em;margin-right:auto}
+.brand small{font:500 .78rem var(--body);color:var(--mut);margin-left:6px}
+.sync{font-size:.75rem;padding:3px 9px;border-radius:99px;background:var(--warn-soft);color:var(--warn)}
+.sync.on{background:var(--ok-soft);color:var(--ok)}
+nav{max-width:760px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--mut);font-weight:600;font-size:.9rem;padding:6px 12px;border-radius:8px;border:1px solid transparent}
+nav a.on{background:var(--acc-soft);color:var(--acc);border-color:var(--acc)}
+main{max-width:760px;margin:0 auto;padding:18px 16px 80px;display:flex;flex-direction:column;gap:14px}
+h1{font:800 1.7rem/1.15 var(--disp);margin:6px 0 0;text-wrap:balance}
+h2{font:800 1.2rem/1.2 var(--disp);margin:0;text-wrap:balance}
+h3{font:600 1rem var(--body);margin:14px 0 4px}
+p{margin:6px 0}
+.mut{color:var(--mut);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1 1 180px;min-width:0}
+.btn{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:9px;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.btn.sm{padding:5px 10px;font-size:.85rem}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:99px;font-weight:600;cursor:pointer;color:var(--mut)}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details.th{background:var(--card);border:1px solid var(--line);border-radius:12px}
+details.th>summary{cursor:pointer;padding:12px 16px;font-weight:600;display:flex;gap:10px;align-items:center;list-style:none}
+details.th>summary::-webkit-details-marker{display:none}
+details.th>summary::before{content:"+";font:500 1.1rem var(--mono);color:var(--acc);width:14px}
+details.th[open]>summary::before{content:"–"}
+details.th .in{padding:0 16px 14px}
+.done{margin-left:auto;font-size:.75rem;padding:2px 8px;border-radius:99px;background:var(--ok-soft);color:var(--ok)}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:600}
+.en,em{font-style:italic;color:var(--acc)}
+b.k{background:var(--acc-soft);color:var(--acc);padding:0 4px;border-radius:4px;font-weight:600}
+.tip{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:.9rem;margin:8px 0}
+ul{margin:6px 0;padding-left:20px} li{margin:3px 0}
+.set{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.set:first-of-type{border-top:0}
+.pill{font:500 .78rem var(--mono);padding:2px 8px;border-radius:99px;background:var(--bg);color:var(--mut);font-variant-numeric:tabular-nums}
+.pill.full{background:var(--ok-soft);color:var(--ok)}
+.q{font-size:1.05rem;line-height:1.9}
+.q input{font-family:var(--mono);font-size:.95rem;border:0;border-bottom:2px solid var(--acc);background:var(--acc-soft);border-radius:4px 4px 0 0;padding:2px 6px;width:11ch;max-width:100%}
+.q input.wide{width:22ch}
+.q input.ok{border-color:var(--ok);background:var(--ok-soft)} .q input.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.opts button{text-align:left;border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:9px;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--acc)}
+.opts button.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:600}
+.opts button.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:10px;resize:vertical}
+textarea.big{min-height:260px}
+.fb{border-radius:9px;padding:10px 12px;margin-top:10px}
+.fb.ok{background:var(--ok-soft);color:var(--ok)} .fb.bad{background:var(--bad-soft);color:var(--bad)}
+.fb code,.ans{font-family:var(--mono);font-size:.92rem}
+.read{background:var(--bg);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:8px 14px;font-size:.95rem;max-width:65ch}
+pre.model{white-space:pre-wrap;font:400 .9rem/1.6 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:12px;margin:8px 0;overflow-x:auto}
+.flash{text-align:center;padding:28px 16px;cursor:pointer;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.flash .w{font:800 1.5rem var(--disp)} .flash .t{font-size:1.1rem;color:var(--acc)}
+.wc{font:500 .85rem var(--mono)} .wc.ok{color:var(--ok)} .wc.bad{color:var(--bad)}
+@media (prefers-reduced-motion:no-preference){.meter i{transition:width .3s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"><div class="brand">Inglés Profesional<small>2º DAW</small></div><span class="sync" id="sync">Conectando…</span></div>
+  <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<script>
+"use strict";
+/* ============ CONTENIDO ============ */
+const T=(q,ok,e)=>["m",q,["True","False"],ok?0:1,e];
+const UNITS=[
+{id:"u1",n:"U1",title:"Tell me about you",sub:"Present simple / continuous · Present perfect / past simple · presentarte",
+theory:[
+{id:"ps",h:"Present Simple",html:`
+<p>Infinitivo; en <b>he/she/it</b> añade <b class="k">-s</b>. Negativa y pregunta con <b class="k">do / does</b> + infinitivo.</p>
+<div class="tw"><table><tr><th>+</th><th>–</th><th>?</th></tr><tr><td>I speak</td><td>I don't speak</td><td>Do you speak?</td></tr><tr><td>she speak<b>s</b></td><td>she do<b>es</b>n't speak</td><td>Do<b>es</b> she speak?</td></tr></table></div>
+<p><b>Ortografía 3ª persona:</b> o, ch, sh, s → <em>-es</em> (does, washes) · consonante + y → <em>-ies</em> (worries; pero plays) · modales sin -s (he can, she must).</p>
+<p><b>Usos:</b></p><ul>
+<li>Verdades generales: <em>Water boils at 100 degrees.</em></li>
+<li>Situaciones permanentes: <em>James works in Madrid.</em></li>
+<li>Hábitos y rutinas: <em>I commute to work every morning.</em></li>
+<li>Futuro de horario: <em>My plane leaves at eight tonight.</em></li>
+<li>Futuro tras when / until / after / before / as soon as: <em>I'll call you when I get home.</em></li></ul>
+<div class="tip">Los <b>stative verbs</b> (know, understand, like, want, need, believe…) van siempre en simple, nunca en continuo.</div>`},
+{id:"pc",h:"Present Continuous (Progressive)",html:`
+<p><b class="k">am / is / are + verbo-ing</b></p>
+<div class="tw"><table><tr><th>+</th><th>–</th><th>?</th></tr><tr><td>I am speaking</td><td>I'm not speaking</td><td>Am I speaking?</td></tr><tr><td>she is speaking</td><td>she isn't speaking</td><td>Is she speaking?</td></tr><tr><td>they are speaking</td><td>they aren't speaking</td><td>Are they speaking?</td></tr></table></div>
+<p><b>Ortografía -ing:</b> e muda cae (come → coming; pero agree → agreeing) · vocal corta tónica + consonante → dobla (sit → sitting) · -l dobla en británico (travelling) · -ie → -y (lie → lying).</p>
+<p><b>Usos:</b></p><ul>
+<li>Ahora mismo: <em>I'm speaking on the phone.</em> (now, right now, at the moment)</li>
+<li>Temporal: <em>This week I'm driving my car.</em></li>
+<li>Cambio gradual: <em>I'm getting better at English.</em></li>
+<li>Hábito molesto con <b>always</b>: <em>My colleague is always leaving the office in a mess!</em></li>
+<li>Planes ya concertados: <em>I'm meeting my boss after work today.</em></li></ul>`},
+{id:"fr",h:"Frecuencia: adverbios y expresiones",html:`
+<p><b>Adverbios</b> (de más a menos): always · usually · often · sometimes · occasionally · rarely · hardly ever · never. También frequently, regularly.</p>
+<ul><li><b>Antes</b> del verbo principal: <em>She <b>always</b> arrives early.</em></li>
+<li><b>Después</b> de <b>to be</b> y del auxiliar: <em>She is <b>often</b> late.</em></li></ul>
+<p><b>Expresiones</b> (every day, once a week, twice a month, three times a year, every now and then, on weekends, at least once a month): al <b>final</b> de la frase o al <b>principio con coma</b>.</p>
+<p><em>I commute to work three times a week.</em> · <em>Once a year, she flies to America.</em></p>`},
+{id:"past",h:"Past Simple",html:`
+<p>Regulares: <b class="k">-ed</b>. Irregulares: 2ª columna. Negativa y pregunta con <b class="k">did</b> + infinitivo.</p>
+<div class="tw"><table><tr><th>+</th><th>–</th><th>?</th></tr><tr><td>I worked / spoke</td><td>I didn't work / speak</td><td>Did you work / speak?</td></tr></table></div>
+<p><b>Ortografía -ed:</b> acaba en e → +d (loved) · sílaba final tónica CVC → dobla (admitted; pero listened) · -l dobla en británico (travelled) · consonante + y → -ied (worried; pero played).</p>
+<p><b>Usos:</b> acción pasada y terminada, sin resultado en el presente, con tiempo acabado.</p>
+<p><b>Signal words:</b> yesterday · last week/month/year · … ago · in 2010 · When…?</p>
+<p><em>I started working here in 1993.</em> · <em>When did you send your CV?</em></p>`},
+{id:"pp",h:"Present Perfect",html:`
+<p><b class="k">have / has + participio</b> (regular -ed; irregular 3ª columna)</p>
+<div class="tw"><table><tr><th>+</th><th>–</th><th>?</th></tr><tr><td>I have worked</td><td>I haven't worked</td><td>Have you worked?</td></tr><tr><td>she has spoken</td><td>she hasn't spoken</td><td>Has she spoken?</td></tr></table></div>
+<p><b>Usos:</b></p><ul>
+<li>Empezó en el pasado y sigue: <em>I've worked here for ten years.</em></li>
+<li>Acción terminada con resultado ahora: <em>I've lost my keys!</em></li>
+<li>Periodo no terminado (this week, today): <em>I've had two meetings this week.</em></li></ul>
+<div class="tw"><table><tr><th>Palabra</th><th>Posición / uso</th></tr>
+<tr><td>just, never, already</td><td>entre have y participio: <em>I have just finished.</em></td></tr>
+<tr><td>yet</td><td>negativas y preguntas, al final: <em>I haven't received it yet.</em></td></tr>
+<tr><td>ever</td><td>preguntas: <em>Have you ever…?</em></td></tr>
+<tr><td>so far / up to now</td><td>"hasta ahora"; al principio con coma o al final</td></tr>
+<tr><td>since</td><td>+ punto de inicio: <em>since 2015, since Monday</em></td></tr>
+<tr><td>for</td><td>+ duración: <em>for five years</em></td></tr></table></div>
+<div class="tip">Truco de examen: tiempo <b>acabado</b> (yesterday, last…, ago, in 2023, When?) → past simple. Periodo <b>abierto</b> o sin fecha (this week, so far, since, yet) → present perfect.</div>`},
+{id:"job",h:"Hablar de tu trabajo: a/an, verbos, do/make",html:`
+<ul><li><b>a / an</b> delante de profesiones: <em>I work as a teacher / an electrician.</em></li>
+<li>Gestión: manage, organise, supervise · Enseñar y cuidar: teach, train, help, look after</li>
+<li>Técnicos: build, test, develop, design, program, repair, check</li>
+<li>Finanzas: analyse, assess, evaluate, work out, prepare, plan · Ventas: buy, sell, import, export, market</li>
+<li>Logística: drive, deliver, transport · Comunicación: write, phone, talk, listen to, meet, attend / have meetings</li></ul>
+<p><b>DO</b> (rutina): do the housework / the gardening / the admin / the paperwork.<br><b>MAKE</b>: make appointments / phone calls / coffee / decisions.</p>`},
+{id:"intro",h:"Presentarte: frases por bloques",html:`
+<div class="tw"><table>
+<tr><th>Saludo</th><td>Hi, I'm… · My name is… · Allow me to introduce myself.</td></tr>
+<tr><th>Trabajo</th><td>I work as a… · I'm a… · I'm employed as a… · Professionally, I work in…</td></tr>
+<tr><th>Origen</th><td>I'm from… · I come from… · I'm originally from… · I currently live in… · Presently, I reside in…</td></tr>
+<tr><th>Aficiones</th><td>In my free time, I enjoy/love/like + -ing · I'm keen on / passionate about / interested in…</td></tr>
+<tr><th>Estudios</th><td>I studied X at… · I graduated from… with a degree in… · I hold a degree in… from…</td></tr>
+<tr><th>Familia</th><td>I have two siblings · I'm married/single · I come from a family of four.</td></tr>
+<tr><th>Idiomas</th><td>I speak… · I am fluent in… · I am proficient in… · I'm conversant in…</td></tr>
+<tr><th>Experiencia</th><td>I have … years of experience in… · I've worked for… · My professional background includes roles at…</td></tr>
+<tr><th>Futuro</th><td>I'm looking forward to + -ing · My future goal is to… · I aspire to achieve…</td></tr>
+<tr><th>Cierre</th><td>Nice to meet you! · How about you? · It's a pleasure to make your acquaintance!</td></tr></table></div>
+<p><b>Guion para el speaking:</b> saludo → nombre, edad, origen → familia / intereses → aficiones → experiencia previa → trabajo o estudios actuales → cuánto tiempo llevas → por qué es importante para ti.</p>`}
+],
+sets:[
+{id:"ps",name:"Present Simple",ins:"Escribe la forma correcta. En preguntas, la frase verbal completa.",qs:[
+["g","She usually (go) ___ to the gym in the evenings.",["goes"]],
+["g","Our team (develop) ___ websites for small businesses.",["develops"]],
+["g","The browser (not / store) ___ passwords by default.",["doesn't store"]],
+["g","___ (your colleague / review) pull requests every morning?",["Does your colleague review"],"3ª persona → does + sujeto + infinitivo."],
+["g","This function (return) ___ a list of products.",["returns"]],
+["g","We (not / deploy) ___ updates on Fridays.",["don't deploy"]],
+["g","How often ___ (you / back up) the database?",["do you back up"]],
+["g","The project manager always (check) ___ the schedule.",["checks"]],
+["g","He (worry) ___ about deadlines, but she (enjoy) ___ the pressure.",["worries","enjoys"],"Consonante + y → -ies; vocal + y → -s."],
+["g","She visits her parents every weekend. → Negative: She ___ her parents every weekend.",["doesn't visit"]],
+["g","The train arrives at 8 AM every day. → Question: ___ the train ___ at 8 AM every day?",["Does","arrive"]],
+["g","He often plays the guitar. → Negative: He ___ often ___ the guitar.",["doesn't","play"]]]},
+{id:"pc",name:"Present Continuous",ins:"Ahora, temporal o plan concertado.",qs:[
+["g","Right now, I (debug) ___ the login page.",["am debugging|'m debugging"]],
+["g","The designers (create) ___ a new layout this week.",["are creating|'re creating"]],
+["g","The server (not / respond) ___ at the moment.",["isn't responding|'s not responding"]],
+["g","Why ___ (you / change) the navigation menu now?",["are you changing"]],
+["g","We (meet) ___ the client tomorrow at ten; the appointment is confirmed.",["are meeting|'re meeting"],"Plan concertado → present continuous."],
+["g","I (not / work) ___ on the mobile version today.",["am not working|'m not working"]],
+["g","___ (the interns / install) the software at the moment?",["Are the interns installing"]],
+["g","Right now, they (study) ___ for their exams.",["are studying|'re studying"]],
+["g","Forma -ing: come → ___ · sit → ___ · lie → ___ · agree → ___",["coming","sitting","lying","agreeing"]]]},
+{id:"sc",name:"¿Simple o continuous?",qs:[
+["m","I usually ___ from 9 AM to 5 PM.",["work","am working"],0,"usually → rutina."],
+["m","Listen! The team members ___ the project in the conference room.",["discuss","are discussing"],1],
+["m","Sarah ___ training videos every Monday to improve her skills.",["watches","is watching"],0],
+["m","We ___ on weekends, so we can stay at home.",["aren't working","don't work"],1],
+["m","My colleagues ___ clients in another city next week.",["are visiting","visit"],0,"Plan concertado en el futuro."],
+["m","My plane ___ at eight tonight.",["leaves","is always leaving"],0,"Horario → present simple."],
+["m","I'll call you when I ___ home.",["will get","get"],1,"Tras when/until/before/after/as soon as: present simple."],
+["m","My work colleague ___ the office in a mess!",["is always leaving","always is leaving"],0,"Hábito molesto: be + always + -ing."],
+["m","I ___ what you mean.",["am understanding","understand"],1,"Stative verb."],
+["m","Sarah ___ in Barcelona for a few months, but she usually lives in London.",["is living","lives"],0,"Situación temporal."]]},
+{id:"fr",name:"Posición de la frecuencia",ins:"Elige la frase correcta.",qs:[
+["m","(regularly) I check my emails as soon as I arrive.",["I check regularly my emails as soon as I arrive at the office.","I regularly check my emails as soon as I arrive at the office."],1],
+["m","(frequently) Our team meets with clients.",["Our team frequently meets with clients to discuss project updates.","Our team meets frequently with clients to discuss project updates."],0],
+["m","(always) Sarah completes her tasks.",["Always Sarah completes her tasks before the end of the day.","Sarah always completes her tasks before the end of the day."],1],
+["m","(once every six months) The company organizes feedback sessions.",["The company organizes employee feedback sessions once every six months.","The company organizes once every six months employee feedback sessions."],0,"Las expresiones largas van al final."],
+["m","(once a month) The CEO holds town hall meetings.",["The CEO, once a month, holds town hall meetings with all staff members.","Once a month, the CEO holds town hall meetings with all staff members."],1],
+["m","(every term) The sales team evaluates performance metrics.",["The sales team evaluates every term performance metrics.","The sales team evaluates performance metrics every term."],1],
+["m","(twice a month) The finance department reconciles accounts.",["Twice a month, the finance department reconciles accounts.","The finance department twice a month reconciles accounts."],0],
+["m","(always) The project manager is ready to review reports.",["The project manager always is ready to review progress reports.","The project manager is always ready to review progress reports."],1,"Después de to be."],
+["m","(occasionally) The manager organizes team-building activities.",["The manager occasionally organizes team-building activities.","The manager organizes occasionally team-building activities."],0]]},
+{id:"pa",name:"Past Simple",qs:[
+["g","Yesterday, she (finish) ___ her work early and (go) ___ home.",["finished","went"]],
+["g","We (launch) ___ the website last Monday.",["launched"]],
+["g","The client (send) ___ a new brief yesterday.",["sent"]],
+["g","I (not / attend) ___ the meeting last night.",["didn't attend"]],
+["g","When ___ (you / discover) the error?",["did you discover"]],
+["g","The old application (not / be) ___ slow before the upgrade.",["wasn't"]],
+["g","The developers (write) ___ the first prototype in 2023.",["wrote"]],
+["g","___ (Sara / fix) the broken link yesterday?",["Did Sara fix"]],
+["g","They (not / have) ___ enough time to test the update on Friday.",["didn't have"]],
+["g","The team (have) ___ a successful meeting last week.",["had"]],
+["g","Pasado: admit → ___ · travel → ___ · worry → ___ · play → ___",["admitted","travelled|traveled","worried","played"]]]},
+{id:"pp",name:"Present Perfect",qs:[
+["g","We (already / fix) ___ the bug, so users can log in again.",["have already fixed|'ve already fixed"]],
+["g","Maya (not / finish) ___ the accessibility report yet.",["hasn't finished"]],
+["g","___ (you / ever / build) an online shop?",["Have you ever built"]],
+["g","Our tutor (give) ___ us feedback twice this week; the week is not over.",["has given|'s given"]],
+["g","The company (use) ___ this framework since 2022 and still uses it.",["has used|'s used"]],
+["g","How many pages ___ (the team / complete) so far?",["has the team completed"]],
+["g","They (just / upload) ___ the files, so they are available now.",["have just uploaded|'ve just uploaded"]],
+["g","Sarah (never / visit) ___ this client before.",["has never visited|'s never visited"]],
+["g","We (not / have) ___ a team retreat this year.",["haven't had"]]]},
+{id:"mix",name:"Present Perfect vs Past Simple",qs:[
+["g","Last month, our team (complete) ___ a challenging project.",["completed"]],
+["g","Sarah (never / be) ___ to a conference before, but last year she (attend) ___ one in London.",["has never been|'s never been","attended"]],
+["g","The company (expand) ___ its operations since I (join) ___ five years ago.",["has expanded|'s expanded","joined"]],
+["g","The new employees (just / complete) ___ their orientation program.",["have just completed|'ve just completed"]],
+["g","Over the years, I (work) ___ in different roles.",["have worked|'ve worked"]],
+["g","I (join) ___ the team in 2017, and since then I (witness) ___ significant growth.",["joined","have witnessed|'ve witnessed"]],
+["g","The manager (return) ___ from the business trip last week.",["returned"]],
+["m","I ___ two meetings with my boss this week.",["had","have had"],1,"this week = periodo no terminado."],
+["m","I ___ my previous occupation in 2008.",["left","have left"],0],
+["g","I haven't seen Mary ___ she left for her business trip last month.",["since"]],
+["g","Our team has been working on this project ___ three weeks.",["for"]],
+["g","___ ___ have you known each other?",["How","long"]],
+["g","I worked in this factory ten years ___.",["ago"]],
+["g","___ did you start working on this assignment?",["When"]],
+["g","I haven't received the feedback from the client ___.",["yet"]],
+["g","She has lived in this city ___ 2015.",["since"]],
+["g","The team has ___ achieved their quarterly targets.",["already|just"]]]},
+{id:"voc",name:"Vocabulario y presentación",qs:[
+["m","He works as ___ accountant and she works as ___ teacher.",["a / an","an / a","an / an"],1],
+["m","I ___ the paperwork every Friday.",["do","make"],0],
+["m","Managers have to ___ difficult decisions.",["do","make"],1],
+["m","I usually ___ phone calls in the morning.",["make","do"],0],
+["g","I work ___ an administrative assistant in a local company.",["as"]],
+["g","I graduated ___ City College ___ a degree in Business Administration.",["from","with"]],
+["g","Beyond work, I'm keen ___ reading.",["on"]],
+["g","I am fluent ___ Spanish.",["in"]],
+["g","I'm looking forward to (start) ___ my new job.",["starting"],"look forward to + -ing."],
+["g","I've ___ working in administration ___ about three years.",["been","for"]],
+["g","I come ___ a family of four.",["from"]],
+["m","Someone you can trust to do what they promise is…",["reliable","outgoing","assertive"],0],
+["m","Someone who finds clever ways to solve problems is…",["conscientious","resourceful","loyal"],1],
+["m","Someone who is friendly and enjoys meeting people is…",["outgoing","detail-oriented","analytical"],0],
+["m","Someone who states opinions firmly but respectfully is…",["flexible","cheerful","assertive"],2],
+["m","Someone who does their work carefully and thoroughly is…",["conscientious","energetic","ambitious"],0]]},
+{id:"rd",name:"Reading: A Day at CodeNest",text:`<p>At CodeNest, a small web agency in Dublin, the day starts at nine with a ten-minute stand-up meeting. Marta, the team leader, asks each developer what they are working on and checks the deadlines for the week. Most of the staff work from home on Mondays and Fridays, so they write clear notes after every meeting.</p><p>This month the team is building a booking website for a language school. Iván is designing the registration form, and Chloe is testing the pages on mobile phones. They have already finished the home page, but they have not connected the payment system yet.</p><p>Last Tuesday, the client reported that some students could not upload their documents. Iván found the cause in less than an hour: the form rejected large files. He changed the limit, a colleague reviewed his code, and they published the fix the same afternoon.</p><p>Every Friday, Marta sends the client a short progress report. Next Wednesday, the team is presenting the finished website to the school.</p>`,qs:[
+["m","Why do they write clear notes after every meeting?",["The client asks for them","Most staff work from home two days a week","Marta forgets the deadlines","The meetings are too long"],1],
+["m","What is Chloe doing this month?",["Designing the registration form","Writing progress reports","Testing the pages on mobile phones","Connecting the payment system"],2],
+["m","What has the team NOT done yet?",["Finished the home page","Connected the payment system","Started the booking website","Fixed the upload problem"],1],
+["m","What caused the upload problem?",["The form rejected large files","The students used old phones","The server was offline","The payment system failed"],0],
+["m","What happened before the fix was published?",["The client tested it","Marta wrote a report","A colleague reviewed the code","The school paid for it"],2],
+["m","'The team is presenting the finished website next Wednesday' expresses…",["a routine","a fixed future arrangement","a spontaneous decision","a general truth"],1],
+T("The staff work from home every day.",false,"'on Mondays and Fridays'."),
+T("The home page is already finished.",true,"'They have already finished the home page'."),
+T("Iván needed several days to find the cause.",false,"'in less than an hour'."),
+T("Marta writes to the client every week.",true,"'Every Friday, Marta sends the client a short progress report'."),
+["g","Find the word (para. 1): the latest dates by which work must be finished → ___",["deadlines"]],
+["g","Find the word (para. 3): a person you work with → ___",["colleague"]],
+["g","Find the words (para. 4, two words): a short written update on how work is advancing → ___",["progress report"]]]}
+],
+vocab:[["ambitious","ambicioso"],["analytical","analítico"],["assertive","asertivo, firme"],["cheerful","alegre"],["conscientious","concienzudo"],["creative","creativo"],["dependable","formal, de fiar"],["detail-oriented","detallista"],["diplomatic","diplomático"],["energetic","enérgico"],["enthusiastic","entusiasta"],["flexible","flexible"],["hardworking","trabajador"],["knowledgeable","entendido, con conocimientos"],["loyal","leal"],["motivated","motivado"],["organized","organizado"],["outgoing","extrovertido"],["polite","educado"],["productive","productivo"],["reliable","fiable"],["resourceful","con recursos, ingenioso"],["responsible","responsable"],["hardly ever","casi nunca"],["every now and then","de vez en cuando"],["to commute","desplazarse al trabajo"],["deadline","fecha límite"],["colleague","compañero de trabajo"],["task","tarea"],["to look after","cuidar de"],["to work out","calcular, resolver"],["siblings","hermanos"],["to be keen on","gustarle mucho algo"],["I hold a degree in…","tengo un título en…"],["acquaintance","conocido / conocer a alguien"],["strengths","puntos fuertes"],["fulfilling","gratificante"],["to wrap up","terminar, cerrar"],["take a stroll","dar un paseo"],["so far","hasta ahora"]]
+},
+{id:"u2",n:"U2",title:"How to sell yourself",sub:"Adjetivos -ed / -ing · hard y soft skills · CV y résumé",
+theory:[
+{id:"edi",h:"Adjetivos -ed / -ing",html:`
+<div class="tw"><table><tr><th>-ed</th><th>-ing</th></tr>
+<tr><td>Cómo <b>se siente</b> alguien</td><td>Cómo <b>es</b> una situación, cosa o persona (lo que provoca el sentimiento)</td></tr>
+<tr><td><em>I am bored.</em> (me aburro)</td><td><em>My job is boring.</em> (es aburrido)</td></tr>
+<tr><td><em>He is thrilled with his job.</em></td><td><em>This is a thrilling job.</em></td></tr></table></div>
+<div class="tip">Truco: si el sujeto es una <b>persona que siente</b> → -ed. Si es la <b>cosa que causa</b> → -ing. "I am boring" = soy un aburrido.</div>
+<p><b>Pares de la unidad:</b> amazed/amazing · amused/amusing · annoyed/annoying · bored/boring · challenged/challenging · confused/confusing · depressed/depressing · disappointed/disappointing · disgusted/disgusting · embarrassed/embarrassing · encouraged/encouraging · excited/exciting · exhausted/exhausting · fascinated/fascinating · frightened/frightening · frustrated/frustrating · impressed/impressive · inspired/inspiring · insulted/insulting · interested/interesting · motivated/motivating · moved/moving · pleased/pleasing · relaxed/relaxing · satisfied/satisfying · shocked/shocking · surprised/surprising · thrilled/thrilling · tired/tiring · worried/worrying.</p>`},
+{id:"sk",h:"Hard skills y soft skills",html:`
+<div class="tw"><table><tr><th>Hard skills</th><th>Soft skills</th></tr>
+<tr><td>Conocimientos y habilidades <b>técnicas</b> de un trabajo concreto. Se aprenden con formación o estudios.</td><td>Cualidades <b>personales</b> que sirven en cualquier trabajo. Se desarrollan con experiencia y práctica.</td></tr>
+<tr><td>programming languages, data analysis, graphic design, accounting, software development, using specialised software</td><td>communication, teamwork, problem solving, time management, leadership, adaptability</td></tr></table></div>
+<p>Las dos se complementan: <em>having a balance of hard and soft skills makes you a well-rounded and valuable employee.</em></p>
+<p><b>Vocabulario de las tareas:</b> qualifications · deadline · leadership · networking · portfolio · objective · adaptability · reference · feedback · achievement · measurable goal · work under pressure · tailor a résumé · time management · work experience.</p>`},
+{id:"goals",h:"Éxito en el trabajo y objetivos (SMART)",html:`
+<p><b>Claves para tener éxito:</b> effective communication · positive attitude (boosts motivation and resilience) · time management (prioritising tasks, setting achievable goals) · continuous learning (opens up new opportunities, keeps you ahead of industry trends) · networking (cultivating meaningful connections).</p>
+<p><b>Objetivos:</b> son como un <em>personal GPS</em>. Deben ser claros y concretos, se dividen en pasos pequeños para mantener la motivación, llevan fecha límite, se adaptan a los cambios, se siguen con calendarios, agendas o apps, y los logros se celebran.</p>
+<p><b class="k">SMART</b> = <b>S</b>pecific · <b>M</b>easurable · <b>A</b>chievable · <b>R</b>elevant · <b>T</b>imely.</p>`},
+{id:"cv",h:"CV, résumé y vídeo CV",html:`
+<div class="tw"><table><tr><th>C.V.</th><th>Résumé</th></tr>
+<tr><td>Europa, mundo académico, investigación, medicina</td><td>Estados Unidos y Canadá</td></tr>
+<tr><td>Detallado y completo: historial académico, publicaciones…</td><td>Corto y conciso: 1 o 2 páginas</td></tr>
+<tr><td>Varias páginas</td><td>Se adapta (<em>customized / tailored</em>) a cada oferta; se centra en experiencia, skills y logros relevantes</td></tr></table></div>
+<p><b>Secciones:</b> Personal details (name, address, email, mobile, date of birth) · Objective · Education · Work experience · Skills (hard y soft) · Languages · References (<em>Available upon request</em>).</p>
+<p><b>Vídeo CV:</b> da un toque personal y muestra communication skills, creatividad y personalidad; llama la atención, enseña la experiencia relevante y te ayuda a <em>stand out</em>. Incluye nombre, soft skills, idiomas, logros clave, lo que te diferencia y lo que puedes aportar a la empresa.</p>
+<div class="tip">Consejo de la lectura de la tarea: un résumé debe estar <b>tailored, not overloaded</b>. Selecciona experiencias relevantes y explica su impacto.</div>`}
+],
+sets:[
+{id:"ei",name:"-ed o -ing",ins:"Forma correcta del adjetivo entre paréntesis.",qs:[
+["g","(bore) John says that his job is ___, so he is always ___.",["boring","bored"]],
+["g","(interest) Did you meet anyone ___ at the interview? — No, I'm not ___ in making friends there.",["interesting","interested"]],
+["g","(surprise) Isn't it ___ how she can learn new languages! — Well, I'm not ___ at all.",["surprising","surprised"]],
+["g","(depress) This weather is really ___. It makes everybody ___.",["depressing","depressed"]],
+["g","(excite) She's really ___ about going. It'll be an ___ experience for her.",["excited","exciting"]],
+["g","(exhaust) He often finds his job ___. At the end of the day he is often ___.",["exhausting","exhausted"]],
+["g","(embarrass) It's sometimes ___ to ask people to work more hours. — I never feel ___ about that.",["embarrassing","embarrassed"]],
+["g","(shock) After seeing the scenes everyone was ___. It was a very ___ sight.",["shocked","shocking"]],
+["g","(amaze) I was really ___ when they told me. — You've got a lot of ___ qualifications.",["amazed","amazing"]],
+["g","(exhaust) The recruitment process was so ___ that several candidates felt ___.",["exhausting","exhausted"]],
+["g","(confuse) The instructions were ___, and the new employees looked ___.",["confusing","confused"]],
+["g","(relax) The interview was ___, but I felt ___ afterwards.",["relaxing","relaxed"]],
+["g","(frustrate) The sudden changes were ___, and the whole team was ___.",["frustrating","frustrated"]],
+["g","(inspire) Her career story was ___, and the students felt ___ to apply.",["inspiring","inspired"]]]},
+{id:"cm",name:"Correct the mistake",ins:"Cada frase tiene un adjetivo -ed/-ing mal. Escribe solo la palabra corregida.",qs:[
+["g","I am very motivating to apply for this internship. → ___",["motivated"]],
+["g","The manager's feedback was really encouraged. → ___",["encouraging"]],
+["g","The applicants found the interview questions rather challenged. → ___",["challenging"]],
+["g","She was surprising by the unexpected promotion. → ___",["surprised"]],
+["g","Working on repetitive tasks can be very bored. → ___",["boring"]],
+["g","The team felt frustrating when the software stopped working. → ___",["frustrated"]],
+["g","We are impressing with your résumé. → ___",["impressed"]],
+["g","Leading that campaign was a challenged task. → ___",["challenging"]],
+["g","I'm exciting about the opportunity. → ___",["excited"]],
+["g","Looking for a job can be both excited and worrying. → ___",["exciting"]]]},
+{id:"hs",name:"Hard skill o soft skill",qs:[
+["m","Programming languages",["Hard skill","Soft skill"],0],["m","Good communication",["Hard skill","Soft skill"],1],["m","Data analysis",["Hard skill","Soft skill"],0],["m","Time management",["Hard skill","Soft skill"],1],["m","Team work",["Hard skill","Soft skill"],1],["m","Graphic design",["Hard skill","Soft skill"],0],["m","Problem solving",["Hard skill","Soft skill"],1],["m","Leadership",["Hard skill","Soft skill"],1],
+["m","Hard skills are usually learned through…",["experience and practice","training or education","personality"],1],
+["m","Soft skills are…",["specific knowledge for one job","personal qualities that help you work well with others","always less important"],1],
+["m","What does SMART stand for?",["Simple, Measurable, Accurate, Reliable, Trustworthy","Specific, Measurable, Achievable, Relevant, Timely","Strategic, Methodical, Attainable, Realistic, Timely"],1],
+["m","What keeps you motivated when setting goals?",["Setting unachievable targets","Breaking long-term goals into smaller steps","Keeping goals secret"],1]]},
+{id:"vw",name:"Vocabulario: completa la palabra",ins:"Te doy la primera letra. Escribe la palabra entera.",qs:[
+["g","Being able to adjust to unexpected changes shows a___.",["adaptability"]],
+["g","Programming and spreadsheet analysis are examples of h___ skills.",["hard"]],
+["g","Employers appreciate people who can solve problems and work under p___.",["pressure"]],
+["g","The main purpose of a r___ is to present relevant experience and skills concisely.",["resume|résumé"]],
+["g","A m___ goal can be checked against clear evidence of progress.",["measurable"]],
+["g","Listening carefully and resolving disagreements are important s___ skills.",["soft"]],
+["g","An applicant should t___ their résumé to match the specific vacancy.",["tailor"]],
+["g","Good t___ management helps employees meet demanding schedules.",["time"]],
+["g","Relevant work e___ can strengthen a job application.",["experience"]],
+["g","A professional a___ is a result or success worth mentioning in a résumé.",["achievement"]]]},
+{id:"vb",name:"Vocabulario: palabra correcta",ins:"Caja: communication · deadline · leadership · qualifications · networking · objective · portfolio · adaptability · reference · feedback",qs:[
+["g","The company needs an applicant with excellent ___ skills to explain ideas to clients.",["communication"]],
+["g","We must meet the project ___ by Friday afternoon.",["deadline"]],
+["g","Her ability to guide the team showed strong ___.",["leadership"]],
+["g","The job advertisement asks for relevant academic ___.",["qualifications"]],
+["g","Attending professional events is useful for ___ and making contacts.",["networking"]],
+["g","My professional ___ is to obtain a junior developer position.",["objective"]],
+["g","She included examples of her design work in an online ___.",["portfolio"]],
+["g","His ___ helped him cope with sudden changes in the project.",["adaptability"]],
+["g","The employer contacted a former supervisor to request a ___.",["reference"]],
+["g","Constructive ___ can help employees improve their performance.",["feedback"]]]},
+{id:"cv",name:"CV y résumé",qs:[
+["m","Which one is typically used in Europe, academia and research?",["Résumé","C.V."],1],
+["m","A résumé is usually…",["one or two pages","multiple pages with all publications"],0],
+["m","Which one is often customized for each job application?",["C.V.","Résumé"],1],
+["g","Etiqueta del CV → ___: 22 July 2000",["Date of birth"]],
+["g","Etiqueta del CV → ___: 123 Barbican Street, Plymouth, Devon, England",["Address"]],
+["g","Etiqueta del CV → ___: Bachelor of Science in Business Administration",["Education"]],
+["g","Etiqueta del CV → ___: Sales Associate. ABC Retail Store, Tavistock, England",["Work experience"]],
+["g","Etiqueta del CV → ___: Strong problem-solving abilities and ability to work effectively in a team",["Skills"]],
+["g","Etiqueta del CV → ___: Available upon request",["References"]],
+["m","'Proficient in Microsoft Office Suite' is a…",["hard skill","soft skill"],0],
+["m","A video CV helps candidates to…",["hide their personality","stand out in a competitive job market","avoid interviews"],1],
+["m","According to the unit, a good résumé should be…",["tailored rather than overloaded","as long as possible","identical for every company"],0]]},
+{id:"rd",name:"Reading: More Than a List of Skills",ins:"True/False con justificación y respuestas cortas (4–8 palabras), como en la tarea.",text:`<p>When Lucas finished his web development course, he sent the same résumé to twenty companies. It listed every programming language he had ever tried, three summer jobs and all his school certificates. Nobody replied.</p><p>A career adviser gave him some surprising advice: remove half of it. Employers, she explained, spend less than a minute on each application, so a résumé should be tailored to the vacancy rather than overloaded. She also asked Lucas what he was like to work with. He realised that his résumé said nothing about his soft skills, such as communication or time management, although his final project had depended on them: when a teammate left the group, Lucas reorganised the tasks and the team still met the deadline.</p><p>Lucas rewrote his résumé. He kept the hard skills each company asked for and added one measurable achievement: his project had reduced page loading time by 40%. He also set himself a realistic goal of sending three tailored applications a week. Within a month, he had two interviews. Technical ability had opened the door, he said later, but it was the story about his team that interviewers remembered.</p>`,qs:[
+T("Lucas's first résumé was adapted to each company.",false,"FALSE: 'he sent the same résumé to twenty companies'."),
+T("The adviser recommended making the résumé shorter.",true,"TRUE: 'remove half of it'."),
+T("Lucas's final project showed that he had soft skills.",true,"TRUE: 'Lucas reorganised the tasks and the team still met the deadline'."),
+T("Interviewers were mainly impressed by the number of languages he knew.",false,"FALSE: 'it was the story about his team that interviewers remembered'."),
+["w","Why should a résumé be tailored?",["Employers spend very little time on each application."]],
+["w","How did Lucas react when a teammate left?",["He reorganised the tasks and met the deadline."]],
+["w","What measurable achievement did he add?",["A 40% reduction in page loading time."]],
+["w","What realistic goal did he set?",["Sending three tailored applications a week."]]]}
+],
+vocab:[["amazed / amazing","asombrado / asombroso"],["amused / amusing","divertido (lo siento / lo es)"],["annoyed / annoying","molesto / irritante"],["bored / boring","aburrido (estoy / es)"],["challenging","desafiante, exigente"],["confused / confusing","confundido / confuso"],["depressed / depressing","deprimido / deprimente"],["disappointed / disappointing","decepcionado / decepcionante"],["embarrassed / embarrassing","avergonzado / embarazoso"],["encouraged / encouraging","animado / alentador"],["exhausted / exhausting","agotado / agotador"],["frightened / frightening","asustado / aterrador"],["frustrated / frustrating","frustrado / frustrante"],["moved / moving","conmovido / conmovedor"],["pleased / pleasing","contento / agradable"],["satisfied / satisfying","satisfecho / satisfactorio"],["thrilled / thrilling","entusiasmado / emocionante"],["worried / worrying","preocupado / preocupante"],["hard skills","habilidades técnicas"],["soft skills","habilidades personales"],["time management","gestión del tiempo"],["problem solving","resolución de problemas"],["leadership","liderazgo"],["teamwork","trabajo en equipo"],["well-rounded","completo, equilibrado"],["qualifications","titulación, cualificaciones"],["achievement","logro"],["to tailor a résumé","adaptar el currículum"],["vacancy","vacante"],["portfolio","porfolio de trabajos"],["networking","hacer contactos profesionales"],["feedback","valoración, comentarios"],["to stand out","destacar"],["available upon request","disponible si se solicita"],["to meet a deadline","cumplir un plazo"],["to work under pressure","trabajar bajo presión"],["measurable","medible"],["to set goals","fijar objetivos"],["resilience","capacidad de recuperación"],["to hone a skill","perfeccionar una habilidad"]]
+},
+{id:"u3",n:"U3",title:"Moving on",sub:"Futuro · reuniones · cover letter",
+theory:[
+{id:"fut",h:"Formas de futuro",html:`
+<div class="tw"><table><tr><th>Forma</th><th>Uso</th><th>Ejemplo</th></tr>
+<tr><td><b>will</b> + inf.<br><span class="mut">won't</span></td><td>Decisión <b>espontánea</b>, ofrecimiento · predicción por <b>opinión</b> (I think, I believe) · certeza · 1ª condicional</td><td><em>The phone is ringing. — I'll get it.</em><br><em>I believe this course will help me.</em></td></tr>
+<tr><td><b>be going to</b> + inf.</td><td><b>Plan o intención</b> ya decidida · predicción con <b>evidencia</b></td><td><em>I'm going to look for a new job next month.</em><br><em>Look at those clouds! It's going to rain.</em></td></tr>
+<tr><td><b>Present continuous</b></td><td>Plan <b>concertado</b> (cita, hora, reserva hecha)</td><td><em>I am meeting my new boss tomorrow.</em></td></tr>
+<tr><td><b>Present simple</b></td><td><b>Horarios</b> y programas fijos; hechos seguros</td><td><em>I start work at 8.00 tomorrow.</em></td></tr></table></div>
+<div class="tip">Pistas de examen: "according to the programme / timetable", trenes y conferencias → present simple. "I have already arranged / booked / invited" → present continuous. "We have decided" → going to. Respuesta inmediata en un diálogo → will.</div>`},
+{id:"meet",h:"Reuniones: frases por función",html:`
+<div class="tw"><table>
+<tr><th>Abrir</th><td>Let's begin / start / kick off · I would like to welcome everyone · Now that everyone is here, let's begin · I would like to thank everyone for coming today</td></tr>
+<tr><th>Presentarse</th><td>I am … and I have arranged this meeting because… · Let's quickly go around the table and introduce ourselves</td></tr>
+<tr><th>Agenda</th><td>I have called this meeting in order to… · Our goal today is to discuss… · We have three items on the agenda. Firstly,…</td></tr>
+<tr><th>Introducir tema</th><td>We are here to discuss… · Let's go over the key points on the agenda</td></tr>
+<tr><th>Interrumpir</th><td>Excuse me for interrupting · Apologies, but just to clarify… · Pardon me, I didn't catch that. Could you please repeat it?</td></tr>
+<tr><th>Preguntar / aclarar</th><td>Could you go over that once more? · Can you explain that in simpler terms? · Just to confirm, are you referring to…?</td></tr>
+<tr><th>Action points</th><td>Could you finish these action points before our meeting next week? · By the next meeting, we should have … underway</td></tr>
+<tr><th>Concluir</th><td>In summary, let's review our agreements · Before we conclude, let's recap the three main points · That concludes my presentation; thank you for your attention</td></tr>
+<tr><th>Preguntas finales</th><td>Any final thoughts before we adjourn? · Are there any concerns regarding the points discussed?</td></tr></table></div>
+<p><b>Vocabulario:</b> <b>agenda</b> (orden del día) · <b>minutes</b> (acta) · <b>chair</b> (quien preside; to chair) · <b>action points</b> · <b>follow-up</b> · <b>to brainstorm</b> · <b>pre-meeting</b> · <b>to get the ball rolling</b> (empezar) · <b>to wrap up</b> (terminar) · <b>to take turns</b> · <b>to clarify</b> · <b>to postpone</b>.</p>
+<p><b>Collocations:</b> call / arrange / hold a meeting · postpone / reschedule · attend · cancel / call off · adjourn / close · conduct / hold interviews · take the minutes.</p>`},
+{id:"cl",h:"Cover letter: estructura",html:`
+<p>Documento de <b>una página</b> que acompaña al CV; <b>3 o 4 párrafos cortos</b>. Es la primera oportunidad de mostrar por qué encajas.</p>
+<ol><li><b>Tus datos</b> (arriba a la derecha): nombre, dirección, teléfono, email profesional, LinkedIn. Fecha.</li>
+<li><b>Datos de la empresa</b> (solo en carta en papel): nombre y cargo, empresa, dirección.</li>
+<li><b>Saludo.</b> Con contacto: <em>Dear Mr Smith / Dear Ms Carter / Dear Dr Blackwell</em>. Sin contacto: <em>Dear Sir or Madam / Dear Hiring Manager / To whom it may concern</em>. Mejor <b>Ms</b> que Mrs.</li>
+<li><b>Párrafo 1 – por qué escribes:</b> puesto, dónde lo viste, puntos fuertes.</li>
+<li><b>Párrafo 2 – qué ofreces:</b> experiencia, resultados, hard y soft skills (sin copiar el CV).</li>
+<li><b>Párrafo 3 – conoces la empresa:</b> por qué ellos y qué aportarías.</li>
+<li><b>Párrafo 4 – cierre:</b> resumen, petición de entrevista, agradecimiento.</li>
+<li><b>Despedida:</b> <em>Yours sincerely / Sincerely / Kind regards / Best regards / Yours truly / Respectfully</em> + firma.</li></ol>
+<p><b>Por email:</b> en el asunto, tu nombre y el puesto: <em>Subject: [Name] – Junior Web Developer Position</em>.</p>`},
+{id:"cll",h:"Cover letter: frases que puntúan",html:`
+<p><b>Inicio:</b> I am writing in response to your advertisement in… · I am writing to apply for the position of… · I am writing to express my interest in the … position at… · As a recent graduate with … experience, I believe I am a strong candidate for…</p>
+<p><b>Cuerpo:</b> As can be seen from my enclosed résumé, my experience matches the requirements of this position · During my two years with …, I… · I possess the right combination of … skills to be an asset to your organisation · I have developed strong … skills · In addition to my professional experience, I possess excellent… · I am confident in my ability to… · I am particularly interested in / drawn to … because of…</p>
+<p><b>Cierre:</b> Please find attached my résumé · I would welcome the opportunity to discuss my application · I am confident that I will be an asset to your company · Thank you for your time and consideration · I look forward to hearing from you.</p>
+<div class="tip">Preposiciones que caen: in response <b>to</b> · apply <b>for</b> a position · interested <b>in</b> · confident <b>in</b> · excited <b>about</b> · in addition <b>to</b> · look forward <b>to + -ing</b> · inquire <b>about</b>.</div>`},
+{id:"job",h:"Cómo encontrar trabajo",html:`
+<ul><li><b>Online networking:</b> contactos en una red profesional.</li>
+<li><b>Careers fairs:</b> conoces a profesionales de varias empresas; cuida la primera impresión.</li>
+<li><b>Recruitment agencies:</b> rastrean el mercado y envían tu CV a posibles empleadores.</li>
+<li><b>Personal connections:</b> amigos y familia dan <em>referrals</em>, que las empresas ven como un método rápido y fiable.</li>
+<li><b>Online discussion groups:</b> te mantienen al día y mejoran tu perfil.</li>
+<li>Hay que <b>stand out</b>: otros candidatos tienen titulaciones parecidas.</li></ul>`}
+],
+sets:[
+{id:"fu",name:"Futuro: elige la forma por el contexto",ins:"will · be going to · present continuous · present simple",qs:[
+["g","Look at those dark clouds! It (rain) ___ before the conference begins.",["is going to rain|'s going to rain"],"Predicción con evidencia."],
+["g","The recruitment fair (start) ___ at 9.00 a.m. on Friday, according to the programme.",["starts"],"Programa fijo."],
+["g","I have already arranged an interview: I (meet) ___ the HR manager at eleven tomorrow.",["am meeting|'m meeting"],"Cita concertada."],
+["g","A: The projector isn't working. B: Don't worry, I (call) ___ technical support.",["will call|'ll call"],"Decisión espontánea."],
+["g","We have decided on our objectives. We (launch) ___ the new website next month.",["are going to launch|'re going to launch"],"Plan ya decidido."],
+["g","I think remote working (become) ___ even more common in the future.",["will become|'ll become"],"Opinión: I think + will."],
+["g","The train to the business conference (leave) ___ at 7.45 tomorrow morning.",["leaves"]],
+["g","They have booked a room and invited the participants. They (hold) ___ a meeting on Monday.",["are holding|'re holding"]],
+["g","A: It's really cold in this classroom. B: I ___ turn the heating on.",["will|'ll"]],
+["g","A: Why do you need my van? B: I ___ visit my boss in Ireland next month.",["am going to|'m going to"]],
+["g","(The phone rings) A: I ___ get it!",["will|'ll"]],
+["g","A: Are you ready to order? B: Okay, I ___ have the steak, please.",["will|'ll"]],
+["g","Sorry, I ___ go to the library tonight. I've been planning to study all day.",["am going to|'m going to"]],
+["g","A: What are you writing? B: My CV. I ___ send it to some schools.",["am going to|'m going to"]],
+["m","I can't go to work tomorrow. ___ a tooth taken out.",["I'll have","I'm having"],1,"Cita ya concertada."],
+["m","Why don't we get a takeaway? ___ the restaurant right now.",["I'll phone","I'm going to phone"],0],
+["m","The supplier always charges me a lot, so next time ___ somewhere cheaper.",["I'm going to look for","I'm looking for"],0],
+["m","___ a new job! I have passed my interview.",["I'll get","I'm getting"],1]]},
+{id:"rw",name:"Rewrite (futuro)",ins:"Reescribe con la forma indicada sin cambiar el significado.",qs:[
+["w","We have arranged to meet the supplier on Thursday. (Present Continuous)",["We are meeting the supplier on Thursday.","We're meeting the supplier on Thursday."]],
+["w","I have decided to apply for a summer internship. (going to)",["I am going to apply for a summer internship.","I'm going to apply for a summer internship."]],
+["w","Perhaps the interview will be more demanding than expected. (Begin: I think…)",["I think the interview will be more demanding than expected."]],
+["w","The scheduled presentation begins at 10.30. (start)",["The scheduled presentation starts at 10.30.","The presentation starts at 10.30."]],
+["w","I can send the meeting minutes now. (spontaneous offer with will)",["I'll send the meeting minutes now.","I will send the meeting minutes now.","I'll send the meeting minutes.","I will send the meeting minutes."]],
+["w","If you do not prepare for the interview, you may feel nervous. (Begin: Unless…)",["Unless you prepare for the interview, you may feel nervous."],"unless = if not, con verbo en afirmativa."],
+["w","The team plans to reduce unnecessary meetings next term. (going to)",["The team is going to reduce unnecessary meetings next term."]],
+["w","We have made a firm arrangement to interview the candidate on Wednesday. (Present Continuous)",["We are interviewing the candidate on Wednesday.","We're interviewing the candidate on Wednesday."]]]},
+{id:"mv",name:"Vocabulario de reuniones",ins:"Caja: agenda · minutes · chair · action points · follow-up · brainstorm · deadline · clarify · take turns · postpone",qs:[
+["g","Could you ___ what you mean by \"improve efficiency\"?",["clarify"]],
+["g","We need to ___ the meeting until next Thursday because two directors are absent.",["postpone"]],
+["g","The ___ includes budget planning, recruitment and next month's targets.",["agenda"]],
+["g","Please ___ when speaking so that everyone can contribute.",["take turns"]],
+["g","At the end of the session, we agreed on three specific ___.",["action points"]],
+["g","The project ___ is 15 January, so we must finish the report by then.",["deadline"]],
+["g","The meeting ___ will be circulated to all participants tomorrow.",["minutes"]],
+["g","Our manager will ___ the discussion and ensure that we stay on topic.",["chair"]],
+["g","Let's ___ some creative solutions before deciding which one to adopt.",["brainstorm"]],
+["g","A brief ___ email will confirm what each department has agreed to do.",["follow-up|follow up"]],
+["g","Let's get the ___ ___ on the new project by scheduling a session next week.",["ball","rolling"]],
+["g","Could you ___ ___ your presentation? We're running short on time.",["wrap","up"]],
+["g","Before the big conference, we need a ___ to coordinate our strategy.",["pre-meeting|premeeting|pre meeting"]],
+["g","I'll take the ___ during the meeting so we have a record of all decisions.",["minutes"]],
+["m","I think we need to ___ a meeting to discuss the issue.",["call","attend","adjourn"],0],
+["m","I can't make it on Friday. Can we ___ the meeting?",["hold","reschedule","chair"],1],
+["m","Are you going to ___ tomorrow's meeting? Everybody is coming.",["attend","assist","cancel"],0,"attend = asistir (assist = ayudar)."],
+["m","HR managers usually ___ job interviews with candidates.",["make","conduct","attend to"],1],
+["m","It was getting late, so the boss decided to ___ the meeting.",["adjourn","call","arrange"],0],
+["m","Everybody was on sick leave, so the manager decided to ___ the meeting.",["hold","cancel","chair"],1]]},
+{id:"mp",name:"Frases de reunión: ¿para qué sirven?",qs:[
+["m","'Pardon me, I didn't catch that. Could you please repeat it?'",["Opening a meeting","Interrupting / asking for clarification","Assigning action points"],1],
+["m","'We have three items on the agenda. Firstly, …'",["Establishing the agenda","Concluding","Introducing yourself"],0],
+["m","'Before we conclude, let's recap the three main points.'",["Posing questions","Concluding a presentation","Welcoming attendees"],1],
+["m","'Could you finish these action points before our meeting next week?'",["Assigning action points","Interrupting politely","Introducing a topic"],0],
+["m","'Let's quickly go around the table and introduce ourselves.'",["Participant introductions","Addressing questions","Establishing the agenda"],0],
+["m","'Any final thoughts before we adjourn?'",["Opening","Addressing final questions","Interrupting"],1],
+["m","Which is a polite way to interrupt?",["Stop talking, please.","Excuse me for interrupting.","That's wrong."],1],
+["m","'Let's kick off' means…",["let's finish","let's begin","let's vote"],1]]},
+{id:"cv",name:"Vocabulario de cover letter",qs:[
+["m","I am writing ___ your advertisement.",["in response to","in response for","in respond to"],0],
+["m","I would like to ___ the position of administrative assistant.",["apply to","apply for"],1],
+["m","Please find my résumé ___ to this email.",["attached","attaching"],0],
+["m","I am confident that my experience ___ your requirements.",["coincides to","matches"],1],
+["m","I would be grateful for the ___ to discuss my application.",["opportunity","possibility"],0],
+["m","I have ___ strong organisational skills through previous work.",["made up","developed"],1],
+["m","I am particularly interested ___ joining your international team.",["in","on"],0],
+["m","I look forward to ___ from you.",["hear","hearing"],1],
+["m","My qualifications make me a suitable ___ for the role.",["candidate","customer"],0],
+["m","Thank you for your ___ of my application.",["considering","consideration"],1],
+["m","I am writing to ___ the possibility of employment with your company.",["inquire about","question"],0],
+["m","I am ___ my ability to contribute effectively to your team.",["confidence in","confident in"],1],
+["m","___ my professional experience, I possess excellent communication skills.",["In addition for","In addition to"],1],
+["m","I am ___ the opportunity to contribute to your team.",["excited about","excited to"],0],
+["m","Which is a correct way to end a formal letter?",["Lots of kisses","Yours sincerely","See you"],1],
+["g","I ___ over ten years of experience in various carpentry roles.",["have"]],
+["g","I am writing to express my interest ___ the Carpenter position.",["in"]],
+["g","I look forward ___ (learn) ___ more about the position.",["to","learning"]],
+["g","I am an experienced teacher. I graduated ___ college with an associate degree ___ art history.",["from","in"]],
+["g","Thank you ___ your consideration.",["for"]],
+["g","I would be ___ if you would keep my CV on file. (agradecido)",["grateful"]],
+["g","Dear Mr Brown, I am writing to enquire if you have any ___ in your company. (vacantes)",["vacancies"]]]},
+{id:"cs",name:"Estructura de la cover letter",qs:[
+["m","How long should a cover letter be?",["One page, three to four short paragraphs","Two or three pages","As long as the CV"],0],
+["m","You don't know the name of the contact person. Which salutation?",["Dear Mr Smith","Dear Sir or Madam","Hi there"],1],
+["m","Which title is safer for a woman?",["Mrs.","Ms."],1],
+["m","First paragraph: what is it for?",["Why you are writing and the job you are applying for","Demonstrating company knowledge","Requesting a meeting"],0],
+["m","Second paragraph: what is it for?",["Your contact information","What you can offer the employer","The salutation"],1],
+["m","Where do you show that you have researched the company?",["Third paragraph","Signature","Subject line"],0],
+["m","The closing paragraph should…",["repeat the whole CV","summarise your value and suggest next steps","explain your salary"],1],
+["m","In an email cover letter, the subject line should include…",["only 'Hello'","your name and the job you're applying for","your address"],1],
+["m","Your contact information usually goes…",["at the top right-hand corner","after the signature only","in the second paragraph"],0],
+["m","Which email address is appropriate?",["cutie_dev99@mail.com","name.surname@mail.com"],1]]},
+{id:"rd",name:"Reading: Fewer Meetings, Better Work",ins:"True/False con evidencia y respuestas cortas, como en la tarea.",text:`<p>Two years ago, employees at Northgate Digital spent almost a third of their week in meetings. Projects were late, and developers complained that they could never concentrate for more than an hour. The managing director decided that something had to change.</p><p>The company introduced three simple rules. First, nobody can call a meeting without sending an agenda the day before. Second, meetings last a maximum of 25 minutes unless the chair explains in advance why more time is needed. Third, somebody always takes the minutes, and the action points are emailed to everyone the same day, with a name and a deadline next to each task.</p><p>Not everybody was happy at first. Some team leaders felt that short meetings would leave important questions unanswered. To solve this, the company kept one longer brainstorming session a month, where there is no fixed agenda and people are encouraged to disagree politely.</p><p>The results are clear. Northgate now holds half as many meetings, and most projects finish on time. Next year, the company is going to apply the same rules to its meetings with clients.</p>`,qs:[
+T("Before the change, staff spent about a third of their week in meetings.",true,"'spent almost a third of their week in meetings'."),
+T("A meeting can never last more than 25 minutes.",false,"'unless the chair explains in advance why more time is needed'."),
+T("Action points are sent out a week later.",false,"'emailed to everyone the same day'."),
+T("All team leaders supported the new rules immediately.",false,"'Not everybody was happy at first'."),
+T("The monthly brainstorming session has a strict agenda.",false,"'there is no fixed agenda'."),
+T("The company plans to extend the rules to client meetings.",true,"'is going to apply the same rules to its meetings with clients'."),
+["w","What must people do before calling a meeting?",["They must send an agenda the day before."]],
+["w","What information goes with each action point?",["A name and a deadline."]],
+["w","Why were some team leaders worried?",["They thought short meetings would leave important questions unanswered."]],
+["w","What has improved since the rules were introduced?",["There are half as many meetings and most projects finish on time."]]]}
+],
+vocab:[["agenda","orden del día"],["minutes","acta de la reunión"],["chair / to chair","presidente de la reunión / presidir"],["action points","tareas acordadas"],["follow-up","seguimiento"],["to brainstorm","hacer lluvia de ideas"],["to postpone","aplazar"],["to adjourn","levantar la sesión"],["to call a meeting","convocar una reunión"],["to attend","asistir"],["to take turns","turnarse"],["to clarify","aclarar"],["to get the ball rolling","poner algo en marcha"],["to wrap up","terminar"],["to kick off","empezar"],["to recap","recapitular"],["attendees","asistentes"],["underway","en marcha"],["cover letter","carta de presentación"],["to apply for","solicitar (un puesto)"],["in response to","en respuesta a"],["enclosed / attached","adjunto (papel / email)"],["I am confident that…","estoy seguro de que…"],["to hone skills","perfeccionar habilidades"],["well-versed in","muy versado en"],["a keen eye for detail","buen ojo para el detalle"],["an asset","un valor, alguien valioso"],["at your earliest convenience","en cuanto le sea posible"],["I look forward to hearing from you","quedo a la espera de su respuesta"],["To whom it may concern","a quien corresponda"],["Yours sincerely","atentamente"],["hiring manager","responsable de contratación"],["vacancy","vacante"],["recruitment agency","agencia de selección"],["careers fair","feria de empleo"],["referral","recomendación"],["internship","prácticas"],["requirements","requisitos"],["proofreading","corrección de textos"],["snail mail","correo postal"]]
+},
+{id:"u4",n:"U4",title:"A step beyond",sub:"Condicionales · wish / if only · entrevistas · thank-you email",
+theory:[
+{id:"cond",h:"Condicionales 0, 1, 2, 3 y mixtas",html:`
+<p>Si la <b>if-clause va primero</b>, lleva <b>coma</b>.</p>
+<div class="tw"><table><tr><th>Tipo</th><th>If-clause</th><th>Main clause</th><th>Uso</th></tr>
+<tr><td><b>0</b></td><td>present simple</td><td>present simple</td><td>Siempre cierto<br><em>If you submit your timesheet late, you receive a warning.</em></td></tr>
+<tr><td><b>1</b></td><td>present simple</td><td>will (can / may) + inf.</td><td>Probable<br><em>If you work hard, you will succeed.</em></td></tr>
+<tr><td><b>2</b></td><td>past simple</td><td>would (could / might) + inf.</td><td>Hipotético o improbable<br><em>If I were the CEO, I would implement flexible hours.</em></td></tr>
+<tr><td><b>3</b></td><td>past perfect</td><td>would (could / might) have + participio</td><td>Pasado imposible<br><em>If I had known about the job, I would have applied.</em></td></tr></table></div>
+<p>En tipo 2, <b>were</b> para todas las personas es lo más formal.</p>
+<p><b>Mixtas:</b></p><ul>
+<li>2 → 3 (condición presente, resultado pasado): <em>If employees <b>were</b> better compensated, they <b>wouldn't have left</b>.</em></li>
+<li>3 → 2 (condición pasada, resultado presente): <em>If I <b>had studied</b> business, I <b>would be</b> running my own company now.</em></li></ul>
+<div class="tip">Pistas: "usually / always" → tipo 0. "tomorrow / next week" → tipo 1. "yesterday / last month" en el resultado → would have + participio. "now" en el resultado con condición pasada → mixta 3 → 2.</div>`},
+{id:"unl",h:"Unless, provided that, as long as, otherwise…",html:`
+<ul><li><b>unless</b> = if not, con verbo en <b>afirmativa</b>: <em>Unless the company invests in training, its workforce won't adapt.</em></li>
+<li><b>as long as / so long as / only if / on condition that / provided (that) / providing (that)</b> = solo si: <em>Provided that the sales targets are met, the team will be eligible for a commission.</em> (as long as: oral; so long as, on condition that: más formales)</li>
+<li><b>or</b>: <em>You must complete the task by Friday or inform your manager.</em></li>
+<li><b>otherwise</b> (si no): <em>Please submit your report today; otherwise, it will delay the project.</em></li>
+<li><b>supposing</b> (imagina que): <em>Supposing we don't secure the contract, what's our backup plan?</em></li></ul>`},
+{id:"wish",h:"Wish / If only",html:`
+<div class="tw"><table><tr><th>Estructura</th><th>Uso</th><th>Ejemplo</th></tr>
+<tr><td>wish / if only + <b>past simple</b></td><td>Querer que el <b>presente</b> sea distinto</td><td><em>I wish you didn't work so far away.</em></td></tr>
+<tr><td>wish / if only + <b>past perfect</b></td><td>Arrepentimiento sobre el <b>pasado</b></td><td><em>If only I'd studied harder.</em></td></tr>
+<tr><td>wish / if only + <b>would(n't)</b></td><td><b>Molestia</b> por lo que hace otro</td><td><em>I wish you wouldn't borrow my stuff without asking.</em></td></tr></table></div>
+<p>También con could: <em>He wishes he could afford a holiday.</em></p>
+<div class="tip">Rephrasing: "I don't have X" → I wish I <b>had</b> X. "I forgot / I didn't…" → If only I <b>had (not)</b> + participio. "…keeps doing X, which annoys me" → I wish she <b>wouldn't</b> / would stop…</div>`},
+{id:"iv",h:"Entrevista: frases útiles",html:`
+<div class="tw"><table>
+<tr><th>Estudios</th><td>I graduated from … in … · I got a diploma in … and then went on to study… · I am a qualified technician · I have a B2 certificate in English</td></tr>
+<tr><th>Experiencia</th><td>I worked for … as a … · I was promoted to… · I was responsible for… · I have … years' experience in…</td></tr>
+<tr><th>Puntos fuertes</th><td>I am hardworking / organised / a team player / proactive · I perform well under pressure · I am self-motivated · I take pride in my work · I'm good at problem-solving</td></tr>
+<tr><th>Idiomas</th><td>I'm a confident speaker of… · I feel comfortable speaking… · I've been working in an English-speaking environment for…</td></tr>
+<tr><th>Proyectos</th><td>I am very proud of … because… · I developed some important skills when I…</td></tr>
+<tr><th>Resolver un problema</th><td>I was asked to… · I was able to turn the situation around · I was able to get the team back on track · Even though it wasn't possible, there was still a positive outcome</td></tr>
+<tr><th>Futuro</th><td>I would like to take on more responsibility · I'm looking to further my career · I would like to add to my skill set</td></tr>
+<tr><th>Origen</th><td>I was born in … and grew up in… · I currently live in …; however, I would consider relocating</td></tr></table></div>
+<p><b>Vocabulario:</b> position · accomplishments · a good fit · bring something up · salary expectations · handle pressure · supervisor · deal with · duties · meet deadlines · go the extra mile (hacer más de lo necesario) · qualified · candidate · recruiter · shortlisted · strengths / weaknesses · background · feedback · achievement · adaptable.</p>`},
+{id:"tips",h:"Consejos de entrevista y método STAR",html:`
+<ul><li><b>Research</b> the company (mission, values, recent news) y revisa la oferta.</li>
+<li><b>Practise</b> las preguntas habituales.</li>
+<li><b class="k">STAR</b>: <b>S</b>ituation → <b>T</b>ask → <b>A</b>ction → <b>R</b>esult.</li>
+<li><b>Dress</b> professionally (suit o business casual).</li>
+<li>Llega <b>on time</b>, 10–15 minutos antes.</li>
+<li><b>Body language:</b> firm handshake, eye contact, sit up straight, avoid fidgeting.</li>
+<li>Envía un <b>follow-up / thank-you email</b> en 24 horas.</li></ul>
+<p><b>Entrevista online:</b> prueba el equipo días antes · nombre y foto de perfil profesionales · fondo silencioso · sin notificaciones · mira a la cámara · ropa formal · notas a mano (dos ventanas o post-its en la pantalla).</p>
+<p><b>Las 5 claves (Harvard):</b> do your research · practise your responses · make a good first impression · prepare for different types of interviews · determine next steps and follow through.</p>`},
+{id:"ty",h:"Thank-you email: estructura",html:`
+<p>Se envía <b>en 24 horas</b>. Muestra consideración y profesionalidad, y te ayuda a destacar.</p>
+<ol><li><b>Subject</b> + saludo: <em>Subject: Thank you for the opportunity · Dear Ms…</em></li>
+<li><b>Dar las gracias:</b> <em>Thank you for taking the time to meet with me yesterday.</em></li>
+<li><b>Reforzar tu interés</b> con un tema concreto de la entrevista: <em>Our conversation reinforced my enthusiasm for the … position.</em></li>
+<li><b>Detalle personal o ejemplo de tu trabajo:</b> <em>As we discussed, I could bring…</em></li>
+<li><b>Ofrecer más información:</b> <em>If you need any further information, please do not hesitate to contact me.</em></li>
+<li><b>Cierre:</b> <em>Thank you once again for your time and consideration. I look forward to hearing from you. Best regards,</em></li></ol>`}
+],
+sets:[
+{id:"c1",name:"Condicionales por tipo",ins:"Escribe el verbo en el tiempo correcto.",qs:[
+["g","(0) If employees (feel) ___ valued, they tend to be more engaged.",["feel"]],
+["g","(0) If we (follow) ___ safety regulations, accidents are minimized.",["follow"]],
+["g","(1) If the company meets its quarterly targets, the boss (give) ___ bonuses.",["will give|'ll give"]],
+["g","(1) If you complete the training program successfully, you (be) ___ eligible for a promotion.",["will be|'ll be"]],
+["g","(1) If the economy continues to grow, new job opportunities (arise) ___.",["will arise"]],
+["g","(2) If I were the CEO, I (prioritize) ___ employee well-being over profits.",["would prioritize|'d prioritize|would prioritise|'d prioritise"]],
+["g","(2) If the management listened to employee feedback, company culture (change) ___ positively.",["would change"]],
+["g","(2) If the company provided better development opportunities, retention rates (increase) ___.",["would increase"]],
+["g","(3) If the company had implemented remote work earlier, productivity (increase) ___ during the pandemic.",["would have increased"]],
+["g","(3) If the management (recognize) ___ employee contributions sooner, turnover rates might have been lower.",["had recognized|had recognised"]],
+["g","(3) If the project team (communicate) ___ more effectively, delays could have been avoided.",["had communicated"]],
+["g","(3) If the company had invested in sustainability earlier, it (improve) ___ its reputation.",["would have improved"]]]},
+{id:"c2",name:"Condicionales mezcladas (tarea)",ins:"Dos huecos por frase: zero, first, second, third y mixtas.",qs:[
+["g","If a candidate (arrive) ___ late without an explanation, it usually (create) ___ a poor impression.",["arrives","creates"],"usually → tipo 0."],
+["g","If you (prepare) ___ specific examples, you (feel) ___ more confident tomorrow.",["prepare","will feel|'ll feel"]],
+["g","If I (be) ___ the hiring manager, I (ask) ___ more questions about teamwork.",["were|was","would ask|'d ask"]],
+["g","If she (research) ___ the company before the interview, she (answer) ___ that question correctly yesterday.",["had researched","would have answered"]],
+["g","Unless they (receive) ___ your application by Friday, they (not / consider) ___ it.",["receive","won't consider"],"unless + afirmativa."],
+["g","If I (speak) ___ English more fluently, I (apply) ___ for the international position last month.",["spoke","would have applied"],"Mixta 2 → 3: condición general, resultado pasado."],
+["g","If the panel (not / interrupt) ___ the candidate so often, he (finish) ___ his presentation yesterday.",["hadn't interrupted","would have finished"]],
+["g","Provided that the applicant (meet) ___ the essential requirements, we (invite) ___ them to an interview next week.",["meets","will invite|'ll invite"]],
+["m","___ the company offers competitive salaries, it will struggle to attract talent.",["Unless","Provided that","As long as"],0],
+["m","You're welcome to attend the conference, ___ you submit your registration form before the deadline.",["unless","providing that","otherwise"],1],
+["m","Wear safety gear at all times; ___, you won't be allowed to enter the site.",["otherwise","supposing","unless"],0],
+["m","___ we don't secure the contract, what's our backup plan?",["Otherwise","Supposing","Or"],1],
+["m","If I had studied business management, I ___ my own company by now.",["would be running","would have run","will run"],0,"Mixta 3 → 2."]]},
+{id:"rp",name:"Rephrasing: wish / if only / condicionales",ins:"Reescribe con la palabra dada sin cambiar el significado.",qs:[
+["w","I do not have enough experience to apply for that management position. (WISH)",["I wish I had enough experience to apply for that management position."]],
+["w","I forgot to attach my résumé, and I regret it. (IF ONLY)",["If only I had attached my résumé.","If only I hadn't forgotten to attach my résumé.","If only I had not forgotten to attach my résumé.","If only I had attached my resume.","If only I'd attached my résumé."]],
+["w","The interviewer keeps checking her phone, which annoys me. (WISH)",["I wish the interviewer wouldn't keep checking her phone.","I wish the interviewer would stop checking her phone.","I wish the interviewer wouldn't check her phone."],"Molestia → wish + would(n't)."],
+["w","You must practise your answers or you will feel nervous. (UNLESS)",["Unless you practise your answers, you will feel nervous.","You will feel nervous unless you practise your answers."]],
+["w","I did not attend the workshop, so I cannot use its techniques now. (IF)",["If I had attended the workshop, I could use its techniques now.","If I had attended the workshop, I would be able to use its techniques now."],"Mixta 3 → 2."],
+["w","The company will hire you only if you pass the practical test. (PROVIDED)",["The company will hire you provided that you pass the practical test.","The company will hire you provided you pass the practical test.","Provided that you pass the practical test, the company will hire you.","Provided you pass the practical test, the company will hire you."]],
+["w","I was not offered the job because I did not meet the language requirements. (IF)",["If I had met the language requirements, I would have been offered the job."]],
+["w","I cannot work abroad because I do not have an advanced language certificate. (IF)",["If I had an advanced language certificate, I could work abroad.","If I had an advanced language certificate, I would be able to work abroad."]]]},
+{id:"wi",name:"Wish / If only",qs:[
+["m","I feel miserable! I wish I ___ this job.",["didn't take","hadn't taken","wouldn't take"],1,"Arrepentimiento del pasado."],
+["m","If only I ___ to you before I decided to come to London.",["had talked","talked","would talk"],0],
+["m","The people here are unpleasant. I wish they ___ more polite.",["had been","were","are"],1],
+["m","I don't even have any breaks. If only I ___ some breaks!",["had","have","would had"],0],
+["m","My boss is always complaining. I wish he ___ yelling at everyone.",["stopped to","would stop","had stop"],1,"Molestia → would."],
+["m","I haven't made any friends. If only I ___ some friends when I arrived.",["made","would make","had made"],2],
+["m","I wish you ___ nearer to me.",["lived","live","had live"],0],
+["g","John thought, \"I wish my employer (offer) ___ better health benefits.\"",["offered"]],
+["g","\"I wish I (have) ___ more vacation days to spend with my family.\"",["had"]],
+["g","Mark sighed, \"I wish I (negotiate) ___ a higher salary during the interview.\"",["had negotiated|'d negotiated"]],
+["g","\"If only I (choose) ___ a career in tech, I might be earning more now.\"",["had chosen|'d chosen"]],
+["g","\"If only there (be) ___ more resources for training, our team would be more efficient.\"",["were|was"]],
+["g","\"If only I (know) ___ about this job opening earlier, I could have applied.\"",["had known|'d known"]],
+["g","\"If only the company (invest) ___ in modern technology, our productivity would have skyrocketed.\"",["had invested"]]]},
+{id:"v1",name:"Vocabulario de entrevistas (caja)",ins:"Caja: shortlisted · qualifications · deadline · strengths · recruiter · achievement · adaptable · responsibility · background · feedback",qs:[
+["g","The HR ___ asked me to describe a situation in which I solved a difficult problem.",["recruiter"]],
+["g","Only five candidates were ___ for the final round of interviews.",["shortlisted"]],
+["g","One of my greatest ___ is my ability to remain calm under pressure.",["strengths"]],
+["g","Meeting a tight ___ requires careful planning and good teamwork.",["deadline"]],
+["g","The company checked whether my professional ___ matched the job requirements.",["qualifications"]],
+["g","An important ___ in my previous role was reducing customer complaints by 20%.",["achievement"]],
+["g","Candidates should be ___ when plans change unexpectedly.",["adaptable"]],
+["g","The interviewer asked about my educational ___ and previous experience.",["background"]],
+["g","I took full ___ for coordinating the team's weekly reports.",["responsibility"]],
+["g","I asked for constructive ___ so I could improve my interview technique.",["feedback"]]]},
+{id:"v2",name:"Expresiones profesionales",qs:[
+["m","She has extensive experience ___ customer relations.",["in","on"],0],
+["m","It is important to make a positive first ___.",["expression","impression"],1],
+["m","He is confident ___ his ability to manage several tasks at once.",["in","at"],0],
+["m","The manager asked me to ___ an example of a challenging situation.",["do","give"],1],
+["m","I am particularly interested ___ opportunities for professional development.",["on","in"],1],
+["m","The company is looking ___ candidates with strong communication skills.",["for","at"],0],
+["m","Could you tell me more ___ the responsibilities of the role?",["for","about"],1],
+["m","I look forward ___ from you after the interview.",["to hearing","to hear"],0],
+["m","Thank you for ___ the time to meet with me.",["making","taking"],1],
+["m","When did you start your current ___?",["position","place","work"],0],
+["m","I left my last job because they didn't recognize my ___.",["accommodation","accomplishments","adjustments"],1],
+["m","It's best to avoid discussing salary until the interviewer ___.",["brings it on","brings it in","brings it up"],2],
+["m","An interviewer might ask about your salary ___.",["expectations","wishes","ideas"],0],
+["m","Employers look for candidates who can ___ high-pressure situations.",["take","handle","get"],1],
+["m","Describe how you ___ a challenging project.",["dealt","dealt with","went through"],1],
+["m","I was ___ for managing the team during the project.",["responsible","responsive","tasked"],0],
+["m","Some of my ___ included preparing reports and supervising staff.",["supervisions","objectives","duties"],2],
+["m","Are you good at meeting ___?",["deadlines","borders","new people"],0],
+["m","To 'go the extra mile' means…",["to be very tired","to do more than is necessary","to run very much"],1],
+["m","They told me I was not ___ enough for this position.",["qualify","qualification","qualified"],2]]},
+{id:"tp",name:"Consejos y STAR",qs:[
+["m","What does STAR stand for?",["Situation, Task, Action, Result","Skills, Training, Attitude, Results","Situation, Time, Answer, Reason"],0],
+["m","How early should you arrive at an interview?",["Exactly on the minute","10–15 minutes early","An hour early"],1],
+["m","When should you send a thank-you email?",["Within 24 hours","A week later","Only if you get the job"],0],
+["g","Greet the interviewer with a firm ___ and make good eye ___.",["handshake","contact"]],
+["g","Sit up straight and avoid ___ (moving nervously).",["fidgeting"]],
+T("Online: it is recommended to test your equipment a few days before the interview.",true),
+T("Online: a slightly noisy background is acceptable.",false),
+T("Online: looking at the camera is discouraged.",false),
+T("Online: casual clothes are better than formal attire.",false),
+T("Online: having notes in front of you is beneficial.",true),
+T("Online: you need a professional profile name and picture.",true),
+["m","Why research the company before an interview?",["To memorise facts for the sake of it","To tailor responses and show genuine interest","To take up time"],1]]},
+{id:"te",name:"Thank-you email y entrevista: huecos",qs:[
+["g","I hope this message finds you ___.",["well"]],
+["g","I wanted to take a moment to express my ___ for the opportunity to interview for the position.",["gratitude|appreciation|thanks"]],
+["g","I am very excited ___ the possibility of joining your team.",["about"]],
+["g","Our conversation further solidified my ___ in this role.",["interest"]],
+["g","If you need any further ___, please do not hesitate to contact me.",["information"]],
+["g","I look forward ___ the possibility of (work) ___ together.",["to","working"]],
+["g","Best ___,",["regards|wishes"]],
+["g","Thank you for ___ (take) the time to meet with me today.",["taking"]],
+["g","Interviewer: What would you say is your greatest ___? — My ability to adapt quickly.",["strength"]],
+["g","Interviewer: And a ___ you consider you have? — I can be overly critical of my own work.",["weakness"]],
+["g","Interviewer: ___ do you see yourself in five years?",["Where"]],
+["g","We'll be in ___ soon about the next steps.",["touch|contact"]],
+["g","Thank you. I look ___ to hearing from you.",["forward"]]]},
+{id:"rd",name:"Reading: The Interview That Went Off Script",ins:"True/False con evidencia y respuestas cortas, como en la tarea.",text:`<p>Sofia had prepared carefully for her interview at a software company. She had researched its products, practised answers to common questions and chosen a smart outfit, even though the interview was online. She had even tested her camera the night before.</p><p>The first question surprised her. Instead of asking about her strengths, the recruiter asked her to describe a time when she had failed. Sofia took a moment and then used the STAR method. She explained that in her first team project she had accepted too many tasks, missed a deadline and had to apologise to the client. Since then, she said, she has always agreed on priorities before starting.</p><p>Later, the recruiter asked what she would do if two managers gave her urgent tasks at the same time. Sofia did not pretend to have a perfect answer. She said she would ask both managers which task was more important for the company and then plan her time.</p><p>Halfway through, her neighbour started drilling. Sofia apologised, closed the window and continued calmly. That evening she sent a short thank-you email mentioning the company's new mobile app. A week later, she was shortlisted for the final round. If she had memorised perfect answers, the recruiter told her, she would not have stood out.</p>`,qs:[
+T("Sofia wore casual clothes because the interview was online.",false,"'chosen a smart outfit, even though the interview was online'."),
+T("The recruiter began by asking about her strengths.",false,"'Instead of asking about her strengths…'."),
+T("Sofia admitted a mistake from a past project.",true,"'she had accepted too many tasks, missed a deadline'."),
+T("She said she would decide alone which task was more important.",false,"'she would ask both managers'."),
+T("The noise made her end the interview.",false,"'closed the window and continued calmly'."),
+T("Her honest answers helped her stand out.",true,"'If she had memorised perfect answers… she would not have stood out'."),
+["w","What three things did Sofia do to prepare?",["She researched the products, practised answers and tested her camera."]],
+["w","What did she learn from her failure?",["She always agrees on priorities before starting."]],
+["w","How did she deal with the noise?",["She apologised, closed the window and continued calmly."]],
+["w","What did her thank-you email mention?",["The company's new mobile app."]]]}
+],
+vocab:[["recruiter","reclutador, seleccionador"],["shortlisted","preseleccionado"],["strengths / weaknesses","puntos fuertes / débiles"],["background","formación, trayectoria"],["qualified","cualificado"],["candidate","candidato"],["accomplishments","logros"],["a good fit","alguien que encaja"],["to bring something up","sacar un tema"],["salary expectations","expectativas salariales"],["to handle pressure","manejar la presión"],["supervisor","jefe directo"],["to deal with","ocuparse de, resolver"],["duties","funciones, tareas"],["to go the extra mile","hacer un esfuerzo extra"],["to be promoted","ser ascendido"],["a team player","alguien que trabaja bien en equipo"],["self-motivated","con iniciativa propia"],["to take pride in","enorgullecerse de"],["skill set","conjunto de habilidades"],["to further my career","avanzar en mi carrera"],["to relocate","trasladarse"],["to turn the situation around","darle la vuelta a la situación"],["back on track","de nuevo encaminado"],["outcome","resultado"],["attire","vestimenta"],["fidgeting","moverse con nerviosismo"],["follow-up email","correo de seguimiento"],["hiring process","proceso de selección"],["next steps","siguientes pasos"],["do not hesitate to contact me","no dude en contactarme"],["unless","a menos que"],["provided that","siempre que"],["as long as","siempre y cuando"],["otherwise","si no, de lo contrario"],["supposing","suponiendo que"],["if only","ojalá"],["to stand out","destacar"],["mock interview","entrevista de prueba"],["to ace an interview","bordar una entrevista"]]
+}];
+
+const WRITING=[
+{id:"w1",title:"U1 · Texto sobre tu trabajo o estudios",min:90,max:120,req:["Párrafo 1: tu rutina (present simple + frecuencia)","Párrafo 2: qué hiciste ayer (past simple)","Párrafo 3: cuánto tiempo llevas (present perfect + for / since)","a / an delante de la profesión"],
+model:`I am a web development student and I also work part-time as an IT assistant. I usually start at 8 a.m. and check my emails first. I often fix small problems on the company website, and twice a week I work from home.
+
+Yesterday, I arrived early and had a meeting with my team. Then I updated the contact form and tested it on mobile phones. I finished at 5 p.m.
+
+I have studied web development for two years and I have worked in this position since 2025. I have learnt a lot so far, and I have already built three websites.`},
+{id:"w2",title:"U1 · Perfil personal y puntos fuertes",min:80,max:130,req:["Saludo y nombre","Origen y dónde vives","Estudios y trabajo","Aficiones","Tres strengths con su porqué","Cierre: How about you?"],
+model:`Hello everyone! My name is [Name] and I am originally from [country], but I currently live in [city]. I studied [field] and now I am training to become a web developer. I have two years of experience in [sector].
+
+In my free time, I enjoy hiking and I am keen on photography.
+
+I am hardworking because I put a lot of effort into everything I do. I am also reliable: my colleagues know that I always meet my deadlines. Finally, I am resourceful, as I usually find creative solutions when problems appear.
+
+Looking ahead, my goal is to work for an international company. It's nice to meet you all. How about you?`},
+{id:"w3",title:"U2 · Résumé",min:0,max:0,req:["Datos personales y email profesional","Objective en una frase","Education y Work experience de lo más reciente a lo más antiguo","Hard skills y soft skills separadas","Un logro medible","Languages y References"],
+model:`[FULL NAME]
+[City, Country] | [Phone] | [name.surname@email.com] | [LinkedIn]
+
+OBJECTIVE
+To obtain a junior web developer position where I can use my technical skills and contribute to the success of the organisation.
+
+EDUCATION
+Higher Vocational Certificate in Web Application Development – [School], [City] (2025–2027)
+
+WORK EXPERIENCE
+IT Assistant – [Company], [City] (2025–present)
+- Maintained the company website and fixed front-end errors.
+- Reduced page loading time by 40% by optimising images and scripts.
+
+HARD SKILLS
+HTML, CSS, JavaScript, PHP, MySQL, Git
+
+SOFT SKILLS
+Teamwork, time management, problem solving, adaptability
+
+LANGUAGES
+Spanish (native) | English (B2)
+
+REFERENCES
+Available upon request`},
+{id:"w4",title:"U3 · Cover letter (180–220 palabras)",min:180,max:220,req:["Saludo profesional y puesto al que te presentas","Por qué te interesa el puesto y la empresa","Formación, experiencia, hard skills y soft skills","Qué puedes aportar","Cierre educado y petición de entrevista","Expresiones formales: I am writing to apply for… / I am confident that… / I look forward to hearing from you"],
+model:`Dear Ms Carter,
+
+I am writing to apply for the position of Junior Web Developer at BrightWeb Solutions, as advertised on your website. I am currently completing a Higher Vocational Certificate in Web Application Development, and I am confident that my training and motivation make me a suitable candidate for the role.
+
+During my studies, I have developed solid hard skills in HTML, CSS, JavaScript and PHP, and I have built several responsive websites connected to MySQL databases. In my latest project, I designed and deployed an online booking application for a local business, which taught me how to work to a deadline and test my code carefully. In addition to my technical skills, I am organised, adaptable and used to working in a team.
+
+I am particularly interested in joining BrightWeb Solutions because of your commitment to accessible, user-friendly design. I believe I could contribute fresh ideas, attention to detail and a strong willingness to learn.
+
+Please find attached my résumé for your review. I would welcome the opportunity to discuss my application in an interview at your earliest convenience. Thank you for your time and consideration. I look forward to hearing from you.
+
+Yours sincerely,
+[Your name]`},
+{id:"w5",title:"U4 · Thank-you email (160–200 palabras)",min:160,max:200,req:["Asunto, saludo y cierre profesional","Agradecimiento por la entrevista","Un tema concreto que se habló","Dos skills o experiencias que aportarías","Interés continuado y oferta de más información","No copiar el résumé ni la cover letter"],
+model:`Subject: Thank you – Junior Web Developer interview
+
+Dear Ms Carter,
+
+Thank you for taking the time to meet with me yesterday to discuss the Junior Web Developer position at BrightWeb Solutions. I really enjoyed our conversation and learning more about your team.
+
+I was particularly interested in the accessibility project you described for your public-sector clients. It confirmed my enthusiasm for the role, as building websites that everyone can use is something I care about.
+
+As we discussed, I could bring solid front-end skills in HTML, CSS and JavaScript, developed through my vocational studies and several real projects. I am also used to working in a team under tight deadlines, which I believe would help me adapt quickly to your workflow.
+
+I remain very interested in the position. If you need any further information, such as examples of my work or references, please do not hesitate to contact me.
+
+Thank you once again for your time and consideration. I look forward to hearing from you.
+
+Best regards,
+[Your name]
+[Phone] | [Email]`},
+{id:"w6",title:"U4 · Respuestas de entrevista (speaking)",min:0,max:0,req:["Tell me about yourself","Why do you want to work here?","Greatest strength","A weakness","A problem you solved (STAR)","Where do you see yourself in five years?"],
+model:`1. Tell me about yourself.
+I am a web development student with two years of training in front-end and back-end technologies. I have built several websites and I am now looking for my first full-time position.
+
+2. Why do you want to work here?
+I admire your innovative approach and your commitment to accessible design. I believe my skills would be beneficial to your team.
+
+3. What is your greatest strength?
+My ability to adapt quickly to new situations, whether it is learning new software or responding to unexpected challenges.
+
+4. And a weakness?
+I can be overly critical of my own work. I am learning to balance high standards with meeting deadlines.
+
+5. Tell me about a problem you solved.
+(Situation) In my final project, a teammate left the group. (Task) I had to keep the project on schedule. (Action) I reorganised the tasks and held short daily check-ins. (Result) We delivered on time and reduced loading time by 40%.
+
+6. Where do you see yourself in five years?
+I see myself in a senior developer role, taking on more responsibility and mentoring junior team members.`}
+];
+
+
+/* Mezcla las opciones de las preguntas test (no las de Verdadero/Falso) */
+(function(){const fixed=["Verdadero","Falso","True","False","Hard skill","Soft skill","Sí","No"];UNITS.forEach(u=>u.sets.forEach(s=>s.qs.forEach(q=>{if(q[0]!=="m"||q[2].some(o=>fixed.includes(o)))return;const c=q[2][q[3]];const a=q[2].slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}q[2]=a;q[3]=a.indexOf(c);})));})();
+
+/*EXTRA-START*/
+/* helpers comunes de ampliación (se antepone a cada extras/<m>.js) */
+var XU=id=>UNITS.find(u=>u.id===id);
+var XSH=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+var XFIX=["Verdadero","Falso","True","False","Sí","No"];
+function xPrep(q){if(q[0]==="m"&&!q[2].some(o=>XFIX.includes(o))){const c=q[2][q[3]];const a=XSH(q[2].slice());q[2]=a;q[3]=a.indexOf(c);}if(q[0]==="g"&&!/___/.test(q[1]))q[1]+=" ___";return q;}
+function addSet(uid,sid,name,qs){const u=XU(uid);if(!u){console.warn("addSet",uid);return;}u.sets.push({id:sid,name,qs:qs.map(xPrep)});}
+function addTh(uid,t){const u=XU(uid);if(u)u.theory.push(t);else console.warn("addTh",uid);}
+function addVoc(uid,v){const u=XU(uid);if(u&&u.vocab)u.vocab.push(...v);}
+function qFind(sub){for(const u of UNITS)for(const s of u.sets)for(const q of s.qs)if(q[1].includes(sub))return q;console.warn("qFind",sub);return null;}
+function setMC(sub,opts,ok,expl){const q=qFind(sub);if(!q)return;q[2]=XSH(opts.slice());q[3]=q[2].indexOf(ok);if(expl)q[4]=expl;}
+function thFix(sub,a,b){for(const u of UNITS)for(const t of u.theory)if(t.html.includes(sub)){t.html=t.html.split(a).join(b);return;}console.warn("thFix",sub);}
+function thAppend(sub,html){for(const u of UNITS)for(const t of u.theory)if(t.html.includes(sub)||t.h.includes(sub)){t.html+=html;return;}console.warn("thAppend",sub);}
+function chFix(title,a,b){if(typeof CHULETA==="undefined")return;for(const g of CHULETA)for(const it of g.items)if(it[0].includes(title)){it[1]=it[1].split(a).join(b);return;}console.warn("chFix",title);}
+function addCh(h,items){if(typeof CHULETA!=="undefined")CHULETA.push({h,items});}
+
+/* ===== Inglés: correcciones de la auditoría ===== */
+(function(){const q=qFind("never / be) ___ to a conference before");if(q){q[2][0]="had never been|'d never been";q[3]="Past perfect: es anterior a otra acción pasada (last year she attended one).";}})();
+(function(){const q=qFind("I was ___ for managing the team");if(q)q[4]="responsible for. 'tasked' no vale: se dice tasked WITH (I was tasked with managing…).";})();
+
+/* ===== Inglés: ampliaciones ===== */
+addTh("u1",{id:"xu1",h:"Más del temario U1 (vocabulario y orden de un perfil)",html:`
+<ul><li>Vocabulario del reading: <b>task</b> (a specific job that must be completed), <b>project</b> (planned work with a goal, done by a team), <b>work environment</b> (the conditions you work in), <b>colleague</b>, <b>deadline</b>.</li>
+<li>Adjetivo de frecuencia delante del nombre: <em>We have a <b>weekly</b> department meeting every Monday</em> (no <em>a department weekly meeting</em>).</li>
+<li>Present perfect con duración: <em>Yesterday I started my new job. I <b>have worked</b> here for a day.</em> · Past perfect: <em>I <b>hadn't had</b> the opportunity to travel until last year, when I visited…</em></li>
+<li><b>Ordenar un perfil</b> (Linda Middleton): greeting/name → what she loves → years of experience → career path (assistant → executive → manager) → hobbies → future plans → <em>Tell me about you.</em></li></ul>`});
+addSet("u1","xu1","Vocabulario y orden (ampliación)",[
+["m","A specific job that must be completed:",["task","project","deadline"],0],
+["m","Planned work with a goal, done by a team:",["project","task","shift"],0],
+["m","The conditions you work in:",["work environment","workload","workplace rules"],0],
+["m","Correct order:",["We have a weekly department meeting.","We have a department weekly meeting.","We have weekly a department meeting."],0],
+["g","Yesterday I started my new job. I (work) ___ here for a day.",["have worked|'ve worked"]],
+["g","I (not / have) ___ the opportunity to travel until last year.",["hadn't had|had not had"]],
+["m","In a short profile, after the greeting and name, you usually write…",["What you love / your job and experience","Your future plans","Tell me about you"],0]]);
+
+addTh("u2",{id:"xu2",h:"Más del temario U2 (skills por profesión, -ed/-ing, CV)",html:`
+<ul><li><b>Skills por profesión</b>: <em>Biologist</em>: operate equipment, analyse data, design experiments / present findings, think critically. <em>Businesswoman</em>: crunch numbers, negotiate, close deals / leadership, managing teams, dealing with clients. <em>Chef</em>: follow recipes, food safety rules / creativity, stay calm under pressure. <em>Chiropractor</em>: anatomy, manual dexterity / listen to patients, empathetic. <em>Teacher</em>: know your subject, classroom management / patient, explain clearly, motivate.</li>
+<li><b>Hard skills</b>: knowledge and abilities for a particular job, learned through education or training. <b>Soft skills</b>: personal qualities developed through experience and practice. Both complement each other → a <em>well-rounded</em> employee.</li>
+<li><b>-ed / -ing en una entrevista</b>: <em>We are <b>impressed</b> with your résumé · I'm <b>excited</b> about… · a <b>challenging</b> task · I find it <b>motivating</b> · a highly <b>demanding</b> team.</em></li>
+<li><b>Tipos de résumé</b>: <b>chronological</b> (most recent first), <b>functional</b> (skills first), <b>combination</b>. <b>Vídeo CV</b>: incluye name, soft skills, languages, key achievements, what makes you stand out; NO incluyas marital status, secondary-school education ni university grades.</li>
+<li>Listening "challenges at work": formalidad al saludar (handshake y surname), equipos virtuales con husos horarios distintos (English <em>forced clarity</em>), sentirse <em>overwhelmed</em> (el jefe <em>pushed back against unrealistic targets</em> y usó objetivos SMART), vuelo cancelado y pasajeros <em>rebooked</em>.</li></ul>`});
+addSet("u2","xu2","Skills, -ed/-ing y CV (ampliación)",[
+["m","Crunching numbers and closing deals are skills of a…",["businesswoman","chef","teacher"],0],
+["m","Following food safety rules is a hard skill of a…",["chef","biologist","chiropractor"],0],
+["m","Hard skills are learned through…",["education or training","personal experience only","personality"],0],
+["g","We are (impress) ___ with your résumé.",["impressed"]],
+["g","It's a (challenge) ___ task, but I find it (motivate) ___.",["challenging","motivating"]],
+["m","A résumé that lists the most recent job first is…",["chronological","functional","combination"],0],
+["m","A résumé that puts skills first is…",["functional","chronological","Europass"],0],
+["m","You should NOT include in a video CV…",["your marital status","your languages","your key achievements"],0],
+["m","Someone who feels they have too much to do feels…",["overwhelmed","overjoyed","overpaid"],0]]);
+
+addTh("u3",{id:"xu3",h:"Más del temario U3 (futuros, reuniones y cover letter)",html:`
+<ul><li><b>Futuros</b>: decisión ya tomada → <em>I'm <b>going to</b> get some tomorrow</em>; ofrecimiento → <em>I'<b>ll</b> give you a lift</em>; plan → <em>After university I'm <b>going to</b> work in a hospital</em>; plan concertado → <em>What <b>are you doing</b> for your next holiday?</em>; sin plan → <em>What <b>will you do</b> when you finish?</em>; decisión en el momento → <em>I think I'll get you some flowers.</em></li>
+<li><b>Abrir una reunión</b>: <em>I extend a warm welcome to all present · I appreciate everyone taking the time to join us today · I aim to keep this meeting succinct · Let's introduce ourselves in turn. [Name], why don't you start? · Today, I intend to outline our strategies for…</em></li>
+<li><b>Action points</b>: <em>Prior to our next meeting, I expect X to be completed.</em> <b>Interrumpir/opinar</b>: <em>That's a great point. How about also considering…? · From our department's perspective, it's a bit more complex. Let me explain.</em> <b>Aclarar</b>: <em>Could you elaborate on that? · Can you explain this point a bit further?</em> <b>Cerrar</b>: <em>To recap… · Should you have more questions, you can email me · I appreciate everyone's time.</em></li>
+<li>Reading (The Independent): 13 days a year wasted; 56 % of meetings unproductive; 40 minutes is the optimum length; 9:30–11:30 is prime time; pet peeves: talking over each other, latecomers, tech issues; jargon: ASAP, win-win, touch base.</li>
+<li><b>Cover letter</b>: <em>I am writing to apply for… · Please find enclosed my CV · Although I am a recent graduate, my X and Y will make me an excellent… · For the past two years I have been working as… · I would appreciate the opportunity to meet you · I look forward to your response.</em> El párrafo 2 es el más largo. Despedidas: <em>Yours sincerely · Regards · Best regards · With best regards · Respectfully yours</em>.</li></ul>`});
+addSet("u3","xu3","Futuros, reuniones y cover letter (ampliación)",[
+["g","We don't have any coffee. — I know, so I (get) ___ some tomorrow. (ya decidido)",["am going to get|'m going to get"]],
+["g","Your bag looks heavy. I (give) ___ you a hand. (ofrecimiento)",["will give|'ll give"]],
+["g","What (you / do) ___ for your next holiday? (plan concertado)",["are you doing"]],
+["m","Polite way to open a meeting:",["I appreciate everyone taking the time to join us today.","OK, let's go.","Shut up, please."],0],
+["m","To ask someone to explain more:",["Could you elaborate on that?","What?","Repeat."],0],
+["m","\"Prior to our next meeting, I expect the report to be completed.\" is a…",["action point","greeting","closing"],0],
+["m","Optimum meeting length according to the reading:",["40 minutes","2 hours","10 minutes"],0],
+["m","A formal closing for a cover letter:",["Yours sincerely","See you","Cheers"],0]]);
+
+addTh("u4",{id:"xu4",h:"Más del temario U4 (wish, entrevista y thank-you email)",html:`
+<ul><li><b>Wish / If only</b> (presente → pasado): <em>I wish the company <b>implemented / would implement</b> more flexible hours · They wish their job <b>provided</b> more opportunities · If only the management <b>listened / would listen</b> to feedback · I wish there <b>were</b> someone I could rely on · If only I <b>could see</b> you more often.</em> Mismo sujeto: NO <em>I wish I would</em> → <em>I wish I could</em>.</li>
+<li><b>Entrevista</b>: <em>a good <b>fit</b> · your <b>previous</b> position · I enhanced my leadership skills <b>while working</b> as… · share an <b>experience</b> that highlights… · some <b>extra</b> copies of my CV · Tell me about a time you <b>led</b> a team · we <b>increased</b> engagement by 40% · I <b>prioritise</b> tasks and stay <b>organised</b> · Do you have any <b>questions</b> for me?</em></li>
+<li>Tipos de entrevista (Indeed): telephone, individual, <b>group</b> (ver rápido la compatibilidad), technical. Lenguaje no verbal: <em>open hands suggest honesty</em>; se evalúa la <em>attitude</em> para el cultural fit.</li>
+<li><b>Thank-you email</b>: <em>I sincerely appreciate you taking the time to interview me · Thank you for the insightful conversation about… · Our discussion reinforced my enthusiasm for… · The role aligns perfectly with my background · Should you have any more questions, I am readily available · Could you please let me know what the next steps are?</em> No mostrar ansiedad (<em>don't show eagerness</em>). Orden: Subject → Dear → gratitude → what you enjoyed → skills align → next steps → thank you again → Best regards.</li></ul>`});
+addSet("u4","xu4","Wish, entrevista y email (ampliación)",[
+["g","I wish the company (implement) ___ more flexible hours.",["implemented|would implement"]],
+["g","If only I (can) ___ see you more often.",["could"]],
+["g","I wish there (be) ___ someone I could rely on.",["were|was"]],
+["m","Correct sentence:",["I wish I could speak French.","I wish I would speak French.","I wish I can speak French."],0],
+["m","I think I'd be a good ___ for this team.",["fit","fix","feet"],0],
+["m","Type of interview used to check compatibility quickly:",["group","technical","telephone"],0],
+["m","In body language, open hands suggest…",["honesty","nervousness","anger"],0],
+["m","Polite way to ask about the process in a thank-you email:",["Could you please let me know what the next steps are?","When do I start?","Answer me soon."],0],
+["m","The first line of a thank-you email after \"Dear …\" is usually…",["I hope this message finds you well / gratitude","Best regards","The subject"],0]]);
+
+WRITING.push(
+{id:"wx1",title:"U2 · Online profile: skills and a SMART goal",min:120,max:150,req:["Hard skills y cómo los aprendiste","Soft skills","Al menos tres adjetivos -ed/-ing","Un objetivo SMART con dos futuros distintos"],model:`I am a second-year Web Application Development student, and I am really excited about starting my career in the IT sector. As for my hard skills, I can program in JavaScript, PHP and Java, and I am confident using MySQL databases and Git. I learnt these skills through my vocational training and several personal projects.
+
+However, technical knowledge is not enough. Thanks to group projects, I have developed important soft skills such as teamwork, communication and time management. Working under pressure can be exhausting, but I find solving difficult problems very satisfying, and I never feel frustrated when plans change.
+
+My goal for next year is specific and measurable: I am going to complete a full-stack application for a real client and publish it in my online portfolio by June. I am also going to get a B2 English certificate, because I believe it will open up new opportunities.`},
+{id:"wx2",title:"U3 · Follow-up email after a meeting",min:120,max:150,req:["Agradecer la asistencia","Resumen de los puntos","Action points con nombre y fecha","Fecha de la próxima reunión","Vocabulario de reuniones y futuros"],model:`Subject: Follow-up – Website launch meeting
+
+Dear all,
+
+Thank you for attending this morning's meeting and for your useful ideas. Here is a brief summary of what we discussed.
+
+Firstly, we reviewed the project schedule. The launch is still planned for 2 June, but we have decided to postpone the online chat feature until July so that we can focus on testing.
+
+Secondly, we agreed on the following action points:
+- Laura is going to finish the mobile version by Friday.
+- David will test the payment system before 25 May.
+- I am meeting the client on Wednesday to confirm the final content.
+
+The minutes are attached to this email. If anything is unclear, please do not hesitate to contact me.
+
+Our next meeting starts at 9.30 a.m. on Monday 19 May in Room 2.
+
+Best regards,
+[Your name]`});
+
+/*EXTRA-END*/
+/* ============ ESTADO Y GUARDADO ============ */
+const LS="ingles-daw-v1";
+let S={k:{},d:{}};
+try{const r=JSON.parse(localStorage.getItem(LS)||"null");if(r&&r.k)S={k:r.k||{},d:r.d||{}};}catch(e){}
+const now=()=>Math.floor(Date.now()/1000);
+let ref=null,dirty=false,saving=false,timer=null;
+function setSync(on,txt){const el=document.getElementById("sync");el.className="sync"+(on?" on":"");el.textContent=txt;}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+function save(){saveLocal();if(!ref)return;dirty=true;clearTimeout(timer);timer=setTimeout(push,1500);}
+async function push(){if(!ref||saving||!dirty)return;saving=true;dirty=false;
+  try{await ref.set({k:S.k,d:S.d,ts:now()});setSync(true,"Progreso guardado en la nube");}
+  catch(e){setSync(false,"Guardado solo en este dispositivo");}
+  saving=false;if(dirty)push();}
+function merge(r){let ch=false;const k=r.k||{},d=r.d||{};
+  for(const x in k){if(!(x in S.k)||Math.abs(k[x])>Math.abs(S.k[x])){S.k[x]=k[x];ch=true;}}
+  for(const x in d){if(!S.d[x]||(d[x].ts||0)>(S.d[x].ts||0)){S.d[x]=d[x];ch=true;}}
+  return ch;}
+async function cloud(){
+  if(!window.claude||typeof window.claude.use!=="function"){setSync(false,"Guardado en este dispositivo");return;}
+  const to=setTimeout(()=>{if(!ref)setSync(false,"Guardado en este dispositivo");},10000);
+  try{const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+    if(!db||!user)throw 0;const id=await user.id();if(!id)throw 0;
+    const r=db.doc("data/users/"+id+"/ingles");const snap=await r.get();clearTimeout(to);
+    let ch=false;if(snap.exists){ch=merge(snap.data()||{});}
+    ref=r;saveLocal();setSync(true,"Progreso guardado en la nube");
+    dirty=true;push();if(ch&&!running)route();
+  }catch(e){clearTimeout(to);setSync(false,"Guardado en este dispositivo");}
+}
+const mark=(key,ok)=>{S.k[key]=(ok?1:-1)*now();save();};
+const good=key=>S.k[key]>0, seen=key=>key in S.k;
+
+/* ============ UTILIDADES ============ */
+const $=(h)=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild;};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).toLowerCase().replace(/[’`]/g,"'").replace(/é/g,"e").replace(/won't/g,"will not").replace(/can't|cannot/g,"can not").replace(/n't/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/'ll\b/g," will").replace(/'ve\b/g," have").replace(/[.,!?;:"]/g," ").replace(/\s+/g," ").trim();
+const match=(v,alts)=>alts.split("|").some(a=>norm(a)===norm(v));
+const app=document.getElementById("app");
+let running=false;
+const allQ=u=>u.sets.flatMap(s=>s.qs.map((q,i)=>({id:u.id+"."+s.id+"."+i,q,set:s,u})));
+const stat=items=>({n:items.length,ok:items.filter(x=>good("q:"+x.id)).length});
+const meter=(a,b)=>`<div class="meter" role="img" aria-label="${a} de ${b}"><i style="width:${b?Math.round(a/b*100):0}%"></i></div>`;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ============ VISTAS ============ */
+const NAV=[["inicio","Inicio"],["u1","U1"],["u2","U2"],["u3","U3"],["u4","U4"],["writing","Writing"],["simulacro","Simulacro"]];
+function nav(cur){document.getElementById("nav").innerHTML=NAV.map(([h,t])=>`<a href="#${h}" class="${h===cur?"on":""}">${t}</a>`).join("");}
+let tab={};
+function route(){running=false;const h=(location.hash||"#inicio").slice(1);const u=UNITS.find(x=>x.id===h);
+  nav(u?u.id:(NAV.some(n=>n[0]===h)?h:"inicio"));window.scrollTo(0,0);
+  if(u)unit(u);else if(h==="writing")writing();else if(h==="simulacro")sim();else home();}
+function home(){
+  const tot=stat(UNITS.flatMap(allQ));
+  app.innerHTML=`<h1>Repaso para el examen</h1>
+  <div class="card"><div class="row"><div class="grow"><b>${tot.ok} de ${tot.n}</b> preguntas dominadas</div><a class="btn pri" href="#simulacro">Simulacro de 20</a></div><div style="margin-top:8px">${meter(tot.ok,tot.n)}</div>
+  <p class="mut">Cada unidad tiene teoría resumida, práctica con el formato de las tareas (huecos, test, True/False, rewrite, reading) y tarjetas de vocabulario. En Writing están los modelos de redacción.</p></div>`+
+  UNITS.map(u=>{const s=stat(allQ(u));const th=u.theory.filter(t=>good("t:"+u.id+"."+t.id)).length;
+    return `<a class="card" href="#${u.id}" style="text-decoration:none;color:inherit;display:block"><div class="row"><div class="grow"><h2>${u.n} · ${esc(u.title)}</h2><div class="mut">${esc(u.sub)}</div></div><span class="pill ${s.ok===s.n?"full":""}">${s.ok}/${s.n}</span></div><div style="margin-top:8px">${meter(s.ok,s.n)}</div><div class="mut" style="margin-top:6px">Teoría repasada: ${th}/${u.theory.length}</div></a>`;}).join("")+
+  `<div class="card"><h2>Qué cae, según las tareas</h2><ul><li><b>Reading:</b> texto de 250–300 palabras con True/False justificado, respuestas cortas, test y buscar palabras.</li><li><b>Vocabulary:</b> completar con una caja de palabras, elegir entre dos opciones, palabra con la primera letra dada.</li><li><b>Grammar:</b> verbo entre paréntesis, corregir el error y rewrite/rephrasing con la palabra dada.</li><li><b>Writing:</b> résumé, cover letter (180–220 palabras) o thank-you email (160–200).</li></ul></div>`;
+}
+function unit(u){
+  const t=tab[u.id]||"teoria";
+  app.innerHTML=`<h1>${u.n} · ${esc(u.title)}</h1><div class="tabs">${[["teoria","Teoría"],["practica","Practicar"],["vocab","Vocabulario"]].map(([k,n])=>`<button data-t="${k}" class="${k===t?"on":""}">${n}</button>`).join("")}</div><div id="pane" style="display:flex;flex-direction:column;gap:12px"></div>`;
+  app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab[u.id]=b.dataset.t;unit(u);});
+  const p=document.getElementById("pane");
+  if(t==="teoria"){
+    u.theory.forEach((th,i)=>{const key="t:"+u.id+"."+th.id;
+      const d=$(`<details class="th" ${i===0?"open":""}><summary>${esc(th.h)}${good(key)?'<span class="done">Repasado</span>':""}</summary><div class="in">${th.html}<div class="row" style="margin-top:10px"><button class="btn sm">${good(key)?"Quitar marca":"Marcar como repasado"}</button></div></div></details>`);
+      d.querySelector("button").onclick=()=>{mark(key,!good(key));const o=[...p.children].map(x=>x.open);unit(u);[...document.getElementById("pane").children].forEach((x,j)=>x.open=o[j]);};
+      p.appendChild(d);});
+  }else if(t==="practica"){
+    const c=$(`<div class="card"></div>`);
+    u.sets.forEach(s=>{const items=s.qs.map((q,i)=>({id:u.id+"."+s.id+"."+i,q,set:s,u}));const st=stat(items);
+      const bad=items.filter(x=>seen("q:"+x.id)&&!good("q:"+x.id));const pend=items.filter(x=>!good("q:"+x.id));
+      const r=$(`<div class="set"><div class="grow"><b>${esc(s.name)}</b></div><span class="pill ${st.ok===st.n?"full":""}">${st.ok}/${st.n}</span><button class="btn sm pri">${st.ok===st.n?"Repetir":pend.length<st.n?"Seguir":"Empezar"}</button>${bad.length?`<button class="btn sm" data-b="1">Falladas (${bad.length})</button>`:""}</div>`);
+      r.querySelector(".pri").onclick=()=>run(st.ok===st.n?items:pend,s.name,()=>unit(u));
+      const bb=r.querySelector("[data-b]");if(bb)bb.onclick=()=>run(bad,s.name+" · falladas",()=>unit(u));
+      c.appendChild(r);});
+    p.appendChild(c);
+    const all=allQ(u),bad=all.filter(x=>seen("q:"+x.id)&&!good("q:"+x.id));
+    const r=$(`<div class="row"><button class="btn">Mezclar 15 de la unidad</button>${bad.length?`<button class="btn">Todas las falladas (${bad.length})</button>`:""}</div>`);
+    r.children[0].onclick=()=>run(shuffle(all).slice(0,15),u.n+" · mezcla",()=>unit(u));
+    if(r.children[1])r.children[1].onclick=()=>run(bad,u.n+" · falladas",()=>unit(u));
+    p.appendChild(r);
+  }else flash(u,p);
+}
+function flash(u,p){
+  const cards=u.vocab.map(v=>({v,key:"f:"+u.id+":"+v[0]}));
+  let queue=shuffle(cards.filter(c=>!good(c.key)));let i=0,rev=false;
+  const draw=()=>{const known=cards.filter(c=>good(c.key)).length;
+    if(!queue.length||i>=queue.length){p.innerHTML=`<div class="card"><b>${known} de ${cards.length}</b> palabras sabidas.${meter(known,cards.length)}<div class="row" style="margin-top:10px"><button class="btn pri" id="again">${known===cards.length?"Repasar todas":"Otra vuelta a las pendientes"}</button></div></div>`;
+      document.getElementById("again").onclick=()=>{queue=shuffle(known===cards.length?cards:cards.filter(c=>!good(c.key)));i=0;rev=false;draw();};return;}
+    const c=queue[i];
+    p.innerHTML=`<div class="mut">Tarjeta ${i+1} de ${queue.length} · sabidas ${known}/${cards.length}</div><div class="card flash" id="fc" tabindex="0" role="button"><div class="w">${esc(c.v[0])}</div>${rev?`<div class="t">${esc(c.v[1])}</div>`:`<div class="mut">Toca para ver la traducción</div>`}</div>${rev?`<div class="row"><button class="btn grow" id="no">Repasar</button><button class="btn pri grow" id="yes">La sé</button></div>`:""}`;
+    const f=document.getElementById("fc");f.onclick=()=>{rev=true;draw();};f.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();rev=true;draw();}};
+    if(rev){document.getElementById("yes").onclick=()=>{mark(c.key,true);i++;rev=false;draw();};document.getElementById("no").onclick=()=>{mark(c.key,false);i++;rev=false;draw();};}
+  };draw();
+}
+/* ---- motor de preguntas ---- */
+function run(items,title,exit){
+  if(!items.length){exit();return;}
+  running=true;let i=0,okc=0;window.scrollTo(0,0);
+  const next=()=>{i++;if(i>=items.length)end();else show();};
+  const end=()=>{running=false;app.innerHTML=`<h1>${esc(title)}</h1><div class="card"><h2>${okc} de ${items.length} correctas</h2><div style="margin:10px 0">${meter(okc,items.length)}</div><div class="row"><button class="btn pri" id="bk">Volver</button>${okc<items.length?`<button class="btn" id="rt">Repetir las falladas</button>`:""}</div></div>`;
+    document.getElementById("bk").onclick=exit;const rt=document.getElementById("rt");if(rt)rt.onclick=()=>run(items.filter(x=>!good("q:"+x.id)),title,exit);};
+  const show=()=>{const it=items[i],q=it.q,key="q:"+it.id,s=it.set;
+    app.innerHTML=`<div class="row"><button class="btn sm" id="out">Salir</button><div class="grow mut">${esc(title)} · ${i+1}/${items.length}</div></div>${meter(i,items.length)}
+      ${s.text?`<details class="th" ${i===0||!items[i-1]||items[i-1].set!==s?"open":""}><summary>Texto: ${esc(s.name)}</summary><div class="in"><div class="read">${s.text}</div></div></details>`:""}
+      <div class="card">${s.ins?`<div class="mut">${esc(s.ins)}</div>`:""}<div id="qb"></div><div id="fb"></div><div class="row" style="margin-top:12px" id="act"></div></div>`;
+    document.getElementById("out").onclick=()=>{running=false;exit();};
+    const qb=document.getElementById("qb"),fb=document.getElementById("fb"),act=document.getElementById("act");
+    const done=(ok,html)=>{mark(key,ok);if(ok)okc++;fb.innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Correcto":"Incorrecto"}</b>${html?"<br>"+html:""}</div>`;
+      act.innerHTML=`<button class="btn pri" id="nx">${i+1<items.length?"Siguiente":"Ver resultado"}</button>`;const b=document.getElementById("nx");b.onclick=next;b.focus();};
+    if(q[0]==="m"){
+      qb.innerHTML=`<div class="q">${esc(q[1])}</div><div class="opts">${q[2].map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join("")}</div>`;
+      qb.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;qb.querySelectorAll(".opts button").forEach((x,k)=>{x.disabled=true;if(k===q[3])x.classList.add("ok");else if(k===j)x.classList.add("bad");});done(j===q[3],q[4]?esc(q[4]):"");});
+    }else if(q[0]==="g"){
+      let n=0;qb.innerHTML=`<div class="q">${esc(q[1]).replace(/_{3}/g,()=>{const a=q[2][n]||"";const w=a.split("|")[0].length>10;return `<input id="g${n++}" class="${w?"wide":""}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="hueco ${n}">`;})}</div>`;
+      const ins=[...qb.querySelectorAll("input")];
+      const check=()=>{let ok=true;ins.forEach((x,k)=>{const r=match(x.value,q[2][k]);x.classList.add(r?"ok":"bad");x.disabled=true;if(!r)ok=false;});
+        done(ok,(ok?"":`Respuesta: <code>${esc(q[2].map(a=>a.split("|")[0]).join(" · "))}</code>`)+(q[3]?(ok?"":"<br>")+esc(q[3]):""));};
+      act.innerHTML=`<button class="btn pri" id="ck">Comprobar</button>`;document.getElementById("ck").onclick=check;
+      ins.forEach((x,k)=>x.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(ins[k+1])ins[k+1].focus();else check();}});if(ins[0])ins[0].focus();
+    }else{
+      qb.innerHTML=`<div class="q">${esc(q[1])}</div><textarea id="wa" aria-label="Tu respuesta" autocapitalize="sentences" spellcheck="false"></textarea>`;
+      const ta=document.getElementById("wa");ta.focus();
+      act.innerHTML=`<button class="btn pri" id="ck">Comprobar</button>`;
+      document.getElementById("ck").onclick=()=>{ta.disabled=true;
+        if(q[2].some(a=>norm(a)===norm(ta.value))){done(true,q[3]?esc(q[3]):"");return;}
+        fb.innerHTML=`<div class="fb bad" style="background:var(--acc-soft);color:var(--ink)"><b>Modelo:</b> <span class="ans">${esc(q[2][0])}</span>${q[3]?"<br>"+esc(q[3]):""}<br><span class="mut">Compara con tu respuesta. ¿Dice lo mismo y sin errores?</span></div>`;
+        act.innerHTML=`<button class="btn grow" id="no">Fallé</button><button class="btn pri grow" id="yes">La tenía bien</button>`;
+        document.getElementById("yes").onclick=()=>{mark(key,true);okc++;next();};document.getElementById("no").onclick=()=>{mark(key,false);next();};};
+    }
+  };show();
+}
+function sim(){
+  const all=UNITS.flatMap(allQ).filter(x=>!x.set.text);
+  app.innerHTML=`<h1>Simulacro</h1><div class="card"><p>20 preguntas al azar de las cuatro unidades: gramática, vocabulario y rephrasing. Las lecturas se practican dentro de cada unidad.</p><div class="row"><button class="btn pri" id="go">Empezar simulacro</button><button class="btn" id="weak">Solo las que aún no domino</button></div></div>`;
+  document.getElementById("go").onclick=()=>run(shuffle(all).slice(0,20),"Simulacro",sim);
+  document.getElementById("weak").onclick=()=>run(shuffle(all.filter(x=>!good("q:"+x.id))).slice(0,20),"Simulacro · pendientes",sim);
+}
+const words=s=>(s.trim().match(/\S+/g)||[]).length;
+function writing(){
+  app.innerHTML=`<h1>Writing</h1><p class="mut">Cada tarea tiene los puntos que exige el profesor, un modelo y un espacio para tu versión, que se guarda sola.</p>`;
+  WRITING.forEach((w,i)=>{
+    const d=$(`<details class="th" ${i===0?"open":""}><summary>${esc(w.title)}</summary><div class="in">
+      <h3>Debe incluir</h3><ul>${w.req.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
+      <h3>Modelo ${w.max?`<span class="wc">(${words(w.model)} palabras)</span>`:""}</h3><pre class="model"></pre>
+      <div class="row"><button class="btn sm" data-c>Copiar modelo</button><button class="btn sm" data-u>Usar como base</button></div>
+      <h3>Tu versión <span class="wc" data-wc></span></h3><textarea class="big" id="ta-${w.id}" aria-label="Tu versión" spellcheck="false"></textarea></div></details>`);
+    d.querySelector("pre").textContent=w.model;
+    const ta=d.querySelector("textarea"),wc=d.querySelector("[data-wc]");
+    ta.value=(S.d[w.id]&&S.d[w.id].t)||"";
+    const upd=()=>{const n=words(ta.value);wc.textContent=n+" palabras"+(w.max?` · objetivo ${w.min}–${w.max}`:"");wc.className="wc "+(w.max&&n?(n>=w.min&&n<=w.max?"ok":"bad"):"");};
+    upd();ta.oninput=()=>{S.d[w.id]={t:ta.value,ts:now()};upd();save();};
+    d.querySelector("[data-u]").onclick=()=>{if(!ta.value.trim()){ta.value=w.model;ta.oninput();}ta.focus();};
+    d.querySelector("[data-c]").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(w.model);b.textContent="Copiado";}catch(x){const r=document.createRange();r.selectNodeContents(d.querySelector("pre"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Seleccionado: pulsa copiar";}setTimeout(()=>b.textContent="Copiar modelo",1800);};
+    app.appendChild(d);});
+}
+window.addEventListener("hashchange",route);
+route();cloud();
+</script>
+<script>/*PLUGIN-START*/
+/* utilidades para dibujar esquemas SVG */
+var BX=(x,y,w,h,t,s,c)=>`<rect class="${c||"bx"}" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/><text class="tt" x="${x+w/2}" y="${y+(s?h/2-3:h/2+5)}" text-anchor="middle" font-size="13">${t}</text>${s?`<text class="sm" x="${x+w/2}" y="${y+h/2+13}" text-anchor="middle">${s}</text>`:""}`;
+var AR=(x1,y1,x2,y2,t,dy)=>`<path class="ln" d="M${x1},${y1} L${x2},${y2}"/>${t?`<text class="sm" x="${(x1+x2)/2}" y="${(y1+y2)/2+(dy===undefined?-6:dy)}" text-anchor="middle">${t}</text>`:""}`;
+var TX=(x,y,t,c,a)=>`<text class="${c||"sm"}" x="${x}" y="${y}" text-anchor="${a||"middle"}">${t}</text>`;
+/* flujo horizontal: items [[titulo,subtitulo,clase]], etiquetas de flechas */
+var FLOW=(items,lab,y,w,h,W)=>{W=W||640;w=w||110;h=h||58;y=y||40;const n=items.length;const gap=(W-n*w)/(n+1);let s="";
+  items.forEach((it,i)=>{const x=gap+i*(w+gap);s+=BX(x,y,w,h,it[0],it[1],it[2]);if(i<n-1)s+=AR(x+w+2,y+h/2,x+w+gap-2,y+h/2,(lab||[])[i]);});return s;};
+var PLUS={};
+
+PLUS.subj="ingles";
+PLUS.examExtra='<a class="btn" href="#writing">Practicar el writing (ponte 30 min)</a>';
+PLUS.esquemas=[
+{t:"Línea del tiempo de los tiempos verbales",vb:"0 0 640 230",svg:
+ AR(20,110,620,110,"",0)+TX(560,130,"ahora / futuro","sm")+TX(60,130,"pasado","sm")+
+ BX(30,20,150,56,"Past perfect","had + participio","bx4")+TX(105,92,"antes de otra acción pasada","sm")+
+ BX(200,20,140,56,"Past simple","yesterday, ago, in 2020","bx")+
+ BX(360,20,150,56,"Present perfect","for / since / ever / yet","bx2")+TX(435,92,"pasado conectado con ahora","sm")+
+ BX(250,150,150,56,"Present continuous","now, this week","bx3")+BX(440,150,170,56,"Present simple","always, every day","bx3"),
+ html:`<p>Pista rápida: <b>yesterday / ago / last</b> → past simple · <b>for / since / just / already</b> → present perfect · <b>before + otra acción pasada</b> → past perfect.</p>`},
+{t:"¿Qué futuro uso?",vb:"0 0 640 220",svg:
+ BX(230,10,180,44,"¿Hablas del futuro?","","bx2")+
+ AR(260,56,110,96)+AR(320,56,320,96)+AR(380,56,530,96)+
+ BX(20,98,180,66,"will","decisión en el momento, oferta, predicción","bx")+
+ BX(230,98,180,66,"be going to","plan ya decidido o hay evidencia","bx3")+
+ BX(440,98,180,66,"present continuous","cita/plan fijado (fecha)","bx4")+
+ TX(110,190,"I'll give you a lift.","sm")+TX(320,190,"Look at those clouds! It's going to rain.","sm")+TX(530,190,"I'm meeting the client on Monday.","sm")},
+{t:"Wish / If only",vb:"0 0 640 170",svg:
+ BX(20,30,290,70,"Deseo sobre el PRESENTE","wish + past simple / could / would","bx2")+
+ BX(330,30,290,70,"Mismo sujeto","I wish I could… (NO: I wish I would)","bx4")+
+ TX(165,130,"I wish the company implemented flexible hours.","sm")+TX(475,130,"If only I could see you more often.","sm")},
+{t:"Condicionales",html:`<div class="tw"><table><tr><th>Tipo</th><th>If…</th><th>Resultado</th><th>Uso</th></tr>
+<tr><td>0</td><td>present simple</td><td>present simple</td><td>verdades generales</td></tr>
+<tr><td>1</td><td>present simple</td><td>will + infinitivo</td><td>futuro probable</td></tr>
+<tr><td>2</td><td>past simple</td><td>would + infinitivo</td><td>hipotético / improbable</td></tr>
+<tr><td>3</td><td>past perfect</td><td>would have + participio</td><td>pasado imposible</td></tr></table></div><p>Nunca <b>will</b> en la parte del <b>if</b>. <b>Unless</b> = if… not.</p>`},
+{t:"Estructura de una cover letter / email formal",vb:"0 0 640 250",svg:
+ BX(170,5,300,34,"Dear Ms Carter, / Dear Sir or Madam,","","bx")+
+ BX(70,48,500,40,"Párrafo 1: el puesto y dónde lo viste","I am writing to apply for…","bx2")+
+ BX(70,96,500,48,"Párrafo 2 (el más largo): experiencia y skills","For the past two years I have been working as…","bx3")+
+ BX(70,152,500,40,"Párrafo 3: por qué tú y disponibilidad","I would appreciate the opportunity to…","bx2")+
+ BX(170,200,300,40,"I look forward to… + despedida","Yours sincerely, / Best regards,","bx")},
+{t:"Adjetivos -ed y -ing",vb:"0 0 640 150",svg:
+ BX(30,20,270,70,"-ED: cómo SE SIENTE alguien","I'm bored / interested / excited","bx2")+
+ BX(340,20,270,70,"-ING: cómo ES algo","The meeting is boring / interesting","bx3")+
+ TX(320,120,"I'm impressed with your résumé · It's a challenging task · I find it motivating","sm")}
+];
+PLUS.errores=[
+{g:"Tiempos verbales",t:"Present perfect con yesterday",mal:"I have finished the report yesterday.",bien:"I finished the report yesterday.",por:"Tiempo terminado y concreto → past simple."},
+{g:"Tiempos verbales",t:"for y since",mal:"I have worked here since two years.",bien:"I have worked here for two years / since 2024.",por:"for + duración · since + punto de inicio."},
+{g:"Tiempos verbales",t:"Olvidar la -s de la tercera persona",mal:"She work in IT.",bien:"She works in IT.",por:"Present simple: he/she/it + s."},
+{g:"Tiempos verbales",t:"Posición del adverbio de frecuencia",mal:"Always Sarah completes her tasks.",bien:"Sarah always completes her tasks.",por:"Antes del verbo principal (después de be)."},
+{g:"Tiempos verbales",t:"Pasado anterior a otro pasado",mal:"She has never been to a conference before, but last year she attended one.",bien:"She had never been to a conference before, but last year she attended one.",por:"Past perfect: anterior a otra acción pasada."},
+{g:"Futuro y condicionales",t:"will en la parte del if",mal:"If I will get the job, I will move.",bien:"If I get the job, I will move.",por:"En el if va el present simple."},
+{g:"Futuro y condicionales",t:"will para un plan ya decidido",mal:"I will meet the client tomorrow at 10 (ya está en la agenda).",bien:"I'm meeting the client tomorrow at 10.",por:"Cita fijada → present continuous."},
+{g:"Futuro y condicionales",t:"Predicción con evidencia",mal:"Look at those clouds! It will rain.",bien:"Look at those clouds! It's going to rain.",por:"Hay evidencia → going to."},
+{g:"Wish",t:"wish + would con el mismo sujeto",mal:"I wish I would speak French.",bien:"I wish I could speak French.",por:"Mismo sujeto → could o past simple."},
+{g:"Wish",t:"wish + presente",mal:"I wish my job provides more opportunities.",bien:"I wish my job provided more opportunities.",por:"Deseo sobre el presente → pasado."},
+{g:"Adjetivos",t:"-ed frente a -ing",mal:"I'm very interesting in this position.",bien:"I'm very interested in this position.",por:"-ed = cómo te sientes."},
+{g:"Escritura profesional",t:"Saludo informal en una carta formal",mal:"Hi guys, / Hey,",bien:"Dear Ms Carter, / Dear Sir or Madam,",por:"Registro formal."},
+{g:"Escritura profesional",t:"Contracciones en textos formales",mal:"I'm writing to apply… I don't…",bien:"I am writing to apply… I do not…",por:"En formal se evitan las contracciones."},
+{g:"Escritura profesional",t:"Pasarse o quedarse corto de palabras",mal:"Escribir 80 palabras cuando piden 120-150",bien:"Contar las palabras: el contador del Writing te ayuda",por:"El límite de palabras puntúa."}
+];
+
+const FINAL=[
+["m","Choose the correct option: Mark ___ in the IT department of a software company in Granada.",["works","is working","work","working"],0,"Situación permanente → present simple con -s en 3ª persona.","U1"],
+["m","Which sentence is correct?",["She always is late for meetings.","She is always late for meetings.","She is late always for meetings.","Always she is late for meetings."],1,"El adverbio de frecuencia va detrás del verbo to be.","U1"],
+["m","Look! The interns ___ the new software in the meeting room.",["are testing","test","tests","is testing"],0,"Look! indica algo que ocurre ahora → present continuous (sujeto plural: are).","U1"],
+["m","Choose the correct option: My colleague ___ leaving his coffee cups on my desk! It's so annoying.",["always is","is always","always","does always"],1,"Hábito molesto → present continuous con always entre is y el -ing.","U1"],
+["m","Complete with the right form: I ___ what you mean about the database problem.",["understand","am understanding","understands","am understand"],0,"Understand es un stative verb: no se usa en forma continua.","U1"],
+["m","Choose the correct option: I ___ my previous job in 2019.",["left","have left","have leaved","leaved"],0,"Fecha terminada (in 2019) → past simple; leave es irregular (left).","U1"],
+["m","Choose the correct option: I ___ for this IT company for six years and I still enjoy it.",["have worked","worked","work","am working"],0,"Acción que empezó en el pasado y continúa → present perfect con for.","U1"],
+["m","Job interview: \"Have you ___ worked with an international team?\"",["ever","yet","since","ago"],0,"Ever se usa en preguntas del tipo Have you ever…?","U1"],
+["m","Choose the correct verb: As an office assistant, I ___ the paperwork every Friday afternoon.",["do","make","have","take"],0,"Con tareas rutinarias se usa do: do the paperwork / do the admin.","U1"],
+["m","Introducing yourself: \"I graduated ___ the University of Granada with a degree in Computer Science.\"",["from","of","in","at"],0,"La expresión es graduate from + universidad.","U1"],
+["m","Which adjective describes a worker who can always be trusted to do what he or she promises?",["reliable","outgoing","assertive","ambitious"],0,"Reliable = fiable, alguien en quien se puede confiar.","U1"],
+["g","Our team ___ (have) a meeting every Monday, but this week we ___ (work) from home.",["have","are working|'re working"],"Rutina → present simple; situación temporal (this week) → present continuous.","U1"],
+["g","I ___ (just / finish) the monthly report, so now I can take a break.",["have just finished|'ve just finished"],"Just va entre have y el participio en present perfect.","U1"],
+["g","Laura ___ (start) her new job two months ago and so far she ___ (not / have) any problems.",["started","hasn't had|has not had"],"Ago → past simple; so far → present perfect.","U1"],
+["g","We have been waiting for the client's feedback ___ Monday. I have been with the company ___ five years.",["since","for"],"Since + punto de inicio; for + duración.","U1"],
+
+["m","Choose the correct option: I'm ___ because my job is very repetitive.",["bored","boring","bore","bores"],0,"El adjetivo en -ed describe cómo se siente una persona.","U2"],
+["m","Which sentence is correct?",["The training course was very interested.","I am very interesting in the new position.","The new project is really exciting.","She felt very exhausting after the meeting."],2,"El adjetivo en -ing describe una situación o cosa (the project).","U2"],
+["m","Paul teaches young children. He often finds his job ___.",["exhausting","exhausted","exhaust","exhaustion"],0,"Se describe el trabajo (una cosa) → adjetivo en -ing.","U2"],
+["m","I was really ___ when they offered me the job. I never expected it!",["amazed","amazing","amaze","amazes"],0,"Describe cómo se sentía la persona → adjetivo en -ed.","U2"],
+["m","Which of these is a hard skill?",["Data analysis","Leadership","Time management","Teamwork"],0,"Las hard skills son conocimientos técnicos concretos, como el análisis de datos.","U2"],
+["m","Which of these is a soft skill?",["Problem solving","Programming languages","Graphic design","Data analysis"],0,"Problem solving es una cualidad personal → soft skill.","U2"],
+["m","What are soft skills?",["Personal qualities and habits that help you work well with others","The specific technical knowledge needed for a particular job","Certificates you get after finishing a degree","The software programs you can use"],0,"Soft skills = cualidades personales que ayudan a trabajar bien con otros.","U2"],
+["m","Which statement about a CV (compared to a resumé) is true?",["It is typical in Europe, academia and research, and can be several pages long.","It is always limited to one page.","It is mainly used in the United States and Canada.","It only includes the experience relevant to one specific job."],0,"El CV es más detallado y largo; el resumé es corto y se adapta a cada oferta.","U2"],
+["m","In goal setting, what does SMART stand for?",["Specific, Measurable, Achievable, Relevant, Timely","Simple, Measurable, Accurate, Reliable, Trustworthy","Strategic, Methodical, Attainable, Realistic, Timely","Specific, Meaningful, Actionable, Resourceful, Time-bound"],0,"SMART = Specific, Measurable, Achievable, Relevant, Timely.","U2"],
+["m","In a CV, the words \"Available upon request\" usually appear in the section called…",["References","Skills","Education","Languages"],0,"Las referencias suelen indicarse como disponibles si se solicitan.","U2"],
+["m","Why is a video CV useful for job seekers?",["It gives a personal touch and helps candidates stand out.","It means you don't need any experience.","It must always include your marital status.","It can only be sent to local companies."],0,"El vídeo CV aporta un toque personal y ayuda a destacar.","U2"],
+["g","The meeting was so ___ (bore) that everybody felt ___ (bore).",["boring","bored"],"La reunión (cosa) → -ing; cómo se sienten las personas → -ed.","U2"],
+["g","Julia is really ___ (excite) about working in France. It will be an ___ (excite) experience for her.",["excited","exciting"],"Sentimiento de Julia → -ed; la experiencia (cosa) → -ing.","U2"],
+["g","It's sometimes ___ (embarrass) to ask people to work overtime, but my manager never feels ___ (embarrass) about it.",["embarrassing","embarrassed"],"La situación → -ing; lo que siente el jefe → -ed.","U2"],
+["g","The developers were ___ (frustrate) because the error messages were so ___ (confuse).",["frustrated","confusing"],"Cómo se sienten → -ed; cómo son los mensajes → -ing.","U2"],
+
+["m","\"The phone is ringing!\" — \"Don't worry, I ___ it.\"",["'ll get","am getting","am going to get","get"],0,"Decisión espontánea en el momento de hablar → will.","U3"],
+["m","Which sentence expresses a prediction based on present evidence?",["I'm going to be promoted next month because I've worked a lot this year.","I'll help you with that heavy bag!","I start work at 8.00 tomorrow.","I believe this course will help me."],0,"Predicción con evidencia → be going to.","U3"],
+["m","Choose the correct option: I ___ my new boss tomorrow at 10. It's already in both our calendars.",["am meeting","meet","meeting","am meet"],0,"Plan concertado (arrangement) → present continuous.","U3"],
+["m","According to the schedule, the training session ___ at 9.00 tomorrow.",["starts","is starting","will starting","is going start"],0,"Horarios fijos (timetables) → present simple.","U3"],
+["m","Choose the correct option: I think this new software ___ us save a lot of time.",["will help","is helping","helps","is going help"],0,"Predicción basada en opinión (I think) → will.","U3"],
+["m","In a meeting, what does \"to wrap something up\" mean?",["To finish something","To make a start with something","To generate lots of ideas in a group","To take notes of what is said"],0,"Wrap up = terminar algo.","U3"],
+["m","The written notes documenting what was said in a meeting are called the…",["minutes","agenda","chair","pre-meeting"],0,"Minutes = acta de la reunión.","U3"],
+["m","Which phrase would you use in a meeting to ask for clarification?",["Could you go over that once more?","Let's get the ball rolling.","That concludes my presentation.","Now that everyone is here, let's begin."],0,"Go over that once more = repetir/aclarar lo dicho.","U3"],
+["m","Cover letter: \"I am writing ___ your advertisement in the Daily Telegraph.\"",["in response to","in respond to","for respond","responding of"],0,"La fórmula correcta es in response to.","U3"],
+["m","Cover letter: \"I am looking forward to ___ the opportunity to discuss my application.\"",["having","have","had","be having"],0,"Look forward to va seguido de verbo en -ing.","U3"],
+["m","You don't know the name of the person who will read your cover letter. Which salutation is correct?",["Dear Sir or Madam,","Dear Mrs. Manager,","Hi team,","Dear Mr. Smith,"],0,"Sin nombre de contacto: Dear Sir or Madam o To whom it may concern.","U3"],
+["g","Waiter: Are you ready to order? Customer: I can't decide… OK, I ___ (have) the chicken, please.",["'ll have|will have"],"Decisión tomada en el momento → will.","U3"],
+["g","Let's get the ___ ___ by introducing ourselves in turn.",["ball","rolling"],"Get the ball rolling = empezar algo.","U3"],
+["g","Please find ___ my resumé for your review. I look forward ___ hearing from you.",["attached|enclosed","to"],"Fórmulas de cierre de la cover letter: find attached / look forward to + -ing.","U3"],
+["g","As the ___ of the committee, Sarah will lead the meeting. Before it, we need a ___ to coordinate our strategy.",["chair","pre-meeting|premeeting|pre meeting"],"Chair = quien dirige la reunión; pre-meeting = reunión previa de preparación.","U3"],
+
+["m","In our company, if a server goes down, the system ___ an alert to the administrator automatically.",["sends","would send","sent","had sent"],0,"Algo que siempre ocurre → zero conditional (present + present).","U4"],
+["m","If the client approves the design, we ___ the app next month.",["will launch","would launch","launched","would have launched"],0,"Situación probable → first conditional (present simple + will).","U4"],
+["m","If I ___ the CEO, I would allow remote work two days a week.",["were","am","will be","had been"],0,"Second conditional: past simple en la if-clause (were para todas las personas).","U4"],
+["m","If we had tested the code properly, the app ___ on launch day.",["wouldn't have crashed","won't crash","wouldn't crash","didn't crash"],0,"Third conditional: had + participio → would have + participio.","U4"],
+["m","Which sentence means the same as \"If the team doesn't work together, the project won't meet its deadline\"?",["Unless the team works together, the project won't meet its deadline.","Unless the team doesn't work together, the project won't meet its deadline.","Unless the team will work together, the project won't meet its deadline.","Provided that the team doesn't work together, the project will meet its deadline."],0,"Unless = if not y va con el verbo en afirmativa.","U4"],
+["m","I'm exhausted. I wish I ___ more vacation days.",["had","have","will have","would had"],0,"Deseo sobre el presente → wish + past simple.","U4"],
+["m","I wish I ___ a higher salary at my job interview last year.",["had negotiated","negotiated","would negotiate","have negotiated"],0,"Lamento sobre el pasado → wish + past perfect.","U4"],
+["m","I wish you ___ borrow my laptop without asking me first. I don't like it!",["wouldn't","won't","don't","hadn't"],0,"Queja por lo que otro hace → wish + would(n't).","U4"],
+["m","Job interview: \"Can you describe how you ___ a difficult client in your last job?\"",["dealt with","dealt","deal","dealed with"],0,"Deal with = gestionar/resolver; pasado irregular dealt.","U4"],
+["m","When is it advisable to send a thank-you email after a job interview?",["Within 24 hours","A month later","Before the interview","Only if you get the job"],0,"Se recomienda enviarlo en las 24 horas siguientes.","U4"],
+["m","In the STAR method for answering interview questions, the letters stand for…",["Situation, Task, Action, Result","Skills, Training, Attitude, Results","Situation, Time, Answer, Reason","Strengths, Tasks, Achievements, References"],0,"STAR = Situation, Task, Action, Result.","U4"],
+["g","If the management ___ (listen) to our feedback, the work environment would be much better.",["listened"],"Second conditional → past simple en la if-clause.","U4"],
+["g","If only I ___ (study) programming harder at school! Now I find Java really difficult.",["had studied|'d studied"],"If only + past perfect para lamentar algo del pasado.","U4"],
+["g","Wear your ID badge at all times; ___, you won't be allowed into the server room. You can work from home ___ that you attend the weekly meeting.",["otherwise","provided|providing"],"Otherwise = si no; provided/providing that = siempre que.","U4"],
+["g","Thank you for taking the ___ to meet with me today. If you have any additional questions, please do not ___ to contact me.",["time","hesitate"],"Fórmulas típicas del thank-you email tras la entrevista.","U4"]
+];
+
+PLUS.final=FINAL;
+window.PLUS=PLUS;
+/* ===== Mejoras didácticas: repaso espaciado, examen final, esquemas, errores típicos, completa el código ===== */
+(function(){
+"use strict";
+const P=window.PLUS||{};
+const SUBJ=P.subj||"materia";
+const DAY=86400, INT=[0,1,3,7,16,35];
+const $id=id=>document.getElementById(id);
+
+/* ---------- estilos ---------- */
+const st=document.createElement("style");
+st.textContent=`
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile:hover{border-color:var(--acc)}
+.tile b{display:block;font:800 1.05rem var(--disp)}
+.tile .big{font:800 1.6rem/1.1 var(--disp);color:var(--acc)}
+.tile.hot{border-color:var(--acc);background:var(--acc-soft)}
+.timer{position:sticky;top:96px;z-index:4;align-self:flex-end;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font:700 .95rem var(--mono)}
+.timer.low{color:var(--bad);border-color:var(--bad)}
+.exq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.exq .q{white-space:pre-wrap}
+.exq label{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line);border-radius:9px;margin:6px 0;cursor:pointer}
+.exq label:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.exq .r-ok{border-color:var(--ok)!important;background:var(--ok-soft)!important}
+.exq .r-bad{border-color:var(--bad)!important;background:var(--bad-soft)!important}
+.exq input.gap{width:9em;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.nota{font:800 2.4rem/1 var(--disp)}
+.err{display:grid;gap:6px}
+.err .mal{background:var(--bad-soft);border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:.88rem;white-space:pre-wrap}
+.err .bien{background:var(--ok-soft);border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:.88rem;white-space:pre-wrap}
+pre.cz{white-space:pre-wrap;font:.86rem/1.6 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px;overflow-x:auto}
+pre.cz input{font:inherit;padding:0 4px;border:1px dashed var(--acc);border-radius:4px;background:var(--card);min-width:3ch}
+pre.cz input.ok{border:1px solid var(--ok);background:var(--ok-soft)}
+pre.cz input.bad{border:1px solid var(--bad);background:var(--bad-soft)}
+.esq svg{width:100%;height:auto;display:block}
+.esq svg text{font-family:var(--body);fill:var(--ink)}
+.esq .bx{fill:var(--card);stroke:var(--acc);stroke-width:1.5}
+.esq .bx2{fill:var(--acc-soft);stroke:var(--acc);stroke-width:1.5}
+.esq .bx3{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.5}
+.esq .bx4{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.5}
+.esq .ln{stroke:var(--mut);stroke-width:1.6;fill:none;marker-end:url(#fl)}
+.esq .sm{font-size:11px;fill:var(--mut)}
+.esq .tt{font-weight:700}
+`;
+document.head.appendChild(st);
+const DEFS=`<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor" style="fill:var(--mut)"/></marker></defs>`;
+
+/* ---------- repaso espaciado ---------- */
+function lv(){if(!S.d.srs||!S.d.srs.l)S.d.srs={ts:now(),l:{}};return S.d.srs.l;}
+let shadow=Object.assign({},S.k);
+const _save=save;
+save=function(){const L=lv();let ch=false;
+  for(const k in S.k){if(k.startsWith("q:")&&S.k[k]!==shadow[k]){L[k]=S.k[k]>0?Math.min((L[k]||0)+1,5):0;ch=true;}}
+  shadow=Object.assign({},S.k);if(ch)S.d.srs.ts=now();_save();resumen();};
+function dueAt(k){if(!(k in S.k))return Infinity;const v=S.k[k];if(v<0)return 0;const L=lv();const l=L[k]===undefined?1:L[k];return Math.abs(v)+INT[l]*DAY;}
+const allItems=()=>UNITS.flatMap(allQ);
+function dueItems(){const t=now();return allItems().filter(x=>dueAt("q:"+x.id)<=t);}
+function newItems(){return allItems().filter(x=>!seen("q:"+x.id));}
+
+/* ---------- resumen para el panel del hub ---------- */
+function resumen(){try{const a=allItems();const ok=a.filter(x=>good("q:"+x.id)).length;
+  const f=(S.d.final&&S.d.final.h)||[];const best=f.length?Math.max(...f.map(x=>x.nota)):null;
+  const th=UNITS.reduce((n,u)=>n+u.theory.length,0),thok=UNITS.reduce((n,u)=>n+u.theory.filter(t=>good("t:"+u.id+"."+t.id)).length,0);
+  localStorage.setItem("resumen-"+SUBJ,JSON.stringify({n:a.length,ok,due:dueItems().length,nuevas:newItems().length,best,ultima:f.length?f[f.length-1].nota:null,th,thok,ts:Date.now()}));}catch(e){}}
+
+/* ---------- vistas nuevas ---------- */
+let tick=null;
+function vHoy(){
+  const d=dueItems(),n=newItems();
+  app.innerHTML=`<h1>Repaso de hoy</h1>
+  <div class="card"><div class="tiles">
+    <div class="tile hot"><span class="big">${d.length}</span><b>para repasar hoy</b><span class="mut">falladas o que tocan según tu memoria</span></div>
+    <div class="tile"><span class="big">${n.length}</span><b>sin ver todavía</b><span class="mut">preguntas nuevas</span></div></div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn pri" id="r1" ${d.length?"":"disabled"}>Repasar ${Math.min(d.length,25)}</button>
+    <button class="btn" id="r2">Repaso + 10 nuevas</button>
+    <button class="btn" id="r3" ${n.length?"":"disabled"}>Solo 15 nuevas</button></div></div>
+  <div class="card"><h2>Cómo funciona</h2><p>Cada pregunta que aciertas vuelve más tarde: a <b>1 día</b>, luego a <b>3</b>, <b>7</b>, <b>16</b> y <b>35 días</b>. Si fallas, vuelve <b>hoy</b> y empieza de cero. Así repasas justo antes de olvidarlo y no pierdes tiempo en lo que ya sabes.</p>
+  <p class="mut">Consejo: 15–20 minutos al día de "Repaso de hoy" rinden más que una tarde entera antes del examen.</p></div>`;
+  const back=()=>{location.hash="#hoy";vHoy();};
+  $id("r1").onclick=()=>run(shuffle(d).slice(0,25),"Repaso de hoy",back);
+  $id("r2").onclick=()=>run(shuffle(d).slice(0,25).concat(shuffle(n).slice(0,10)),"Repaso + nuevas",back);
+  $id("r3").onclick=()=>run(shuffle(n).slice(0,15),"Preguntas nuevas",back);
+}
+
+/* ---------- examen final ---------- */
+const FIX=["Verdadero","Falso","True","False","Sí","No"];
+const POOL=(P.final||[]).map((q,i)=>{q=q.slice();
+  if(q[0]==="m"&&!q[2].some(o=>FIX.includes(o))){const c=q[2][q[3]];const a=shuffle(q[2]);q[2]=a;q[3]=a.indexOf(c);}
+  const u=q[0]==="m"?q[5]:q[4];const ex=q[0]==="m"?q[4]:q[3];return {i,q,u:u||"",ex:ex||""};});
+function vExamen(){
+  if(!POOL.length){app.innerHTML=`<h1>Examen final</h1><div class="card">Todavía no hay banco de preguntas para esta materia.</div>`;return;}
+  const h=(S.d.final&&S.d.final.h)||[];const bad=(S.d.final&&S.d.final.bad)||[];
+  const units=[...new Set(POOL.map(p=>p.u))].filter(Boolean);
+  app.innerHTML=`<h1>Examen final</h1>
+  <div class="card"><p>Test tipo Moodle con preguntas de <b>todos los temas</b> (${units.join(", ")}). Las respuestas no se corrigen hasta que entregas, como en el examen real.</p>
+  <div class="row" style="margin-top:8px"><label>Preguntas <select id="xn" class="btn">${[20,40,POOL.length].filter((v,i,a)=>v<=POOL.length&&a.indexOf(v)===i).map(v=>`<option value="${v}" ${v===Math.min(40,POOL.length)?"selected":""}>${v===POOL.length?"Todas ("+v+")":v}</option>`).join("")}</select></label>
+  <label><input type="checkbox" id="xt" checked> Cronómetro (1 min por pregunta)</label>
+  <label><input type="checkbox" id="xp"> Los errores restan (−1/3)</label></div>
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="xgo">Empezar examen</button>${bad.length?`<button class="btn" id="xbad">Repetir las ${bad.length} que fallé</button>`:""}${P.examExtra||""}</div></div>
+  ${h.length?`<div class="card"><h2>Tus intentos</h2><div class="mut">${h.slice(-8).reverse().map(x=>`${new Date(x.t*1000).toLocaleDateString("es-ES")} · <b>${x.nota.toFixed(2)}</b> / 10 (${x.ok}/${x.n})`).join("<br>")}</div></div>`:""}`;
+  $id("xgo").onclick=()=>exam(shuffle(POOL).slice(0,+$id("xn").value),$id("xt").checked,$id("xp").checked);
+  if($id("xbad"))$id("xbad").onclick=()=>exam(POOL.filter(p=>bad.includes(p.i)),false,false);
+}
+function exam(list,timed,pen){
+  running=true;clearInterval(tick);window.scrollTo(0,0);
+  // ordenar por unidad como un examen real
+  list=list.slice().sort((a,b)=>a.u.localeCompare(b.u));
+  let left=list.length*60;
+  app.innerHTML=`<div class="row"><h1 class="grow">Examen final · ${list.length} preguntas</h1>${timed?`<div class="timer" id="tm"></div>`:""}</div>
+  <div class="card" id="xq">${list.map((p,k)=>{const q=p.q;
+    if(q[0]==="m")return `<div class="exq" data-k="${k}"><div class="mut">Pregunta ${k+1} · ${esc(p.u)}</div><div class="q"><b>${esc(q[1])}</b></div>${q[2].map((o,j)=>`<label><input type="radio" name="x${k}" value="${j}"> <span>${esc(o)}</span></label>`).join("")}<div class="fbx"></div></div>`;
+    let g=0;return `<div class="exq" data-k="${k}"><div class="mut">Pregunta ${k+1} · ${esc(p.u)}</div><div class="q"><b>${esc(q[1]).replace(/_{3}/g,()=>`<input class="gap" data-g="${g++}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="hueco">`)}</b></div><div class="fbx"></div></div>`;}).join("")}
+  <div class="row" style="margin-top:16px"><button class="btn pri" id="xend">Entregar examen</button><button class="btn" id="xout">Salir sin entregar</button></div></div>`;
+  const fin=()=>{clearInterval(tick);running=false;grade(list,pen);};
+  $id("xend").onclick=()=>{const blank=list.filter((p,k)=>!answered(k,p)).length;if(blank&&!confirm(`Tienes ${blank} sin contestar. ¿Entregar igualmente?`))return;fin();};
+  $id("xout").onclick=()=>{if(confirm("¿Salir sin entregar?")){clearInterval(tick);running=false;vExamen();}};
+  if(timed){const tm=$id("tm");const draw=()=>{const m=Math.floor(left/60),s=left%60;tm.textContent=`${m}:${String(s).padStart(2,"0")}`;tm.classList.toggle("low",left<120);};
+    draw();tick=setInterval(()=>{left--;draw();if(left<=0){alert("Se acabó el tiempo: se entrega el examen.");fin();}},1000);}
+}
+function answered(k,p){const box=document.querySelector(`.exq[data-k="${k}"]`);if(!box)return false;
+  if(p.q[0]==="m")return !!box.querySelector("input:checked");return [...box.querySelectorAll("input.gap")].some(x=>x.value.trim());}
+function grade(list,pen){
+  let ok=0,bad=0,blank=0;const byU={};const failed=[];
+  list.forEach((p,k)=>{const box=document.querySelector(`.exq[data-k="${k}"]`);const q=p.q;let r;
+    if(q[0]==="m"){const c=box.querySelector("input:checked");
+      box.querySelectorAll("label").forEach((l,j)=>{if(j===q[3])l.classList.add("r-ok");else if(c&&+c.value===j)l.classList.add("r-bad");});
+      box.querySelectorAll("input").forEach(x=>x.disabled=true);
+      r=!c?0:(+c.value===q[3]?1:-1);}
+    else{const ins=[...box.querySelectorAll("input.gap")];const any=ins.some(x=>x.value.trim());
+      let all=true;ins.forEach((x,g)=>{const m=match(x.value,q[2][g]||"");x.style.borderColor=m?"var(--ok)":"var(--bad)";x.disabled=true;if(!m)all=false;});
+      r=!any?0:(all?1:-1);if(r!==1)box.querySelector(".fbx").innerHTML=`<div class="mut">Respuesta: <code>${esc(q[2].map(a=>a.split("|")[0]).join(" · "))}</code></div>`;}
+    if(p.ex)box.querySelector(".fbx").insertAdjacentHTML("beforeend",`<div class="fb ${r===1?"ok":"bad"}" style="margin-top:6px">${r===1?"Correcta":r===0?"Sin contestar":"Incorrecta"} · ${esc(p.ex)}</div>`);
+    const u=p.u||"—";byU[u]=byU[u]||{ok:0,n:0};byU[u].n++;
+    if(r===1){ok++;byU[u].ok++;}else{if(r===-1)bad++;else blank++;failed.push(p.i);}});
+  const n=list.length;let nota=(ok-(pen?bad/3:0))/n*10;nota=Math.max(0,Math.round(nota*100)/100);
+  if(!S.d.final)S.d.final={ts:now(),h:[],bad:[]};
+  S.d.final.h=(S.d.final.h||[]).concat([{t:now(),nota,ok,n}]).slice(-30);
+  const prevBad=new Set(S.d.final.bad||[]);list.forEach(p=>prevBad.delete(p.i));failed.forEach(i=>prevBad.add(i));
+  S.d.final.bad=[...prevBad];S.d.final.ts=now();save();
+  const res=$(`<div class="card"><div class="row"><div class="grow"><div class="nota" style="color:${nota>=5?"var(--ok)":"var(--bad)"}">${nota.toFixed(2)} / 10</div>
+    <div class="mut">${ok} correctas · ${bad} incorrectas · ${blank} sin contestar${pen?" · los errores restan 1/3":""}</div></div>
+    <button class="btn pri" id="xagain">Volver al examen</button></div>
+    <h3>Por unidad</h3>${Object.entries(byU).sort().map(([u,v])=>`<div class="row"><span style="width:3.5em"><b>${esc(u)}</b></span><div class="grow">${meter(v.ok,v.n)}</div><span class="mut">${v.ok}/${v.n}</span></div>`).join("")}
+    <p class="mut" style="margin-top:8px">Debajo tienes cada pregunta corregida con su explicación. Repasa la teoría de las unidades con barra más corta.</p></div>`);
+  const xq=$id("xq");xq.parentNode.insertBefore(res,xq);xq.querySelector(".row:last-child").remove();
+  document.getElementById("xagain").onclick=()=>{location.hash="#examen";vExamen();};
+  const tm=$id("tm");if(tm)tm.remove();window.scrollTo(0,0);
+}
+
+/* ---------- esquemas ---------- */
+function vEsq(){
+  const E=P.esquemas||[];
+  app.innerHTML=`<h1>Esquemas</h1><p class="mut">Lo que más se confunde, en un dibujo. Míralo, tápalo e intenta explicarlo en voz alta.</p>`;
+  E.forEach((e,i)=>{const key="z:"+i;
+    const d=$(`<details class="th esq" ${i===0?"open":""}><summary>${esc(e.t)}${good(key)?'<span class="done">Entendido</span>':""}</summary><div class="in">${e.svg?`<svg viewBox="${e.vb||"0 0 640 300"}" role="img" aria-label="${esc(e.t)}">${DEFS}${e.svg}</svg>`:""}${e.html||""}
+      <div class="row" style="margin-top:10px"><button class="btn sm">${good(key)?"Quitar marca":"Lo entiendo"}</button></div></div></details>`);
+    d.querySelector("button").onclick=()=>{mark(key,!good(key));const o=[...app.querySelectorAll("details")].map(x=>x.open);vEsq();[...app.querySelectorAll("details")].forEach((x,j)=>x.open=o[j]);};
+    app.appendChild(d);});
+}
+
+/* ---------- errores típicos ---------- */
+function vErr(){
+  const E=P.errores||[];const okn=E.filter((e,i)=>good("e:"+i)).length;
+  app.innerHTML=`<h1>Errores típicos</h1><div class="card"><b>${okn} de ${E.length}</b> repasados ${meter(okn,E.length)}<p class="mut">Los fallos que más se repiten en exámenes y tareas. Léelos la noche antes del examen.</p></div>`;
+  let grp=null,box=null;
+  E.forEach((e,i)=>{if(e.g!==grp){grp=e.g;app.appendChild($(`<h2 class="grp" style="margin-top:6px">${esc(grp||"")}</h2>`));}
+    const key="e:"+i;
+    const c=$(`<div class="card err"><b>${esc(e.t)}</b>${e.mal?`<div class="mal">✗ ${esc(e.mal)}</div>`:""}${e.bien?`<div class="bien">✓ ${esc(e.bien)}</div>`:""}${e.por?`<div class="mut">${esc(e.por)}</div>`:""}<div><button class="btn sm">${good(key)?"Repasado ✓":"Marcar como repasado"}</button></div></div>`);
+    c.querySelector("button").onclick=ev=>{mark(key,!good(key));ev.currentTarget.textContent=good(key)?"Repasado ✓":"Marcar como repasado";};
+    app.appendChild(c);});
+}
+
+/* ---------- completa el código ---------- */
+function vComp(){
+  const C=P.completa||[];const okn=C.filter((c,i)=>good("c:"+i)).length;
+  app.innerHTML=`<h1>Completa el código</h1><div class="card"><b>${okn} de ${C.length}</b> completados ${meter(okn,C.length)}<p class="mut">Código de tus tareas y de la chuleta con las líneas clave borradas. Escribe lo que falta (sin mirar) y pulsa Comprobar. Es la mejor práctica para el examen en ordenador.</p></div>`;
+  C.forEach((c,i)=>{const key="c:"+i;const ans=[];
+    const html=esc(c.code).replace(/\[\[(.+?)\]\]/g,(m,a)=>{const k=ans.length;const raw=a.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");ans.push(raw);const w=Math.max(3,raw.split("|")[0].length+1);return `<input data-k="${k}" style="width:${w}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="hueco ${k+1}">`;});
+    const d=$(`<details class="th" ${i===0?"open":""}><summary>${esc(c.t)}${c.u?` <span class="mut">· ${esc(c.u)}</span>`:""}${good(key)?'<span class="done">Hecho</span>':""}</summary><div class="in">${c.ins?`<p class="mut">${esc(c.ins)}</p>`:""}<pre class="cz">${html}</pre>
+      <div class="row"><button class="btn pri sm" data-a="ck">Comprobar</button><button class="btn sm" data-a="sol">Ver solución</button><button class="btn sm" data-a="rs">Borrar</button></div><div class="fbc"></div></div></details>`);
+    const ins=[...d.querySelectorAll("pre.cz input")];
+    const exact=v=>v.trim().replace(/\s+/g," ");
+    const okv=(v,a)=>a.split("|").some(x=>exact(x)===exact(v));
+    d.querySelector('[data-a="ck"]').onclick=()=>{let all=true;ins.forEach((x,k)=>{const r=okv(x.value,ans[k]);x.classList.toggle("ok",r);x.classList.toggle("bad",!r);if(!r)all=false;});
+      mark(key,all);d.querySelector(".fbc").innerHTML=`<div class="fb ${all?"ok":"bad"}"><b>${all?"¡Todo correcto!":"Revisa los huecos en rojo"}</b>${c.why?"<br>"+esc(c.why):""}</div>`;};
+    d.querySelector('[data-a="sol"]').onclick=()=>{ins.forEach((x,k)=>{x.value=ans[k].split("|")[0];x.classList.remove("ok","bad");});mark(key,false);};
+    d.querySelector('[data-a="rs"]').onclick=()=>{ins.forEach(x=>{x.value="";x.classList.remove("ok","bad");});d.querySelector(".fbc").innerHTML="";};
+    ins.forEach((x,k)=>x.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();(ins[k+1]||x).focus();}});
+    app.appendChild(d);});
+}
+
+/* ---------- navegación ---------- */
+const MY={hoy:vHoy,examen:vExamen,esquemas:vEsq,errores:vErr};
+if((P.completa||[]).length)MY.completa=vComp;
+const add=[["hoy","Hoy"]];
+if(MY.completa)add.push(["completa","Completa"]);
+add.push(["esquemas","Esquemas"],["errores","Errores"]);
+const ui=NAV.findIndex(n=>n[0]!=="inicio"&&!/^u\d+$/.test(n[0]));
+NAV.splice(ui<0?NAV.length:ui,0,...add);
+NAV.push(["examen","Examen final"]);
+const _route=route;
+route=function(){clearInterval(tick);shadow=Object.assign({},S.k);const h=(location.hash||"").slice(1);
+  if(MY[h]){running=false;nav(h);window.scrollTo(0,0);MY[h]();}else _route();resumen();};
+window.addEventListener("hashchange",()=>{const h=(location.hash||"").slice(1);if(MY[h])route();else clearInterval(tick);});
+
+/* ---------- portada: accesos rápidos ---------- */
+const _home=home;
+home=function(){_home();
+  const d=dueItems().length,f=(S.d.final&&S.d.final.h)||[];const best=f.length?Math.max(...f.map(x=>x.nota)):null;
+  const t=$(`<div class="tiles">
+    <a class="tile ${d?"hot":""}" href="#hoy"><span class="big">${d}</span><b>Repaso de hoy</b><span class="mut">repaso espaciado</span></a>
+    <a class="tile" href="#examen"><span class="big">${best===null?"—":best.toFixed(1)}</span><b>Examen final</b><span class="mut">${best===null?"tipo test de todo el temario":"tu mejor nota"}</span></a>
+    ${MY.completa?`<a class="tile" href="#completa"><span class="big">${(P.completa||[]).filter((c,i)=>good("c:"+i)).length}/${(P.completa||[]).length}</span><b>Completa el código</b><span class="mut">práctica para el examen</span></a>`:""}
+    <a class="tile" href="#esquemas"><span class="big">${(P.esquemas||[]).length}</span><b>Esquemas</b><span class="mut">lo difícil, en dibujo</span></a>
+    <a class="tile" href="#errores"><span class="big">${(P.errores||[]).length}</span><b>Errores típicos</b><span class="mut">para la noche antes</span></a></div>`);
+  const h1=app.querySelector("h1");if(h1)h1.after(t);else app.prepend(t);};
+
+route();
+})();
+
+/*PLUGIN-END*/</script>
+</body>
+</html>

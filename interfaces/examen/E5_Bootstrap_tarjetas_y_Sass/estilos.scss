@@ -1,0 +1,26 @@
+$principal: #2E7D32;
+$acento: #F9A825;
+$texto: #263238;
+
+@mixin boton($fondo, $color){
+  display: inline-block; padding: .6rem 1.2rem; border-radius: 6px;
+  background-color: $fondo; color: $color; font-weight: bold; text-decoration: none;
+}
+@mixin tema($claro: true){
+  @if $claro { background-color: #FAF8F2; color: $texto; }
+  @else { background-color: $texto; color: #FAF8F2; }
+}
+nav{
+  background-color: $principal;
+  ul{ list-style: none; display: flex; gap: 1rem;
+    a{ color: white; padding: 10px; }
+  }
+}
+.btn-acento{ @include boton($acento, $texto); }
+.banner-claro{ @include tema(true); }
+.banner-oscuro{ @include tema(false); }
+$tamanos: (h1: 2rem, h2: 1.5rem, h3: 1.25rem);
+@each $etiqueta, $tam in $tamanos{
+  #{$etiqueta}{ font-size: $tam; color: $principal; }
+}
+@for $i from 1 through 3 { .mt-propio-#{$i}{ margin-top: 0.5rem * $i; } }  // "to 3" daría solo 1 y 2

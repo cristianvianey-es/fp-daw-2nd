@@ -1,0 +1,10 @@
+ENUNCIADO (DOM + eventos + delegación)
+Añade tareas (botón o tecla Enter, sin admitir vacías). Al hacer clic en el texto se marca como
+completada (tachada); la "X" la borra. Muestra un contador de pendientes y un botón
+"Borrar completadas". Usa un ÚNICO listener en la lista (delegación de eventos).
+
+PASOS
+1. Crea index.html y script.js en la misma carpeta (copia los dos bloques).
+2. Abre index.html con Live Server (o doble clic: este ejercicio no usa fetch).
+3. Claves de corrección: createElement + textContent (no innerHTML con datos del usuario),
+   classList.toggle, e.target en el listener del padre, querySelectorAll(":not(.completada)").

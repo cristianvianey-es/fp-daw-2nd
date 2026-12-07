@@ -1,0 +1,8 @@
+ENUNCIADO
+Crear una aplicación "hola" (index.jsp), empaquetarla como WAR, protegerla con el rol "usuario"
+(autenticación BASIC en web.xml) y registrar sus accesos en un log propio (AccessLogValve).
+
+PASOS: comandos.sh. Añadir en conf/tomcat-users.xml:
+  <role rolename="usuario"/>
+  <user username="ejemplo" password="ejemplo" roles="usuario"/>
+Para publicarla en la raíz del dominio: copiarla como ROOT.war.
