@@ -1390,6 +1390,487 @@ addSet("u6","xrx","Regex y cookies (ampliación)",[
 WRITING.push({id:"rx1",title:"Humano vs IA: comparación de soluciones (tareas DOM)",req:["Longitud y estilo","Métodos usados","Ventajas para aprender","Conclusión"],model:`La solución de la IA es más corta: usa funciones flecha, un atajo $ para seleccionar, insertAdjacentHTML y querySelectorAll, y evita document.write y createAttribute. La versión humana va paso a paso y comenta cada instrucción. En el ejercicio 8.1 la IA cambió getElementsBy* por querySelectorAll, así que no practica lo que pedía el enunciado. Como conclusión, la solución humana se entiende y se sigue mejor para aprender y para el examen, mientras que la de la IA es más compacta pero hay que revisarla y comprobar que cumple lo pedido.`});
 
 
+/* ===== Cliente: lo que faltaba para resolver las TAREAS (auditoría) ===== */
+
+/* ---------- U1: Tarea online 1 (conceptos y primeros pasos) ---------- */
+addTh("u1",{id:"tar1a",h:"Tarea online 1: lo que también se pedía",html:`
+<ul><li><b>Activar / desactivar JavaScript</b>: Chrome y Edge: Configuración → Privacidad y seguridad → Configuración de sitios → JavaScript (conmutador). Firefox: <code>about:config</code> → aceptar el aviso → <code>javascript.enabled</code> (doble clic: true → false). Brave (base Chromium): <code>brave://settings</code> → Privacidad y seguridad → Configuración del sitio → JavaScript → "No permitir que los sitios usen JavaScript".</li>
+<li><b>Comprobarlo</b>: abrir una web dinámica (deja de responder) o una página propia con <code>&lt;noscript&gt;Activa JavaScript&lt;/noscript&gt;</code>: ese contenido <b>solo se muestra si JS está desactivado</b>.</li>
+<li><b>Cuota de uso</b>: JavaScript está en <b>más del 98 % de los sitios web</b> como lenguaje del lado cliente (fuente: W3Techs) y es el lenguaje más usado del mundo; no necesita extensiones y además va en el servidor con Node.js.</li>
+<li><b>Editores probados</b>: VS Code (editor + terminal integrada, extensiones) · <b>Notepad++</b> (editor ligero con resaltado; para ejecutar hace falta una consola externa, p. ej. PowerShell con <code>node archivo.js</code>) · <b>CodePen</b> (online, ejecuta en la nube y muestra su propia consola, sin instalar nada).</li>
+<li><b>Evolución de ECMAScript</b>: ES6/ES2015 (let/const, clases, flecha, plantillas, promesas, módulos) → ES2016 operador <code>**</code> → ES2017 <code>async/await</code>, <code>Object.values/entries</code> → ES2020 encadenamiento opcional <code>?.</code>, coalescencia nula <code>??</code> y <code>BigInt</code> → ES2022 campos privados <code>#</code>.</li>
+<li><b>Full-stack</b>: profesional que hace frontend (interfaz, cliente) y backend (rutas, API, bases de datos, servidor). Con Node.js se usa <b>un solo lenguaje</b> en todas las capas y se comparten validaciones y utilidades.</li>
+<li><b>Comparativa de navegadores</b> (método): misma web en Chrome, Firefox y Brave, midiendo <b>CPU y RAM</b> en el Administrador de tareas en 4 pruebas (web sencilla, web de mucho tráfico, juego WebGL, vídeo 4K). Resultado de la tarea: Brave gastó menos RAM en todas (bloquea anuncios y rastreadores), Chrome fue el que más RAM usó y Firefox el de menos CPU en vídeo.</li>
+<li><b>Política del mismo origen</b>: un script solo puede leer datos de su mismo origen (protocolo + dominio + puerto); es una medida de seguridad del navegador.</li></ul>`});
+
+addTh("u1",{id:"tar1b",h:"Tareas U1-U2: resultados que hay que saber razonar",html:`
+<ul><li><b>Kata 2.4</b> (<code>const PI = 3.14; PI = 3.14159;</code>): salta <code>TypeError: Assignment to constant variable.</code> y el script se para, así que <b>no imprime nada</b>. <code>var nombre</code> declarada dos veces sí se permite (queda "María"). Sin la línea de PI saldría 31, 3.14, María.</li>
+<li><b>Kata 2.5</b> (<code>ejemploAlcance</code>): dentro de un <code>if</code> se declaran una <code>var</code> y una <code>let</code>; fuera del if la <code>var</code> se imprime (ámbito de función) y la <code>let</code> da <code>ReferenceError: variableLet is not defined</code> (ámbito de bloque).</li>
+<li><b>prompt()</b> devuelve siempre <b>texto</b> (o <code>null</code> si se cancela): para operar hay que convertir con <code>parseInt</code> / <code>parseFloat</code> / <code>Number</code> y comprobar con <code>isNaN()</code>. Sin convertir, <code>"2" + "3"</code> = <code>"23"</code>.</li>
+<li>La suma se evalúa de izquierda a derecha: <code>"3" + 4 + 5</code> = <code>"345"</code>, pero <code>3 + 4 + "5"</code> = <code>"75"</code>.</li>
+<li><code>null == undefined</code> es <b>true</b>; <code>null === undefined</code> es <b>false</b>. <code>typeof NaN</code> = <code>"number"</code>, <code>typeof []</code> = <code>"object"</code>, <code>typeof function(){}</code> = <code>"function"</code>.</li>
+<li><code>eval("8+6")</code> evalúa la cadena como código y devuelve <b>14</b> (desaconsejado por seguridad).</li>
+<li><b>Parámetro por defecto</b>: <code>function sumar(a, b = 10)</code> solo usa el 10 si el argumento es <code>undefined</code> (o falta); con <code>null</code> no: <code>sumar(5, null)</code> = 5.</li>
+<li><b>Java (tarea presencial 1)</b>: variable local sin valor → error <code>variable might not have been initialized</code>; usar antes de declarar → <code>cannot find symbol</code>; <code>(int) 3.99</code> = 3; <code>Integer.parseInt("42")</code>, <code>Double.parseDouble("3.14")</code>, <code>String.valueOf(42)</code>; <code>null</code> no se puede asignar a <code>int</code>, <code>double</code> ni <code>boolean</code>.</li>
+<li><b>Ficha de error</b> (formato pedido en la tarea): problema encontrado · error mostrado en consola · causa técnica · código incorrecto · código corregido · herramienta usada.</li></ul>`});
+
+addSet("u1","tar1q","Tareas U1-U2 (repaso)",[
+["m","Etiqueta cuyo contenido solo se muestra si JavaScript está desactivado:",["<noscript>","<script off>","<nojs>"],0,"Sirve para comprobar que el intérprete está desactivado."],
+["m","En Firefox, la preferencia para desactivar JavaScript es…",["javascript.enabled en about:config","Configuración de sitios → JavaScript","brave://settings"],0,"Se pone a false con doble clic."],
+["m","Porcentaje aproximado de sitios web que usan JavaScript en el cliente (W3Techs):",["Más del 98 %","Alrededor del 50 %","Menos del 20 %"],0],
+["m","Notepad++ es…",["Un editor ligero con resaltado; para ejecutar necesita una consola externa","Un IDE con depurador y terminal integrados","Un editor online"],0],
+["m","async/await llegó en…",["ES2017","ES2015 (ES6)","ES2020"],0,"ES2020 trajo ?., ?? y BigInt."],
+["m","Un desarrollador full-stack…",["Trabaja tanto el frontend como el backend","Solo maqueta con HTML y CSS","Solo administra servidores"],0],
+["m","Kata 2.4: let edad = 30; edad = 31; const PI = 3.14; PI = 3.14159; ... console.log(edad, PI, nombre). ¿Qué ocurre?",["TypeError: Assignment to constant variable y no se imprime nada","Se imprime 31, 3.14159 y María","Se imprime 31, 3.14 y Juan"],0,"Reasignar una const lanza un error que detiene el script antes de los console.log."],
+["m","Kata 2.5: dentro de un if hay var variableVar y let variableLet; fuera del if se imprimen las dos. Resultado:",["Se imprime variableVar y variableLet da ReferenceError","Se imprimen las dos","Las dos dan ReferenceError"],0],
+["m","console.log('3' + 4 + 5, 3 + 4 + '5') muestra…",["345 75","12 12","345 345"],0],
+["m","null == undefined es…",["true","false","Error"],0,"Con === sería false."],
+["m","typeof NaN es…",["\"number\"","\"NaN\"","\"undefined\""],0],
+["m","function sumar(a, b = 10) { return a + b; } sumar(5, null) devuelve…",["5","15","NaN"],0,"El valor por defecto solo se usa si el argumento es undefined; 5 + null = 5."],
+["m","prompt() devuelve…",["Una cadena (o null si se cancela)","Un número si se escribe un número","Siempre un booleano"],0],
+["m","En Java, imprimir una variable local sin inicializar provoca…",["Error de compilación: variable might not have been initialized","undefined","null"],0],
+["g","En Java, para convertir \"3.14\" a double: Double.___(\"3.14\")",["parseDouble"]],
+["m","La política del mismo origen…",["Impide a un script leer datos de otro protocolo, dominio o puerto","Obliga a usar el mismo navegador","Prohíbe usar Node.js"],0]
+]);
+
+/* ---------- U2: Tarea presencial 2 (funciones, arrays, objetos) ---------- */
+addTh("u2",{id:"tar2a",h:"Tarea presencial 2: claves de los katas",html:`
+<ul><li>Cada kata se resolvía <b>dos veces</b>: con función tradicional y con flecha (o anónima / IIFE en 1.2 y 1.3). Se llama a la función y se guarda el resultado en una variable.</li>
+<li><b>1.2 Edad canina</b>: los 2 primeros años valen 10,5 cada uno y el resto 4: <code>edad &lt;= 2 ? edad * 10.5 : 2 * 10.5 + (edad - 2) * 4</code> (4 años → 29).</li>
+<li><b>1.3 IMC</b>: <code>peso / altura ** 2</code>; la clasificación se muestra con una <b>IIFE</b>. <b>1.4 Descuento</b>: <code>precio - precio * desc / 100</code> con <code>toFixed(2)</code> (devuelve <b>texto</b>).</li>
+<li><b>1.5 Billete</b>: ida y vuelta (×2) a 0,10 €/km; si estancia &gt; 7 días <b>y</b> distancia &gt; 800 km, 30 % de descuento (<code>&amp;&amp;</code>). <b>1.6 Jornal</b>: diurno 10 €/h, nocturno 15 €/h; domingo +2 € (diurno) o +3 € (nocturno): <code>if</code> anidados comparando con <code>===</code>.</li>
+<li><b>1.7 Número mayor</b>: <code>prompt("1,5,3").split(",").map(Number)</code> convierte el texto en array de números y <code>Math.max(...numeros)</code> (spread) da el mayor.</li>
+<li><b>1.8 Notas</b>: media con bucle <code>for</code> acumulando y dividiendo entre <code>length</code>; aprobados con <code>filter(n =&gt; n &gt;= 5).length</code>.</li>
+<li><b>1.9 Lista</b>: <code>compra[0]</code>, <code>compra[compra.length - 1]</code>, <code>push</code>, <code>pop</code>, <code>splice(1, 1, "yogur")</code> (sustituir), <code>splice(i, 1)</code> (borrar). <b>1.10</b>: <code>map</code> y <code>filter</code> <b>no modifican</b> el array original.</li>
+<li><b>1.11</b> objeto: punto <code>alumno.nombre</code>, corchetes <code>alumno["edad"]</code>, añadir propiedad <code>alumno.aprobado = true</code>. <b>1.13</b>: <code>alumnos.forEach(mostrarAlumno)</code> pasa la función <b>sin paréntesis</b> (referencia), y dentro se desestructura <code>const { nombre, nota } = alumno</code>.</li>
+<li><b>Map</b> conserva el <b>orden de inserción</b> de las claves.</li>
+<li><b>Deuda técnica</b>: coste futuro de dejar código rápido pero mal hecho (sin mantener, sin documentar, malas prácticas o código de IA sin revisar): "dejar para mañana lo que se puede hacer hoy".</li></ul>`});
+
+addSet("u2","tar2q","Tarea presencial 2 (repaso)",[
+["m","Edad canina (2 primeros años a 10,5 y el resto a 4). Un perro de 4 años son…",["29 años humanos","28 años humanos","42 años humanos"],0,"2 × 10,5 + 2 × 4 = 21 + 8 = 29."],
+["m","\"1,8,3\".split(\",\").map(Number) devuelve…",["[1, 8, 3]","[\"1\", \"8\", \"3\"]","18"],0],
+["m","Math.max(...[1, 8, 3]) devuelve…",["8","[8]","NaN"],0,"Sin spread, Math.max([1,8,3]) da NaN."],
+["m","(76.4).toFixed(2) devuelve…",["La cadena \"76.40\"","El número 76.4","El número 76.40"],0],
+["m","alumnos.forEach(mostrarAlumno) …",["Llama a mostrarAlumno con cada alumno (se pasa la función sin paréntesis)","Da error por faltar los paréntesis","Devuelve un array nuevo"],0],
+["m","const p = [10, 25]; const d = p.map(x => x * 2); p vale después…",["[10, 25] (map no modifica el original)","[20, 50]","undefined"],0],
+["g","compra.___(1, 1, \"yogur\");   (sustituye el elemento 1 por yogur)",["splice"]],
+["m","Billete con descuento solo si estancia > 7 días y distancia > 800 km. El operador es…",["&&","||","!"],0],
+["m","Deuda técnica es…",["El coste futuro de código rápido pero mal hecho o sin mantener","Un error de sintaxis","Un patrón de diseño creacional"],0]
+]);
+
+/* ---------- U3: objetos predefinidos (detalles que se preguntan) ---------- */
+addTh("u3",{id:"tar3a",h:"Qué devuelve cada propiedad (detalle)",html:`
+<ul><li><b>location</b> con <code>https://www.ejemplo.com:8080/ruta/pag.html?id=5#arriba</code>: <code>protocol</code> = <code>"https:"</code> (con dos puntos) · <code>host</code> = <code>"www.ejemplo.com:8080"</code> (con puerto) · <code>hostname</code> = <code>"www.ejemplo.com"</code> (solo dominio) · <code>port</code> = <code>"8080"</code> · <code>pathname</code> = <code>"/ruta/pag.html"</code> · <code>search</code> = <code>"?id=5"</code> · <code>hash</code> = <code>"#arriba"</code>. <code>assign(url)</code> carga y deja historial; <code>replace(url)</code> no deja volver con Atrás.</li>
+<li><b>navigator</b>: <code>userAgent</code> = cadena completa que el navegador envía en la cabecera HTTP · <code>language</code> = idioma ("es-ES") · <code>onLine</code> = true si hay conexión · <code>platform</code> = sistema · <code>cookieEnabled</code> = si acepta cookies.</li>
+<li><b>document</b>: <code>referrer</code> = URL de la página desde la que se llegó · <code>write()</code> escribe HTML en el documento (si la página ya cargó, la sobrescribe; hoy casi no se usa) · <code>title</code> se lee y se cambia · <code>links[]</code> enlaces, <code>anchors[]</code> anclas, <code>images[]</code>, <code>forms[]</code>.</li>
+<li><code>window.open()</code> devuelve una referencia a la nueva ventana; <code>window.print()</code> abre el diálogo de impresión y <b>pausa el script</b> mientras está abierto; <code>window.scrollTo(0, 200)</code> baja 200 px.</li>
+<li><b>String</b>: <code>substring(a, b)</code> y <code>slice(a, b)</code> incluyen <code>a</code> y <b>excluyen</b> <code>b</code>; <code>slice</code> admite negativos (desde el final). <code>indexOf</code> devuelve -1 si no está.</li>
+<li><b>Number</b>: <code>toString(2)</code> binario, <code>toString(16)</code> hexadecimal; <code>Math.round(4.5)</code> = 5. <b>Date</b>: sumar días con <code>fecha.setDate(fecha.getDate() + n)</code>.</li></ul>`});
+
+addSet("u3","tar3q","Objetos predefinidos (detalle)",[
+["m","location.host de https://web.com:8080/a.html es…",["web.com:8080","web.com","https://web.com"],0,"hostname sería web.com (sin puerto)."],
+["m","document.referrer contiene…",["La URL de la página desde la que se llegó","La URL actual","El dominio de las cookies"],0],
+["m","navigator.onLine es…",["true si el navegador tiene conexión","El nombre del navegador","La plataforma"],0],
+["m","\"Desarrollo\".slice(-3) devuelve…",["\"llo\"","\"Des\"","\"rrollo\""],0],
+["m","(10).toString(2) devuelve…",["\"1010\"","\"10\"","\"A\""],0],
+["m","Mientras está abierto el diálogo de window.print()…",["El resto del script queda en pausa","El script sigue","Se recarga la página"],0]
+]);
+
+/* ---------- U4: tarea online 3 (DOM) y presencial 3 (eventos) ---------- */
+addTh("u4",{id:"tar4a",h:"Tareas U3 (DOM y eventos): detalles que faltaban",html:`
+<ul><li><b>nodeType</b>: 1 elemento · 2 atributo · 3 texto · 8 comentario · 9 documento.</li>
+<li>Selector por posición: <code>document.querySelector(".plato:nth-child(5)")</code> (quinto hijo, el croissant de la cafetería).</li>
+<li><b>4.8 Botón de tema</b>: <code>body.classList.toggle("tema-oscuro")</code> y, según <code>classList.contains("tema-oscuro")</code>, cambiar el <code>textContent</code> del botón a "Activar modo claro" / "Activar modo oscuro".</li>
+<li><b>9.1</b>: el CSS oculta <code>.contenedor-reglas</code> y la muestra si tiene la clase <code>mostrar</code> → al clic <code>classList.toggle("mostrar")</code>. <b>9.2</b>: <code>querySelectorAll("li")</code> da <code>NodeList(5)</code>; al clic, <code>forEach</code> pone <code>style.backgroundColor = "rgb(" + r + ", " + g + ", " + b + ")"</code> con <code>Math.floor(Math.random() * 256)</code>.</li>
+<li><b>10.4</b> buscar por texto: <code>[...document.querySelectorAll(".plato")].find(p =&gt; p.textContent.includes("Zumo"))</code> (el spread convierte la NodeList en array para usar <code>find</code>).</li>
+<li><b>Estructura MDN de una API</b> (ejercicio 7): a) qué hace · b) métodos y propiedades · c) ejemplo adaptado (comprobar soporte con <code>if ("localStorage" in window)</code>, definir funciones y llamarlas) · d) compatibilidad (tabla "Browser compatibility": navegadores, si es experimental u obsoleta).</li>
+<li><b>Modelo tradicional</b> (<code>el.onclick = f</code>): solo <b>un</b> manejador por evento (el segundo sustituye al primero); con <code>addEventListener</code> se pueden añadir varios.</li>
+<li><code>keydown</code> se <b>repite</b> mientras se mantiene la tecla; <code>keyup</code> solo una vez al soltar. <code>mouseover</code> al entrar el ratón, <code>mouseout</code> al salir.</li>
+<li><code>DOMContentLoaded</code>: el HTML ya está analizado (no espera imágenes); <code>load</code>: toda la página con imágenes. En 6.1 se registra el clic dentro de <code>DOMContentLoaded</code>.</li>
+<li><b>Presencial 3</b>: 3.1 enlaces → <code>preventDefault()</code>, quitar <code>activo</code> a todos y ponerlo a <code>event.currentTarget</code> · 3.2 <code>contextmenu</code> + <code>preventDefault()</code> y mensaje con clase <code>error</code> · 4.1 botón Reservar <code>disabled</code> hasta que nombre y email tengan texto (<code>keyup</code> + <code>trim()</code>) · 4.4 tecla M con <code>event.code === "KeyM"</code> (funciona igual con Bloq Mayús) · 4.5 atajos ignorados si <code>event.target.tagName === "INPUT"</code> · 4.6 Shift+clic (<code>shiftKey</code>) y doble clic (<code>detail === 2</code> o <code>dblclick</code>) · 4.7 <code>focus</code>/<code>blur</code> cambian y restauran <code>style</code>.</li>
+<li><b>Ejercicios 6 y 7</b>: crear <code>li</code> con <code>createElement</code>, botón X / completar / eliminar con su propio listener (<code>li.remove()</code>, <code>li.classList.toggle("completed")</code>), limpiar el input con <code>value = ""</code>; sorteo con <code>Math.floor(Math.random() * nombres.length)</code> y <code>alert</code> si la lista está vacía.</li></ul>`});
+
+addSet("u4","tar4q","Tareas U3 (repaso)",[
+["m","nodeType de un nodo de texto:",["3","1","9"],0,"1 elemento, 2 atributo, 3 texto, 8 comentario, 9 documento."],
+["g","Quinto plato: document.querySelector(\".plato:___(5)\")",["nth-child"]],
+["m","Con el.onclick = f1; el.onclick = f2; al hacer clic se ejecuta…",["Solo f2","f1 y f2","Solo f1"],0,"El modelo tradicional admite un solo manejador; addEventListener admite varios."],
+["m","Evento de teclado que se repite al mantener la tecla pulsada:",["keydown","keyup","change"],0],
+["m","DOMContentLoaded se dispara…",["Cuando el HTML está analizado, sin esperar a las imágenes","Cuando han cargado todas las imágenes","Al cerrar la página"],0],
+["m","Para usar find() sobre el resultado de querySelectorAll:",["Convertirlo en array: [...nodeList].find(...)","No se puede buscar","Usar nodeList.find directamente"],0],
+["m","Color aleatorio para un fondo:",["\"rgb(\" + n() + \", \" + n() + \", \" + n() + \")\" con n() = Math.floor(Math.random() * 256)","Math.random(\"rgb\")","style.color = random"],0],
+["m","Pasos de la estructura MDN de una API (tarea 7):",["Qué hace, métodos y propiedades, ejemplo y compatibilidad","Instalar, compilar y desplegar","HTML, CSS y JS"],0],
+["m","Tecla M que debe funcionar igual con Bloq Mayús activado:",["event.code === \"KeyM\"","event.key === \"m\"","event.keyCode === \"M\""],0],
+["m","Para que los atajos de teclado no actúen al escribir en el formulario:",["if (event.target.tagName === \"INPUT\") return;","event.stopPropagation() en el body","Quitar el listener"],0],
+["m","En el menú, para marcar como activo solo el enlace pulsado se usa…",["event.currentTarget.classList.add(\"activo\") tras quitarlo a todos","event.preventDefault() únicamente","document.activo = enlace"],0]
+]);
+
+/* ---------- U5: API (tarea online 3, ejercicio 6) ---------- */
+addTh("u5",{id:"tar5a",h:"¿Cómo funcionan las API? (tarea online 3, ej. 6)",html:`
+<ul><li><b>API</b>: define cómo se comunican dos programas: el <b>cliente</b> hace una solicitud y el <b>servidor</b> devuelve una respuesta (ej.: la app del tiempo y la base de datos meteorológica).</li>
+<li>4 formas: <b>SOAP</b> (mensajes XML, antiguo y poco flexible) · <b>RPC</b> (el cliente ejecuta un procedimiento en el servidor) · <b>WebSocket</b> (bidireccional con JSON; el servidor envía sin que se lo pidan: tiempo real) · <b>REST</b> (la más usada; GET, POST, PUT, DELETE; sin estado).</li>
+<li>Beneficios de REST: integración con sistemas existentes, innovar sin reescribir, ampliar a otras plataformas y mantenimiento más fácil. Tipos: privadas, públicas, de socios y compuestas.</li>
+<li><b>Endpoint</b>: URL a la que se envían las peticiones; importa por <b>seguridad</b> (cada uno es un punto de ataque) y <b>rendimiento</b> (cuellos de botella).</li>
+<li><b>Proteger</b>: tokens de autenticación (identidad y permisos del usuario), claves de API (identifican al programa), HTTPS, límite de peticiones y validar datos.</li>
+<li><b>Usar una API</b>: obtener la clave → configurar un cliente HTTP (Postman o <code>fetch</code>) con la documentación → probar las llamadas → integrar. <b>Dónde encontrarlas</b>: RapidAPI, Public APIs, APIForThat, APIList y portales de desarrolladores.</li>
+<li><b>API Gateway</b> (puerta de enlace): se pone delante de los servicios y gestiona autenticación, estadísticas, límite de peticiones y facturación (ej. Amazon API Gateway). <b>GraphQL</b>: el cliente pide exactamente los datos que necesita en una sola petición.</li></ul>`});
+
+addSet("u5","tar5q","API (tarea online 3)",[
+["m","Una API Gateway…",["Recibe todas las peticiones delante de los servicios y gestiona autenticación, límites y facturación","Es un tipo de base de datos","Es el protocolo XML de SOAP"],0],
+["m","Pasos para usar una API:",["Obtener la clave, configurar el cliente HTTP, probar las llamadas e integrarla","Instalar Node y compilar","Crear una cookie y recargar"],0],
+["m","El endpoint es importante por…",["Seguridad y rendimiento","Diseño","Ortografía"],0],
+["m","Directorio para encontrar API públicas:",["RapidAPI","npm run","Live Server"],0],
+["m","Una clave de API identifica…",["Al programa que hace la llamada","Al usuario final con su contraseña","Al servidor DNS"],0]
+]);
+
+/* ---------- U6: regex (detalles de examen) ---------- */
+addTh("u6",{id:"tar6a",h:"Regex: qué devuelve cada método",html:`
+<ul><li><code>re.test(txt)</code> → <code>true</code>/<code>false</code>. <code>re.exec(txt)</code> → array con la coincidencia (y sus grupos) o <code>null</code>.</li>
+<li><code>txt.match(re)</code> → sin <code>g</code>: como exec (array o null); con <code>g</code>: array con <b>todas</b> las coincidencias (<code>"a1b2".match(/\\d/g)</code> = ["1","2"]).</li>
+<li><code>txt.replace(re, "X")</code> → sin <code>g</code> sustituye <b>solo la primera</b> coincidencia; con <code>g</code> todas. <code>"Hola hola".replace(/hola/i, "X")</code> = "X hola"; con <code>/hola/gi</code> = "X X".</li>
+<li><code>txt.search(re)</code> → posición o -1. <code>txt.split(/\\s/)</code> → array.</li></ul>`});
+
+addSet("u6","tar6q","Regex: métodos",[
+["m","/\\d+/.exec('abc') devuelve…",["null","false","[]"],0],
+["m","'a1b2'.match(/\\d/g) devuelve…",["[\"1\", \"2\"]","\"1\"","true"],0],
+["m","'Hola hola'.replace(/hola/i, 'X') devuelve…",["\"X hola\"","\"X X\"","\"Hola X\""],0,"Sin g solo cambia la primera coincidencia."]
+]);
+
+/* ---------- CHULETA: código de las tareas, listo para copiar ---------- */
+addCh("Tareas resueltas: U2 online (katas de control)",[
+["2.4 / 2.5 let, const, var y escapes (2.6, 2.7)",
+`let edad = 30; edad = 31;            // let se reasigna
+const PI = 3.14; // PI = 3.14159;   // TypeError: Assignment to constant variable (para el script)
+var nombre = "Juan"; var nombre = "María";   // var se puede redeclarar
+function ejemploAlcance() {
+  if (true) { let a = "bloque"; var b = "función"; }
+  console.log(b);   // "función"
+  // console.log(a); // ReferenceError: a is not defined
+}
+ejemploAlcance();
+const conEscapes = "Línea 1\\n\\tLínea 2 tabulada\\n\\"comillas\\"";
+const conPlantilla = \`Línea 1
+	Línea 2 tabulada\`;          // comillas invertidas: multilínea sin \\n
+console.log(conEscapes); console.log(conPlantilla);`],
+["3.1 / 3.5 Operaciones con prompt (validar número)",
+`const n1 = parseInt(prompt("Primer número:"));
+const n2 = parseInt(prompt("Segundo número:"));
+if (!isNaN(n1) && !isNaN(n2)) {
+  console.log("Suma:", n1 + n2, "Resta:", n1 - n2, "Producto:", n1 * n2);
+  console.log("División:", n1 / n2, "Módulo:", n1 % n2);
+  let a = n1; a++; console.log("Incremento:", a); a--; a--; console.log("Decremento:", a);
+} else {
+  console.error("Error: entrada inválida");
+}
+const edadPerro = parseInt(prompt("Edad del perro:"));
+console.log("La edad del perro en años humanos es " + edadPerro * 7 + " años");`],
+["4.3 / 4.5 / 4.6 IMC, media de notas y mes con switch",
+`const peso = parseFloat(prompt("Peso (kg):")), altura = parseFloat(prompt("Altura (m):"));
+const imc = peso / altura ** 2;
+let clas;
+if (imc < 18.5) clas = "Bajo peso";
+else if (imc < 25) clas = "Normal";
+else if (imc < 30) clas = "Sobrepeso";
+else clas = "Obesidad";
+console.log("IMC: " + imc.toFixed(2) + ", Clasificación: " + clas);
+
+const n1 = parseFloat(prompt("Nota 1")), n2 = parseFloat(prompt("Nota 2")), n3 = parseFloat(prompt("Nota 3"));
+const media = (n1 + n2 + n3) / 3;
+console.log(media.toFixed(2), media > 8 ? "Excelente" : media >= 5 ? "Aprobado" : "Suspendido");
+
+const num = parseInt(prompt("Número del 1 al 12:"));
+let mes;
+switch (num) {            // compara con === : por eso hay que convertir el texto a número
+  case 1: mes = "Enero"; break;
+  case 2: mes = "Febrero"; break;
+  // ... case 3 a 11
+  case 12: mes = "Diciembre"; break;
+  default: mes = null;
+}
+console.log(mes ? "El mes correspondiente al número " + num + " es: " + mes : "Número inválido");`],
+["4.8 / 4.9 / 4.10 / 4.11 Contraseña, vidas, aparcamiento y hotel",
+`// 4.8 Tres intentos
+let intentos = 0;
+while (intentos < 3) {
+  if (prompt("Contraseña:") === "1234") { alert("Acceso permitido"); break; }
+  intentos++;
+  if (intentos < 3) alert("Contraseña incorrecta. Te quedan " + (3 - intentos) + " intentos");
+}
+if (intentos === 3) alert("Cuenta bloqueada");
+
+// 4.9 Vidas
+let vidas = 3;
+while (vidas > 0) {
+  const r = prompt("¿Has recibido un golpe? (s/n)");
+  if (r === "s" || r === "S") { vidas--; console.log("Vidas restantes: " + vidas); }
+  else if (r === null) break;           // cancelar = salir
+}
+if (vidas === 0) console.log("GAME OVER");
+
+// 4.10 Aparcamiento de 5 plazas
+let plazas = 5;
+while (plazas > 0) { plazas--; console.log("Ha entrado un coche. Plazas libres: " + plazas); }
+console.log("Aparcamiento completo");
+
+// 4.11 Habitación válida
+let hab = parseInt(prompt("Elige una habitación (101, 102 o 103):"));
+while (hab !== 101 && hab !== 102 && hab !== 103) {
+  hab = parseInt(prompt("Esa habitación no existe. Elige 101, 102 o 103:"));
+}
+alert("Habitación " + hab + " reservada.");
+// Con array: while (![101, 102, 103].includes(hab)) { ... }`],
+["4.7 y 4.12–4.21 Bucles cortos",
+`const productos = ["Teclado", "Ratón", "Monitor", "Webcam"];
+for (let i = 0; i < productos.length; i++) console.log("Producto " + (i + 1) + ": " + productos[i]);
+for (let i = 2; i <= 20; i += 2) console.log(i);                  // 4.12 pares 1-20
+let suma = 0; for (let i = 1; i <= 100; i++) suma += i; console.log(suma);   // 4.13 = 5050
+for (let i = 1; i <= 10; i++) console.log("5 x " + i + " = " + 5 * i);       // 4.14 tabla del 5
+let pares = 0; for (let i = 2; i <= 100; i += 2) pares += i; console.log(pares); // 4.15 = 2550
+for (let i = 10; i >= 1; i--) console.log(i);                      // 4.16 descendente
+let c = 0; while (c < 5) { console.log(c); c++; }                  // 4.17 while 0-4
+let d = 0; do { console.log(d); d++; } while (d < 5);              // 4.18 do-while 0-4
+let resp; do { resp = (prompt("Desea continuar S/N") || "").toUpperCase(); } while (resp !== "S" && resp !== "N");   // 4.19
+for (let i = 0; i < 10; i++) { if (i === 3) break; console.log(i); }       // 4.20: 0 1 2
+for (let j = 0; j < 5; j++) { if (j === 2) continue; console.log(j); }     // 4.21: 0 1 3 4`]
+]);
+
+addCh("Tareas resueltas: U2 presencial (funciones y arrays)",[
+["1.1–1.6 Funciones tradicional / anónima / flecha / IIFE",
+`function calcularAlojamiento(noches, precio) { return noches * precio; }   // tradicional
+const calcularTotal = (a, b, c) => a + b + c;                                 // flecha
+const total = calcularTotal(calcularAlojamiento(3, 60), 5 * 30, 3 * 15);       // 180 + 150 + 45 = 375
+
+const edadCanina = function (edad) {                                          // anónima
+  return edad <= 2 ? edad * 10.5 : 2 * 10.5 + (edad - 2) * 4;                  // 4 -> 29
+};
+const calculoIMC = (altura, peso) => (peso / altura ** 2).toFixed(1);
+(function () {                                                                // IIFE
+  const imc = calculoIMC(1.86, 109);
+  console.log(imc < 18.5 ? "Bajo peso" : imc < 25 ? "Normal" : imc < 30 ? "Sobrepeso" : "Obesidad");
+})();
+const conDescuento = (precio, desc) => (precio - precio * desc / 100).toFixed(2);   // texto con 2 decimales
+function precioBillete(km, dias) {
+  let precio = km * 0.10 * 2;                         // ida y vuelta a 0,10 €/km
+  if (dias > 7 && km > 800) precio = precio * 0.7;     // -30 %
+  return precio.toFixed(2);
+}
+function jornal(horas, dia, turno) {
+  let tarifa = turno === "diurno" ? 10 : 15;
+  if (dia === "domingo") tarifa += turno === "diurno" ? 2 : 3;
+  return horas * tarifa;
+}
+console.log(total, edadCanina(4), conDescuento(100, 23.6), precioBillete(1257, 8), jornal(8, "domingo", "nocturno"));`],
+["1.7–1.13 Arrays, objetos y desestructuración",
+`const numeros = prompt("Números separados por comas:").split(",").map(Number);
+console.log("Mayor:", Math.max(...numeros));
+
+const notas = [5, 7, 9, 3, 8];
+const media = notas.reduce((a, n) => a + n, 0) / notas.length;
+const aprobados = notas.filter(n => n >= 5);            // reto: solo aprobadas
+console.log(media, aprobados.length, Math.max(...notas), aprobados);
+
+const compra = ["pan", "leche", "huevos", "arroz"];
+console.log(compra[0], compra[compra.length - 1]);
+compra.push("manzanas"); compra.pop();
+compra.splice(1, 1, "yogur");                            // sustituye leche por yogur
+compra.splice(compra.indexOf("huevos"), 1);              // elimina huevos
+console.log(compra);
+
+const precios = [10, 25, 50, 8, 100];
+console.log(precios.map(p => p * 2), precios.filter(p => p > 20), precios.map(p => p * 0.9), precios);
+
+const alumno = { nombre: "Laura", edad: 19, curso: "DAW", nota: 8 };
+console.log(alumno.nombre, alumno["edad"]); alumno.nota = 9; alumno.aprobado = true; console.log(alumno);
+
+const alumnos = [{ nombre: "Ana", nota: 8 }, { nombre: "Luis", nota: 4 }, { nombre: "Marta", nota: 9 }];
+const nombres = alumnos.map(a => a.nombre);
+const suspensos = alumnos.filter(a => a.nota < 5);
+function mostrarAlumno({ nombre, nota }) { console.log("Nombre: " + nombre + ", nota: " + nota); }
+alumnos.forEach(mostrarAlumno);                          // la función se pasa sin paréntesis`]
+]);
+
+addCh("Tareas resueltas: U3 (DOM y eventos de la cafetería)",[
+["Online 3 · Cafetería DOM (ejercicios 1–5 y 10)",
+`console.log(document.title); window.scrollTo(0, 200);           // 1 (window.print() pausa el script)
+const titulo = document.querySelector("#titulo");
+const platos = document.querySelectorAll(".plato");
+const enlaces = document.querySelectorAll(".menu-nav a");
+enlaces.forEach(a => console.log(a.getAttribute("href")));                     // 2.4
+console.log(document.querySelectorAll('.plato[data-categoria="bebida"]').length); // 2.6
+titulo.textContent = "Café Donde Siempre";                                     // 3.1
+document.querySelector(".intro").innerHTML = "Productos <strong>artesanales</strong> hechos cada mañana.";   // 3.3
+const nombres = document.querySelectorAll(".plato__nombre");
+console.log(nombres[nombres.length - 1].textContent);                         // 3.4 último
+platos[0].classList.add("destacado");                                         // 4.1
+document.querySelector(".plato:nth-child(5)").classList.add("agotado");         // 4.2
+document.querySelector(".telefono").classList.add("oculto");                  // 4.3
+enlaces[0].classList.toggle("activo"); console.log(enlaces[0].classList.contains("activo"));   // 4.4
+titulo.style.fontSize = "2.5rem"; titulo.style.setProperty("margin", "0");     // 4.6
+const btnTema = document.querySelector("#btn-tema");                          // 4.8
+btnTema.addEventListener("click", () => {
+  document.body.classList.toggle("tema-oscuro");
+  btnTema.textContent = document.body.classList.contains("tema-oscuro") ? "Activar modo claro" : "Activar modo oscuro";
+});
+titulo.setAttribute("title", "Bienvenido a la cafetería");                    // 5.1
+document.querySelector('input[name="nombre"]').setAttribute("required", "");  // 5.2
+document.querySelector("#btn-reservar").removeAttribute("disabled");          // 5.3
+const personas = document.querySelector('input[name="personas"]');
+console.log(personas.hasAttribute("min")); personas.setAttribute("min", "1"); personas.setAttribute("max", "10");   // 5.4
+enlaces[2].toggleAttribute("data-destacado", true);                            // 5.5
+const lista = document.querySelector(".lista-platos");                        // 10
+const li = document.createElement("li"); li.classList.add("plato", "nuevo");
+const span = document.createElement("span"); span.textContent = "Bocadillo de jamón";
+li.append(span, " 3,50 €"); lista.append(li);                                  // 10.1 al final (prepend = al principio)
+const aviso = document.createElement("p"); aviso.textContent = "Hoy: 2x1 en cafés";
+document.querySelector("#carta h2").after(aviso);                             // 10.3
+document.querySelector("#contacto").before(document.createElement("hr"));
+[...platos].find(p => p.textContent.includes("Zumo de naranja")).remove();    // 10.4
+const dir = document.createElement("address"); dir.textContent = "Calle Mayor, 12";
+document.querySelector(".direccion").replaceWith(dir);                         // 10.5`],
+["Online 3 · 7 Web Storage, 9.1 reglas y 9.2 colores aleatorios",
+`if ("localStorage" in window) {                       // 7: comprobar soporte
+  localStorage.setItem("ciclo", "DAW"); console.log(localStorage.getItem("ciclo"));
+  localStorage.removeItem("ciclo");
+  const mostrarNombre = () => {
+    const nombre = localStorage.getItem("nombre");      // null si no existe
+    if (nombre !== null) document.querySelector("#saludo").textContent = "Hola, " + nombre;
+  };
+  document.querySelector("#guardar").addEventListener("click", () => {
+    localStorage.setItem("nombre", document.querySelector("#nombre").value);
+    mostrarNombre();
+  });
+  mostrarNombre();
+} else { console.log("Tu navegador no soporta Web Storage."); }
+
+// 9.1 mostrar / ocultar reglas (el CSS muestra .contenedor-reglas.mostrar)
+document.querySelector(".boton-reglas").addEventListener("click", () =>
+  document.querySelector(".contenedor-reglas").classList.toggle("mostrar"));
+
+// 9.2 color aleatorio a cada deporte
+const deportes = document.querySelectorAll(".lista-deportes li");   // NodeList(5)
+const n = () => Math.floor(Math.random() * 256);
+document.querySelector(".boton").addEventListener("click", () =>
+  deportes.forEach(d => d.style.backgroundColor = "rgb(" + n() + ", " + n() + ", " + n() + ")"));`],
+["Presencial 3 · Cafetería con eventos (bloques 1–4)",
+`document.getElementById("btn-tema").addEventListener("click", () => document.body.classList.toggle("tema-oscuro"));   // 1.1
+const platos = document.querySelectorAll(".plato");
+platos.forEach(plato => plato.addEventListener("click", e => {          // 1.2 y 4.6
+  if (e.shiftKey) plato.classList.toggle("nuevo");
+  else if (e.detail === 2) plato.classList.toggle("agotado");
+  else plato.classList.toggle("destacado");
+}));
+const titulo = document.getElementById("titulo");
+titulo.addEventListener("click", () => {                                // 1.3 y 1.4
+  console.log("Has hecho click en el título");
+  titulo.textContent = titulo.textContent === "Cafetería DOM" ? "¡Bienvenido a nuestra cafetería!" : "Cafetería DOM";
+});
+document.body.addEventListener("click", ({ clientX, clientY, detail }) =>
+  console.log("Click nº " + detail + " en (" + clientX + ", " + clientY + ")"));   // 2.1
+const enlaces = document.querySelectorAll(".enlace");
+enlaces.forEach(enlace => enlace.addEventListener("click", e => {       // 3.1
+  e.preventDefault();
+  enlaces.forEach(x => x.classList.remove("activo"));
+  e.currentTarget.classList.add("activo");
+}));
+const mensaje = document.getElementById("mensaje");
+function mostrarMensaje(texto, esError) {
+  mensaje.textContent = texto;
+  mensaje.classList.toggle("error", esError);
+  mensaje.classList.toggle("exito", !esError);
+}
+document.addEventListener("contextmenu", e => { e.preventDefault(); mostrarMensaje("Menú contextual bloqueado", true); });   // 3.2
+const nombre = document.querySelector('input[name="nombre"]');
+const email = document.querySelector('input[name="email"]');
+const personas = document.querySelector('input[name="personas"]');
+const btn = document.getElementById("btn-reservar");
+btn.disabled = true;                                                     // 4.1
+[nombre, email].forEach(c => c.addEventListener("keyup", () => { btn.disabled = !nombre.value.trim() || !email.value.trim(); }));
+btn.addEventListener("click", e => {                                     // 4.3
+  e.preventDefault();
+  const error = !nombre.value.trim() || Number(personas.value) < 1;
+  mostrarMensaje(error ? "Revisa el formulario" : "Reserva confirmada para " + nombre.value.trim(), error);
+});
+const intro = document.querySelector(".intro");
+document.addEventListener("keydown", e => {                             // 1.5, 4.4 y 4.5
+  console.log(e.key, e.code);
+  if (e.target.tagName === "INPUT") return;
+  if (e.code === "KeyM") intro.classList.toggle("oculto");
+  if (e.key === "t") document.body.classList.toggle("tema-oscuro");
+  if (e.key === "Escape") platos.forEach(p => p.classList.remove("destacado"));
+  if (e.key === "+") titulo.classList.add("grande");
+  if (e.key === "-") titulo.classList.remove("grande");
+});
+[nombre, email, personas].forEach(c => {                                // 4.7
+  c.addEventListener("focus", () => { c.style.border = "2px solid #6d4c41"; c.style.backgroundColor = "#fff3b0"; });
+  c.addEventListener("blur", () => { c.style.border = ""; c.style.backgroundColor = ""; });
+});`],
+["Presencial 3 · 6.1 frases, 6.2 tareas, 6.3 sorteo y 7 lista de compras",
+`// 6.1 Frase aleatoria al pulsar el botón
+const frases = ["Frase 1", "Frase 2", "Frase 3"];
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("ver-mas-boton").addEventListener("click", () => {
+    document.getElementById("texto-informatica").textContent = frases[Math.floor(Math.random() * frases.length)];
+  });
+});
+
+// 6.2 / 7 Añadir elemento con sus botones
+const input = document.getElementById("newItemInput");
+const lista = document.getElementById("itemsList");
+document.getElementById("addItemBtn").addEventListener("click", () => {
+  const texto = input.value.trim();
+  if (!texto) return;
+  const li = document.createElement("li");
+  li.textContent = texto;
+  const completar = document.createElement("button");
+  completar.textContent = "✔";
+  completar.addEventListener("click", () => li.classList.toggle("completed"));
+  const borrar = document.createElement("button");
+  borrar.textContent = "X"; borrar.classList.add("deleteBtn");
+  borrar.addEventListener("click", () => li.remove());
+  li.append(completar, borrar);
+  lista.appendChild(li);
+  input.value = "";
+});
+
+// 6.3 Sorteo de un nombre
+const nombres = [];
+const ul = document.getElementById("nameList");
+function renderNames() {
+  ul.innerHTML = "";
+  nombres.forEach(n => { const li = document.createElement("li"); li.textContent = n; ul.appendChild(li); });
+}
+document.getElementById("addBtn").addEventListener("click", () => {
+  const campo = document.getElementById("inputName");
+  if (campo.value.trim() !== "") { nombres.push(campo.value.trim()); renderNames(); campo.value = ""; }
+});
+document.getElementById("randomBtn").addEventListener("click", () => {
+  if (nombres.length === 0) return alert("¡No hay nombres en la lista!");
+  renderNames();                                         // limpia el ganador anterior
+  const i = Math.floor(Math.random() * nombres.length);
+  ul.children[i].classList.add("selected");
+  ul.children[i].textContent += " - Se ha elegido: " + nombres[i];
+});`]
+]);
+
+/* ---------- Respuestas tipo informe de las tareas ---------- */
+WRITING.push({id:"tarw1",title:"Reflexión: la inteligencia artificial y el rol del programador",
+req:["Qué aporta la IA","Qué no puede hacer","Cómo cambia el trabajo","Conclusión"],
+model:"La inteligencia artificial no va a sustituir a los desarrolladores, sino a cambiar su forma de trabajar. Herramientas como ChatGPT o GitHub Copilot ayudan a quitar tareas repetitivas, buscar sintaxis o preparar pruebas básicas. Pero programar no es solo escribir código: la IA no entiende por sí sola las necesidades reales de un cliente, no diseña una arquitectura que soporte tráfico real, no resuelve errores imprevistos cuando el sistema se cae ni garantiza la seguridad. Además, su código sin revisar genera deuda técnica y de seguridad. Por eso el programador pasará a ser supervisor técnico y responsable de que lo construido funcione, sea seguro y escale. Conclusión: la IA es una herramienta útil, pero hay que entender lo que genera."});
+WRITING.push({id:"tarw2",title:"Comparativa de consumo de recursos de los navegadores",
+req:["Método (herramienta y pruebas)","Resultados de RAM y CPU","Conclusión justificada"],
+model:"Se comparan Google Chrome, Mozilla Firefox y Brave abriendo la misma página en cada uno y midiendo CPU y memoria RAM en el Administrador de tareas. Se hacen cuatro pruebas: una web sencilla (Wikipedia), una web de mucho tráfico con publicidad (un periódico), un juego gráfico WebGL (Aquarium) y un vídeo 4K a 60 fps en YouTube. En las cuatro pruebas Brave fue el que menos RAM usó, gracias a que bloquea anuncios y rastreadores; Chrome fue el que más RAM consumió, aunque su CPU fue casi nula en reposo y en WebGL; Firefox fue el que menos CPU usó con el vídeo 4K. Conclusión: Brave es el que menos recursos consume en conjunto, sobre todo en memoria."});
+WRITING.push({id:"tarw3",title:"El desarrollador full-stack en el ecosistema JavaScript",
+req:["Definición","Frontend y backend","Papel de Node.js","Ventaja"],
+model:"Un desarrollador full-stack es el profesional capaz de trabajar tanto en el frontend (la interfaz y la experiencia de usuario en el navegador) como en el backend (lógica de negocio, rutas, API y bases de datos en el servidor). En el ecosistema JavaScript este perfil es especialmente útil gracias a Node.js, que permite ejecutar JavaScript fuera del navegador y usar un único lenguaje en todas las capas. Esto evita cambiar de tecnología constantemente y permite compartir validaciones, utilidades y estructuras de datos entre cliente y servidor."});
+WRITING.push({id:"tarw4",title:"Describe una Web API siguiendo la estructura de MDN (Web Storage)",
+req:["a) Qué hace","b) Métodos y propiedades","c) Ejemplo adaptado","d) Compatibilidad"],
+model:"a) Web Storage guarda pares clave/valor en el navegador. sessionStorage los mantiene mientras la pestaña está abierta y localStorage los conserva aunque se cierre el navegador. No hay que crear el objeto: ya existe en window.localStorage. b) setItem(clave, valor) guarda, getItem(clave) lee (null si no existe), removeItem(clave) borra una clave y clear() borra todo; length indica cuántas claves hay. Solo guarda texto, así que los objetos se guardan con JSON.stringify y se leen con JSON.parse. c) Primero se comprueba el soporte con if (\"localStorage\" in window); después se guarda el nombre escrito en un campo con setItem al pulsar un botón y se muestra con getItem al cargar la página. d) Según la tabla Browser compatibility de MDN funciona en Chrome, Edge, Firefox, Safari y Opera, también en móviles, y no es experimental ni obsoleta; en modo incógnito algunos navegadores borran los datos al cerrar."});
+WRITING.push({id:"tarw5",title:"Humano vs IA: comparación de soluciones de eventos (6.1, 6.2 y 6.3)",
+req:["Longitud y estilo","Técnicas distintas","Seguridad","Conclusión"],
+model:"La versión de la IA resuelve cada ejercicio en muchas menos líneas, sin variables intermedias y usando siempre const y funciones flecha; la versión humana va paso a paso e incluso mezcla var y let. En la lista de tareas la IA valida los espacios con trim(), inserta el HTML directamente y usa delegación de eventos en la lista padre, mientras que la humana crea cada nodo con createElement y le pone un listener a cada botón de borrar. En el sorteo, la IA reconstruye la lista en cada sorteo y así limpia el ganador anterior. Insertar texto con nodos (versión humana) es más seguro que insertar cadenas HTML. Conclusión: la versión humana es más clara para depurar y aprender; la de la IA sirve para conocer patrones más compactos como la delegación de eventos."});
+WRITING.push({id:"tarw6",title:"Ficha técnica de un error (formato de la tarea presencial 1)",
+req:["Problema","Error en consola","Causa técnica","Código incorrecto y corregido","Herramienta"],
+model:"Problema encontrado: se llama a toUpperCase() sobre una variable numérica. Error mostrado en consola: TypeError: codigoPostal.toUpperCase is not a function. Causa técnica: toUpperCase() es un método de String; el tipo Number no lo tiene, así que la operación es imposible en tiempo de ejecución. Código incorrecto: let codigoPostal = 18006; console.log(codigoPostal.toUpperCase()); Código corregido: console.log(String(codigoPostal).toUpperCase()); Herramienta usada: consola de las DevTools de Chrome (F12). Otros tipos: SyntaxError (let 2026matricula, se detecta antes de ejecutar), ReferenceError (usar una let antes de declararla, TDZ) y error lógico (sumar el descuento en vez de restarlo: no hay mensaje, el resultado es incorrecto). Para inspeccionar se usa debugger; con F12 abierto, la pestaña Sources, los paneles Scope y Call Stack y F10 para avanzar paso a paso."});
+
 if(typeof CHULETA!=="undefined")CHULETA.unshift({"h":"Ejercicios de examen resueltos (copiar y pegar)","items":[["E1 · Lista de tareas DOM — ENUNCIADO y pasos","ENUNCIADO (DOM + eventos + delegación)\nAñade tareas (botón o tecla Enter, sin admitir vacías). Al hacer clic en el texto se marca como\ncompletada (tachada); la \"X\" la borra. Muestra un contador de pendientes y un botón\n\"Borrar completadas\". Usa un ÚNICO listener en la lista (delegación de eventos).\n\nPASOS\n1. Crea index.html y script.js en la misma carpeta (copia los dos bloques).\n2. Abre index.html con Live Server (o doble clic: este ejercicio no usa fetch).\n3. Claves de corrección: createElement + textContent (no innerHTML con datos del usuario),\n   classList.toggle, e.target en el listener del padre, querySelectorAll(\":not(.completada)\")."],["E1 · Lista de tareas DOM — index.html","<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Tareas<\/title>\n  <style>.completada{text-decoration:line-through;color:gray}.error{color:red}<\/style>\n<\/head>\n<body>\n  <h1>Lista de tareas<\/h1>\n  <input type=\"text\" id=\"nuevaTarea\" placeholder=\"Nueva tarea\">\n  <button id=\"btnAgregar\">Agregar<\/button>\n  <p id=\"aviso\" class=\"error\"><\/p>\n  <ul id=\"lista\"><\/ul>\n  <p>Pendientes: <span id=\"contador\">0<\/span><\/p>\n  <button id=\"btnLimpiar\">Borrar completadas<\/button>\n  <script src=\"script.js\"><\/script>\n<\/body>\n<\/html>"],["E1 · Lista de tareas DOM — script.js","// Elementos del DOM (const: no se reasignan)\nconst input = document.getElementById(\"nuevaTarea\");\nconst btnAgregar = document.getElementById(\"btnAgregar\");\nconst lista = document.getElementById(\"lista\");\nconst aviso = document.getElementById(\"aviso\");\nconst contador = document.getElementById(\"contador\");\nconst btnLimpiar = document.getElementById(\"btnLimpiar\");\n\n// Cuenta los li que NO tienen la clase completada\nfunction actualizarContador() {\n  contador.textContent = lista.querySelectorAll(\"li:not(.completada)\").length;\n}\n\n// Crea <li><span>texto<\/span> <button class=\"borrar\">X<\/button><\/li>\nfunction agregarTarea() {\n  const texto = input.value.trim();\n  if (texto === \"\") {                       // validación: no admite vacías\n    aviso.textContent = \"Escribe una tarea\";\n    input.focus();\n    return;\n  }\n  aviso.textContent = \"\";\n  const li = document.createElement(\"li\");\n  const span = document.createElement(\"span\");\n  span.textContent = texto;                 // textContent: más seguro que innerHTML\n  const btnBorrar = document.createElement(\"button\");\n  btnBorrar.textContent = \"X\";\n  btnBorrar.classList.add(\"borrar\");\n  li.append(span, \" \", btnBorrar);\n  lista.append(li);\n  input.value = \"\";\n  input.focus();\n  actualizarContador();\n}\n\nbtnAgregar.addEventListener(\"click\", agregarTarea);\ninput.addEventListener(\"keydown\", (e) => {   // Enter también añade\n  if (e.key === \"Enter\") agregarTarea();\n});\n\n// Delegación de eventos: un solo listener en el padre\nlista.addEventListener(\"click\", (e) => {\n  if (e.target.classList.contains(\"borrar\")) {\n    e.target.parentElement.remove();                       // borra el li\n  } else if (e.target.tagName === \"SPAN\") {\n    e.target.parentElement.classList.toggle(\"completada\"); // marca / desmarca\n  }\n  actualizarContador();\n});\n\nbtnLimpiar.addEventListener(\"click\", () => {\n  lista.querySelectorAll(\".completada\").forEach((li) => li.remove());\n  actualizarContador();\n});"],["E2 · Formulario validacion regex — ENUNCIADO y pasos","ENUNCIADO (formulario + eventos + expresiones regulares)\nValida nombre, email, DNI (formato y letra), teléfono, contraseña y su confirmación, ciclo (select),\nturno (radio) y aceptar condiciones (checkbox). Cada campo se valida al salir (blur) y se corrige en\nvivo (input). En el submit NO se envía si hay errores: foco en el primer campo erróneo; si todo está\nbien, muestra un resumen.\n\nPASOS\n1. index.html + script.js en la misma carpeta. Abrir con Live Server.\n2. Claves: e.preventDefault() en submit, regex.test(), form.elements[name], radio con\n   querySelector('input[name=\"turno\"]:checked'), checkbox con .checked, select con .value,\n   letra del DNI = \"TRWAGMYFPDXBNJZSQVHLCKE\"[numero % 23], new FormData(form)."],["E2 · Formulario validacion regex — index.html","<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Registro<\/title>\n  <style>.error{color:red;font-size:.8em}.invalido{border:2px solid red}.valido{border:2px solid green}<\/style>\n<\/head>\n<body>\n<form id=\"registro\" novalidate>\n  <p>Nombre <input type=\"text\" name=\"nombre\"> <span class=\"error\" id=\"error-nombre\"><\/span><\/p>\n  <p>Email <input type=\"email\" name=\"email\"> <span class=\"error\" id=\"error-email\"><\/span><\/p>\n  <p>DNI <input type=\"text\" name=\"dni\"> <span class=\"error\" id=\"error-dni\"><\/span><\/p>\n  <p>Teléfono <input type=\"text\" name=\"telefono\"> <span class=\"error\" id=\"error-telefono\"><\/span><\/p>\n  <p>Contraseña <input type=\"password\" name=\"password\"> <span class=\"error\" id=\"error-password\"><\/span><\/p>\n  <p>Repetir <input type=\"password\" name=\"confirmar\"> <span class=\"error\" id=\"error-confirmar\"><\/span><\/p>\n  <p>Ciclo <select name=\"ciclo\">\n      <option value=\"\">-- Elige --<\/option><option>DAW<\/option><option>DAM<\/option><option>ASIR<\/option>\n    <\/select> <span class=\"error\" id=\"error-ciclo\"><\/span><\/p>\n  <p>Turno <label><input type=\"radio\" name=\"turno\" value=\"mañana\">Mañana<\/label>\n     <label><input type=\"radio\" name=\"turno\" value=\"tarde\">Tarde<\/label>\n     <span class=\"error\" id=\"error-turno\"><\/span><\/p>\n  <p><label><input type=\"checkbox\" name=\"acepto\"> Acepto las condiciones<\/label>\n     <span class=\"error\" id=\"error-acepto\"><\/span><\/p>\n  <button type=\"submit\">Enviar<\/button>\n  <p id=\"resultado\"><\/p>\n<\/form>\n<script src=\"script.js\"><\/script>\n<\/body>\n<\/html>"],["E2 · Formulario validacion regex — script.js","const form = document.getElementById(\"registro\");\nconst resultado = document.getElementById(\"resultado\");\n\n// Regla por campo: expresión regular + mensaje (las regex van en const)\nconst reglas = {\n  nombre:   { re: /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]{3,40}$/, msg: \"Solo letras, de 3 a 40\" },\n  email:    { re: /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/,       msg: \"Email no válido\" },\n  dni:      { re: /^\\d{8}[A-Za-z]$/,                  msg: \"8 números y una letra\" },\n  telefono: { re: /^[679]\\d{8}$/,                      msg: \"9 dígitos que empiecen por 6, 7 o 9\" },\n  password: { re: /^(?=.*[A-Z])(?=.*\\d).{8,}$/,       msg: \"Mín. 8, una mayúscula y un número\" }\n};\n\n// Escribe el error junto al campo y pone la clase valido/invalido\nfunction mostrarError(nombre, texto) {\n  document.getElementById(\"error-\" + nombre).textContent = texto;\n  const campo = form.elements[nombre];\n  if (campo.classList) {                      // los radios (RadioNodeList) no tienen classList\n    campo.classList.toggle(\"invalido\", texto !== \"\");\n    campo.classList.toggle(\"valido\", texto === \"\");\n  }\n}\n\n// La letra del DNI es la del resto de dividir el número entre 23\nfunction letraDNIcorrecta(dni) {\n  const letras = \"TRWAGMYFPDXBNJZSQVHLCKE\";\n  return letras[parseInt(dni.slice(0, 8), 10) % 23] === dni[8].toUpperCase();\n}\n\n// Valida un campo de texto y devuelve true/false\nfunction validarCampo(campo) {\n  const valor = campo.value.trim();\n  let error = \"\";\n  if (valor === \"\") error = \"Campo obligatorio\";\n  else if (reglas[campo.name] && !reglas[campo.name].re.test(valor)) error = reglas[campo.name].msg;\n  else if (campo.name === \"dni\" && !letraDNIcorrecta(valor)) error = \"La letra del DNI no es correcta\";\n  else if (campo.name === \"confirmar\" && valor !== form.password.value) error = \"Las contraseñas no coinciden\";\n  mostrarError(campo.name, error);\n  return error === \"\";\n}\n\nconst camposTexto = form.querySelectorAll('input[type=\"text\"], input[type=\"email\"], input[type=\"password\"]');\ncamposTexto.forEach((campo) => {\n  campo.addEventListener(\"blur\", () => validarCampo(campo));             // al salir\n  campo.addEventListener(\"input\", () => {                                // corrige en vivo\n    if (campo.classList.contains(\"invalido\")) validarCampo(campo);\n  });\n});\n\nform.addEventListener(\"submit\", (e) => {\n  e.preventDefault();                          // nunca recarga; decidimos nosotros\n  let primerError = null;\n\n  camposTexto.forEach((campo) => {\n    if (!validarCampo(campo) && primerError === null) primerError = campo;\n  });\n\n  // Select\n  if (form.ciclo.value === \"\") {\n    mostrarError(\"ciclo\", \"Elige un ciclo\");\n    if (primerError === null) primerError = form.ciclo;\n  } else mostrarError(\"ciclo\", \"\");\n\n  // Radio: se busca el marcado del grupo (mismo name)\n  const turno = form.querySelector('input[name=\"turno\"]:checked');\n  if (!turno) {\n    mostrarError(\"turno\", \"Elige un turno\");\n    if (primerError === null) primerError = form.querySelector('input[name=\"turno\"]');\n  } else mostrarError(\"turno\", \"\");\n\n  // Checkbox\n  if (!form.acepto.checked) {\n    mostrarError(\"acepto\", \"Debes aceptar\");\n    if (primerError === null) primerError = form.acepto;\n  } else mostrarError(\"acepto\", \"\");\n\n  if (primerError !== null) {\n    primerError.focus();                        // foco en el primer campo erróneo\n    resultado.textContent = \"\";\n    return;\n  }\n\n  const datos = Object.fromEntries(new FormData(form));   // { nombre, email, ... }\n  resultado.textContent = `Registro correcto: ${datos.nombre} (${datos.email}), ${datos.ciclo}, turno de ${datos.turno}`;\n  console.log(datos);\n  form.reset();\n  form.querySelectorAll(\".valido\").forEach((c) => c.classList.remove(\"valido\"));\n});"],["E3 · Array de objetos filtrar ordenar — ENUNCIADO y pasos","ENUNCIADO (arrays de objetos + métodos funcionales + DOM)\nA partir de un array de productos de la cafetería, pinta una tabla. Filtra por texto (en vivo), por\ncategoría y por \"solo disponibles\", y ordena por precio o nombre. Muestra el número de productos,\nel precio medio y el más caro.\n\nPASOS\n1. index.html + script.js. Funciona con doble clic.\n2. Claves: filter encadenado, sort con (a, b) => a.precio - b.precio (números) y (a.nombre < b.nombre ? -1 : 1) (texto),\n   reduce para suma/máximo/agrupar, toFixed(2), eventos input y change."],["E3 · Array de objetos filtrar ordenar — index.html","<!DOCTYPE html>\n<html lang=\"es\">\n<head><meta charset=\"UTF-8\"><title>Carta<\/title><style>.agotado{color:#999}<\/style><\/head>\n<body>\n  <h1>Carta de la cafetería<\/h1>\n  <input type=\"text\" id=\"buscar\" placeholder=\"Buscar...\">\n  <select id=\"categoria\">\n    <option value=\"todas\">Todas<\/option><option value=\"bebida\">Bebidas<\/option>\n    <option value=\"comida\">Comida<\/option><option value=\"postre\">Postres<\/option>\n  <\/select>\n  <select id=\"orden\">\n    <option value=\"precio-asc\">Precio ↑<\/option><option value=\"precio-desc\">Precio ↓<\/option>\n    <option value=\"nombre\">Nombre A-Z<\/option>\n  <\/select>\n  <label><input type=\"checkbox\" id=\"disponibles\"> Solo disponibles<\/label>\n  <table border=\"1\">\n    <thead><tr><th>Nombre<\/th><th>Categoría<\/th><th>Precio<\/th><th>Stock<\/th><\/tr><\/thead>\n    <tbody id=\"cuerpo\"><\/tbody>\n  <\/table>\n  <p id=\"resumen\"><\/p>\n  <script src=\"script.js\"><\/script>\n<\/body>\n<\/html>"],["E3 · Array de objetos filtrar ordenar — script.js","const productos = [\n  { id: 1, nombre: \"Café con leche\", categoria: \"bebida\", precio: 1.5, stock: 20 },\n  { id: 2, nombre: \"Zumo de naranja\", categoria: \"bebida\", precio: 2.2, stock: 0 },\n  { id: 3, nombre: \"Tostada con tomate\", categoria: \"comida\", precio: 2.0, stock: 15 },\n  { id: 4, nombre: \"Bocadillo de jamón\", categoria: \"comida\", precio: 3.5, stock: 8 },\n  { id: 5, nombre: \"Tarta de queso\", categoria: \"postre\", precio: 3.8, stock: 0 },\n  { id: 6, nombre: \"Croissant\", categoria: \"postre\", precio: 1.2, stock: 12 }\n];\n\nconst buscar = document.getElementById(\"buscar\");\nconst categoria = document.getElementById(\"categoria\");\nconst orden = document.getElementById(\"orden\");\nconst disponibles = document.getElementById(\"disponibles\");\nconst cuerpo = document.getElementById(\"cuerpo\");\nconst resumen = document.getElementById(\"resumen\");\n\n// Pinta la tabla con la lista recibida\nfunction pintar(lista) {\n  cuerpo.innerHTML = \"\";                                   // vaciar\n  if (lista.length === 0) {\n    cuerpo.innerHTML = '<tr><td colspan=\"4\">No hay productos<\/td><\/tr>';\n  }\n  lista.forEach((p) => {\n    const tr = document.createElement(\"tr\");\n    if (p.stock === 0) tr.classList.add(\"agotado\");\n    tr.innerHTML = `<td>${p.nombre}<\/td><td>${p.categoria}<\/td><td>${p.precio.toFixed(2)} €<\/td><td>${p.stock}<\/td>`;\n    cuerpo.append(tr);\n  });\n  // reduce: suma y el de mayor precio\n  const suma = lista.reduce((acc, p) => acc + p.precio, 0);\n  const media = lista.length > 0 ? suma / lista.length : 0;\n  const masCaro = lista.length > 0 ? lista.reduce((a, b) => (b.precio > a.precio ? b : a)) : null;\n  resumen.textContent = `${lista.length} productos · media ${media.toFixed(2)} €` +\n    (masCaro ? ` · más caro: ${masCaro.nombre}` : \"\");\n}\n\n// Aplica filtros encadenados y luego ordena (filter devuelve un array nuevo: no toca el original)\nfunction aplicarFiltros() {\n  const texto = buscar.value.trim().toLowerCase();\n  const resultado = productos\n    .filter((p) => p.nombre.toLowerCase().includes(texto))\n    .filter((p) => categoria.value === \"todas\" || p.categoria === categoria.value)\n    .filter((p) => !disponibles.checked || p.stock > 0);\n\n  switch (orden.value) {\n    case \"precio-asc\":  resultado.sort((a, b) => a.precio - b.precio); break;\n    case \"precio-desc\": resultado.sort((a, b) => b.precio - a.precio); break;\n    case \"nombre\":      resultado.sort((a, b) => (a.nombre < b.nombre ? -1 : 1)); break;\n  }\n  pintar(resultado);\n}\n\nbuscar.addEventListener(\"input\", aplicarFiltros);                     // en vivo\n[categoria, orden, disponibles].forEach((el) => el.addEventListener(\"change\", aplicarFiltros));\n\n// Extra: contar productos por categoría con reduce\nconst porCategoria = productos.reduce((acc, p) => {\n  acc[p.categoria] = (acc[p.categoria] || 0) + 1;\n  return acc;\n}, {});\nconsole.table(porCategoria);\n\naplicarFiltros();     // pintado inicial"],["E4 · Fetch JSON async await — ENUNCIADO y pasos","ENUNCIADO (asincronía: fetch + async/await + try/catch/finally)\nEl botón carga alumnos.json (o la ruta escrita) y pinta cada alumno en verde o rojo según su nota,\ncon la media. Mientras carga muestra \"Cargando...\" y desactiva el botón. Si falla, enseña el error\n(prueba con noexiste.json). Además, busca un usuario de jsonplaceholder por id con then/catch/finally.\n\nPASOS\n1. index.html + script.js + alumnos.json en la misma carpeta.\n2. OBLIGATORIO abrir con Live Server: con file:// el navegador bloquea fetch.\n3. Claves: fetch NO rechaza con 404 -> comprobar respuesta.ok; await respuesta.json();\n   \"Código síncrono\" sale ANTES que los datos."],["E4 · Fetch JSON async await — alumnos.json","[\n  { \"nombre\": \"Lucía\", \"curso\": \"DAW2\", \"nota\": 8 },\n  { \"nombre\": \"Pablo\", \"curso\": \"DAW2\", \"nota\": 4.5 },\n  { \"nombre\": \"Marta\", \"curso\": \"DAW2\", \"nota\": 6.75 }\n]"],["E4 · Fetch JSON async await — index.html","<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Fetch<\/title>\n  <style>.aprobado{color:green}.suspenso{color:red}<\/style>\n<\/head>\n<body>\n  <input type=\"text\" id=\"ruta\" value=\"alumnos.json\">\n  <button id=\"btnCargar\">Cargar alumnos<\/button>\n  <p id=\"estado\"><\/p>\n  <ul id=\"lista\"><\/ul>\n  <hr>\n  <input type=\"number\" id=\"idUsuario\" value=\"1\" min=\"1\">\n  <button id=\"btnUsuario\">Buscar usuario<\/button>\n  <p id=\"usuario\"><\/p>\n  <script src=\"script.js\"><\/script>\n<\/body>\n<\/html>"],["E4 · Fetch JSON async await — script.js","const ruta = document.getElementById(\"ruta\");\nconst btnCargar = document.getElementById(\"btnCargar\");\nconst estado = document.getElementById(\"estado\");\nconst lista = document.getElementById(\"lista\");\n\nasync function cargarAlumnos() {\n  estado.textContent = \"Cargando...\";\n  btnCargar.disabled = true;\n  lista.innerHTML = \"\";\n  try {\n    const respuesta = await fetch(ruta.value);           // await pausa la función, no el programa\n    if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);   // fetch NO rechaza con 404\n    const alumnos = await respuesta.json();              // json() también devuelve una promesa\n    alumnos.forEach((a) => {\n      const li = document.createElement(\"li\");\n      li.textContent = `${a.nombre} (${a.curso}): ${a.nota}`;\n      li.classList.add(a.nota >= 5 ? \"aprobado\" : \"suspenso\");\n      lista.append(li);\n    });\n    const media = alumnos.reduce((acc, a) => acc + a.nota, 0) / alumnos.length;\n    estado.textContent = `${alumnos.length} alumnos · media ${media.toFixed(2)}`;\n  } catch (error) {\n    estado.textContent = \"No se pudo cargar: \" + error.message;\n    console.error(error);\n  } finally {\n    btnCargar.disabled = false;                          // siempre se reactiva\n    console.log(\"Carga finalizada\");\n  }\n}\nbtnCargar.addEventListener(\"click\", cargarAlumnos);\n\n// Misma idea con then / catch / finally (API pública)\ndocument.getElementById(\"btnUsuario\").addEventListener(\"click\", () => {\n  const id = document.getElementById(\"idUsuario\").value;\n  const salida = document.getElementById(\"usuario\");\n  salida.textContent = \"Buscando...\";\n  fetch(\"https://jsonplaceholder.typicode.com/users/\" + id)\n    .then((r) => {\n      if (!r.ok) throw new Error(\"Usuario no encontrado\");   // id 9999 -> 404\n      return r.json();\n    })\n    .then((u) => (salida.textContent = `${u.name} · ${u.email} · ${u.address.city}`))\n    .catch((e) => (salida.textContent = \"Error: \" + e.message))\n    .finally(() => console.log(\"Búsqueda finalizada\"));\n});\n\nconsole.log(\"Código síncrono\");   // sale ANTES que cualquier resultado de fetch"],["E5 · Clases herencia privados static — ENUNCIADO y pasos","ENUNCIADO (clases ES6+: privados, get/set, static, herencia, factoría, excepciones)\nClase Vehiculo (marca, matrícula validada por regex, km >= 0, contador estático) con hijas Coche\n(puertas) y Moto (cilindrada) que sobrescriben toString() y ruedas(). Factoría crearVehiculo(tipo...).\nDesde un formulario se añaden al garaje, que se pinta ordenado por km. Los errores de validación se\ncapturan (try/catch) y se muestran.\n\nPASOS\n1. index.html + script.js. Funciona con doble clic.\n2. Claves: #privado, get/set con nombre distinto (evita recursividad infinita), super(...) antes de\n   usar this, static, class ValidacionError extends Error, instanceof, finally.\n   Vehiculo.total solo sube si el constructor llega al final (con matrícula inválida no suma)."],["E5 · Clases herencia privados static — index.html","<!DOCTYPE html>\n<html lang=\"es\">\n<head><meta charset=\"UTF-8\"><title>Garaje<\/title><style>.error{color:red}<\/style><\/head>\n<body>\n<form id=\"formVehiculo\">\n  <select name=\"tipo\"><option value=\"coche\">Coche<\/option><option value=\"moto\">Moto<\/option><\/select>\n  <input name=\"marca\" placeholder=\"Marca\">\n  <input name=\"matricula\" placeholder=\"1234BCD\">\n  <input name=\"km\" type=\"number\" placeholder=\"Km\">\n  <input name=\"extra\" type=\"number\" placeholder=\"Puertas / cilindrada\">\n  <button>Añadir<\/button>\n<\/form>\n<p id=\"error\" class=\"error\"><\/p>\n<ul id=\"garaje\"><\/ul>\n<p id=\"total\"><\/p>\n<script src=\"script.js\"><\/script>\n<\/body>\n<\/html>"],["E5 · Clases herencia privados static — script.js","// Error propio\nclass ValidacionError extends Error {\n  constructor(mensaje) { super(mensaje); this.name = \"ValidacionError\"; }\n}\n\nclass Vehiculo {\n  #matricula;                 // privados: se declaran antes y se inicializan en el constructor\n  #km;\n  static total = 0;           // atributo de clase\n\n  constructor(marca, matricula, km) {\n    this.marca = marca;\n    this.matricula = matricula;   // llama al setter (valida)\n    this.km = km;\n    Vehiculo.total++;\n  }\n  get matricula() { return this.#matricula; }\n  set matricula(m) {              // nombre distinto (#matricula) -> sin recursividad infinita\n    if (!/^\\d{4}[BCDFGHJKLMNPRSTVWXYZ]{3}$/.test(m)) throw new ValidacionError(`Matrícula no válida: ${m}`);\n    this.#matricula = m;\n  }\n  get km() { return this.#km; }\n  set km(valor) {\n    const n = Number(valor);\n    if (isNaN(n) || n < 0) throw new RangeError(\"Los km deben ser un número >= 0\");\n    this.#km = n;\n  }\n  ruedas() { return 0; }\n  toString() { return `${this.marca} [${this.matricula}] ${this.km} km, ${this.ruedas()} ruedas`; }\n  static compararKm(a, b) { return a.km - b.km; }     // se usa sin instanciar\n}\n\nclass Coche extends Vehiculo {\n  constructor(marca, matricula, km, puertas) {\n    super(marca, matricula, km);                         // primero super\n    this.puertas = puertas;\n  }\n  ruedas() { return 4; }\n  toString() { return \"Coche: \" + super.toString() + `, ${this.puertas} puertas`; }\n}\n\nclass Moto extends Vehiculo {\n  constructor(marca, matricula, km, cilindrada) {\n    super(marca, matricula, km);\n    this.cilindrada = cilindrada;\n  }\n  ruedas() { return 2; }\n  toString() { return \"Moto: \" + super.toString() + `, ${this.cilindrada} cc`; }\n}\n\n// Patrón factoría: crea un tipo u otro según el parámetro\nfunction crearVehiculo(tipo, marca, matricula, km, extra) {\n  switch (tipo) {\n    case \"coche\": return new Coche(marca, matricula, km, extra);\n    case \"moto\":  return new Moto(marca, matricula, km, extra);\n    default: throw new ValidacionError(\"Tipo desconocido\");\n  }\n}\n\nconst garaje = [];\nconst form = document.getElementById(\"formVehiculo\");\nconst error = document.getElementById(\"error\");\nconst listaGaraje = document.getElementById(\"garaje\");\nconst total = document.getElementById(\"total\");\n\nfunction pintarGaraje() {\n  listaGaraje.innerHTML = \"\";\n  [...garaje].sort(Vehiculo.compararKm).forEach((v) => {    // copia para no alterar el original\n    const li = document.createElement(\"li\");\n    li.textContent = v.toString();                            // polimorfismo\n    li.style.fontWeight = v instanceof Coche ? \"bold\" : \"normal\";\n    listaGaraje.append(li);\n  });\n  total.textContent = `Vehículos creados: ${Vehiculo.total}`;\n}\n\nform.addEventListener(\"submit\", (e) => {\n  e.preventDefault();\n  try {\n    const v = crearVehiculo(form.tipo.value, form.marca.value.trim(),\n      form.matricula.value.trim().toUpperCase(), form.km.value, form.extra.value);\n    garaje.push(v);\n    error.textContent = \"\";\n    form.reset();\n    pintarGaraje();\n  } catch (err) {\n    if (err instanceof ValidacionError || err instanceof RangeError) {\n      error.textContent = `${err.name}: ${err.message}`;\n    } else {\n      throw err;                       // error inesperado: no se oculta\n    }\n  } finally {\n    console.log(\"Intento de alta terminado\");\n  }\n});"],["E6 · Pedido localStorage promesa — ENUNCIADO y pasos","ENUNCIADO (data-*, delegación, localStorage, promesa propia, async/await)\nDesde la carta (atributos data-*) se añaden productos al pedido, sumando cantidades. Se pueden quitar\nunidades y vaciar el pedido con confirmación. El pedido se guarda en localStorage y sobrevive a\nrecargar. \"Enviar\" simula la cocina con una promesa de 2 s que puede fallar, consumida con\nasync/await. Además cuenta las visitas.\n\nPASOS\n1. index.html + script.js. Funciona con doble clic (localStorage) pero mejor Live Server.\n2. Claves: dataset.id, find / filter, JSON.stringify / JSON.parse, getItem devuelve null si no existe,\n   new Promise((resolve, reject) => setTimeout(...)), try/catch/finally."],["E6 · Pedido localStorage promesa — index.html","<!DOCTYPE html>\n<html lang=\"es\">\n<head><meta charset=\"UTF-8\"><title>Pedido<\/title><\/head>\n<body>\n  <h1>Cafetería<\/h1>\n  <p id=\"visitas\"><\/p>\n  <ul id=\"carta\">\n    <li data-id=\"1\" data-nombre=\"Café\" data-precio=\"1.20\">Café 1,20 € <button class=\"anadir\">Añadir<\/button><\/li>\n    <li data-id=\"2\" data-nombre=\"Tostada\" data-precio=\"2.00\">Tostada 2,00 € <button class=\"anadir\">Añadir<\/button><\/li>\n    <li data-id=\"3\" data-nombre=\"Zumo\" data-precio=\"2.50\">Zumo 2,50 € <button class=\"anadir\">Añadir<\/button><\/li>\n  <\/ul>\n  <h2>Tu pedido<\/h2>\n  <ul id=\"pedido\"><\/ul>\n  <p>Total: <span id=\"total\">0.00<\/span> €<\/p>\n  <button id=\"btnVaciar\">Vaciar<\/button>\n  <button id=\"btnEnviar\">Enviar pedido<\/button>\n  <p id=\"estado\"><\/p>\n  <script src=\"script.js\"><\/script>\n<\/body>\n<\/html>"],["E6 · Pedido localStorage promesa — script.js","const CLAVE = \"pedidoCafeteria\";\nconst carta = document.getElementById(\"carta\");\nconst listaPedido = document.getElementById(\"pedido\");\nconst totalSpan = document.getElementById(\"total\");\nconst btnVaciar = document.getElementById(\"btnVaciar\");\nconst btnEnviar = document.getElementById(\"btnEnviar\");\nconst estado = document.getElementById(\"estado\");\n\n// localStorage solo guarda texto -> JSON.parse (getItem da null si no existe -> [])\nlet pedido = JSON.parse(localStorage.getItem(CLAVE)) || [];\n\n// Contador de visitas persistente\nconst visitas = Number(localStorage.getItem(\"visitas\") || 0) + 1;\nlocalStorage.setItem(\"visitas\", visitas);\ndocument.getElementById(\"visitas\").textContent = `Visita nº ${visitas}`;\n\nfunction guardar() {\n  localStorage.setItem(CLAVE, JSON.stringify(pedido));\n}\n\nfunction pintarPedido() {\n  listaPedido.innerHTML = \"\";\n  pedido.forEach((item) => {\n    const li = document.createElement(\"li\");\n    li.dataset.id = item.id;                                    // data-id\n    li.textContent = `${item.nombre} x${item.cantidad} = ${(item.precio * item.cantidad).toFixed(2)} € `;\n    const btnQuitar = document.createElement(\"button\");\n    btnQuitar.textContent = \"-\";\n    btnQuitar.classList.add(\"quitar\");\n    li.append(btnQuitar);\n    listaPedido.append(li);\n  });\n  const total = pedido.reduce((acc, i) => acc + i.precio * i.cantidad, 0);\n  totalSpan.textContent = total.toFixed(2);\n  btnEnviar.disabled = pedido.length === 0;\n}\n\n// Delegación en la carta\ncarta.addEventListener(\"click\", (e) => {\n  if (!e.target.classList.contains(\"anadir\")) return;\n  const li = e.target.parentElement;\n  const id = Number(li.dataset.id);\n  const existente = pedido.find((i) => i.id === id);\n  if (existente) existente.cantidad++;\n  else pedido.push({ id, nombre: li.dataset.nombre, precio: parseFloat(li.dataset.precio), cantidad: 1 });\n  guardar();\n  pintarPedido();\n});\n\n// Delegación en el pedido: quitar una unidad\nlistaPedido.addEventListener(\"click\", (e) => {\n  if (!e.target.classList.contains(\"quitar\")) return;\n  const id = Number(e.target.parentElement.dataset.id);\n  const item = pedido.find((i) => i.id === id);\n  item.cantidad--;\n  if (item.cantidad === 0) pedido = pedido.filter((i) => i.id !== id);\n  guardar();\n  pintarPedido();\n});\n\nbtnVaciar.addEventListener(\"click\", () => {\n  if (confirm(\"¿Vaciar el pedido?\")) {\n    pedido = [];\n    localStorage.removeItem(CLAVE);\n    pintarPedido();\n  }\n});\n\n// Promesa que simula la cocina: 2 s, falla 1 de cada 5 veces\nconst prepararPedido = (items) => new Promise((resolve, reject) => {\n  setTimeout(() => {\n    if (Math.random() < 0.2) reject(new Error(\"La cafetera se ha averiado\"));\n    else resolve(`Pedido de ${items.length} productos listo`);\n  }, 2000);\n});\n\nbtnEnviar.addEventListener(\"click\", async () => {\n  btnEnviar.disabled = true;\n  estado.textContent = \"Preparando pedido...\";\n  try {\n    const mensaje = await prepararPedido(pedido);\n    estado.textContent = mensaje;\n    pedido = [];\n    localStorage.removeItem(CLAVE);\n    pintarPedido();\n  } catch (err) {\n    estado.textContent = \"Error: \" + err.message;\n    btnEnviar.disabled = false;           // permite reintentar\n  } finally {\n    console.log(\"Proceso de pedido terminado\");\n  }\n});\n\npintarPedido();   // al cargar, recupera lo guardado"]]});
 
 /*EXTRA-END*/

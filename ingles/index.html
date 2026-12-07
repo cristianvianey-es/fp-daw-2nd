@@ -947,6 +947,139 @@ Our next meeting starts at 9.30 a.m. on Monday 19 May in Room 2.
 Best regards,
 [Your name]`});
 
+(function(){const q=qFind("If I (speak) ___ English more fluently");if(q)q[2][0]="spoke|had spoken";})();
+
+/* ===== Inglés: carencias detectadas al comparar con las tareas (Online task 1-2, Moving On, A Step Beyond) ===== */
+
+/* ---------- Formato de las tareas (= formato probable del examen) ---------- */
+addTh("u1",{id:"tar0",h:"Cómo son las tareas (y el examen)",html:`
+<ul>
+<li><b>Reading + True/False justificado</b>: escribe T o F y <b>copia la frase exacta del texto</b> que lo demuestra (entre comillas). Un False se justifica con la frase que dice lo contrario.</li>
+<li><b>Short answers</b>: 1-2 frases completas o 4-8 palabras, <b>con tus palabras</b> (parafrasea, no copies el párrafo entero).</li>
+<li><b>Find the word</b>: copia la palabra tal cual aparece (deadlines, employees, accessibility, checkout process, progress report).</li>
+<li><b>Vocabulario con caja</b>: cada palabra se usa <b>una sola vez</b>; empieza por las que estés seguro y deja las dudosas para el final.</li>
+<li><b>Wrong word in the wrong sentence</b> (U2): las palabras en negrita están intercambiadas; cada una va en otra frase.</li>
+<li><b>Grammar</b>: verbo entre paréntesis en la forma correcta; si es pregunta escribe el grupo verbal completo (<em>Does your colleague review</em>).</li>
+<li><b>Rewrite / rephrasing</b>: misma idea con la palabra dada (WISH, IF ONLY, UNLESS, PROVIDED, going to, Present Continuous…); no cambies la palabra en negrita.</li>
+<li><b>Writing</b>: respeta el número de palabras (U3 cover letter 180-220; U4 thank-you email 160-200) y todos los puntos pedidos.</li></ul>`});
+
+/* ---------- U1 · Online task 1 ---------- */
+addTh("u1",{id:"tar1a",h:"Tarea U1 · Reading 'A Day at PixelBridge' (ideas clave)",html:`
+<ul>
+<li>PixelBridge = <b>small web development agency</b>. Cada mañana, <b>short online meeting</b>; Nina (project manager) revisa <b>deadlines</b> y prioridades.</li>
+<li>Most employees <b>work from home three days a week</b> → por eso la <b>clear written communication is essential</b> (no trabajan todos en casa toda la semana).</li>
+<li>Front-end: interfaces; back-end: server y database. Antes de hacer merge, <b>a colleague reviews</b> el código.</li>
+<li><b>Accessibility</b>: uso con teclado y <em>alternative text</em> en imágenes → <b>more people can use the website</b>.</li>
+<li>This week: online shop para un negocio deportivo. <b>Leo is testing the checkout process</b>, <b>Amira is improving the mobile layout</b>. Hoy <b>no añaden features</b>: el cliente quiere <b>reliability</b>.</li>
+<li>Ya han <b>fixed several broken links</b>, pero <b>no han completado the final security review yet</b>.</li>
+<li>Yesterday: el checkout se congelaba con un discount code. Leo primero <b>reproduced the problem on a test version</b>, corrigió el script, un compañero lo revisó y <b>no tocaron la web real hasta que pasaron los tests</b>. <em>Deployed the fix</em> = publicar la corrección en la web real.</li>
+<li>Al final del día Nina escribe un <b>progress report</b>. <b>Tomorrow afternoon</b> demo online con el cliente. Launch next week <b>provided that the remaining checks are successful</b> (depende de las pruebas).</li></ul>
+<p><b>Gramática que se repite en la tarea:</b></p>
+<ul>
+<li><b>Present perfect continuous</b> (have/has been + -ing) para algo que empezó y sigue: <em>I have been working on this project since January.</em> · <em>I've <b>been</b> working in administration <b>for</b> about three years.</em></li>
+<li><b>How long…?</b> pregunta la duración con present perfect: <em>How long have you known each other?</em> · <em>How long has Emily been working in her current role?</em></li>
+<li><b>Past perfect</b> (had + participio): acción anterior a otra pasada: <em>Sarah had never been to a conference before, but last year she attended one.</em></li>
+<li>En la tarea, el past simple negativo de <b>be</b> es <em>was not / wasn't</em> (no <em>did not be</em>).</li></ul>`});
+
+addSet("u1","tar1q","Tarea U1: Reading PixelBridge",[
+["m","What is the main purpose of the PixelBridge text?",["To describe routines and progress at a web agency","To advertise a programming course","To compare four programming languages","To explain how to start a sports business"],0],
+["m","Why is clear written communication essential at PixelBridge?",["Most employees work from home part of the week","The client cannot join meetings","The team never uses video calls","All employees work abroad"],0],
+["m","What happens before new code is merged?",["A colleague reviews it","The client rewrites it","The database is deleted","The website goes offline"],0],
+["m","Why are keyboard access and alternative text checked?",["To make the website usable by more people","To avoid writing progress reports","To increase the price of the website","To replace the security review"],0],
+["m","What has the team already done this week?",["Fixed several broken links","Completed the final security review","Launched the shop","Added all the new features"],0],
+["m","What did Leo do first after the customer reported the problem?",["Reproduced the problem on a test version","Changed the live website immediately","Cancelled the launch","Asked the client to remove all discounts"],0],
+["m","In the text, 'deployed the fix' means…",["made the correction available on the live website","wrote a new client brief","restarted the online meeting","removed the checkout page permanently"],0],
+["m","What can we infer about the final launch?",["It depends on the remaining checks being successful","It happened yesterday","It does not require any more testing","It will happen before the client demonstration"],0],
+["m","What is Amira working on this week?",["The mobile layout","The security report","The server database","The client brief"],0],
+["m","PixelBridge: Every employee works from home five days a week.",["FALSE","TRUE"],0,"Most employees work from home three days a week."],
+["m","PixelBridge: The team is focusing on reliability rather than new features today.",["TRUE","FALSE"],0,"The client wants them to focus on reliability."],
+["m","PixelBridge: The final security review is already complete.",["FALSE","TRUE"],0,"It has not completed the final security review yet."],
+["m","PixelBridge: Leo tested the correction before the live website was changed.",["TRUE","FALSE"],0,"They did not change the live website until the tests passed."],
+["m","PixelBridge: The client demonstration is arranged for tomorrow afternoon.",["TRUE","FALSE"],0,"Tomorrow afternoon, the team is meeting the client online (present continuous = arrangement)."],
+["g","Find the word: the process in an online shop where a customer completes a purchase (two words) → ___",["checkout process"]],
+["g","Find the word: the practice of making a website usable by people with different needs → ___",["accessibility"]],
+["g","Find the word: the people who work for a company → ___",["employees"]],
+["g","I've ___ working in administration ___ about three years.",["been","for"]],
+["g","___ ___ has Emily been working in her current role?",["How","long"]],
+["g","The old application (not / be) ___ slow before the upgrade.",["wasn't|was not"]]
+]);
+
+/* ---------- U2 · How to sell yourself ---------- */
+addTh("u2",{id:"tar2a",h:"Tarea U2 · Reading 'Building a Career That Lasts' (ideas clave)",html:`
+<ul>
+<li>Los reclutadores miran <b>más allá de los certificados</b>: quieren pruebas de que sabes <b>adapt, collaborate and keep learning</b>.</li>
+<li><b>Maya</b> (junior software developer): su résumé tenía varios lenguajes, pero lo que <b>caught the interviewer's attention</b> fue el relato de un <b>difficult group project</b> → al entrevistador le interesó más el trabajo en equipo que la lista técnica (T/F a: <b>FALSE</b>).</li>
+<li>Cuando adelantaron el deadline, Maya <b>helped the team divide responsibilities, identify essential features and communicate delays honestly</b>.</li>
+<li>Hard skills (data analysis, specialised software) y soft skills (problem-solving, time management, communication): <b>Neither category is sufficient on its own</b> → la técnica sola no garantiza el éxito (T/F b: TRUE). Un técnico puede <b>struggle to explain decisions to clients</b>.</li>
+<li><b>Realistic goals</b>: dividir un objetivo grande en <b>smaller, measurable steps</b> para <b>monitor progress</b> (T/F c: TRUE).</li>
+<li>Résumé <b>tailored rather than overloaded</b>: no pongas cada trabajo temporal; elige <b>relevant experiences</b> y explica su <b>impact</b> (T/F d: FALSE).</li></ul>
+<p><b>-ed / -ing de la tarea:</b> <em>I was <b>impressed</b> by the company's <b>impressive</b> approach</em> (el adjetivo natural de impress es <b>impressive</b>; si el ejercicio exige -ing, <em>impressing</em>).</p>`});
+
+addSet("u2","tar2q","Tarea U2: Reading Maya + ejercicios",[
+["m","Maya: The interviewer was more interested in her technical qualifications than in her teamwork.",["FALSE","TRUE"],0,"'…but it was a short account of a difficult group project that caught the interviewer's attention'."],
+["m","Maya: The text suggests that technical ability alone does not guarantee professional success.",["TRUE","FALSE"],0,"'Neither category is sufficient on its own'."],
+["m","Maya: The author recommends turning broad career ambitions into smaller objectives.",["TRUE","FALSE"],0,"'Breaking a larger objective into smaller, measurable steps…'."],
+["m","Maya: A résumé is more effective when it contains every job the applicant has ever had.",["FALSE","TRUE"],0,"'A résumé should be tailored rather than overloaded'."],
+["m","How did Maya respond to the tighter deadline?",["She divided tasks, prioritised essential features and communicated honestly.","She asked for a new deadline and worked alone.","She added more features to impress the client.","She left the project to a senior developer."],0],
+["m","Why might a technically competent employee struggle at work?",["They may find it hard to explain decisions to clients.","They usually lack programming knowledge.","They never meet deadlines.","They have too many certificates."],0],
+["m","What makes professional goals easier to monitor?",["Breaking them into smaller, measurable steps.","Keeping them secret.","Making them as ambitious as possible.","Changing them every week."],0],
+["m","What should candidates emphasise when selecting résumé content?",["Relevant experiences and their impact.","Every temporary job they have had.","Only their hobbies.","Their salary expectations."],0],
+["g","(impress) I was ___ by the company's ___ approach to staff development.",["impressed","impressive|impressing"]]
+]);
+
+/* ---------- U3 · Moving On ---------- */
+addTh("u3",{id:"tar3a",h:"Tarea U3 · Reading 'Less Meeting, More Progress' (ideas clave)",html:`
+<ul>
+<li>Muchas reuniones <b>sin un propósito claro</b> interrumpen el día y impiden terminar las tareas importantes → baja la productividad.</li>
+<li><b>BrightPath Solutions</b>: antes de convocar, el organizador debe <b>explain its purpose, share an agenda and identify the decisions</b> que hay que tomar. Las routine updates van a una <b>shared platform</b>.</li>
+<li>Reuniones <b>normally limited to 30 minutes</b>, <b>although</b> los problemas complejos pueden necesitar más (no "exactly 30": FALSE).</li>
+<li>Un <b>junior employee questioned an unrealistic deadline</b>; el project manager pidió <b>reconsider priorities</b>: <b>postpone one optional feature</b> y centrarse en <b>testing the essential functions</b> (no añadieron features: FALSE).</li>
+<li>Para no perder relaciones: <b>informal team sessions</b> y decisiones <b>recorded in writing</b> (no han sustituido por completo el cara a cara: FALSE). Cada reunión acaba con <b>action points, deadlines</b> y responsables.</li>
+<li>Conclusión: el valor de una reunión depende de <b>preparation, participation and follow-up</b> (TRUE).</li></ul>
+<p><b>Trampas de vocabulario de la tarea:</b> <b>attend</b> a meeting = asistir (<em>assist</em> = ayudar) · <b>I would be grateful for the opportunity</b> to discuss my application · <b>apply for</b> a position · <b>interested in</b> · <b>look forward to hearing</b> · <b>thank you for your consideration</b> · <b>a suitable candidate</b>.</p>`});
+
+addSet("u3","tar3q","Tarea U3: Reading BrightPath",[
+["m","BrightPath requires meeting organisers to explain why a meeting is necessary.",["TRUE","FALSE"],0,"'The organiser must explain its purpose, share an agenda…'."],
+["m","All meetings at BrightPath must last exactly 30 minutes.",["FALSE","TRUE"],0,"'normally limited to 30 minutes, although complex problems may require more time'."],
+["m","A junior employee raised concerns about a product-launch deadline.",["TRUE","FALSE"],0,"'a junior employee questioned an unrealistic deadline'."],
+["m","The team decided to add more features to the product before releasing it.",["FALSE","TRUE"],0,"'They agreed to postpone one optional feature'."],
+["m","BrightPath has completely replaced face-to-face interaction with online messages.",["FALSE","TRUE"],0,"'BrightPath organises informal team sessions'."],
+["m","The article suggests that preparation and follow-up influence meeting effectiveness.",["TRUE","FALSE"],0,"'their value depends on preparation, participation and follow-up'."],
+["m","What information must organisers provide before scheduling a meeting at BrightPath?",["Its purpose, an agenda and the decisions to be made","Only the time and the room","A list of all employees","A 30-minute presentation"],0],
+["m","How did the project team respond to the unrealistic deadline?",["They postponed an optional feature and focused on testing essential functions","They worked overtime to add every feature","They cancelled the product launch","They ignored the junior employee"],0],
+["m","Are you going to ___ tomorrow's meeting?",["attend","assist","assist to"],0,"attend = asistir; assist = ayudar (falso amigo)."],
+["g","I would be ___ for the opportunity to discuss my application.",["grateful"]]
+]);
+
+/* ---------- U4 · A Step Beyond ---------- */
+addTh("u4",{id:"tar4a",h:"Tarea U4 · Reading 'Beyond the Perfect Answer' (ideas clave)",html:`
+<ul>
+<li><b>Daniel</b> (project coordinator) creía que la entrevista sería un test de <b>memorizar datos</b> de la empresa (T/F 1: TRUE), pero a los reclutadores les interesaba <b>how he thought</b>.</li>
+<li>Al describir un proyecto fallido <b>no culpó a sus compañeros</b> (FALSE): explicó la señal de alarma que pasaron por alto y lo que aprendió, con <b>situation, task, action, result</b> = <b>STAR</b>, que aporta <b>evidence</b> en vez de afirmaciones sin apoyo (TRUE).</li>
+<li>Cliente que cambia requisitos antes del deadline: <b>identify essential changes → discuss consequences with the client → agree on realistic priorities</b>. No prometió aceptar todo (FALSE). La reclutadora valoró que <b>asked questions before making promises</b>: confianza ≠ fingir saberlo todo.</li>
+<li>Entrevista online: la conexión falló; <b>se disculpó brevemente, cambió a la conexión del móvil y siguió</b>. Había probado micro y cámara <b>y preparado una conexión alternativa</b> (TRUE).</li>
+<li>Thank-you email <b>concise</b>: gracias, <b>mencionó la conversación sobre international projects</b> y <b>confirmó su interés</b>; <b>no repitió el résumé</b> (FALSE).</li>
+<li>Lección: una entrevista no es una actuación para parecer perfecto; es para mostrar <b>sound judgement</b>, comunicar con honestidad y explicar cómo tus skills aportan a un trabajo real.</li></ul>
+<p><b>Expresiones de la tarea que también caen:</b> <b>give an example</b> (no <em>do</em>) · experience <b>in</b> · confident <b>in</b> · make a first <b>impression</b> · looking <b>for</b> candidates · tell me more <b>about</b> · look forward <b>to hearing</b> · thank you for <b>taking</b> the time.</p>
+<p><b>Thank-you email, frases extra:</b> <em>I hope this message finds you well</em> · <em>I wanted to express my <b>gratitude</b> for the opportunity…</em> · <em>Our conversation further solidified my <b>interest</b> in this role</em> · El entrevistador cierra con <em>We'll be in <b>touch</b> soon</em>.</p>
+<p><b>Mixta con 'last month':</b> <em>If I spoke English more fluently (en general, ahora), I would have applied last month</em> (2 → 3). Si la condición es solo del pasado vale también <em>If I had spoken…, I would have applied</em> (tipo 3).</p>`});
+
+addSet("u4","tar4q","Tarea U4: Reading Daniel",[
+["m","Daniel expected the interview to focus mainly on remembering company information.",["TRUE","FALSE"],0,"'he assumed that the interview would be a test of how many facts he could remember'."],
+["m","Daniel blamed his colleagues for the problems in the project he described.",["FALSE","TRUE"],0,"'Rather than blaming his colleagues…'."],
+["m","The STAR method helped Daniel support his answers with examples.",["TRUE","FALSE"],0,"'helped him provide evidence instead of making unsupported claims'."],
+["m","Daniel promised to accept any last-minute changes without discussion.",["FALSE","TRUE"],0,"'he would discuss the consequences with the client and agree on realistic priorities'."],
+["m","Daniel had prepared a backup option in case of technical difficulties.",["TRUE","FALSE"],0,"'he had also prepared an alternative connection'."],
+["m","His thank-you email included a complete copy of his résumé.",["FALSE","TRUE"],0,"'He avoided repeating his entire résumé'."],
+["m","What four elements did Daniel include when explaining the unsuccessful project?",["Situation, task, action and result","Strengths, tasks, achievements and references","Skills, training, attitude and results","Situation, time, answer and reason"],0],
+["m","Why did the recruiter appreciate Daniel's answer about the client problem?",["He was willing to ask questions before making promises","He promised a solution for every situation","He said the client was wrong","He refused to change the requirements"],0],
+["m","How did Daniel deal with the internet connection problem?",["He apologised briefly, switched to his phone connection and carried on","He ended the interview and asked for a new date","He blamed the company's platform","He continued without camera or microphone"],0],
+["m","What did Daniel mention in his follow-up email, apart from thanking the interviewer?",["A discussion about international projects and his continued interest","His whole résumé and salary expectations","A complaint about the connection","A list of other job offers"],0],
+["m","The manager asked me to ___ an example of a challenging situation.",["give","do","make"],0],
+["g","Interviewer: Thank you. We'll be in ___ soon.",["touch"]],
+["g","I wanted to express my ___ for the opportunity to interview for the position.",["gratitude|appreciation|thanks"]]
+]);
+
 /*EXTRA-END*/
 /* ============ ESTADO Y GUARDADO ============ */
 const LS="ingles-daw-v1";
