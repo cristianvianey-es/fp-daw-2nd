@@ -2112,6 +2112,103 @@ route=function(){clearInterval(tick);shadow=Object.assign({},S.k);const h=(locat
   if(MY[h]){running=false;nav(h);window.scrollTo(0,0);MY[h]();}else _route();resumen();};
 window.addEventListener("hashchange",()=>{const h=(location.hash||"").slice(1);if(MY[h])route();else clearInterval(tick);});
 
+/* ---------- menú: lateral en PC, barra inferior tipo app en móvil ---------- */
+const IC={
+ inicio:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+ unidad:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',
+ hoy:'<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>',
+ completa:'<path d="M8 6l-6 6 6 6"/><path d="M16 6l6 6-6 6"/>',
+ esquemas:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4.5a2 2 0 0 1 2 2V14"/>',
+ errores:'<path d="M12 3l10 18H2z"/><path d="M12 10v4"/><path d="M12 17.5v.5"/>',
+ chuleta:'<path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="M9 12h6M9 16h4"/>',
+ respuestas:'<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
+ writing:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+ simulacro:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/>',
+ examen:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 13l2 2 4-4"/>',
+ mas:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+ temas:'<path d="M4 6h16M4 12h16M4 18h10"/>'};
+const ico=k=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||IC.unidad}</svg>`;
+const LBL={};NAV.forEach(([h,t])=>LBL[h]=t);
+const has=h=>NAV.some(n=>n[0]===h);
+const UN=UNITS.map(u=>u.id);
+const GR=[["Estudiar",["inicio",...UN]],["Practicar",["hoy","completa","simulacro","examen"].filter(has)],["Repasar",["esquemas","errores","chuleta","respuestas","writing"].filter(has)]];
+const uname=id=>{const u=UNITS.find(x=>x.id===id);return u?`<span class="un">${esc(u.n)}</span>${esc(u.title)}`:esc(LBL[id]||id);};
+const brandEl=document.querySelector(".brand");
+const st2=document.createElement("style");
+st2.textContent=`
+#nav{display:none!important}
+.sidenav{display:none}
+.tabbar{display:none}
+.sidenav a,.tabbar a,.sheet a{text-decoration:none;color:inherit}
+@media (min-width:980px){
+  body{padding-left:268px}
+  header{display:none}
+  .sidenav{display:flex;flex-direction:column;gap:2px;position:fixed;left:0;top:0;bottom:0;width:268px;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);padding:18px 14px 14px;z-index:8}
+  .sidenav .sb-brand{font:800 1.15rem/1.15 var(--disp);padding:4px 10px 2px}
+  .sidenav .sb-brand small{display:block;font:500 .8rem var(--body);color:var(--mut);margin-top:3px}
+  .sidenav .sb-sync{margin:8px 10px 6px;align-self:flex-start}
+  .sidenav .sb-g{font:700 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:14px 10px 4px}
+  .sidenav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;font-weight:600;font-size:.92rem;color:var(--ink)}
+  .sidenav a svg{flex:none;color:var(--mut)}
+  .sidenav a .un{font:700 .78rem var(--mono);color:var(--acc);background:var(--acc-soft);border-radius:6px;padding:1px 6px;margin-right:2px}
+  .sidenav a .lbl{min-width:0;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .sidenav a:hover{background:var(--bg)}
+  .sidenav a.on{background:var(--acc-soft);color:var(--acc)}
+  .sidenav a.on svg{color:var(--acc)}
+  .sidenav .sb-foot{margin-top:auto;padding:14px 10px 0;font-size:.78rem;color:var(--mut)}
+  .sidenav .sb-foot a{display:inline;padding:0;color:var(--acc)}
+  .timer{top:14px}
+  .pie{display:none}
+}
+@media (max-width:979px){
+  body{padding-bottom:74px}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+  .tabbar a,.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 .7rem var(--body);color:var(--mut);background:none;border:0;padding:4px 2px;border-radius:10px;cursor:pointer;min-width:0}
+  .tabbar .on{color:var(--acc)}
+  .tabbar .on svg{background:var(--acc-soft);border-radius:99px;padding:2px 12px;box-sizing:content-box}
+  .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10;display:none}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;background:var(--card);border-radius:18px 18px 0 0;padding:10px 14px calc(18px + env(safe-area-inset-bottom));max-height:75vh;overflow-y:auto;transform:translateY(105%);transition:transform .22s ease}
+  .sheet.open{transform:none}.sheet-bg.open{display:block}
+  .sheet .grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
+  .sheet h3{font:800 1rem var(--disp);margin:6px 4px 8px}
+  .sheet .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+  .sheet .grid a{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;font-weight:600;font-size:.9rem;background:var(--bg)}
+  .sheet .grid a.on{border-color:var(--acc);color:var(--acc)}
+  .sheet .list a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-bottom:1px solid var(--line);font-weight:600}
+  .sheet .list a .un{font:700 .78rem var(--mono);color:var(--acc);background:var(--acc-soft);border-radius:6px;padding:2px 7px}
+  .sheet .list a.on{color:var(--acc)}
+}`;
+document.head.appendChild(st2);
+const side=document.createElement("nav");side.className="sidenav";side.setAttribute("aria-label","Menú");
+const tab=document.createElement("nav");tab.className="tabbar";tab.setAttribute("aria-label","Menú principal");
+const sbg=document.createElement("div");sbg.className="sheet-bg";
+const sheet=document.createElement("div");sheet.className="sheet";sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");
+document.body.append(side,tab,sbg,sheet);
+const closeSheet=()=>{sheet.classList.remove("open");sbg.classList.remove("open");};
+sbg.onclick=closeSheet;document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
+const openSheet=kind=>{
+  if(kind==="temas")sheet.innerHTML=`<div class="grab"></div><h3>Unidades</h3><div class="list">${UN.map(id=>`<a href="#${id}" class="${cur===id?"on":""}">${uname(id)}</a>`).join("")}</div>`;
+  else{const it=["completa","esquemas","errores","chuleta","respuestas","writing","simulacro"].filter(has);
+    sheet.innerHTML=`<div class="grab"></div><h3>Más</h3><div class="grid">${it.map(h=>`<a href="#${h}" class="${cur===h?"on":""}">${ico(h)}<span>${esc(LBL[h])}</span></a>`).join("")}</div>`;}
+  sheet.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeSheet));
+  sheet.classList.add("open");sbg.classList.add("open");const f=sheet.querySelector("a");if(f)f.focus();};
+let cur="inicio";
+const drawMenus=()=>{
+  side.innerHTML=`<div class="sb-brand">${brandEl?brandEl.innerHTML.replace(/<small>/,"<small>"):""}</div><div class="sb-sync-slot"></div>`+
+    GR.map(([g,items])=>`<div class="sb-g">${g}</div>`+items.map(h=>`<a href="#${h}" class="${cur===h?"on":""}" ${cur===h?'aria-current="page"':""}>${ico(UN.includes(h)?"unidad":h)}<span class="lbl">${UN.includes(h)?uname(h):esc(LBL[h]||h)}</span></a>`).join("")).join("")+
+    `<div class="sb-foot">Material de estudio de 2º DAW · <a href="https://github.com/cristianvianey-es" target="_blank" rel="noopener">Cristian Cáceres Labrador</a></div>`;
+  const sync=document.getElementById("sync");if(sync&&window.matchMedia("(min-width:980px)").matches){sync.classList.add("sb-sync");side.querySelector(".sb-sync-slot").replaceWith(sync);}
+  else if(sync&&!document.querySelector("header .bar #sync")){const bar=document.querySelector("header .bar");if(bar){sync.classList.remove("sb-sync");bar.appendChild(sync);}}
+  const inMore=["completa","esquemas","errores","chuleta","respuestas","writing","simulacro"].includes(cur);
+  tab.innerHTML=[["inicio","Inicio","inicio"],["temas","Temas","temas"],["hoy","Repaso","hoy"],["examen","Examen","examen"],["mas","Más","mas"]].map(([h,t,ic])=>{
+    const on=h==="temas"?UN.includes(cur):h==="mas"?inMore:cur===h;
+    return h==="temas"||h==="mas"?`<button type="button" data-s="${h}" class="${on?"on":""}" aria-haspopup="dialog">${ico(ic)}<span>${t}</span></button>`:`<a href="#${h}" class="${on?"on":""}" ${on?'aria-current="page"':""}>${ico(ic)}<span>${t}</span></a>`;}).join("");
+  tab.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>openSheet(b.dataset.s));
+};
+const _nav=nav;
+nav=function(c){cur=c||"inicio";_nav(c);drawMenus();};
+window.matchMedia("(min-width:980px)").addEventListener("change",drawMenus);
+
 /* ---------- portada: accesos rápidos ---------- */
 const _home=home;
 home=function(){_home();
