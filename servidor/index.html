@@ -1156,7 +1156,9 @@ function chFix(title,a,b){if(typeof CHULETA==="undefined")return;for(const g of 
 function addCh(h,items){if(typeof CHULETA!=="undefined")CHULETA.push({h,items});}
 /* QFIX: mejora de preguntas por clave "unidad.set.índice": o = opciones (la correcta primero), e = explicación */
 function QFIX(map){let n=0;for(const u of UNITS)for(const s of u.sets)s.qs.forEach((q,k)=>{const f=map[u.id+"."+s.id+"."+k];if(!f)return;n++;
-  if(q[0]==="m"){if(f.o&&f.o.length>=2&&!q[2].some(o=>XFIX.includes(o))){const ok=f.o[0];const a=XSH(f.o.slice());q[2]=a;q[3]=a.indexOf(ok);}if(f.e)q[4]=f.e;}
+  if(f.q)q[1]=f.q;
+  if(q[0]==="m"){if(f.o&&f.o.length>=2&&(f.q||!q[2].some(o=>XFIX.includes(o)))){const ok=f.o[0];const a=XSH(f.o.slice());q[2]=a;q[3]=a.indexOf(ok);}if(f.e)q[4]=f.e;}
+  else if(q[0]==="g"&&f.a){q[2]=f.a;if(f.e)q[3]=f.e;}
   else if(f.e)q[3]=f.e;});return n;}
 
 /* ===== Servidor: correcciones de la auditoría ===== */
@@ -3261,7 +3263,7 @@ const match=(v,alts)=>alts.split("|").some(a=>norm(a)===norm(v));
 const app=document.getElementById("app");
 let running=false;
 const allQ=u=>u.sets.flatMap(s=>s.qs.map((q,i)=>({id:u.id+"."+s.id+"."+i,q,set:s,u})));
-const stat=items=>({n:items.length,ok:items.filter(x=>good("q:"+x.id)).length});
+const stat=items=>({n:items.length,ok:items.filter(x=>window.DOM?window.DOM("q:"+x.id):good("q:"+x.id)).length});
 const meter=(a,b)=>`<div class="meter" role="img" aria-label="${a} de ${b}"><i style="width:${b?Math.round(a/b*100):0}%"></i></div>`;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
@@ -3695,38 +3697,48 @@ let shadow=Object.assign({},S.k);
 const _save=save;
 save=function(){const L=lv();let ch=false;
   for(const k in S.k){if(k.startsWith("q:")&&S.k[k]!==shadow[k]){const prev=shadow[k],lv0=L[k]===undefined?1:L[k];if(S.k[k]>0){const tocaba=prev===undefined||prev<0||Math.abs(prev)+INT[lv0]*DAY<=now();L[k]=tocaba?Math.min((prev===undefined?0:(L[k]||0))+1,5):lv0;}else L[k]=0;ch=true;}}
+  let resp=0;for(const k in S.k)if(k.startsWith("q:")&&S.k[k]!==shadow[k])resp++;
+  if(resp){if(!S.d.dias||!S.d.dias.d)S.d.dias={ts:0,d:{}};const hs=hoyStr();S.d.dias.d[hs]=(S.d.dias.d[hs]||0)+resp;S.d.dias.ts=now();}
   shadow=Object.assign({},S.k);if(ch)S.d.srs.ts=now();_save();resumen();};
+/* dominada = acertada en al menos dos días distintos (nivel >= 2) y la última vez bien */
+const dom=k=>good(k)&&(lv()[k]||0)>=2;window.DOM=dom;
+const hoyStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
 function dueAt(k){if(!(k in S.k))return Infinity;const v=S.k[k];if(v<0)return 0;const L=lv();const l=L[k]===undefined?1:L[k];return Math.abs(v)+INT[l]*DAY;}
 const allItems=()=>UNITS.flatMap(allQ);
 function dueItems(){const t=now();return allItems().filter(x=>dueAt("q:"+x.id)<=t);}
 function newItems(){return allItems().filter(x=>!seen("q:"+x.id));}
 
 /* ---------- resumen para el panel del hub ---------- */
-function resumen(){try{const a=allItems();const ok=a.filter(x=>good("q:"+x.id)).length;
+function resumen(){try{const a=allItems();const ok=a.filter(x=>dom("q:"+x.id)).length;
   const f=(S.d.final&&S.d.final.h)||[];const best=f.length?Math.max(...f.map(x=>x.nota)):null;
   const th=UNITS.reduce((n,u)=>n+u.theory.length,0),thok=UNITS.reduce((n,u)=>n+u.theory.filter(t=>good("t:"+u.id+"."+t.id)).length,0);
   const tn=now();const next=a.map(x=>dueAt("q:"+x.id)).filter(t=>isFinite(t)&&t>tn).sort((x,y)=>x-y).slice(0,3000);
-  LSs("resumen-"+SUBJ,JSON.stringify({next,n:a.length,ok,due:dueItems().length,nuevas:newItems().length,best,ultima:f.length?f[f.length-1].nota:null,th,thok,ts:Date.now()}));}catch(e){}}
+  const dias=(S.d.dias&&S.d.dias.d)||{};
+  LSs("resumen-"+SUBJ,JSON.stringify({dias,next,n:a.length,ok,due:dueItems().length,nuevas:newItems().length,best,ultima:f.length?f[f.length-1].nota:null,th,thok,ts:Date.now()}));}catch(e){}}
 
 /* ---------- vistas nuevas ---------- */
 let tick=null,examOn=false;
 let examHash="#examen";
 window.addEventListener("beforeunload",e=>{if(examOn){e.preventDefault();e.returnValue="";}});
+const pctU=u=>{const it=allQ(u);return it.length?Math.round(it.filter(x=>dom("q:"+x.id)).length/it.length*100):0;};
+function prioridad(lista){const pu={};UNITS.forEach(u=>pu[u.id]=pctU(u));
+  return lista.slice().sort((a,b)=>{const fa=S.k["q:"+a.id]<0?0:1,fb=S.k["q:"+b.id]<0?0:1;if(fa!==fb)return fa-fb;if(pu[a.u.id]!==pu[b.u.id])return pu[a.u.id]-pu[b.u.id];return dueAt("q:"+a.id)-dueAt("q:"+b.id);});}
+const TOPE=40;
 function vHoy(){
-  const d=dueItems(),n=newItems();
+  const d=prioridad(dueItems()),n=newItems();
   app.innerHTML=`<h1>Repaso de hoy</h1>
   <div class="card"><div class="tiles">
-    <div class="tile hot"><span class="big">${d.length}</span><b>para repasar hoy</b><span class="mut">falladas o que tocan según tu memoria</span></div>
+    <div class="tile hot"><span class="big">${Math.min(d.length,TOPE)}</span><b>para repasar hoy</b><span class="mut">${d.length>TOPE?"de "+d.length+" pendientes: el resto se reparte en los próximos días":"falladas o que tocan según tu memoria"}</span></div>
     <div class="tile"><span class="big">${n.length}</span><b>sin ver todavía</b><span class="mut">preguntas nuevas</span></div></div>
   <div class="row" style="margin-top:12px">
     <button class="btn pri" id="r1" ${d.length?"":"disabled"}>Repasar ${Math.min(d.length,25)}</button>
     <button class="btn" id="r2">Repaso + 10 nuevas</button>
     <button class="btn" id="r3" ${n.length?"":"disabled"}>Solo 15 nuevas</button></div></div>
   <div class="card"><h2>Cómo funciona</h2><p>Cada pregunta que aciertas vuelve más tarde: a <b>1 día</b>, luego a <b>3</b>, <b>7</b>, <b>16</b> y <b>35 días</b>. Si fallas, vuelve <b>hoy</b> y empieza de cero. Así repasas justo antes de olvidarlo y no pierdes tiempo en lo que ya sabes.</p>
-  <p class="mut">Consejo: 15–20 minutos al día de "Repaso de hoy" rinden más que una tarde entera antes del examen.</p></div>`;
+  <p class="mut">Primero salen las que fallaste y las de la unidad que menos dominas. Una pregunta cuenta como <b>dominada</b> cuando la aciertas en dos días distintos. Si aciertas de chiripa, pulsa <b>Ha sido suerte</b> y volverá pronto.</p></div>`;
   const back=()=>{location.hash="#hoy";vHoy();};
-  $id("r1").onclick=()=>run(shuffle(d).slice(0,25),"Repaso de hoy",back);
-  $id("r2").onclick=()=>run(shuffle(d).slice(0,25).concat(shuffle(n).slice(0,10)),"Repaso + nuevas",back);
+  $id("r1").onclick=()=>run(shuffle(d.slice(0,25)),"Repaso de hoy",back);
+  $id("r2").onclick=()=>run(shuffle(d.slice(0,25).concat(shuffle(n).slice(0,10))),"Repaso + nuevas",back);
   $id("r3").onclick=()=>run(shuffle(n).slice(0,15),"Preguntas nuevas",back);
 }
 
@@ -3740,13 +3752,18 @@ function vExamen(){
   const h=(S.d.final&&S.d.final.h)||[];const bad=(S.d.final&&S.d.final.bad)||[];
   const units=[...new Set(POOL.map(p=>p.u))].filter(Boolean);
   app.innerHTML=`<h1>Examen final</h1>
-  <div class="card"><p>Test tipo Moodle con preguntas de <b>todos los temas</b> (${units.join(", ")}). Las respuestas no se corrigen hasta que entregas, como en el examen real.</p>
+  <div class="card"><p>Test tipo Moodle con preguntas de <b>todos los temas</b> (${units.join(", ")}). Mitad del banco del examen y mitad de preguntas de práctica que aún no dominas. No se corrige hasta que entregas, como en el examen real. Lo que falles entra en tu <b>Repaso de hoy</b>.</p>
   <div class="row" style="margin-top:8px"><label>Preguntas <select id="xn" class="btn">${[20,40,POOL.length].filter((v,i,a)=>v<=POOL.length&&a.indexOf(v)===i).map(v=>`<option value="${v}" ${v===Math.min(40,POOL.length)?"selected":""}>${v===POOL.length?"Todas ("+v+")":v}</option>`).join("")}</select></label>
   <label><input type="checkbox" id="xt" checked> Cronómetro (1 min por pregunta)</label>
   <label><input type="checkbox" id="xp"> Los errores restan (−1/3)</label></div>
   <div class="row" style="margin-top:12px"><button class="btn pri" id="xgo">Empezar examen</button>${bad.length?`<button class="btn" id="xbad">Repetir las ${bad.length} que fallé</button>`:""}${P.examExtra||""}</div></div>
   ${h.length?`<div class="card"><h2>Tus intentos</h2><div class="mut">${h.slice(-8).reverse().map(x=>`${new Date(x.t*1000).toLocaleDateString("es-ES")} · <b>${x.nota.toFixed(2)}</b> / 10 (${x.ok}/${x.n})`).join("<br>")}</div></div>`:""}`;
-  $id("xgo").onclick=()=>exam(shuffle(POOL).slice(0,+$id("xn").value),$id("xt").checked,$id("xp").checked);
+  $id("xgo").onclick=()=>{const n=+$id("xn").value;const vistas=new Set((S.d.final&&S.d.final.vistas)||[]);
+    const fin=shuffle(POOL).slice(0,Math.ceil(n/2));
+    const pr=shuffle(allItems().filter(x=>x.q[0]!=="w"&&!x.set.text&&(!seen("q:"+x.id)||(lv()["q:"+x.id]||0)<=1))).slice(0,n-fin.length)
+      .map(x=>({i:"p:"+x.id,pid:x.id,q:x.q,u:x.u.n,ex:x.q[0]==="m"?(x.q[4]||""):(x.q[3]||"")}));
+    const lista=fin.concat(pr);window.__vistoPct=Math.round(fin.filter(p=>vistas.has(p.i)).length/Math.max(1,lista.length)*100);
+    exam(lista,$id("xt").checked,$id("xp").checked);};
   if($id("xbad"))$id("xbad").onclick=()=>exam(POOL.filter(p=>bad.includes(p.i)),false,false);
 }
 function exam(list,timed,pen){
@@ -3779,14 +3796,15 @@ function grade(list,pen){
       r=!any?0:(all?1:-1);if(r!==1)box.querySelector(".fbx").innerHTML=`<div class="mut">Respuesta: <code>${esc(q[2].map(a=>a.split("|")[0]).join(" · "))}</code></div>`;}
     if(p.ex)box.querySelector(".fbx").insertAdjacentHTML("beforeend",`<div class="fb ${r===1?"ok":"bad"}" style="margin-top:6px">${r===1?"Correcta":r===0?"Sin contestar":"Incorrecta"} · ${esc(p.ex)}</div>`);
     const u=p.u||"—";byU[u]=byU[u]||{ok:0,n:0};byU[u].n++;
+    if(p.pid)mark("q:"+p.pid,r===1);
     if(r===1){ok++;byU[u].ok++;}else{if(r===-1)bad++;else blank++;failed.push(p.i);}});
   const n=list.length;let nota=(ok-(pen?bad/3:0))/n*10;nota=Math.max(0,Math.round(nota*100)/100);
   if(!S.d.final)S.d.final={ts:now(),h:[],bad:[]};
   S.d.final.h=(S.d.final.h||[]).concat([{t:now(),nota,ok,n}]).slice(-30);
   const prevBad=new Set(S.d.final.bad||[]);list.forEach(p=>prevBad.delete(p.i));failed.forEach(i=>prevBad.add(i));
-  S.d.final.bad=[...prevBad];S.d.final.ts=now();save();
+  S.d.final.bad=[...prevBad];S.d.final.vistas=[...new Set([...(S.d.final.vistas||[]),...list.filter(p=>!p.pid).map(p=>p.i)])];S.d.final.ts=now();save();
   const res=$(`<div class="card"><div class="row"><div class="grow"><div class="nota" style="color:${nota>=5?"var(--ok)":"var(--bad)"}">${nota.toFixed(2)} / 10</div>
-    <div class="mut">${ok} correctas · ${bad} incorrectas · ${blank} sin contestar${pen?" · los errores restan 1/3":""}</div></div>
+    <div class="mut">${ok} correctas · ${bad} incorrectas · ${blank} sin contestar${pen?" · los errores restan 1/3":""}</div>${(window.__vistoPct||0)>=30?`<div class="mut">Ojo: ya habías visto el ${window.__vistoPct} % de estas preguntas, así que la nota puede salir más alta de lo real.</div>`:""}</div>
     <button class="btn pri" id="xagain">Volver al examen</button></div>
     <h3>Por unidad</h3>${Object.entries(byU).sort().map(([u,v])=>`<div class="row"><span style="width:3.5em"><b>${esc(u)}</b></span><div class="grow">${meter(v.ok,v.n)}</div><span class="mut">${v.ok}/${v.n}</span></div>`).join("")}
     <p class="mut" style="margin-top:8px">Debajo tienes cada pregunta corregida con su explicación. Repasa la teoría de las unidades con barra más corta.</p></div>`);
@@ -3837,17 +3855,61 @@ function vComp(){
     app.appendChild(d);});
 }
 
-/* ---------- navegación ---------- */
+/* mapa pregunta -> bloque de teoría (por palabras compartidas) */
+const pal=s=>new Set((String(s).toLowerCase().replace(/<[^>]+>/g," ").match(/[a-záéíóúñü_$][a-záéíóúñü0-9_$]{3,}/g)||[]));
+const THMAP={},SETS_TH={};
+UNITS.forEach(u=>{const ths=u.theory.map(t=>({id:t.id,w:pal(t.h+" "+t.html)}));
+  u.sets.forEach(s=>{const w=pal(s.name+" "+s.qs.map(q=>q[1]+" "+(Array.isArray(q[2])?q[2].join(" "):"")).join(" "));let best=null,bs=0;
+    ths.forEach(t=>{let c=0;w.forEach(x=>{if(t.w.has(x))c++;});if(c>bs){bs=c;best=t.id;}});
+    if(best){THMAP[u.id+"."+s.id]=best;(SETS_TH[u.id+"."+best]=SETS_TH[u.id+"."+best]||[]).push(s.id);}});});
+window.THQ=it=>THMAP[it.u.id+"."+it.set.id]||"";
+document.addEventListener("click",e=>{const b=e.target.closest("[data-suerte]");if(!b)return;mark(b.dataset.suerte,false);b.replaceWith(document.createTextNode("Vale: la repasarás hoy otra vez."));});
+let abrirTh=null;
+const _unit=unit;
+unit=function(u){_unit(u);const t=tab[u.id]||"teoria";const pane=document.getElementById("pane");if(!pane)return;
+  if(t==="teoria"){const ds=[...pane.querySelectorAll("details.th")];
+    u.theory.forEach((th,i)=>{const d=ds[i];if(!d)return;const sets=SETS_TH[u.id+"."+th.id]||[];
+      let items=u.sets.filter(s=>sets.includes(s.id)).flatMap(s=>s.qs.map((q,k)=>({id:u.id+"."+s.id+"."+k,q,set:s,u}))).filter(x=>x.q[0]!=="w"&&!x.set.text);
+      if(!items.length)return;const row=$(`<div class="row" style="margin-top:8px"><button class="btn sm pri">Comprueba lo leído (3 preguntas)</button><span class="mut">Si aciertas 2 de 3 se marca como repasado.</span></div>`);
+      row.querySelector("button").onclick=()=>{const tres=shuffle(items).slice(0,3);run(tres,"Comprobación · "+th.h,()=>{const bien=tres.filter(x=>good("q:"+x.id)).length;if(bien>=2)mark("t:"+u.id+"."+th.id,true);location.hash="#"+u.id;tab[u.id]="teoria";unit(u);});};
+      const inn=d.querySelector(".in");if(inn)inn.appendChild(row);});
+    if(abrirTh){const i=u.theory.findIndex(x=>x.id===abrirTh);abrirTh=null;if(i>=0&&ds[i]){ds.forEach((x,j)=>x.open=j===i);setTimeout(()=>{ds[i].scrollIntoView({block:"start"});window.scrollBy(0,-80);},30);}}}
+  else if(t==="practica"){const prev=UNITS.slice(0,UNITS.indexOf(u));
+    const propia=allQ(u).filter(x=>x.q[0]!=="w"&&!dom("q:"+x.id));const otras=prev.flatMap(allQ).filter(x=>x.q[0]!=="w"&&dueAt("q:"+x.id)<=now());
+    const r=$(`<div class="card" style="border-color:var(--acc)"><div class="row"><div class="grow"><b>Práctica mixta</b><div class="mut">15 preguntas: la mayoría de esta unidad y algunas de unidades anteriores que toca repasar. Mezclar temas cuesta un poco más y se recuerda mejor.</div></div><button class="btn pri">Empezar mixta</button></div></div>`);
+    r.querySelector("button").onclick=()=>run(shuffle(shuffle(propia).slice(0,otras.length?11:15).concat(shuffle(otras).slice(0,4))),u.n+" · práctica mixta",()=>{location.hash="#"+u.id;unit(u);});
+    pane.prepend(r);}};
+const EXG=typeof CHULETA!=="undefined"?CHULETA.find(g=>/Ejercicios de examen resueltos/.test(g.h)):null;
+const EXS=[];if(EXG){EXG.items.forEach(([t,c])=>{const m2=t.match(/^(E\d+ · [^—]+?) — (.+)$/);if(!m2)return;let e=EXS.find(x=>x.n===m2[1]);if(!e){e={n:m2[1],enun:"",files:[]};EXS.push(e);}if(/ENUNCIADO/.test(m2[2]))e.enun=c;else e.files.push([m2[2],c]);});}
+function vPract(){
+  app.innerHTML=`<h1>Examen práctico</h1><div class="card"><p>Así se practica para el examen en ordenador: <b>lee el enunciado, cierra la chuleta y resuélvelo tú</b> en VS Code con el cronómetro. Solo al terminar compara con la solución y marca la lista de comprobación.</p><p class="mut">Es normal atascarse: intentarlo antes de ver la solución es lo que hace que se te quede.</p></div>`;
+  EXS.forEach((e,i)=>{const key="x:"+e.n;const claves=(e.enun.match(/(Claves?[^:]*:)([\s\S]*?)(\n\n|$)/)||[])[2]||"";
+    const checks=claves.split(/[;,\n]+/).map(x=>x.trim().replace(/^[-*·]\s*/,"")).filter(x=>x.length>3).slice(0,10);
+    const d=$(`<details class="th"><summary>${esc(e.n)}${good(key)?'<span class="done">Resuelto</span>':""}</summary><div class="in"><pre class="model"></pre>
+      <div class="row"><button class="btn pri sm" data-a="go">Empezar (25 min)</button><span class="mut" data-a="tm"></span></div>
+      ${checks.length?`<h3>Lista de comprobación</h3>${checks.map((c2,j)=>`<label style="display:flex;gap:8px;margin:4px 0"><input type="checkbox" data-c="${j}"> <span>${esc(c2)}</span></label>`).join("")}`:""}
+      <div class="row" style="margin-top:8px"><button class="btn sm" data-a="sol">Ver la solución</button><button class="btn sm" data-a="ok">Lo he resuelto</button></div><div data-a="files"></div></div></details>`);
+    d.querySelector("pre").textContent=e.enun;let t0=null,iv=null;
+    d.querySelector('[data-a="go"]').onclick=()=>{t0=Date.now();clearInterval(iv);iv=setInterval(()=>{const s=Math.max(0,1500-Math.round((Date.now()-t0)/1000));d.querySelector('[data-a="tm"]').textContent="Quedan "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(!s)clearInterval(iv);},1000);};
+    d.querySelector('[data-a="sol"]').onclick=async()=>{if(!t0||Date.now()-t0<120000){if(!(await ask("¿Seguro? Inténtalo al menos 2 minutos más: el esfuerzo de recordar es lo que te prepara para el examen.","Ver la solución","Lo intento un poco más")))return;}
+      const box=d.querySelector('[data-a="files"]');box.innerHTML="";e.files.forEach(([n,c2])=>{const f=$(`<div><h3>${esc(n)}</h3><pre class="model"></pre></div>`);f.querySelector("pre").textContent=c2;box.appendChild(f);});};
+    d.querySelector('[data-a="ok"]').onclick=()=>{mark(key,true);clearInterval(iv);vPract();};
+    app.appendChild(d);});
+}
 const MY={hoy:vHoy,examen:vExamen,esquemas:vEsq,errores:vErr};
+if(EXS.length)MY.practico=vPract;
 if((P.completa||[]).length)MY.completa=vComp;
 const add=[["hoy","Repaso de hoy"]];
 if(MY.completa)add.push(["completa","Completa"]);
+if(MY.practico)add.push(["practico","Examen práctico"]);
 add.push(["esquemas","Esquemas"],["errores","Errores"]);
 const ui=NAV.findIndex(n=>n[0]!=="inicio"&&!/^u\d+$/.test(n[0]));
 NAV.splice(ui<0?NAV.length:ui,0,...add);
 NAV.push(["examen","Examen final"]);
 const _route=route;
 route=function(){
+  const mm=(location.hash||"").match(/^#(u\d+)\/(.+)$/);
+  if(mm&&!examOn){const u=UNITS.find(x=>x.id===mm[1]);if(u){abrirTh=mm[2];tab[u.id]="teoria";history.replaceState(null,"","#"+u.id);}}
   if(examOn){const h=location.hash||"#inicio";if(h===examHash)return;history.replaceState(null,"",examHash);
     ask("¿Abandonar el examen? Se perderán las respuestas.","Abandonar","Seguir en el examen").then(ok=>{if(ok){examOn=false;clearInterval(tick);running=false;history.replaceState(null,"",h);route();}});return;}
   clearInterval(tick);shadow=Object.assign({},S.k);const h=(location.hash||"").slice(1);
@@ -3865,6 +3927,7 @@ const IC={
  chuleta:'<path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="M9 12h6M9 16h4"/>',
  respuestas:'<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
  writing:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+ practico:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M8 9l2 2-2 2M12 13h4"/>',
  simulacro:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/>',
  examen:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 13l2 2 4-4"/>',
  mas:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
@@ -3873,7 +3936,7 @@ const ico=k=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke
 const LBL={};NAV.forEach(([h,t])=>LBL[h]=t);
 const has=h=>NAV.some(n=>n[0]===h);
 const UN=UNITS.map(u=>u.id);
-const GR=[["Estudiar",["inicio",...UN]],["Practicar",["hoy","completa","simulacro","examen"].filter(has)],["Repasar",["esquemas","errores","chuleta","respuestas","writing"].filter(has)]];
+const GR=[["Estudiar",["inicio",...UN]],["Practicar",["hoy","completa","practico","simulacro","examen"].filter(has)],["Repasar",["esquemas","errores","chuleta","respuestas","writing"].filter(has)]];
 const uname=id=>{const u=UNITS.find(x=>x.id===id);return u?`<span class="un">${esc(u.n)}</span>${esc(u.title)}`:esc(LBL[id]||id);};
 const brandEl=document.querySelector(".brand");
 const st2=document.createElement("style");
@@ -3931,7 +3994,7 @@ sheet.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...sheet.q
 sbg.onclick=closeSheet;document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
 const openSheet=kind=>{
   if(kind==="temas")sheet.innerHTML=`<div class="grab"></div><h3 id="sh-t">Unidades</h3><div class="list">${UN.map(id=>`<a href="#${id}" class="${cur===id?"on":""}">${uname(id)}</a>`).join("")}</div>`;
-  else{const it=["completa","esquemas","errores","chuleta","respuestas","writing","simulacro"].filter(has);
+  else{const it=["completa","practico","esquemas","errores","chuleta","respuestas","writing","simulacro"].filter(has);
     sheet.innerHTML=`<div class="grab"></div><h3 id="sh-t">Más</h3><div class="grid">${it.map(h=>`<a href="#${h}" class="${cur===h?"on":""}">${ico(h)}<span>${esc(LBL[h])}</span></a>`).join("")}</div>`;}
   sheet.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeSheet));
   sheet.inert=false;sheet.classList.add("open");sbg.classList.add("open");document.body.style.overflow="hidden";opener=tab.querySelector(`[data-s="${kind}"]`);if(opener)opener.setAttribute("aria-expanded","true");const f=sheet.querySelector("a");if(f)f.focus();};
@@ -3944,7 +4007,7 @@ const drawMenus=()=>{
   const bar=document.querySelector("header .bar");if(bar&&!bar.querySelector(".tema"))bar.appendChild(botonTema());
   const sync=document.getElementById("sync");if(sync&&window.matchMedia("(min-width:980px)").matches){sync.classList.add("sb-sync");side.querySelector(".sb-sync-slot").replaceWith(sync);}
   else if(sync&&!document.querySelector("header .bar #sync")){const bar=document.querySelector("header .bar");if(bar){sync.classList.remove("sb-sync");bar.appendChild(sync);}}
-  const inMore=["completa","esquemas","errores","chuleta","respuestas","writing","simulacro"].includes(cur);
+  const inMore=["completa","practico","esquemas","errores","chuleta","respuestas","writing","simulacro"].includes(cur);
   tab.innerHTML=[["inicio","Inicio","inicio"],["temas","Temas","temas"],["hoy","Repaso","hoy"],["examen","Examen","examen"],["mas","Más","mas"]].map(([h,t,ic])=>{
     const on=h==="temas"?UN.includes(cur):h==="mas"?inMore:cur===h;
     return h==="temas"||h==="mas"?`<button type="button" data-s="${h}" class="${on?"on":""}" aria-haspopup="dialog" aria-expanded="false">${ico(ic)}<span>${t}</span></button>`:`<a href="#${h}" class="${on?"on":""}" ${on?'aria-current="page"':""}>${ico(ic)}<span>${t}</span></a>`;}).join("");
@@ -3953,6 +4016,23 @@ const drawMenus=()=>{
 const _nav=nav;
 nav=function(c){cur=c||"inicio";_nav(c);drawMenus();};
 window.matchMedia("(min-width:980px)").addEventListener("change",drawMenus);
+
+const CONECT=/\b(however|moreover|furthermore|firstly|secondly|finally|in addition|therefore|although|because|as a result|for example|on the other hand|in conclusion)\b/gi;
+function ocultarModelos(min,esIngles){document.querySelectorAll("main details.th").forEach((d,i)=>{const pre=d.querySelector("pre.model");const ta=d.querySelector("textarea");if(!pre||!ta)return;
+  const u=d.querySelector("[data-u]");if(u)u.remove();const cp=d.querySelector("[data-c]");
+  const wrap=document.createElement("div");pre.before(wrap);wrap.appendChild(pre);
+  const aviso=$(`<div class="card" style="margin:6px 0"><span class="mut">Escribe primero tu versión (al menos ${min} palabras). Después podrás ver el modelo y compararlo.</span> <button class="btn sm">Ver el modelo ya</button></div>`);
+  const n=()=>(ta.value.trim().match(/\S+/g)||[]).length;const upd=()=>{const ver=n()>=min||d.dataset.ver==="1";wrap.hidden=!ver;if(cp)cp.hidden=!ver;aviso.hidden=ver;};
+  aviso.querySelector("button").onclick=()=>{d.dataset.ver="1";upd();};wrap.before(aviso);ta.addEventListener("input",upd);upd();
+  if(esIngles){const w=WRITING[i];if(!w)return;const key="rb:"+w.id;const st=(S.d[key]&&S.d[key].c)||[];
+    const rb=$(`<div class="card" style="margin-top:8px"><b>Autoevaluación con rúbrica</b><div class="mut" data-auto></div>${w.req.map((r,j)=>`<label style="display:flex;gap:8px;margin:4px 0"><input type="checkbox" data-j="${j}" ${st[j]?"checked":""}> <span>${esc(r)}</span></label>`).join("")}<div class="mut" data-pt></div></div>`);
+    const auto=()=>{const t=ta.value,nw=n();const con=(t.match(CONECT)||[]).length;const contr=(t.match(/\b\w+'(s|re|ve|ll|d|m|t)\b/gi)||[]).length;
+      rb.querySelector("[data-auto]").innerHTML=`Palabras: <b>${nw}</b>${w.max?` (objetivo ${w.min}–${w.max})`:""} · conectores: <b>${con}</b>${con<3?" (usa más: however, moreover, firstly…)":""} · contracciones: <b>${contr}</b>${contr?" (en un texto formal, mejor la forma completa)":""}`;
+      const ok=[...rb.querySelectorAll("input")].filter(x=>x.checked).length;rb.querySelector("[data-pt]").textContent="Cumples "+ok+" de "+w.req.length+" puntos.";};
+    rb.querySelectorAll("input").forEach(x=>x.onchange=()=>{S.d[key]={ts:now(),c:[...rb.querySelectorAll("input")].map(y=>y.checked)};save();auto();});
+    ta.addEventListener("input",auto);auto();ta.after(rb);}});}
+if(typeof writing==="function"){const _w=writing;writing=function(){_w();ocultarModelos(60,true);};}
+if(typeof respuestas==="function"){const _r=respuestas;respuestas=function(){_r();ocultarModelos(30,false);};}
 
 /* ---------- portada: accesos rápidos ---------- */
 const _home=home;
@@ -3970,12 +4050,13 @@ home=function(){_home();
 function planHoy(){
   const all=allItems(),vistas=all.filter(x=>seen("q:"+x.id)).length,due=dueItems().length;
   let dias=null;try{const f=JSON.parse(LSg("fechas-examen")||"{}")[SUBJ];if(f){const h=new Date();h.setHours(0,0,0,0);dias=Math.round((new Date(f+"T00:00:00")-h)/86400000);}}catch(e){}
-  const pct=u=>{const it=allQ(u);return it.length?Math.round(it.filter(x=>good("q:"+x.id)).length/it.length*100):0;};
+  const pct=pctU;
   const flojo=UNITS.slice().sort((a,b)=>pct(a)-pct(b))[0];
   let txt,sub,href,btn;
   if(!vistas){txt="Empieza por "+UNITS[0].n+": "+UNITS[0].title;sub="Lee la teoría (unos 10 min) y luego pulsa Practicar.";href="#"+UNITS[0].id;btn="Empezar";}
-  else if(due){txt="Repasa "+due+" pregunta"+(due>1?"s":"");sub="Unos "+Math.max(1,Math.round(due*0.5))+" min. Son las que fallaste o las que toca repasar para no olvidarlas.";href="#hoy";btn="Repasar ahora";}
-  else if(dias!==null&&dias>=0&&dias<=7){txt="Tu examen es en "+dias+" día"+(dias===1?"":"s");sub="Haz un examen final cronometrado y repasa las unidades con la barra más corta.";href="#examen";btn="Examen final";}
+  else if(dias!==null&&dias>=0&&dias<=1){txt="Examen "+(dias?"mañana":"hoy")+": repaso ligero";sub="Lee los errores típicos y los esquemas. Nada de temas nuevos.";href="#errores";btn="Errores típicos";}
+  else if(dias!==null&&dias<=7&&dias>=2&&!((S.d.final&&S.d.final.h)||[]).some(x=>now()-x.t<2*DAY)){txt="Semana de examen: haz un examen final";sub="Un examen cronometrado cada 2 días y, entre medias, el repaso de las unidades con la barra más corta.";href="#examen";btn="Examen final";}
+  else if(due){const hoy=Math.min(due,TOPE);txt="Repasa "+hoy+" pregunta"+(hoy>1?"s":"")+(due>TOPE?" (de "+due+")":"");sub="Unos "+Math.max(1,Math.round(hoy*0.5))+" min. Primero las falladas y las de tu unidad más floja.";href="#hoy";btn="Repasar ahora";}
   else{txt="Sigue con "+flojo.n+": "+flojo.title+" ("+pct(flojo)+" %)";sub="Es la unidad que menos dominas. Teoría y luego Practicar.";href="#"+flojo.id;btn="Continuar";}
   return $(`<div class="plan" role="region" aria-label="Tu plan de hoy"><div class="grow"><span class="mut">Tu plan de hoy${dias!==null&&dias>=0?" · examen en "+dias+" días":""}</span><b>${esc(txt)}</b><span class="mut">${esc(sub)}</span></div><a class="btn pri" href="${href}">${esc(btn)}</a></div>`);
 }
