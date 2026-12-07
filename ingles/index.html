@@ -958,6 +958,8 @@ Best regards,
 
 (function(){const q=qFind("If I (speak) ___ English more fluently");if(q)q[2][0]="spoke|had spoken";})();
 
+(function(){const q=qFind("I (not / have) ___ the opportunity to travel until last year");if(q)q[2][0]="hadn't had|had not had|didn't have|did not have";})();
+
 /* ===== Inglés: carencias detectadas al comparar con las tareas (Online task 1-2, Moving On, A Step Beyond) ===== */
 
 /* ---------- Formato de las tareas (= formato probable del examen) ---------- */
@@ -1899,8 +1901,7 @@ function resumen(){try{const a=allItems();const ok=a.filter(x=>good("q:"+x.id)).
 
 /* ---------- vistas nuevas ---------- */
 let tick=null,examOn=false;
-window.addEventListener("hashchange",e=>{if(!examOn)return;e.stopImmediatePropagation();const back=e.oldURL;
-  ask("¿Abandonar el examen? Se perderán las respuestas.","Abandonar","Seguir en el examen").then(ok=>{if(ok){examOn=false;clearInterval(tick);running=false;route();}else history.replaceState(null,"",back);});},true);
+let examHash="#examen";
 window.addEventListener("beforeunload",e=>{if(examOn){e.preventDefault();e.returnValue="";}});
 function vHoy(){
   const d=dueItems(),n=newItems();
@@ -2037,7 +2038,10 @@ const ui=NAV.findIndex(n=>n[0]!=="inicio"&&!/^u\d+$/.test(n[0]));
 NAV.splice(ui<0?NAV.length:ui,0,...add);
 NAV.push(["examen","Examen final"]);
 const _route=route;
-route=function(){clearInterval(tick);shadow=Object.assign({},S.k);const h=(location.hash||"").slice(1);
+route=function(){
+  if(examOn){const h=location.hash||"#inicio";if(h===examHash)return;history.replaceState(null,"",examHash);
+    ask("¿Abandonar el examen? Se perderán las respuestas.","Abandonar","Seguir en el examen").then(ok=>{if(ok){examOn=false;clearInterval(tick);running=false;history.replaceState(null,"",h);route();}});return;}
+  clearInterval(tick);shadow=Object.assign({},S.k);const h=(location.hash||"").slice(1);
   if(MY[h]){running=false;nav(h);window.scrollTo(0,0);MY[h]();}else _route();resumen();};
 
 

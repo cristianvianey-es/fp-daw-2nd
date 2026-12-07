@@ -2374,8 +2374,7 @@ function resumen(){try{const a=allItems();const ok=a.filter(x=>good("q:"+x.id)).
 
 /* ---------- vistas nuevas ---------- */
 let tick=null,examOn=false;
-window.addEventListener("hashchange",e=>{if(!examOn)return;e.stopImmediatePropagation();const back=e.oldURL;
-  ask("¿Abandonar el examen? Se perderán las respuestas.","Abandonar","Seguir en el examen").then(ok=>{if(ok){examOn=false;clearInterval(tick);running=false;route();}else history.replaceState(null,"",back);});},true);
+let examHash="#examen";
 window.addEventListener("beforeunload",e=>{if(examOn){e.preventDefault();e.returnValue="";}});
 function vHoy(){
   const d=dueItems(),n=newItems();
@@ -2512,7 +2511,10 @@ const ui=NAV.findIndex(n=>n[0]!=="inicio"&&!/^u\d+$/.test(n[0]));
 NAV.splice(ui<0?NAV.length:ui,0,...add);
 NAV.push(["examen","Examen final"]);
 const _route=route;
-route=function(){clearInterval(tick);shadow=Object.assign({},S.k);const h=(location.hash||"").slice(1);
+route=function(){
+  if(examOn){const h=location.hash||"#inicio";if(h===examHash)return;history.replaceState(null,"",examHash);
+    ask("¿Abandonar el examen? Se perderán las respuestas.","Abandonar","Seguir en el examen").then(ok=>{if(ok){examOn=false;clearInterval(tick);running=false;history.replaceState(null,"",h);route();}});return;}
+  clearInterval(tick);shadow=Object.assign({},S.k);const h=(location.hash||"").slice(1);
   if(MY[h]){running=false;nav(h);window.scrollTo(0,0);MY[h]();}else _route();resumen();};
 
 
