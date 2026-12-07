@@ -27,13 +27,14 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 .card.off{opacity:.55;cursor:default}
 .card b{font-size:1.05rem}.card span{color:var(--mut);font-size:.9rem;display:block}
 .tag{margin-left:auto;font-size:.75rem;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--mut);white-space:nowrap}
-.tag.ok{background:#dff5ec;color:#12805c}
+.tag.ok{background:#dff5ec;color:#0d6b4c}
 .panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
 .panel>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .panel b{display:block;font-size:1.4rem;color:var(--acc)}.panel span{color:var(--mut);font-size:.85rem}
 .bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
 .side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-left:auto}
 .fx{font-size:.75rem;color:var(--mut);display:flex;gap:4px;align-items:center}.fx input{font:inherit;font-size:.8rem;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.pie{text-align:center;color:var(--mut);font-size:.85rem;padding:8px 0 16px}.pie a{color:var(--acc);font-weight:600}
 .dl{font-size:.75rem;font-weight:700;color:var(--acc)}.nota{color:var(--mut);font-size:.8rem}
 </style>
 </head>
@@ -85,7 +86,7 @@ function pintarInicio(){
     inp.onchange=()=>{const f=leer("fechas-examen")||{};if(inp.value)f[m.id]=inp.value;else delete f[m.id];localStorage.setItem("fechas-examen",JSON.stringify(f));pintarInicio();};
     c.querySelector(".side").onclick=e=>e.stopPropagation();
     c.onclick=()=>go(m.id);home.appendChild(c);});
-  home.insertAdjacentHTML("beforeend",`<p class="nota">El avance combina preguntas dominadas (60 %), teoría repasada (20 %) y la nota del examen final (20 %). Pon la fecha de cada examen y te digo cuántas horas al día necesitas. El progreso se guarda en este navegador.</p>`);
+  home.insertAdjacentHTML("beforeend",`<p class="nota">El avance combina preguntas dominadas (60 %), teoría repasada (20 %) y la nota del examen final (20 %). Pon la fecha de cada examen y te digo cuántas horas al día necesitas. El progreso se guarda en este navegador.</p><footer class="pie">Material de estudio de 2º DAW · <a href="https://github.com/cristianvianey-es" target="_blank" rel="noopener">Cristian Cáceres Labrador</a></footer>`);
 }
 pintarInicio();
 function go(id){

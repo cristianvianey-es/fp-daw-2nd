@@ -11,7 +11,7 @@
 /* Layout: una columna de lectura (máx. 760px), barra superior fija con unidades, tarjetas planas. */
 :root{
   --bg:#f3f5f9; --card:#ffffff; --ink:#17202e; --mut:#5b6677; --line:#d9dfe8;
-  --acc:#2447d6; --acc-soft:#e6ebff; --ok:#12805c; --ok-soft:#dff5ec; --bad:#c0362c; --bad-soft:#fde8e5; --warn:#8a5a00; --warn-soft:#fff2d6;
+  --acc:#2447d6; --acc-soft:#e6ebff; --ok:#0d6b4c; --ok-soft:#dff5ec; --bad:#c0362c; --bad-soft:#fde8e5; --warn:#8a5a00; --warn-soft:#fff2d6;
   --disp:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
   --mono:"IBM Plex Mono",Consolas,monospace;
@@ -1723,13 +1723,22 @@ window.addEventListener("hashchange",route);
 route();cloud();
 </script>
 <script>/*PLUGIN-START*/
-/* utilidades para dibujar esquemas SVG */
-var BX=(x,y,w,h,t,s,c)=>`<rect class="${c||"bx"}" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/><text class="tt" x="${x+w/2}" y="${y+(s?h/2-3:h/2+5)}" text-anchor="middle" font-size="13">${t}</text>${s?`<text class="sm" x="${x+w/2}" y="${y+h/2+13}" text-anchor="middle">${s}</text>`:""}`;
+/* utilidades para dibujar esquemas SVG (el texto se ajusta al ancho de cada caja) */
+var WRAP=(t,max)=>{const out=[];let cur="";String(t).split(" ").forEach(w=>{const n=cur?cur+" "+w:w;if(n.replace(/&[a-z]+;/g,"x").length>max&&cur){out.push(cur);cur=w;}else cur=n;});if(cur)out.push(cur);return out;};
+var BX=(x,y,w,h,t,s,c)=>{
+  let tf=13,sf=11;let tl=WRAP(t,Math.floor((w-14)/(tf*0.6))),sl=s?WRAP(s,Math.floor((w-14)/(sf*0.56))):[];
+  const alto=()=>tl.length*(tf+3)+sl.length*(sf+3);
+  if(alto()>h-8){tf=12;sf=10;tl=WRAP(t,Math.floor((w-12)/(tf*0.6)));sl=s?WRAP(s,Math.floor((w-12)/(sf*0.56))):[];}
+  let yy=y+(h-alto())/2+tf-1,o=`<rect class="${c||"bx"}" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>`;
+  tl.forEach(l=>{o+=`<text class="tt" x="${x+w/2}" y="${yy}" text-anchor="middle" font-size="${tf}">${l}</text>`;yy+=tf+3;});
+  sl.forEach(l=>{o+=`<text class="sm" x="${x+w/2}" y="${yy}" text-anchor="middle" font-size="${sf}">${l}</text>`;yy+=sf+3;});
+  return o;};
 var AR=(x1,y1,x2,y2,t,dy)=>`<path class="ln" d="M${x1},${y1} L${x2},${y2}"/>${t?`<text class="sm" x="${(x1+x2)/2}" y="${(y1+y2)/2+(dy===undefined?-6:dy)}" text-anchor="middle">${t}</text>`:""}`;
-var TX=(x,y,t,c,a)=>`<text class="${c||"sm"}" x="${x}" y="${y}" text-anchor="${a||"middle"}">${t}</text>`;
+/* texto suelto: si es largo se parte en líneas de ~max caracteres hacia abajo */
+var TX=(x,y,t,c,a,max)=>{const L=WRAP(t,max||(c==="tt"?60:100));return L.map((l,i)=>`<text class="${c||"sm"}" x="${x}" y="${y+i*14}" text-anchor="${a||"middle"}">${l}</text>`).join("");};
 /* flujo horizontal: items [[titulo,subtitulo,clase]], etiquetas de flechas */
 var FLOW=(items,lab,y,w,h,W)=>{W=W||640;w=w||110;h=h||58;y=y||40;const n=items.length;const gap=(W-n*w)/(n+1);let s="";
-  items.forEach((it,i)=>{const x=gap+i*(w+gap);s+=BX(x,y,w,h,it[0],it[1],it[2]);if(i<n-1)s+=AR(x+w+2,y+h/2,x+w+gap-2,y+h/2,(lab||[])[i]);});return s;};
+  items.forEach((it,i)=>{const x=gap+i*(w+gap);s+=BX(x,y,w,h,it[0],it[1],it[2]);if(i<n-1){const lb=(lab||[])[i]||"";s+=AR(x+w+2,y+h/2,x+w+gap-2,y+h/2,lb,lb.length*6.3>gap-6?h/2+16:-6);}});return s;};
 var PLUS={};
 
 PLUS.subj="despliegue";
@@ -1741,7 +1750,7 @@ PLUS.esquemas=[
  TX(330,210,"DocumentRoot de ese VirtualHost → se sirve su index.html. Si no coincide ninguno, el PRIMER VirtualHost.","sm")},
 {t:"HTTPS en Apache",vb:"0 0 640 200",svg:FLOW([["openssl req -x509","certificado + clave"],["a2enmod ssl","módulo"],["VirtualHost *:443","SSLEngine on","bx2"],["Listen 443","ports.conf"],["https://","candado","bx3"]],["","","",""],30,110,60)+TX(320,130,"SSLCertificateFile = el certificado (.crt) · SSLCertificateKeyFile = la clave privada (.key)","sm")+TX(320,152,"Redirección: en el VirtualHost *:80 → Redirect / https://dominio/ (301 = permanente)","sm")+TX(320,174,"Autofirmado: el navegador avisa (no lo firma una autoridad de certificación).","sm")},
 {t:"Docker: imagen, contenedor, puertos y volúmenes",vb:"0 0 640 220",svg:
- BX(20,30,150,56,"Imagen","httpd:2.4 (plantilla)","bx4")+AR(172,58,228,58,"docker run")+BX(230,20,200,80,"Contenedor","proceso aislado","bx2")+
+ BX(20,30,150,56,"Imagen","httpd:2.4 (plantilla)","bx4")+AR(172,58,228,58,"docker run",48)+BX(230,20,200,80,"Contenedor","proceso aislado","bx2")+
  BX(470,20,150,36,"-p 8080:80","anfitrión:contenedor","bx")+BX(470,66,150,36,"-v ./web:/usr/…/htdocs","carpeta compartida","bx3")+
  AR(468,38,432,48)+AR(468,84,432,76)+
  TX(320,140,"docker ps -a · docker logs X · docker exec -it X bash · docker stop / rm X","sm")+
@@ -1755,12 +1764,12 @@ PLUS.esquemas=[
 <tr><td><code>app/WEB-INF/web.xml</code></td><td>descriptor de despliegue: servlets, mapeos, seguridad, páginas de inicio</td></tr>
 <tr><td><code>app/META-INF/context.xml</code></td><td>Valves (RemoteAddrValve, AccessLogValve), sesiones</td></tr>
 <tr><td><code>logs/</code></td><td>catalina.out, localhost_access_log…</td></tr></table></div>`},
-{t:"FTP activo y pasivo",vb:"0 0 640 220",svg:
- BX(20,20,140,170,"Cliente","","bx")+BX(480,20,140,170,"Servidor FTP","","bx2")+
- AR(162,50,478,50,"control: cliente → puerto 21")+
- AR(478,100,162,100,"ACTIVO: datos desde el puerto 20 del servidor → cliente")+
- AR(162,150,478,150,"PASIVO: el cliente abre los datos a un puerto alto del servidor")+
- TX(320,205,"Pasivo funciona tras cortafuegos/NAT: abrir PassivePorts (p. ej. 49152-49200) · SFTP usa SSH (puerto 22)","sm")}
+{t:"FTP activo y pasivo",vb:"0 0 640 245",svg:
+ BX(10,20,100,170,"Cliente","","bx")+BX(530,20,100,170,"Servidor FTP","","bx2")+
+ AR(112,50,528,50,"control: cliente → puerto 21")+
+ AR(528,100,112,100,"ACTIVO: datos desde el puerto 20 → cliente")+
+ AR(112,150,528,150,"PASIVO: el cliente abre los datos a un puerto alto")+
+ TX(320,210,"Pasivo funciona tras cortafuegos/NAT: abrir PassivePorts (p. ej. 49152-49200) · SFTP usa SSH (puerto 22)","sm")}
 ];
 PLUS.errores=[
 {g:"Apache",t:"Activar el sitio y no recargar",mal:"a2ensite granada.conf",bien:"a2ensite granada.conf && apachectl configtest && systemctl reload apache2",por:"Sin reload Apache no lee la configuración nueva."},
@@ -1935,6 +1944,8 @@ pre.cz input.bad{border:1px solid var(--bad);background:var(--bad-soft)}
 .esq .ln{stroke:var(--mut);stroke-width:1.6;fill:none;marker-end:url(#fl)}
 .esq .sm{font-size:11px;fill:var(--mut)}
 .esq .tt{font-weight:700}
+.pie{max-width:760px;margin:0 auto;padding:6px 16px 28px;text-align:center;color:var(--mut);font-size:.85rem}
+.pie a{color:var(--acc);font-weight:600}
 `;
 document.head.appendChild(st);
 const DEFS=`<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor" style="fill:var(--mut)"/></marker></defs>`;
@@ -2110,6 +2121,7 @@ home=function(){_home();
     <a class="tile" href="#errores"><span class="big">${(P.errores||[]).length}</span><b>Errores típicos</b><span class="mut">para la noche antes</span></a></div>`);
   const h1=app.querySelector("h1");if(h1)h1.after(t);else app.prepend(t);};
 
+document.body.insertAdjacentHTML("beforeend",'<footer class="pie">Material de estudio de 2º DAW · <a href="https://github.com/cristianvianey-es" target="_blank" rel="noopener">Cristian Cáceres Labrador</a></footer>');
 route();
 })();
 
