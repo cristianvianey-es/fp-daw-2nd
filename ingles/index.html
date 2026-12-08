@@ -1597,6 +1597,8 @@ QIMP(["u1.ps.0","u1.ps.2","u1.ps.3","u1.ps.8","u1.pc.0","u1.pc.2","u1.pc.4","u1.
 
 UNITS.forEach(u=>{if(u.vocab){const vistos=new Set();u.vocab=u.vocab.filter(v=>!vistos.has(v[0])&&vistos.add(v[0]));}});
 
+LIMPIA([["Cómo son las tareas (y el examen)","Tipos de ejercicio del examen"],["Tarea U1 · Reading '","Reading '"],["Tarea U2 · Reading '","Reading '"],["Tarea U3 · Reading '","Reading '"],["Tarea U4 · Reading '","Reading '"],["Gramática que se repite en la tarea:","Gramática que se repite en el texto:"],["<li>En la tarea, el past simple negativo","<li>En el texto, el past simple negativo"],["Tarea U1: Reading PixelBridge","Reading PixelBridge"],["Tarea U2: Reading Maya + ejercicios","Reading Maya + ejercicios"],["Tarea U3: Reading BrightPath","Reading BrightPath"],["Tarea U4: Reading Daniel","Reading Daniel"],["Vocabulario de las tareas:","Vocabulario clave:"],["Consejo de la lectura de la tarea:","Consejo de la lectura:"],["-ed / -ing de la tarea:","-ed / -ing del texto:"],["respuestas cortas (4–8 palabras), como en la tarea.","respuestas cortas (4–8 palabras)."],["respuestas cortas, como en la tarea.","respuestas cortas."],["Trampas de vocabulario de la tarea:","Trampas de vocabulario del texto:"],["Expresiones de la tarea que también caen:","Expresiones del texto que también caen:"],["Condicionales mezcladas (tarea)","Condicionales mezcladas"],["Nota: fuera del curso es muy frecuente la variante","Nota: es muy frecuente la variante"],["el saludo formal del curso es Dear Sir or Madam","el saludo formal clásico es Dear Sir or Madam"]],[UNITS,typeof CHULETA!=="undefined"?CHULETA:null,typeof WRITING!=="undefined"?WRITING:null]);
+
 /*EXTRA-END*/
 /* ============ ESTADO Y GUARDADO ============ */
 const LS="ingles-daw-v1";
@@ -1652,10 +1654,10 @@ function home(){
   const tot=stat(UNITS.flatMap(allQ));
   app.innerHTML=`<h1>Repaso para el examen</h1>
   <div class="card"><div class="row"><div class="grow"><b>${tot.ok} de ${tot.n}</b> preguntas dominadas</div><a class="btn pri" href="#simulacro">Simulacro de 20</a></div><div style="margin-top:8px">${meter(tot.ok,tot.n)}</div>
-  <p class="mut">Cada unidad tiene teoría resumida, práctica con el formato de las tareas (huecos, test, True/False, rewrite, reading) y tarjetas de vocabulario. En Writing están los modelos de redacción.</p></div>`+
+  <p class="mut">Cada unidad tiene teoría resumida, práctica con el formato del examen (huecos, test, True/False, rewrite, reading) y tarjetas de vocabulario. En Writing están los modelos de redacción.</p></div>`+
   UNITS.map(u=>{const s=stat(allQ(u));const th=u.theory.filter(t=>good("t:"+u.id+"."+t.id)).length;
     return `<a class="card" href="#${u.id}" style="text-decoration:none;color:inherit;display:block"><div class="row"><div class="grow"><h2>${u.n} · ${esc(u.title)}</h2><div class="mut">${esc(u.sub)}</div></div><span class="pill ${s.ok===s.n?"full":""}">${s.ok}/${s.n}</span></div><div style="margin-top:8px">${meter(s.ok,s.n)}</div><div class="mut" style="margin-top:6px">Teoría repasada: ${th}/${u.theory.length}</div></a>`;}).join("")+
-  `<div class="card"><h2>Qué cae, según las tareas</h2><ul><li><b>Reading:</b> texto de 250–300 palabras con True/False justificado, respuestas cortas, test y buscar palabras.</li><li><b>Vocabulary:</b> completar con una caja de palabras, elegir entre dos opciones, palabra con la primera letra dada.</li><li><b>Grammar:</b> verbo entre paréntesis, corregir el error y rewrite/rephrasing con la palabra dada.</li><li><b>Writing:</b> résumé, cover letter (180–220 palabras) o thank-you email (160–200).</li></ul></div>`;
+  `<div class="card"><h2>Qué cae en el examen</h2><ul><li><b>Reading:</b> texto de 250–300 palabras con True/False justificado, respuestas cortas, test y buscar palabras.</li><li><b>Vocabulary:</b> completar con una caja de palabras, elegir entre dos opciones, palabra con la primera letra dada.</li><li><b>Grammar:</b> verbo entre paréntesis, corregir el error y rewrite/rephrasing con la palabra dada.</li><li><b>Writing:</b> résumé, cover letter (180–220 palabras) o thank-you email (160–200).</li></ul></div>`;
 }
 function unit(u){
   const t=tab[u.id]||"teoria";
@@ -1740,7 +1742,7 @@ function sim(){
 }
 const words=s=>(s.trim().match(/\S+/g)||[]).length;
 function writing(){
-  app.innerHTML=`<h1>Writing</h1><p class="mut">Cada tarea tiene los puntos que exige el profesor, un modelo y un espacio para tu versión, que se guarda sola.</p>`;
+  app.innerHTML=`<h1>Writing</h1><p class="mut">Cada ejercicio tiene los puntos que debe cubrir, un modelo y un espacio para tu versión, que se guarda sola.</p>`;
   WRITING.forEach((w,i)=>{
     const d=$(`<details class="th" ${i===0?"open":""}><summary>${esc(w.title)}</summary><div class="in">
       <h3>Debe incluir</h3><ul>${w.req.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
@@ -1900,6 +1902,7 @@ const FINAL=[
 ];
 
 PLUS.final=FINAL;
+if(typeof LIMPIA==="function")LIMPIA([["Cómo son las tareas (y el examen)","Tipos de ejercicio del examen"],["Tarea U1 · Reading '","Reading '"],["Tarea U2 · Reading '","Reading '"],["Tarea U3 · Reading '","Reading '"],["Tarea U4 · Reading '","Reading '"],["Gramática que se repite en la tarea:","Gramática que se repite en el texto:"],["<li>En la tarea, el past simple negativo","<li>En el texto, el past simple negativo"],["Tarea U1: Reading PixelBridge","Reading PixelBridge"],["Tarea U2: Reading Maya + ejercicios","Reading Maya + ejercicios"],["Tarea U3: Reading BrightPath","Reading BrightPath"],["Tarea U4: Reading Daniel","Reading Daniel"],["Vocabulario de las tareas:","Vocabulario clave:"],["Consejo de la lectura de la tarea:","Consejo de la lectura:"],["-ed / -ing de la tarea:","-ed / -ing del texto:"],["respuestas cortas (4–8 palabras), como en la tarea.","respuestas cortas (4–8 palabras)."],["respuestas cortas, como en la tarea.","respuestas cortas."],["Trampas de vocabulario de la tarea:","Trampas de vocabulario del texto:"],["Expresiones de la tarea que también caen:","Expresiones del texto que también caen:"],["Condicionales mezcladas (tarea)","Condicionales mezcladas"],["Nota: fuera del curso es muy frecuente la variante","Nota: es muy frecuente la variante"],["el saludo formal del curso es Dear Sir or Madam","el saludo formal clásico es Dear Sir or Madam"]],[PLUS]);
 window.PLUS=PLUS;
 /* ===== Mejoras didácticas: repaso espaciado, examen final, esquemas, errores típicos, completa el código ===== */
 (function(){
@@ -2176,7 +2179,7 @@ function vEsq(){
 /* ---------- errores típicos ---------- */
 function vErr(){
   const E=P.errores||[];const okn=E.filter((e,i)=>good("e:"+i)).length;
-  app.innerHTML=`<h1>Errores típicos</h1><div class="card"><b>${okn} de ${E.length}</b> repasados ${meter(okn,E.length)}<p class="mut">Los fallos que más se repiten en exámenes y tareas. Léelos la noche antes del examen.</p></div>`;
+  app.innerHTML=`<h1>Errores típicos</h1><div class="card"><b>${okn} de ${E.length}</b> repasados ${meter(okn,E.length)}<p class="mut">Los fallos que más se repiten en los exámenes. Léelos la noche antes del examen.</p></div>`;
   let grp=null,box=null;
   E.forEach((e,i)=>{if(e.g!==grp){grp=e.g;app.appendChild($(`<h2 class="grp" style="margin-top:6px">${esc(grp||"")}</h2>`));}
     const key="e:"+i;

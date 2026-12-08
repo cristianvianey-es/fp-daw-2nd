@@ -2295,6 +2295,12 @@ QFIX({
 "u3.f5.16":{e:"FTP no tiene cabecera Host como HTTP: con la misma IP, cada virtualhost por nombre debe escuchar en un puerto distinto. Nota: el comando HOST (RFC 7151), admitido por ProFTPD desde la versión 1.3.6, permite vhosts por nombre en la misma IP y puerto, pero pocos clientes lo envían."}
 });
 
+/* Apache, ProFTPD y compañía no admiten un comentario "#" detrás de una directiva en la misma línea:
+   se pasa el comentario a la línea anterior para que el código se pueda copiar tal cual. */
+if(typeof CHULETA!=="undefined")CHULETA.forEach(g=>g.items.forEach(it=>{
+  it[1]=it[1].split("\n").map(l=>{const m=l.match(/^(\s*)((?:<\/?[A-Za-z]+|[A-Z][A-Za-z]+)\b[^#\n]*?)\s+#\s?(.*)$/);return m?m[1]+"# "+m[3]+"\n"+m[1]+m[2]:l;}).join("\n");
+}));
+
 QHIDE({"u2.a1.7":"= u2.a6.1","u2.a4.2":"= u2.a2.7","u2.a2.16":"= u2.a6.17","u2.a3.4":"= u2.a6.23","u2.a3.0":"= u2.a5.1","u2.a5.0":"= u1.xdir.5","u2.a3.9":"= u2.a4.14","u3.f5.36":"= u3.f2.1","u3.f2.2":"= u3.f5.35","u3.f5.3":"= u3.f2.14","u3.f3.5":"= u3.f5.14","u2.a6.18":"= u2.a2.18","u1.xdir.7":"= u1.t7.5","u2.a5.10":"= u1.t3.9","u2.xtom.0":"= u2.a3.2","u3.f5.4":"= u3.tar3q.1","u3.f5.5":"= u3.tar3q.0","u2.a5.4":"= u1.t3.10"});
 
 QIMP(["u1.t1.2","u1.t1.3","u1.t1.6","u1.t1.12","u1.t2.2","u1.t3.3","u1.t3.4","u1.t3.8","u1.t3.10","u1.t3.12","u1.t3.14","u1.t3.16","u1.t4.0","u1.t4.4","u1.t4.5","u1.t4.6","u1.t4.7","u1.t4.8","u1.t4.10","u1.t4.12","u1.t4.13","u1.t5.3","u1.t5.4","u1.t5.6","u1.t5.7","u1.t5.8","u1.t5.16","u1.t5.17","u1.t5.18","u1.t6.0","u1.t6.3","u1.t6.5","u1.t6.8","u1.t6.9","u1.t7.0","u1.t7.3","u1.t7.5","u1.t7.11","u1.t7.16","u1.t7.17","u1.t7.18","u1.t7.19","u1.t7.21","u1.t7.24","u1.t7.26","u1.t7.27","u1.xdir.0","u1.xdir.3","u1.xdir.5","u1.xdir.6","u1.tar1q.0","u1.tar1q.1","u1.tar1q.2","u1.tar1q.3","u1.tar1q.5","u1.tar1q.6","u1.tar1q.7","u1.tar1q.8","u1.tar1q.9","u1.tar1q.11","u1.tar1q.12","u1.tar1q.13","u1.tar1q.14","u1.tar1q.15","u1.tar1q.16","u2.a1.1","u2.a1.5","u2.a1.10","u2.a1.11","u2.a1.12","u2.a1.13","u2.a1.16","u2.a2.1","u2.a2.2","u2.a2.4","u2.a2.5","u2.a2.6","u2.a2.10","u2.a2.12","u2.a2.14","u2.a2.17","u2.a2.20","u2.a3.1","u2.a3.2","u2.a3.5","u2.a3.6","u2.a3.10","u2.a3.15","u2.a3.17","u2.a4.0","u2.a4.1","u2.a4.4","u2.a4.5","u2.a4.6","u2.a4.11","u2.a4.12","u2.a4.14","u2.a5.1","u2.a5.2","u2.a5.5","u2.a5.6","u2.a5.8","u2.a6.2","u2.a6.5","u2.a6.10","u2.a6.11","u2.a6.14","u2.a6.25","u2.a6.35","u2.a6.37","u2.xtom.2","u2.xtom.5","u2.tar2q.0","u2.tar2q.1","u2.tar2q.2","u2.tar2q.3","u2.tar2q.4","u2.tar2q.6","u2.tar2q.9","u3.f1.0","u3.f1.1","u3.f1.5","u3.f1.7","u3.f1.8","u3.f1.11","u3.f1.12","u3.f1.13","u3.f2.0","u3.f2.1","u3.f2.3","u3.f2.9","u3.f2.12","u3.f2.14","u3.f2.16","u3.f2.17","u3.f2.18","u3.f3.0","u3.f3.3","u3.f3.9","u3.f3.10","u3.f3.14","u3.f3.15","u3.f4.0","u3.f4.2","u3.f4.3","u3.f4.5","u3.f4.6","u3.f4.8","u3.f5.9","u3.f5.11","u3.f5.13","u3.f5.16","u3.f5.19","u3.f5.20","u3.f5.23","u3.f5.24","u3.f5.27","u3.f5.35","u3.f5.38","u3.xftp.0","u3.tar3q.0","u3.tar3q.1","u3.tar3q.2","u3.tar3q.3"]);
@@ -2302,6 +2308,8 @@ QIMP(["u1.t1.2","u1.t1.3","u1.t1.6","u1.t1.12","u1.t2.2","u1.t3.3","u1.t3.4","u1
 if(typeof CHULETA!=="undefined")CHULETA.unshift({"h":"Ejercicios de examen resueltos (copiar y pegar)","items":[["E1 · Apache Docker dos sitios por nombre — ENUNCIADO y pasos","ENUNCIADO\nServir www.empresa1.com (alias empresa1.com) y www.empresa2.com desde un contenedor httpd:2.4 con\nhosts virtuales por nombre, y comprobarlo.\n\nPASOS: ejecuta comandos.sh paso a paso (el bloque cat > ... EOF crea el fichero de vhosts dentro del\ncontenedor). En Windows edita C:\\Windows\\System32\\drivers\\etc\\hosts como administrador.\nEl primer VirtualHost es el sitio por defecto si el Host no coincide con ninguno."],["E1 · Apache Docker dos sitios por nombre — comandos.sh","docker run -d --name apache_server -p 80:80 httpd:2.4\ndocker exec -it apache_server bash\n# --- dentro del contenedor (cwd = /usr/local/apache2) ---\nmkdir -p htdocs/empresa1 htdocs/empresa2\necho \"<h1>Empresa 1<\/h1>\" > htdocs/empresa1/index.html\necho \"<h1>Empresa 2<\/h1>\" > htdocs/empresa2/index.html\ncat > conf/extra/httpd-vhosts.conf <<'EOF'\n<VirtualHost *:80>\n    ServerName www.empresa1.com\n    ServerAlias empresa1.com\n    DocumentRoot \"/usr/local/apache2/htdocs/empresa1\"\n    <Directory \"/usr/local/apache2/htdocs/empresa1\">\n        Options -Indexes\n        Require all granted\n    <\/Directory>\n    ErrorLog logs/empresa1_error.log\n    CustomLog logs/empresa1_access.log common\n<\/VirtualHost>\n<VirtualHost *:80>\n    ServerName www.empresa2.com\n    DocumentRoot \"/usr/local/apache2/htdocs/empresa2\"\n<\/VirtualHost>\nEOF\necho \"Include conf/extra/httpd-vhosts.conf\" >> conf/httpd.conf\napachectl configtest && apachectl restart\nexit\n# --- en el anfitrión ---\n# hosts:  127.0.0.1 www.empresa1.com empresa1.com www.empresa2.com\ncurl -H \"Host: empresa1.com\" http://localhost\ncurl -H \"Host: www.empresa2.com\" http://localhost"],["E2 · HTTPS admin protegido redireccion — ENUNCIADO y pasos","ENUNCIADO\nSucursal granada.cadena.com en Debian/Ubuntu con Apache: HTTPS con certificado autofirmado,\nredirección permanente de HTTP a HTTPS, /admin protegido con usuario (Basic) Y por IP (192.168.200.x),\nlogs propios y rotación diaria del log de accesos.\n\nPASOS: comandos.sh (instalación, certificado, usuarios, módulos) -> granada.conf en\n/etc/apache2/sites-available/ -> activar y probar (final de comandos.sh).\nComprobaciones: http -> 301; /admin sin usuario -> 401; con usuario desde la red -> 200."],["E2 · HTTPS admin protegido redireccion — comandos.sh","sudo apt install apache2 apache2-utils openssl\nsudo mkdir -p /var/www/granada/admin\necho \"Granada\" | sudo tee /var/www/granada/index.html\necho \"Admin\" | sudo tee /var/www/granada/admin/index.html\nsudo chown -R www-data:www-data /var/www/granada && sudo chmod -R 755 /var/www/granada\n# Certificado autofirmado (Common Name = granada.cadena.com)\nsudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \\\n  -keyout /etc/ssl/private/granada.key -out /etc/ssl/certs/granada.crt\n# Usuario para /admin (-c solo la primera vez: crea el fichero)\nsudo htpasswd -c /etc/apache2/lista_de_usuarios admin_granada\nsudo a2enmod ssl auth_basic authn_file authz_user\n# -> copiar granada.conf en /etc/apache2/sites-available/granada.conf\ngrep \"Listen 443\" /etc/apache2/ports.conf\nsudo a2ensite granada.conf && sudo apachectl configtest && sudo systemctl reload apache2\ncurl -kI http://granada.cadena.com                          # 301\ncurl -k https://granada.cadena.com/admin/                    # 401\ncurl -k -u admin_granada https://granada.cadena.com/admin/   # 200 (desde 192.168.200.x)\ntail -f /var/log/apache2/granada_error.log"],["E2 · HTTPS admin protegido redireccion — granada.conf","<VirtualHost *:80>\n    ServerName granada.cadena.com\n    ServerAlias www.granada.cadena.com\n    Redirect permanent / https://granada.cadena.com/\n<\/VirtualHost>\n<VirtualHost *:443>\n    ServerName granada.cadena.com\n    ServerAlias www.granada.cadena.com\n    DocumentRoot /var/www/granada\n    SSLEngine on\n    SSLCertificateFile    /etc/ssl/certs/granada.crt\n    SSLCertificateKeyFile /etc/ssl/private/granada.key\n    SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1\n    SSLCipherSuite HIGH:!aNULL:!MD5:!RC4:!3DES\n    SSLHonorCipherOrder on\n    <Directory /var/www/granada>\n        Options -Indexes\n        AllowOverride None\n        Require all granted\n    <\/Directory>\n    <Directory /var/www/granada/admin>\n        AuthType Basic\n        AuthName \"Administracion Granada\"\n        AuthBasicProvider file\n        AuthUserFile /etc/apache2/lista_de_usuarios\n        <RequireAll>\n            Require valid-user\n            Require ip 192.168.200\n        <\/RequireAll>\n    <\/Directory>\n    ErrorLog ${APACHE_LOG_DIR}/granada_error.log\n    CustomLog \"|/usr/bin/rotatelogs /var/log/apache2/granada_access.log 86400\" combined\n<\/VirtualHost>"],["E3 · Tomcat Docker WAR Manager logs — ENUNCIADO y pasos","ENUNCIADO\nTomcat 10.1 en Docker: desplegar sample.war, habilitar el Manager (la imagen trae webapps VACÍA:\nlas apps de ejemplo y el manager están en webapps.dist), crear usuarios con roles y ver el log de accesos.\n\nPASOS: comandos.sh. tomcat-users.xml y context.xml se escriben en el anfitrión y se copian con docker cp.\nRESPUESTAS TEÓRICAS TÍPICAS\n- 404 al arrancar: webapps viene vacía (ejemplos en webapps.dist).\n- Al copiar un WAR se despliega en caliente: Tomcat lo descomprime en webapps/sample y lo sirve en /sample.\n- web.xml = descriptor de despliegue: mapeo de URLs (servlet-mapping), seguridad, páginas de inicio.\n- El context.xml por defecto del Manager solo permite 127.0.0.1: desde el anfitrión (172.17.x.x) da 403."],["E3 · Tomcat Docker WAR Manager logs — comandos.sh","docker run -d --name tomcat-ud2 -p 8080:8080 tomcat:10.1\ncurl -I http://localhost:8080                       # 404: webapps vacía\ndocker cp sample.war tomcat-ud2:/usr/local/tomcat/webapps/\ndocker logs tomcat-ud2 | tail                       # \"Deployment of web application archive ... sample.war\"\ncurl http://localhost:8080/sample/hello\ndocker exec tomcat-ud2 cp -r /usr/local/tomcat/webapps.dist/manager /usr/local/tomcat/webapps/\ndocker cp tomcat-users.xml tomcat-ud2:/usr/local/tomcat/conf/tomcat-users.xml\ndocker cp context.xml tomcat-ud2:/usr/local/tomcat/webapps/manager/META-INF/context.xml\ndocker restart tomcat-ud2\n# Navegador: http://localhost:8080/manager/html  (admin/admin) -> Parar, Arrancar, Recargar, Replegar, subir WAR\ncurl -u sadmin:sadmin \"http://localhost:8080/manager/text/list\"\ncurl -u sadmin:sadmin -T sample.war \"http://localhost:8080/manager/text/deploy?path=/sample2&update=true\"\ndocker exec tomcat-ud2 sh -c 'tail -n 5 /usr/local/tomcat/logs/localhost_access_log.*.txt'"],["E3 · Tomcat Docker WAR Manager logs — context.xml","<!-- webapps/manager/META-INF/context.xml : permite el anfitrión a través de la red de Docker -->\n<Context antiResourceLocking=\"false\" privileged=\"true\">\n  <Valve className=\"org.apache.catalina.valves.RemoteAddrValve\"\n         allow=\"127\\.\\d+\\.\\d+\\.\\d+|::1|0:0:0:0:0:0:0:1|172\\.17\\.\\d+\\.\\d+\"/>\n<\/Context>"],["E3 · Tomcat Docker WAR Manager logs — tomcat-users.xml","<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<tomcat-users xmlns=\"http://tomcat.apache.org/xml\" version=\"1.0\">\n  <role rolename=\"manager-gui\"/>\n  <role rolename=\"manager-script\"/>\n  <user username=\"admin\"  password=\"admin\"  roles=\"manager-gui\"/>\n  <user username=\"sadmin\" password=\"sadmin\" roles=\"manager-script\"/>\n<\/tomcat-users>"],["E4 · Crear WAR propio protegido — ENUNCIADO y pasos","ENUNCIADO\nCrear una aplicación \"hola\" (index.jsp), empaquetarla como WAR, protegerla con el rol \"usuario\"\n(autenticación BASIC en web.xml) y registrar sus accesos en un log propio (AccessLogValve).\n\nPASOS: comandos.sh. Añadir en conf/tomcat-users.xml:\n  <role rolename=\"usuario\"/>\n  <user username=\"ejemplo\" password=\"ejemplo\" roles=\"usuario\"/>\nPara publicarla en la raíz del dominio: copiarla como ROOT.war."],["E4 · Crear WAR propio protegido — comandos.sh","mkdir -p hola/WEB-INF hola/META-INF\necho '<html><body>Hola <%= new java.util.Date() %><\/body><\/html>' > hola/index.jsp\n# -> copiar web.xml en hola/WEB-INF/ y context.xml en hola/META-INF/\njar cf hola.war -C hola .          # sin JDK:  cd hola && zip -r ../hola.war .\njar tf hola.war                    # lista el contenido\ndocker cp hola.war tomcat-ud2:/usr/local/tomcat/webapps/\ndocker restart tomcat-ud2\ncurl -I http://localhost:8080/hola/                 # 401\ncurl -u ejemplo:ejemplo http://localhost:8080/hola/ # 200"],["E4 · Crear WAR propio protegido — hola/META-INF/context.xml","<Context>\n  <Valve className=\"org.apache.catalina.valves.AccessLogValve\" directory=\"logs\"\n         prefix=\"hola_access_log\" suffix=\".txt\" pattern=\"%h %l %u %t &quot;%r&quot; %s %b\"/>\n<\/Context>"],["E4 · Crear WAR propio protegido — hola/WEB-INF/web.xml","<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<web-app xmlns=\"https://jakarta.ee/xml/ns/jakartaee\" version=\"5.0\">\n  <welcome-file-list><welcome-file>index.jsp<\/welcome-file><\/welcome-file-list>\n  <security-role><role-name>usuario<\/role-name><\/security-role>\n  <security-constraint>\n    <web-resource-collection>\n      <web-resource-name>Todo<\/web-resource-name>\n      <url-pattern>/*<\/url-pattern>\n    <\/web-resource-collection>\n    <auth-constraint><role-name>usuario<\/role-name><\/auth-constraint>\n  <\/security-constraint>\n  <login-config><auth-method>BASIC<\/auth-method><realm-name>Hola<\/realm-name><\/login-config>\n<\/web-app>"],["E5 · Apache proxy inverso Tomcat — ENUNCIADO y pasos","ENUNCIADO\nApache (Debian) como proxy inverso de Tomcat (mismo equipo, puerto 8080) en la ruta /pedidos, y que\nTomcat no sea accesible directamente desde fuera.\n\nPASOS: comandos.sh + fragmento de 000-default.conf + Connector de server.xml (SOLO en instalación nativa:\nen Docker, address=\"127.0.0.1\" rompe el -p 8080:8080). Variante con los dos en Docker al final."],["E5 · Apache proxy inverso Tomcat — comandos.sh","sudo a2enmod proxy proxy_http\n# -> añadir proxy.conf dentro de <VirtualHost *:80> en /etc/apache2/sites-available/000-default.conf\n# -> en el server.xml de Tomcat (instalación nativa):\n#    <Connector address=\"127.0.0.1\" port=\"8080\" protocol=\"HTTP/1.1\" connectionTimeout=\"20000\" redirectPort=\"8443\"/>\nsudo apachectl configtest && sudo systemctl restart apache2 && sudo systemctl restart tomcat10\ncurl http://localhost/pedidos/        # responde Tomcat a través de Apache\ncurl http://localhost/index.html      # responde Apache\n\n# ---- Variante con los dos en Docker ----\ndocker network create red\ndocker run -d --name tomcat-ud2 --network red tomcat:10.1\ndocker run -d --name apache_server --network red -p 80:80 httpd:2.4\n# en httpd.conf descomentar: LoadModule proxy_module ... y LoadModule proxy_http_module ...\n# y usar: ProxyPass \"/pedidos\" \"http://tomcat-ud2:8080/pedidos\""],["E5 · Apache proxy inverso Tomcat — proxy.conf","    DocumentRoot /var/www/html\n    ProxyPass        \"/pedidos\" \"http://localhost:8080/pedidos\"\n    ProxyPassReverse \"/pedidos\" \"http://localhost:8080/pedidos\""],["E6 · SFTP nginx y ProFTPD virtuales — ENUNCIADO y pasos","ENUNCIADO\nPublicar una web por SFTP (usuario ana enjaulado) y servirla con nginx compartiendo un volumen.\nVariante: ProFTPD con usuarios virtuales enjaulados y modo pasivo.\n\nPASOS: docker-compose.yml -> comandos.sh. El chown es necesario: el volumen montado pertenece a root y\nsin él \"put\" da \"Permission denied\"."],["E6 · SFTP nginx y ProFTPD virtuales — comandos.sh","docker compose up -d\ndocker exec sftp-ud3 chown 1001:100 /home/ana/web\nsftp -P 2222 ana@localhost      # \"yes\" a la huella y luego la clave 1234\n# sftp> pwd          ->  /   (enjaulada en /home/ana)\n# sftp> cd ..        ->  sigue en /: no puede subir de nivel\n# sftp> cd web\n# sftp> lcd C:\\sitio\n# sftp> put index.html\n# sftp> ls\n# sftp> bye\ncurl http://localhost:8080       # se ve la página sin reiniciar nada\n\n# ---- Variante ProFTPD (Debian) con usuarios virtuales ----\nftpasswd --passwd --name user-empresa1 --file /etc/passwd.usuarios.virtuales \\\n  --uid $(id -u ftp) --home /var/ftp/empresa1 --shell /bin/false\nmkdir -p /var/ftp/empresa1 && chown ftp /var/ftp/empresa1\n/etc/init.d/proftpd restart\nufw allow 21/tcp && ufw allow 49152:49200/tcp\nftp 192.168.200.250       # user-empresa1 -> put index.html; cd .. no sale de su carpeta"],["E6 · SFTP nginx y ProFTPD virtuales — docker-compose.yml","services:\n  sftp:\n    image: atmoz/sftp\n    container_name: sftp-ud3\n    ports: [\"2222:22\"]\n    command: ana:1234:1001\n    volumes: [\"webvol:/home/ana/web\"]\n  web:\n    image: nginx\n    container_name: nginx-ud3\n    ports: [\"8080:80\"]\n    volumes: [\"webvol:/usr/share/nginx/html:ro\"]\nvolumes:\n  webvol:"],["E6 · SFTP nginx y ProFTPD virtuales — proftpd_lineas.conf","# añadir en /etc/proftpd/proftpd.conf\nDefaultRoot ~\nRequireValidShell off\nAuthUserFile /etc/passwd.usuarios.virtuales\nPassivePorts 49152 49200\nMaxClientsPerUser 3"]]});
 
 UNITS.forEach(u=>{if(u.vocab){const vistos=new Set();u.vocab=u.vocab.filter(v=>!vistos.has(v[0])&&vistos.add(v[0]));}});
+
+LIMPIA([["<div class=\"tip\">En las tareas se recomendó <b>3 capas + MVC</b>","<div class=\"tip\">Opción recomendada en un caso típico: <b>3 capas + MVC</b>"],["Tarea presencial 1: tu web en un contenedor nginx","Docker: una web en un contenedor nginx"],["Tarea presencial 1: explica cómo publicaste tu web con Docker","Explica cómo publicar una web con Docker (nginx)"],["Tareas U1: Docker nginx, modelos y directivas","Repaso U1: Docker nginx, modelos y directivas"],["Práctica guiada UD2 (evidencia): qué captura y qué comando","Tomcat en Docker paso a paso: qué comprobar y con qué comando"],["<b>Captura 1 · Tomcat arrancado</b>","<b>Paso 1 · Tomcat arrancado</b>"],["<b>Captura 2 · carpetas y server.xml</b>","<b>Paso 2 · carpetas y server.xml</b>"],["<b>Captura 3 · app desplegada</b>","<b>Paso 3 · app desplegada</b>"],["<b>Captura 4 · web.xml</b>","<b>Paso 4 · web.xml</b>"],["<b>Captura 5 · registro de accesos</b>","<b>Paso 5 · registro de accesos</b>"],["<li><b>Las 3 preguntas</b>: (1) 404 al arrancar","<li><b>Tres preguntas clave</b>: (1) 404 al arrancar"],["Material de apoyo UD2: repaso rápido","Tomcat: repaso rápido"],["<li>Las 3 carpetas de la práctica: <code>conf/</code>","<li>Las 3 carpetas clave: <code>conf/</code>"],["copiar el WAR en webapps (la de la práctica)","copiar el WAR en webapps (la más directa)"],["<li>El material de la unidad usa la imagen de <b>Bitnami</b> (rutas distintas); en clase se usa la <b>oficial</b> <code>tomcat:10.1</code> con <code>/usr/local/tomcat</code>.</li>","<li>La imagen de <b>Bitnami</b> usa rutas distintas; la <b>oficial</b> <code>tomcat:10.1</code> usa <code>/usr/local/tomcat</code>.</li>"],["Tareas U2: práctica guiada y material de apoyo","Repaso U2: Tomcat en Docker"],["En la práctica, ¿qué comando muestra que el contenedor está en marcha y sus puertos?","Con Tomcat en Docker, ¿qué comando muestra que el contenedor está en marcha y sus puertos?"],["¿Qué imagen de Tomcat usa el material de la unidad (con otras rutas)?","¿Qué imagen alternativa de Tomcat usa rutas distintas a la oficial?"],["En clase: la oficial tomcat:10.1 con /usr/local/tomcat.","Bitnami usa otras rutas; la oficial tomcat:10.1 usa /usr/local/tomcat."],["Las 3 carpetas de la práctica: conf, ___ y logs","Las 3 carpetas clave de Tomcat: conf, ___ y logs"],["En la práctica se montan conf (configuración), webapps (aplicaciones) y logs (registros) de /usr/local/tomcat.","Las carpetas clave de /usr/local/tomcat son conf (configuración), webapps (aplicaciones) y logs (registros)."],["<li>Repaso de la tarea 3: anónimo = solo descargas públicas","<li>Resumen del caso de las sucursales: anónimo = solo descargas públicas"],["Tareas U3: ProFTPD por defecto y repaso","Repaso U3: ProFTPD por defecto"],["Límites propuestos en la tarea para cada sucursal:","Límites razonables para cada sucursal en el caso de la cadena:"],["La tarea limita cada sucursal a 2 GB","El caso limita cada sucursal a 2 GB"],["Las 3 preguntas de la evidencia de la práctica UD2","Tomcat en Docker: 404 al arrancar, WAR en webapps y web.xml"],["Repaso del material de apoyo de Tomcat (6 preguntas)","Repaso de Tomcat (6 preguntas)"],["Repaso de los apuntes de la UD3 (6 preguntas)","Repaso de FTP y SFTP (6 preguntas)"],["Tareas presenciales paso a paso","Prácticas con Docker paso a paso"],["P2 · Evidencia Tomcat en Docker (5 capturas)","P2 · Tomcat en Docker (5 comprobaciones)"],["P3 · SFTP + nginx (práctica guiada UD3)","P3 · SFTP + nginx (volumen compartido)"],["Tomcat en Docker (práctica de clase)","Tomcat en Docker (imagen oficial)"],["Comandos y directivas que faltaban (auditoría)","Comandos y directivas complementarios"],["Docker: comandos que faltaban","Docker: comandos complementarios"]],[UNITS,typeof CHULETA!=="undefined"?CHULETA:null,typeof WRITING!=="undefined"?WRITING:null]);
 
 /*EXTRA-END*/
 /* ============ ESTADO Y GUARDADO ============ */
@@ -2363,7 +2371,7 @@ function home(){
   <a class="card" href="#respuestas" style="text-decoration:none;color:inherit;display:block"><h2>Respuestas modelo</h2><div class="mut">Las preguntas abiertas tipo informe (VM vs contenedor, virtualhost, HTTPS, Tomcat, FTP…) con una respuesta ya redactada.</div></a>`+
   UNITS.map(u=>{const s=stat(allQ(u));const th=u.theory.filter(t=>good("t:"+u.id+"."+t.id)).length;
     return `<a class="card" href="#${u.id}" style="text-decoration:none;color:inherit;display:block"><div class="row"><div class="grow"><h2>${u.n} · ${esc(u.title)}</h2><div class="mut">${esc(u.sub)}</div></div><span class="pill ${s.ok===s.n?"full":""}">${s.ok}/${s.n}</span></div><div style="margin-top:8px">${meter(s.ok,s.n)}</div><div class="mut" style="margin-top:6px">Teoría repasada: ${th}/${u.theory.length}</div></a>`;}).join("")+
-  `<div class="card"><h2>Cómo usarlo</h2><ul><li>En cada unidad: <b>Teoría</b> (breve), <b>Practicar</b> (test, huecos de comandos) y <b>Conceptos</b> (tarjetas con los términos técnicos clave).</li><li>Basado en lo que pediste en las tareas (informes técnicos y práctica de Tomcat) y en el material de la unidad.</li></ul></div>`;
+  `<div class="card"><h2>Cómo usarlo</h2><ul><li>En cada unidad: <b>Teoría</b> (breve), <b>Practicar</b> (test, huecos de comandos) y <b>Conceptos</b> (tarjetas con los términos técnicos clave).</li></ul></div>`;
 }
 function unit(u){
   const t=tab[u.id]||"teoria";
@@ -2594,6 +2602,1240 @@ MaxClientsPerUser 3`}
 (PLUS.completa||[]).forEach((c,i)=>{c.i0=i;});
 PLUS.rapido={t:"Repaso rápido completo · Despliegue",min:30,secs:[{h:"U1 · Servidores web (1): arquitectura, HTTP y Docker",html:"<h3>Arquitectura y plataforma web</h3><ul>\n<li>5 piezas: <b>front-end</b> (HTML/CSS/JS) · <b>back-end</b> (PHP, Java…) · <b>BD</b> · <b>API</b> (puente front-back: REST + JSON) · <b>servidor web</b>.</li>\n<li><b>Cliente-servidor (2 capas)</b>: el <b>más utilizado</b>; si cae, cae todo. <b>3 capas</b>: presentación, negocio, datos (escalan aparte). <b>MVC</b>: modelo = datos, vista = interfaz, <b>controlador = intermediario</b>. <b>Microservicios</b>: servicios pequeños unidos por APIs (escalable, complejo). <b>Serverless</b>: solo escribes código; la nube <b>aprovisiona y escala</b> (tráfico variable). 7 sucursales → 3 capas + MVC.</li>\n<li><b>Plataforma web</b> = SO + servidor web + SGBD + lenguaje interpretado. <b>LAMP</b> Linux-Apache-MySQL-PHP · <b>WISA</b> Windows-IIS-SQL Server-ASP.</li>\n<li>Estático = se entrega tal cual; dinámico = se ejecuta código. Servidor web (Apache, Nginx) ≠ servidor de aplicaciones (Tomcat). Apache: modular (DSO), .htaccess, licencia Apache 2.0. Nginx: asíncrono por eventos, proxy inverso/balanceador, BSD.</li>\n</ul><h3>HTTP</h3><ul>\n<li>DNS (o <code>/etc/hosts</code>) → TCP 80 / <b>443</b> (HTTPS: antes handshake TLS) → petición <code>GET /index.html HTTP/1.1</code> + cabeceras (<b>Host</b>, User-Agent, Accept) → respuesta: código + <b>Content-Type</b> (MIME).</li>\n<li>Métodos: <b>GET</b> datos en la URL (query string) · <b>POST</b> datos en el <b>cuerpo</b>, tras las cabeceras (no visibles en la URL) · <b>HEAD</b> solo cabeceras · <b>PUT</b> actualiza/reemplaza · <b>DELETE</b> borra.</li>\n<li><b>HTTP/2</b> sobre TCP (la más extendida) · <b>HTTP/3</b> sobre <b>QUIC (UDP)</b> con cifrado incorporado.</li>\n</ul>\n<table><thead><tr><th>Código</th><th>Significado</th></tr></thead><tbody>\n<tr><td>200</td><td>OK</td></tr>\n<tr><td>301 / 302</td><td>redirección permanente / temporal</td></tr>\n<tr><td>400</td><td>petición mal formada</td></tr>\n<tr><td><b>401</b></td><td>falta autenticarse o clave incorrecta</td></tr>\n<tr><td><b>403</b></td><td>prohibido: IP bloqueada, <code>Require all denied</code>, <code>-Indexes</code> sin index, permisos</td></tr>\n<tr><td>404</td><td>no existe</td></tr>\n<tr><td>500 / <b>502</b> / 503</td><td>error interno / pasarela sin respuesta del 2º servidor / servicio no disponible</td></tr>\n</tbody></table><h3>Docker</h3><ul>\n<li><b>MV</b>: emula hardware + SO completo (pesada). <b>Contenedor</b>: comparte el kernel del anfitrión (ligero, segundos).</li>\n<li><b>Imagen</b> = plantilla de solo lectura (Docker Hub o Dockerfile). <b>Contenedor</b> = instancia en ejecución. <b>Volumen</b> = los datos sobreviven al <code>docker rm</code>. Motor <b>dockerd</b> + CLI.</li>\n<li><code>docker run hello-world</code>: CLI → demonio → descarga de Docker Hub → crea contenedor → salida al cliente.</li>\n<li>Etiquetas: <code>nginx</code> = <code>nginx:latest</code>; <code>nginx:1.18</code> versión concreta; <code>nginx:alpine</code> mínima.</li>\n<li><code>-p ANFITRIÓN:CONTENEDOR</code> (<code>-p 8080:80</code> → http://localhost:8080). <code>-d</code> segundo plano · <code>--name</code> · <code>-v</code> volumen · <b><code>--rm</code></b> borra al parar · <code>-it</code> interactivo.</li>\n<li>Dockerfile: <b>FROM</b> imagen base · COPY · RUN · EXPOSE (documenta puerto) · WORKDIR · CMD. <code>docker build -t mi-web-local .</code> → el punto = <b>contexto</b> (carpeta del Dockerfile).<br><code>FROM nginx:alpine</code><br><code>COPY nginx.conf /etc/nginx/conf.d/default.conf</code><br><code>COPY index.html /usr/share/nginx/html/</code><br><code>EXPOSE 80</code></li>\n<li>Rutas: nginx publica <code>/usr/share/nginx/html</code>; httpd publica <code>/usr/local/apache2/htdocs</code>, config <code>/usr/local/apache2/conf/httpd.conf</code>.</li>\n</ul><h3>Trampas típicas del test</h3><ul><li>POST <b>no</b> va en la URL: va en el cuerpo.</li><li>401 = autenticación (clave mala); 403 = prohibido aunque estés identificado.</li><li>502 = la pasarela no recibe respuesta; 503 = servicio no disponible.</li><li>HTTP/3 = QUIC/UDP, no TCP. El modelo más usado es cliente-servidor, no 3 capas.</li><li><code>docker run</code> crea un contenedor nuevo; para entrar en uno en marcha: <code>exec</code>. <code>-p 80:8080</code> está al revés si la app escucha en 8080.</li><li>Cambiar el HTML de una imagen exige reconstruirla (o usar <code>-v</code>).</li></ul><h3>Comandos que tienes que saber escribir</h3><ul><li><code>docker pull nginx:1.18</code> → descargar imagen</li><li><code>docker images</code> → imágenes locales</li><li><code>docker run -d --name apache_server -p 80:80 -v /srv/web:/usr/local/apache2/htdocs httpd:2.4</code></li><li><code>docker ps -a</code> → contenedores, incluidos parados</li><li><code>docker exec -it apache_server bash</code> → shell dentro</li><li><code>docker logs / stop / start / restart / rm X</code></li><li><code>docker cp fichero X:/ruta/</code> → copiar al contenedor</li><li><code>docker container prune · docker image prune</code> → borrar parados / imágenes sin uso</li><li><code>docker build -t mi-web-local . · docker run -d --name mi-contenedor-web -p 8080:80 mi-web-local</code></li><li><code>docker compose up -d</code> → levanta los servicios de docker-compose.yml</li></ul>"},{h:"U1 · Servidores web (2): Apache, VirtualHost, acceso, HTTPS y logs",html:"<h3>Directivas y módulos</h3><ul>\n<li>Config: Docker <code>/usr/local/apache2/conf/httpd.conf</code> · Debian <code>/etc/apache2/apache2.conf</code> + <code>ports.conf</code> (Listen) + <code>sites-available/</code>→<code>sites-enabled/</code> + <code>mods-available/</code>→<code>mods-enabled/</code>.</li>\n<li>Directiva = nombre + parámetros, una por línea (seguir con <code>\\</code>); nombre sin distinguir mayúsculas. Contextos: global, VirtualHost, Directory/Files/Location, .htaccess. Cambios en httpd.conf solo al <b>reiniciar/recargar</b>; .htaccess se lee en cada petición.</li>\n<li>Módulos: <b>estáticos</b> (compilados en httpd, siempre) vs <b>DSO</b> (dinámicos: <code>LoadModule</code> / <code>a2enmod</code>). Categorías: base (core) · <b>multiproceso (MPM)</b> (aceptan y reparten peticiones de los puertos) · adicionales (ssl, proxy, php). Módulo inactivo → su directiva da error.</li>\n<li><b>DocumentRoot</b> raíz web (Debian <code>/var/www/html</code>) · <b>DirectoryIndex</b> portada · <b>Listen</b> 80/443 · <b>Options -Indexes</b> sin listado (sin index → <b>403</b>) · <b>ServerTokens Prod</b> · <code>Alias /docs /srv/documentos</code> · <code>a2enmod userdir</code> → http://servidor/~pepe.</li>\n<li><b>AllowOverride</b> (solo en Directory): None = ignora .htaccess · All · <b>AuthConfig</b> = solo autenticación/control de acceso.</li>\n<li>MIME (mod_mime): <code>AddType image/png imagen</code> → .imagen como PNG · <code>ForceType</code> todo el directorio.</li>\n</ul><h3>VirtualHost</h3><ul>\n<li><b>Por nombre</b>: misma IP, decide la cabecera <b>Host</b>; si no coincide, sirve el <b>primer</b> VirtualHost. <b>Por IP</b>: una IP por sitio (coste, mantenimiento). Mixtos: varios puertos (<code>Listen 8080</code> + <code>&lt;VirtualHost *:8080&gt;</code>).</li>\n<li><code>&lt;VirtualHost *:80&gt;</code><br><code>ServerName granada.cadena.com</code><br><code>ServerAlias www.granada.cadena.com</code><br><code>DocumentRoot /var/www/granada</code><br><code>&lt;Directory /var/www/granada&gt; Options -Indexes · Require all granted &lt;/Directory&gt;</code><br><code>ErrorLog /var/log/apache2/granada_error.log</code><br><code>CustomLog /var/log/apache2/granada_access.log combined</code><br><code>&lt;/VirtualHost&gt;</code></li>\n<li>Debian: fichero en <code>sites-available/granada.conf</code> → <code>a2ensite granada</code> (enlace en sites-enabled) → <code>apachectl configtest</code> → <code>systemctl reload apache2</code>. Carpeta: <code>chown -R www-data:www-data</code>, <code>chmod -R 755</code>.</li>\n<li>Docker httpd: <b>no hay sites-available</b>; vhosts en <code>conf/extra/httpd-vhosts.conf</code> + en httpd.conf <code>Include conf/extra/httpd-vhosts.conf</code>.</li>\n<li>Resolver nombres: <code>/etc/hosts</code> (Windows <code>C:\\Windows\\System32\\drivers\\etc\\hosts</code>, como administrador): <code>127.0.0.1 www.empresa1.com empresa1.com</code>.</li>\n</ul><h3>Autenticación y control de acceso</h3><ul>\n<li><b>Autenticación</b> = quién eres: Basic (Base64 → exige HTTPS) o Digest (hash); origen: fichero, BD o LDAP. <b>Control de acceso</b> = qué puedes: <code>Require</code>.</li>\n<li><code>Require all granted|denied</code> · <code>Require ip 192.168.200</code> (rango) · <code>Require not ip …</code> · <code>Require valid-user</code> (sin \"user\" delante). Ambas condiciones: <code>&lt;RequireAll&gt;</code>.</li>\n<li>Basic:<br><code>htpasswd -c /etc/apache2/lista_de_usuarios admin</code> (-c solo la 1.ª vez; fuera del DocumentRoot)<br><code>&lt;Directory /var/www/granada/admin&gt;</code><br><code>AuthType Basic</code><br><code>AuthName \"Zona privada\"</code><br><code>AuthBasicProvider file</code><br><code>AuthUserFile /etc/apache2/lista_de_usuarios</code><br><code>&lt;RequireAll&gt; Require valid-user · Require ip 192.168.200 &lt;/RequireAll&gt;</code><br><code>&lt;/Directory&gt;</code></li>\n<li>LDAP (producción): mod_ldap + mod_authnz_ldap, <code>AuthBasicProvider ldap</code>, <code>AuthLDAPURL</code>.</li>\n<li><code>Redirect /viejo http://…/nuevo</code> (mod_alias) · forzar HTTPS en el vhost :80: <code>Redirect permanent / https://granada.cadena.com/</code> (301).</li>\n</ul><h3>HTTPS</h3><ul>\n<li>HTTPS = HTTP + <b>TLS</b>, puerto 443, cifrado asimétrico. Certificado <b>X.509</b> une clave pública y dominio, firmado por una CA. Autofirmado → aviso del navegador. <b>Let's Encrypt</b>: CA gratuita, ACME + Certbot, caduca a los 90 días.</li>\n<li><b>PKI</b>: <b>AC</b> firma certificados con su clave privada y gestiona la lista de revocados · <b>AR</b> recibe y comprueba solicitudes y las pasa a la AC.</li>\n<li><code>&lt;VirtualHost *:443&gt;</code><br><code>ServerName granada.cadena.com</code><br><code>DocumentRoot /var/www/granada</code><br><code>SSLEngine on</code><br><code>SSLCertificateFile /etc/ssl/certs/granada.crt</code><br><code>SSLCertificateKeyFile /etc/ssl/private/granada.key</code><br><code>SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1</code><br><code>&lt;/VirtualHost&gt;</code></li>\n<li>Debian: <code>a2enmod ssl</code> + <code>Listen 443</code> en ports.conf (+ <code>a2ensite default-ssl</code>, cert snakeoil). Docker: descomentar <code>LoadModule ssl_module modules/mod_ssl.so</code> e <code>Include conf/extra/httpd-ssl.conf</code>, y <code>-p 443:443</code>.</li>\n<li>CSR propia: <code>openssl req -new -nodes -keyout web.key -out web.csr</code>; firmar: <code>openssl x509 -req -in web.csr -signkey web.key -out web.crt -days 3650</code>. SSL clásico negocia por IP: un certificado por IP.</li>\n</ul><h3>Logs</h3><ul>\n<li><b>LogFormat</b> define formato/alias · <b>CustomLog</b> fichero o tubería + formato · <b>TransferLog</b> sin formato (último LogFormat) · <b>ErrorLog</b> errores.</li>\n<li>CLF/common: <b>%h</b> IP · %l identidad · <b>%u</b> usuario · <b>%t</b> fecha · <b>%r</b> petición · <b>%s</b> estado · <b>%b</b> bytes. <b>combined</b> añade Referer y User-Agent.</li>\n<li><b>rotatelogs</b> (por tubería <code>|</code>): <code>CustomLog \"|/usr/bin/rotatelogs /var/log/apache2/access.log 86400\" common</code> = cada 24 h; <code>5M</code> = por tamaño; <code>-n 10</code> = 10 ficheros. <b>logrotate</b>: <code>/etc/logrotate.d/apache2</code>, cron diario. LSSI: guardar 1 año.</li>\n<li><b>GoAccess</b>: analizador de logs en tiempo real (terminal o HTML). <b>Big Data</b>: 5 V (volumen, velocidad, variedad, veracidad, valor); Hadoop, Spark.</li>\n</ul><h3>Trampas típicas del test</h3><ul><li>En Ubuntu crear el .conf no basta: <code>a2ensite</code> + reload. En Docker httpd no existe a2ensite: <code>Include</code>.</li><li><code>htpasswd -c</code> la 2.ª vez <b>borra</b> los usuarios anteriores.</li><li><code>Require user valid-user</code> es incorrecto: <code>Require valid-user</code>. .htaccess con <code>AllowOverride None</code> se ignora.</li><li>Cambios en httpd.conf <b>no</b> se aplican solos: configtest + restart/reload.</li><li>HTTPS sin <code>a2enmod ssl</code> o sin <code>Listen 443</code> no funciona. SSLCertificateFile = .crt; SSLCertificateKeyFile = .key.</li><li>VirtualHost por IP: su pega es necesitar una IP por sitio.</li></ul><h3>Comandos que tienes que saber escribir</h3><ul><li><code>apachectl configtest</code> → Syntax OK</li><li><code>a2enmod ssl · a2dismod · a2ensite granada · a2dissite</code></li><li><code>systemctl reload apache2 · apachectl -k restart</code></li><li><code>htpasswd -c /etc/apache2/lista_de_usuarios admin · htpasswd fichero pepe</code></li><li><code>openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout server.key -out server.crt</code> → autofirmado 1 año</li><li><code>curl -H \"Host: www.empresa1.com\" http://localhost</code> → probar vhost</li><li><code>curl -kI http://granada.cadena.com · curl -k -u admin https://…/admin/</code> → 301 / 401 / 200</li><li><code>tail -f /var/log/apache2/error.log</code></li><li><code>logrotate -d /etc/logrotate.d/apache2 · logrotate -f /etc/logrotate.conf</code> → probar / forzar</li></ul>"},{h:"U2 · Servidores de aplicaciones (Tomcat)",html:"<h3>Conceptos</h3><ul>\n<li>PHP: cada petición arranca el programa. <b>Servidor de aplicaciones</b>: la app queda <b>cargada en memoria</b> y atiende muchas peticiones.</li>\n<li>Java EE / <b>Jakarta EE</b> = especificaciones. Capas: cliente · web (servlets, JSP) · negocio (EJB) · <b>EIS</b> (BD, <b>fuera</b> de Java EE).</li>\n<li><b>Servlet</b>: clase Java request → response (init → service → destroy). <b>JSP</b>: HTML + Java; se compila y convierte en servlet (Jasper).</li>\n<li><b>Tomcat</b> (Apache License 2.0): HTTP + contenedor de servlets, solo perfil web, WAR. <b>WildFly</b> (Red Hat, LGPL): Jakarta EE completo (EJB, <b>EAR</b> con META-INF/application.xml), consola 9990. Tomcat 10+ usa <b>jakarta.*</b> (9 usaba javax.* → apps antiguas fallan).</li>\n</ul><h3>Estructura de la app y WAR</h3><ul>\n<li>Raíz: JSP y estáticos (públicos) · <code>META-INF/context.xml</code> · <b>WEB-INF/</b> <b>privado</b> (nunca se sirve): <code>web.xml</code> (descriptor de despliegue), <code>classes/</code> (.class), <code>lib/</code> (.jar).</li>\n<li>web.xml: <code>&lt;servlet&gt;</code> + <code>&lt;servlet-mapping&gt;</code> con <code>&lt;url-pattern&gt;/hello&lt;/url-pattern&gt;</code> · <code>&lt;welcome-file-list&gt;</code> portada · <code>&lt;session-timeout&gt;</code> · seguridad.</li>\n<li>WAR = ZIP/JAR de todo: <code>jar cf ejemplo.war -C ruta_expandida .</code> · <code>jar tf</code> lista. Nombre = URL: <code>sample.war</code> → /sample · <b>ROOT.war</b> → raíz. sample + mapping /hello → <code>http://localhost:8080/sample/hello</code>.</li>\n</ul><h3>Componentes (server.xml)</h3><ul>\n<li><b>Server</b> (8005) → <b>Service</b> (varios Connector + <b>un solo Engine</b>) → <b>Connector</b> :8080 HTTP / 8443 / 8009 AJP → <b>Engine</b> (elige Host por cabecera Host) → <b>Host</b> localhost (<code>appBase=\"webapps\"</code>, <code>unpackWARs</code>, <code>autoDeploy=\"true\"</code>) → <b>Context</b> = una app (/tienda).</li>\n<li>URL <code>:8080</code> Connector · <code>localhost</code> Host · <code>/tienda</code> Context · <code>/carrito</code> servlet.</li>\n<li>Carpetas (CATALINA_HOME, Docker <code>/usr/local/tomcat</code>): <b>conf</b> (server.xml, tomcat-users.xml, web.xml, context.xml) · <b>webapps</b> · <b>logs</b> · bin · lib · work (JSP compiladas) · temp. Error en server.xml → no arranca.</li>\n</ul><h3>Despliegue y Manager</h3><ul>\n<li>Copiar el WAR a webapps → <b>despliegue en caliente</b> (lo descomprime en webapps/sample, sin reiniciar). Log: <code>Deployment of web application archive … sample.war</code>.</li>\n<li>Imagen <code>tomcat:10.1</code>: <b>webapps vacía</b> → 404; ejemplos y manager en <b>webapps.dist</b> (ROOT, docs, examples, manager, host-manager).</li>\n<li>Manager <code>/manager/html</code>: arrancar, parar, recargar, replegar, expirar sesiones, subir WAR. <b>Sin usuarios por defecto</b>; su context.xml solo admite 127.0.0.1 → 403 desde el anfitrión Docker.</li>\n<li>Roles: <b>manager-gui</b> web · <b>manager-script</b> <code>/manager/text/</code> (Ant, curl) · manager-status · admin-gui (host-manager). Cambiar tomcat-users.xml → <b>reiniciar</b>.<br><code>&lt;role rolename=\"manager-gui\"/&gt;</code><br><code>&lt;user username=\"admin\" password=\"admin\" roles=\"manager-gui\"/&gt;</code><br><code>&lt;user username=\"sadmin\" password=\"sadmin\" roles=\"manager-script\"/&gt;</code></li>\n<li><b>Ant</b> (build.xml, imperativo): project, property, target (orden con <b>depends</b>: build→compile→init ejecuta init, compile, build), tasks. Desplegar: <b>catalina-ant.jar</b> en lib de Ant, <code>&lt;taskdef&gt;</code>, rol manager-script, <code>ant deploy</code>. <b>Maven</b>: pom.xml, declarativo, dependencias automáticas.</li>\n</ul><h3>Seguridad, válvulas, logs y proxy</h3><ul>\n<li>web.xml: <code>&lt;security-role&gt;</code> · <code>&lt;security-constraint&gt;</code> (url-pattern → <code>&lt;auth-constraint&gt;</code> rol) · <code>&lt;login-config&gt;&lt;auth-method&gt;BASIC&lt;/auth-method&gt;</code>. Realm por defecto <b>UserDatabaseRealm</b> → tomcat-users.xml.</li>\n<li>Valve (Engine, Host o Context; nunca en Connector): <b>RemoteAddrValve</b> IP por regex, RemoteHostValve por nombre, <b>AccessLogValve</b>.<br><code>&lt;Valve className=\"org.apache.catalina.valves.RemoteAddrValve\" allow=\"127\\.\\d+\\.\\d+\\.\\d+|::1|172\\.17\\.\\d+\\.\\d+\"/&gt;</code></li>\n<li>Accesos: <code>logs/localhost_access_log.&lt;fecha&gt;.txt</code>; <code>172.17.0.1 - - [fecha] \"GET /sample/ HTTP/1.1\" 200 636</code> (636 = bytes). Servidor: <code>docker logs</code>.</li>\n<li>Sesiones: StandardManager (SESSIONS.ser al apagar) · PersistentManager (inactivas a disco/BD). <b>JMeter</b>: pruebas de carga. <b>OWASP Top 10</b>: A01 Broken Access Control, A03 Injection. Quitar apps de ejemplo; Tomcat como usuario tomcat, no root.</li>\n<li><b>Proxy inverso</b> (PHP + Java en el mismo dominio, Tomcat oculto): <code>a2enmod proxy proxy_http</code><br><code>ProxyPass \"/pedidos\" \"http://localhost:8080/pedidos\"</code><br><code>ProxyPassReverse \"/pedidos\" \"http://localhost:8080/pedidos\"</code><br>server.xml: <code>&lt;Connector address=\"127.0.0.1\" port=\"8080\" …/&gt;</code>. AJP 8009 deshabilitado desde 9.0.31 (Ghostcat).</li>\n</ul><h3>Trampas típicas del test</h3><ul><li>WEB-INF nunca se sirve al navegador.</li><li>404 tras <code>docker run tomcat:10.1</code> no es un fallo: webapps vacía (ver webapps.dist).</li><li>Tomcat no trae admin/admin: hay que crear usuarios. Ant/curl usan <b>manager-script</b>, no manager-gui.</li><li>La URL es /sample, no /webapps/sample. Raíz = ROOT en mayúsculas.</li><li>Un Service: varios Connector y <b>un solo</b> Engine. /tienda la resuelve el Context.</li><li>javax.* no funciona en Tomcat 10+ (jakarta.*). La capa EIS no es de Java EE.</li></ul><h3>Comandos que tienes que saber escribir</h3><ul><li><code>docker run -d --name tomcat-ud2 -p 8080:8080 tomcat:10.1</code></li><li><code>docker cp sample.war tomcat-ud2:/usr/local/tomcat/webapps/</code> → desplegar</li><li><code>docker exec tomcat-ud2 cp -r /usr/local/tomcat/webapps.dist/manager /usr/local/tomcat/webapps/</code></li><li><code>docker cp tomcat-users.xml tomcat-ud2:/usr/local/tomcat/conf/ · docker restart tomcat-ud2</code></li><li><code>jar cf hola.war -C hola . · jar tf hola.war</code></li><li><code>curl -u sadmin:sadmin http://localhost:8080/manager/text/list</code></li><li><code>curl -u sadmin:sadmin -T sample.war \"http://localhost:8080/manager/text/deploy?path=/sample2&amp;update=true\"</code></li><li><code>docker exec tomcat-ud2 sh -c 'tail -n 5 /usr/local/tomcat/logs/localhost_access_log.*.txt'</code></li><li><code>grep -n \"Connector\\|appBase\\|autoDeploy\" conf/server.xml</code></li><li><code>a2enmod proxy proxy_http · ant deploy</code></li></ul>"},{h:"U3 · Servidores de transferencia de archivos",html:"<h3>FTP: canales y modos</h3><ul>\n<li>Dos conexiones TCP: <b>control 21</b> (USER, PASS, LIST, RETR, STOR) y <b>datos</b>: <b>20</b> en activo / puerto alto en pasivo. Todo en <b>texto plano</b> (Wireshark).</li>\n<li><b>Activo</b> (PORT): el <b>servidor</b> abre los datos desde su puerto 20 → el cortafuegos/router del cliente lo bloquea. <b>Pasivo</b> (PASV): el <b>cliente</b> abre también los datos hacia un puerto alto → recomendado tras NAT.</li>\n<li>Rango pasivo: vsftpd <code>pasv_min_port</code>/<code>pasv_max_port</code> · ProFTPD <code>PassivePorts 49152 49200</code> (abrirlo en el cortafuegos). En Docker el pasivo se complica por el NAT (IP interna).</li>\n</ul>\n<table><thead><tr><th>Protocolo</th><th>Qué es</th><th>Puertos</th></tr></thead><tbody>\n<tr><td>FTP</td><td>sin cifrar</td><td>21 + 20/alto</td></tr>\n<tr><td>FTPS</td><td>FTP + TLS, 2 canales, certificado</td><td>explícito 21 (AUTH TLS) · implícito <b>990 y 989</b></td></tr>\n<tr><td>SFTP</td><td><b>subsistema de SSH</b> (no es FTP con S), 1 conexión, sin activo/pasivo</td><td><b>22</b></td></tr>\n</tbody></table><h3>Usuarios y enjaulado</h3><ul>\n<li><b>Anónimo</b> (anonymous/ftp, solo lectura) · <b>locales</b> (cuentas del SO) · <b>virtuales</b> (solo existen en el servidor de archivos; lo mejor para sucursales). Mínimo privilegio.</li>\n<li>Enjaular (chroot) = su carpeta es su <code>/</code>; <code>cd ..</code> no sube. ProFTPD <code>DefaultRoot ~</code> · vsftpd <code>chroot_local_user=YES</code> · OpenSSH (<code>/etc/ssh/sshd_config</code>): <code>ChrootDirectory /home/ana</code> + <code>ForceCommand internal-sftp</code>, jaula propiedad de <b>root</b> (escribir en subcarpeta).</li>\n<li>Límites típicos: cuota 2 GB por sucursal y 3 conexiones por usuario (<code>MaxClientsPerUser 3</code>).</li>\n</ul><h3>ProFTPD</h3><ul>\n<li>Sintaxis tipo Apache, hosts virtuales. <code>/etc/proftpd/proftpd.conf</code>; reiniciar <code>/etc/init.d/proftpd restart</code>. Otros: vsftpd (<code>/etc/vsftpd.conf</code>, seguridad), Pure-FTPd, FileZilla Server, OpenSSH (SFTP).</li>\n<li>Por defecto: entra cualquier usuario del sistema con shell válida en <code>/etc/shells</code>, puerto 21, sin enjaular (DefaultRoot comentada). <code>/etc/ftpusers</code> = usuarios del sistema <b>sin</b> acceso FTP (root…). Shell <code>/bin/false</code> → <code>RequireValidShell off</code>.</li>\n<li>Usuario virtual: <code>ftpasswd --passwd --name user-empresa1 --file /etc/passwd.usuarios.virtuales --uid 107 --home /var/ftp/empresa1 --shell /bin/false</code> (uid del usuario ftp) + <code>AuthUserFile /etc/passwd.usuarios.virtuales</code>.</li>\n<li>Anónimo sin escritura:<br><code>&lt;Anonymous ~ftp&gt;</code><br><code>User ftp · UserAlias anonymous ftp · RequireValidShell off</code><br><code>&lt;Directory *&gt; &lt;Limit WRITE&gt; DenyAll &lt;/Limit&gt; &lt;/Directory&gt;</code><br><code>&lt;/Anonymous&gt;</code></li>\n<li>VirtualHost por nombre (misma IP) → <b>un puerto distinto cada uno</b>:<br><code>&lt;VirtualHost ftp.empresa1.com&gt;</code><br><code>Port 2121 · DefaultRoot /var/ftp/empresa1/ · AuthUserFile /etc/passwd.usuarios.virtuales · RequireValidShell off</code><br><code>&lt;/VirtualHost&gt;</code></li>\n<li>Cuotas (mod_quotatab): <code>QuotaEngine on</code>; tabla <b>limit</b> = límites de bytes de subida/bajada (espacio; hard/soft), tabla <b>tally</b> = lo consumido. <code>ftpquota --create-table --type=limit</code>, <code>--add-record --bytes-upload=2 --units=Gb</code>.</li>\n<li>TLS: <code>Include /etc/proftpd/tls.conf</code>, certificado con openssl o proftpd-gencert; clave 0600; cliente FTPES (FileZilla).</li>\n</ul><h3>Clientes, transferencias y Docker</h3><ul>\n<li>Órdenes: <code>open</code> · <code>ls</code> · <code>cd</code> / <b><code>lcd</code></b> (local) · <code>pwd</code>/<code>lpwd</code> · <code>put</code>/<code>mput</code> subir · <code>get</code>/<code>mget</code> bajar · <code>mkdir</code> · <code>delete</code> · <code>bye</code>. Prefijo <b>l</b> = equipo local.</li>\n<li>Modo <b>ascii</b> (.txt, .html) vs <b>binary</b> (.zip, .exe, imágenes, .mp3); el modo erróneo corrompe. Permisos r=4 w=2 x=1 (644, 755).</li>\n<li>Clientes: ftp, sftp, lftp · FileZilla (<code>sftp://</code>), WinSCP. Chrome y Firefox quitaron ftp://.</li>\n<li>Publicar web: servidor de archivos y servidor web <b>comparten volumen</b>: lo subido se ve al momento.<br><code>services:</code><br><code>  sftp: image: atmoz/sftp · ports: [\"2222:22\"] · command: ana:1234:1001 · volumes: [\"webvol:/home/ana/web\"]</code><br><code>  web: image: nginx · ports: [\"8080:80\"] · volumes: [\"webvol:/usr/share/nginx/html:ro\"]</code><br><code>volumes: webvol:</code></li>\n<li>atmoz/sftp: <code>ana:1234:1001</code> = usuario:clave:UID, ya enjaulada en /home/ana. Volumen de root → <code>put</code> da Permission denied hasta <code>chown 1001:100</code>.</li>\n</ul><h3>Trampas típicas del test</h3><ul><li>Activo: datos desde el puerto <b>20</b> del servidor; pasivo: los abre el cliente.</li><li>SFTP ≠ FTPS: SFTP = SSH puerto 22; FTPS = TLS en 21 (explícito) o 990 (implícito).</li><li><code>sftp -P</code> (mayúscula) puerto; <code>ssh -p</code> minúscula.</li><li>Virtuales = sin cuenta del SO. Sin <code>RequireValidShell off</code> no entran con /bin/false.</li><li>VirtualHost ProFTPD por nombre en la misma IP: puerto distinto, no ServerAlias.</li><li>Abrir solo el 21 no basta en pasivo: también el rango PassivePorts.</li></ul><h3>Comandos que tienes que saber escribir</h3><ul><li><code>ftpasswd --passwd --name user-empresa1 --file /etc/passwd.usuarios.virtuales --uid 107 --home /var/ftp/empresa1 --shell /bin/false</code></li><li><code>DefaultRoot ~ · RequireValidShell off · PassivePorts 49152 49200 · MaxClientsPerUser 3</code> → proftpd.conf</li><li><code>mkdir -p /var/ftp/empresa1 &amp;&amp; chown ftp /var/ftp/empresa1 · /etc/init.d/proftpd restart</code></li><li><code>ufw allow 21/tcp &amp;&amp; ufw allow 49152:49200/tcp</code></li><li><code>docker run -d --name sftp-ud3 -p 2222:22 atmoz/sftp ana:1234:1001</code></li><li><code>docker exec sftp-ud3 chown 1001:100 /home/ana/web</code></li><li><code>sftp -P 2222 ana@localhost</code> → conectar</li><li><code>cd web · lcd C:\\sitio · put index.html · get f · ls · bye</code></li><li><code>ftp 192.168.200.250 · binary · put catalogo.zip</code></li><li><code>tail -f /var/log/proftpd/proftpd.log</code></li></ul>"}]};
 
+PLUS.recetas=[
+/* ===================== U1 · DOCKER ===================== */
+{t:"Levantar Apache en Docker (httpd:2.4)",u:"U1",tipo:"corto",tags:"levantar arrancar lanzar crear iniciar apache httpd docker contenedor docker run puerto -p -d name imagen pull search it works",expl:"Descarga la imagen oficial y arranca Apache en segundo plano publicando los puertos 80 y 443. Cambiar el nombre del contenedor o el puerto del anfitrión (el de la izquierda de -p) si está ocupado.",code:`docker search httpd                      # buscar la imagen en Docker Hub
+docker pull httpd:2.4                     # descargarla
+docker run -d --name apache_server -p 80:80 -p 443:443 httpd:2.4
+# -d segundo plano · --name nombre · -p ANFITRION:CONTENEDOR
+docker ps                                 # debe salir Up y 0.0.0.0:80->80/tcp
+curl http://localhost                     # "It works!"`},
+
+{t:"Gestionar contenedores e imágenes (listar, parar, borrar, entrar, copiar)",u:"U1",tipo:"corto",tags:"entrar consola bash exec -it copiar docker cp fichero dentro fuera docker ps listar ver contenedores parar detener stop start arrancar reiniciar restart borrar eliminar rm rmi imagenes images prune inspect version",expl:"Comandos básicos del ciclo de vida de un contenedor. Sustituir apache_server por el nombre del contenedor.",code:`docker version                  # comprobar que Docker funciona
+docker ps                       # contenedores en marcha
+docker ps -a                    # todos, también los parados
+docker stop apache_server       # parar
+docker start apache_server      # arrancar uno parado
+docker restart apache_server    # reiniciar (relee la configuración)
+docker rm apache_server         # borrar (debe estar parado)
+docker rm -f apache_server      # parar y borrar a la vez
+docker container prune          # borrar todos los parados
+docker images                   # imágenes descargadas
+docker rmi httpd:2.4            # borrar una imagen
+docker inspect apache_server    # IP, puertos y volúmenes (JSON)
+docker exec -it apache_server bash   # entrar (exit para salir sin pararlo)
+docker cp index.html apache_server:/usr/local/apache2/htdocs/        # anfitrión -> contenedor
+docker cp apache_server:/usr/local/apache2/conf/httpd.conf ./        # contenedor -> anfitrión
+docker run -it ubuntu bash           # contenedor interactivo
+docker run --rm ubuntu echo hola     # se borra solo al terminar`},
+
+{t:"Ver los logs de un contenedor",u:"U1",tipo:"corto",tags:"ver logs log registro contenedor docker logs errores salida seguir tiempo real tail -f mirar consultar eventos tomcat apache",expl:"docker logs muestra lo que el servidor escribe por la salida estándar (arranque, errores, despliegues). Para los ficheros de log de dentro del contenedor se usa docker exec con tail.",code:`docker logs apache_server               # todo el log del contenedor
+docker logs -f apache_server            # seguir en tiempo real (Ctrl+C para salir)
+docker logs apache_server | tail        # solo las últimas líneas
+# Ficheros de log de DENTRO del contenedor:
+docker exec apache_server tail -n 20 /usr/local/apache2/logs/empresa1_access.log
+docker exec tomcat-server sh -c 'tail -n 20 /usr/local/tomcat/logs/localhost_access_log.*.txt'
+# sh -c '...' hace que el * (y $(date)) se expanda DENTRO del contenedor`},
+
+{t:"Apache en Docker con volúmenes (web y configuración en el anfitrión)",u:"U1",tipo:"corto",tags:"volumen volumenes montar -v carpeta compartir bind mount htdocs persistir web cambios sin reconstruir apache docker run volume create",expl:"Monta carpetas del anfitrión dentro del contenedor: los cambios en la web se ven sin reconstruir. Ojo: montar una carpeta conf vacía oculta httpd.conf y Apache no arranca.",code:`docker run -d --name apache_server -p 80:80 \\
+  -v $(pwd)/web:/usr/local/apache2/htdocs \\
+  httpd:2.4
+# Volumen con nombre (gestionado por Docker, persiste al borrar el contenedor)
+docker volume create webvol
+docker run -d --name web -p 8080:80 -v webvol:/usr/share/nginx/html:ro nginx
+# :ro = solo lectura para ese contenedor
+# CUIDADO: -v ./conf:/usr/local/apache2/conf con ./conf vacía oculta httpd.conf`},
+
+{t:"Dockerfile de Apache con una web propia (build y run)",u:"U1",tipo:"corto",tags:"dockerfile crear imagen propia construir build from copy expose apache httpd web personalizada docker build -t contexto punto",expl:"Crea una imagen con la web dentro. El punto de docker build es el contexto (la carpeta donde está el Dockerfile). Si cambia la web hay que volver a construir.",code:`# --- Dockerfile (sin extensión) ---
+# imagen base
+FROM httpd:2.4
+# carpeta que publica Apache
+COPY ./web/ /usr/local/apache2/htdocs/
+# documenta el puerto
+EXPOSE 80
+
+# --- construir y arrancar ---
+docker build -t miweb .                     # -t nombre, . = contexto
+docker run -d --name miweb -p 80:80 miweb
+curl http://localhost`},
+
+{t:"docker-compose.yml de Apache con volúmenes",u:"U1",tipo:"corto",tags:"docker compose docker-compose yml yaml servicios levantar varios contenedores up down apache volumen puertos services",expl:"Describe el contenedor en un fichero YAML y se levanta con un solo comando. docker compose down lo para y borra.",code:`# --- docker-compose.yml ---
+services:
+  web:
+    image: httpd:2.4
+    container_name: apache_server
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./web:/usr/local/apache2/htdocs
+
+# --- comandos ---
+docker compose up -d      # crear y arrancar
+docker compose ps         # estado
+docker compose down       # parar y borrar los contenedores`},
+
+/* ===================== U1 · APACHE VIRTUALHOST ===================== */
+{t:"Instalar Apache en Debian/Ubuntu y gestionar el servicio",u:"U1",tipo:"corto",tags:"instalar apache apache2 debian ubuntu apt install servicio arrancar parar reiniciar recargar systemctl service status estado reload restart init.d",expl:"Instala Apache y las utilidades (htpasswd, rotatelogs). reload relee la configuración sin cortar conexiones; restart para y arranca.",code:`sudo apt update
+sudo apt install apache2 apache2-utils
+sudo systemctl status apache2
+sudo systemctl start apache2
+sudo systemctl reload apache2       # aplicar cambios de configuración
+sudo systemctl restart apache2
+sudo service apache2 reload         # equivalente
+sudo /etc/init.d/apache2 restart    # equivalente (forma antigua)
+# Ficheros: /etc/apache2/apache2.conf  ports.conf  sites-available/  mods-available/
+# Web por defecto: /var/www/html      Logs: /var/log/apache2/`},
+
+{t:"Crear un VirtualHost por nombre (Debian, sites-available)",u:"U1",tipo:"corto",tags:"virtualhost vhost sitio dominio servername serveralias apache crear configurar web nueva documentroot sites-available sucursal granada nombre",expl:"Un sitio por dominio en el mismo puerto 80: Apache elige el vhost por la cabecera Host. Cambiar dominio, carpeta y nombres de log; después activarlo con a2ensite.",code:`# /etc/apache2/sites-available/granada.conf
+<VirtualHost *:80>
+    # dominio principal
+    ServerName granada.cadena.com
+    # otros nombres
+    ServerAlias www.granada.cadena.com
+    # carpeta de la web
+    DocumentRoot "/var/www/granada"
+    <Directory "/var/www/granada">
+        # sin listado de carpeta
+        Options -Indexes
+        # permite .htaccess de autenticación
+        AllowOverride AuthConfig
+        Require all granted
+    </Directory>
+    ErrorLog \${APACHE_LOG_DIR}/granada_error.log
+    CustomLog \${APACHE_LOG_DIR}/granada_access.log combined
+</VirtualHost>`},
+
+{t:"Activar, desactivar y comprobar un sitio (a2ensite, configtest)",u:"U1",tipo:"corto",tags:"activar habilitar sitio a2ensite desactivar deshabilitar a2dissite comprobar sintaxis configtest syntax ok recargar reload sites-enabled enlace",expl:"a2ensite crea el enlace en sites-enabled. Comprobar siempre la sintaxis antes de recargar.",code:`sudo a2ensite granada.conf          # activar
+sudo a2dissite 000-default.conf     # desactivar el sitio por defecto (opcional)
+sudo apachectl configtest           # debe decir "Syntax OK"
+sudo systemctl reload apache2
+# a2ensite a mano = enlace simbólico:
+cd /etc/apache2 && sudo ln -rs sites-available/granada.conf sites-enabled/granada.conf`},
+
+{t:"VirtualHost en Docker (httpd-vhosts.conf + Include)",u:"U1",tipo:"corto",tags:"virtualhost vhost docker httpd contenedor httpd-vhosts.conf include extra conf sitio dominio crear configurar apache imagen oficial",expl:"En la imagen httpd no hay sites-available: los vhosts van en conf/extra/httpd-vhosts.conf y se activan con la línea Include en httpd.conf.",code:`docker exec -it apache_server bash
+# --- dentro (cwd = /usr/local/apache2) ---
+mkdir -p htdocs/mysite && echo "<h1>Mysite</h1>" > htdocs/mysite/index.html
+cat > conf/extra/httpd-vhosts.conf <<'EOF'
+<VirtualHost *:80>
+    ServerName mysite.local
+    DocumentRoot /usr/local/apache2/htdocs/mysite
+    <Directory /usr/local/apache2/htdocs/mysite>
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+EOF
+echo "Include conf/extra/httpd-vhosts.conf" >> conf/httpd.conf   # activar vhosts
+apachectl configtest && apachectl restart
+exit
+curl -H "Host: mysite.local" http://localhost`},
+
+{t:"VirtualHost por IP o por puerto (Listen)",u:"U1",tipo:"corto",tags:"virtualhost por ip direccion ip distinta listen varias ip sitio dominio basado en ip por puerto 8080 otro puerto mixto contenido distinto ports.conf apache",expl:"Por IP: cada sitio responde en una IP del servidor (deben existir en el equipo). Por puerto: el mismo dominio sirve otra carpeta en otro puerto. En Debian los Listen van en /etc/apache2/ports.conf; en Docker publicar también -p 8080:8080.",code:`Listen 192.168.200.251:80
+Listen 192.168.200.252:80
+<VirtualHost 192.168.200.251:80>
+    ServerName www.empresa3.com
+    DocumentRoot /usr/local/apache2/htdocs/empresa3/
+</VirtualHost>
+<VirtualHost 192.168.200.252:80>
+    ServerName www.empresa4.com
+    DocumentRoot /usr/local/apache2/htdocs/empresa4/
+</VirtualHost>
+# --- Por puerto: mismo dominio, contenido distinto ---
+Listen 8080
+<VirtualHost *:80>
+    ServerName www.empresa1.com
+    DocumentRoot /usr/local/apache2/htdocs/empresa1-contenido1/
+</VirtualHost>
+<VirtualHost *:8080>
+    ServerName www.empresa1.com
+    DocumentRoot /usr/local/apache2/htdocs/empresa1-contenido2/
+</VirtualHost>
+# curl http://www.empresa1.com:8080`},
+
+{t:"Resolver dominios de prueba (hosts) y probar un vhost con curl o telnet",u:"U1",tipo:"corto",tags:"hosts etc hosts dns dominio falso resolver probar comprobar vhost curl -H host cabecera telnet nslookup windows linux sin dns",expl:"Sin DNS, el fichero hosts asocia el dominio a la IP del servidor. También se puede probar un vhost enviando la cabecera Host a mano.",code:`# Linux: /etc/hosts     Windows (como administrador): C:\\Windows\\System32\\drivers\\etc\\hosts
+192.168.200.250   granada.cadena.com www.granada.cadena.com
+127.0.0.1         www.empresa1.com empresa1.com www.empresa2.com
+
+# Probar sin tocar hosts:
+curl -H "Host: www.empresa1.com" http://localhost
+curl -I http://granada.cadena.com          # solo cabeceras (código 200, 301, 401...)
+telnet localhost 80
+#   GET / HTTP/1.1
+#   Host: www.empresa1.com
+#   (línea en blanco para enviar)`},
+
+{t:"Activar y desactivar módulos de Apache",u:"U1",tipo:"corto",tags:"modulo modulos activar habilitar a2enmod desactivar a2dismod listar apachectl -M loadmodule ssl proxy rewrite auth mods-enabled",expl:"Si el módulo de una directiva no está cargado, Apache da error al arrancar. En Debian se usa a2enmod; en Docker se descomenta su LoadModule en httpd.conf.",code:`# Debian/Ubuntu
+sudo a2enmod ssl proxy proxy_http auth_basic authn_file authz_user rewrite userdir
+sudo a2dismod autoindex
+apachectl -M                       # módulos cargados
+sudo systemctl restart apache2
+# A mano (lo que hace a2enmod):
+ln -s /etc/apache2/mods-available/ssl.load /etc/apache2/mods-enabled/ssl.load
+ln -s /etc/apache2/mods-available/ssl.conf /etc/apache2/mods-enabled/ssl.conf
+# Docker (httpd.conf): quitar la # de la línea
+LoadModule ssl_module modules/mod_ssl.so`},
+
+/* ===================== U1 · ACCESO Y AUTENTICACION ===================== */
+{t:"Crear usuarios con htpasswd (fichero de contraseñas)",u:"U1",tipo:"corto",tags:"crear usuario usuarios añadir agregar htpasswd contraseña clave password fichero lista_de_usuarios -c borrar apache autenticacion basic",expl:"-c crea el fichero: usarlo SOLO con el primer usuario (si se repite, borra los anteriores). Guardar el fichero fuera del DocumentRoot.",code:`sudo htpasswd -c /etc/apache2/lista_de_usuarios usuario1    # crea el fichero + 1er usuario
+sudo htpasswd /etc/apache2/lista_de_usuarios usuario2       # añadir otro (SIN -c)
+sudo htpasswd -D /etc/apache2/lista_de_usuarios usuario2    # borrar un usuario
+cat /etc/apache2/lista_de_usuarios                          # usuario:hash
+# En Docker (httpd): htpasswd -c /usr/local/apache2/lista_de_usuarios usuario1`},
+
+{t:"Proteger una carpeta con usuario y contraseña (AuthType Basic)",u:"U1",tipo:"corto",tags:"proteger carpeta contraseña clave usuario login autenticacion basic authtype authname authuserfile require valid-user zona privada admin restringida 401",expl:"Pide usuario y contraseña al entrar en /admin. Requiere los módulos auth_basic, authn_file y authz_user. Sin credenciales responde 401.",code:`# dentro del <VirtualHost> (Debian: sudo a2enmod auth_basic authn_file authz_user)
+<Directory "/var/www/granada/admin">
+    # tipo de autenticación
+    AuthType Basic
+    # texto de la ventana
+    AuthName "Administracion Granada"
+    AuthBasicProvider file
+    # creado con htpasswd
+    AuthUserFile "/etc/apache2/lista_de_usuarios"
+    # cualquier usuario del fichero
+    Require valid-user
+    # Require user usuario1                         # solo uno concreto
+</Directory>
+# curl -I http://granada.cadena.com/admin/            -> 401
+# curl -u usuario1 http://granada.cadena.com/admin/   -> 200`},
+
+{t:"Proteger una carpeta con .htaccess (AllowOverride AuthConfig)",u:"U1",tipo:"corto",tags:"htaccess .htaccess proteger carpeta contraseña allowoverride authconfig all none fichero oculto por directorio autenticacion",expl:"El .htaccess se coloca dentro de la carpeta a proteger y se lee en cada petición, sin reiniciar. Solo funciona si el Directory permite AllowOverride AuthConfig (o All).",code:`# 1) En el vhost:
+<Directory "/var/www/granada">
+    # None = ignora .htaccess · All = cualquier directiva
+    AllowOverride AuthConfig
+    Require all granted
+</Directory>
+# 2) /var/www/granada/privado/.htaccess
+AuthType Basic
+AuthName "Debe introducir usuario y contraseña."
+AuthBasicProvider file
+AuthUserFile /etc/apache2/lista_de_usuarios
+Require valid-user`},
+
+{t:"Restringir el acceso por IP (Require ip, all denied)",u:"U1",tipo:"corto",tags:"limitar restringir bloquear permitir denegar acceso ip red require ip all denied all granted not ip prohibir 403 intranet",expl:"Require ip admite IP completas o parciales (192.168.200 = toda la red). Lo que no cumple recibe 403.",code:`<Directory "/var/www/granada/admin">
+    # solo la red 192.168.200.x
+    Require ip 192.168.200
+</Directory>
+<Directory /usr/local/apache2/htdocs/prohibido>
+    # nadie
+    Require all denied
+</Directory>
+<Directory /usr/local/apache2/htdocs/interno>
+    # red 10.20.x.x
+    Require ip 10.20
+</Directory>
+# Todos menos una IP:
+<Directory /var/www/html>
+    <RequireAll>
+        Require all granted
+        Require not ip 10.20.30.40
+    </RequireAll>
+</Directory>`},
+
+{t:"Autenticación contra LDAP",u:"U1",tipo:"corto",tags:"ldap autenticacion directorio usuarios authldapurl authbasicprovider ldap authnz_ldap active directory login",expl:"Valida los usuarios contra un servidor LDAP en lugar de un fichero. Cambiar la URL, la base dc=... y el usuario de enlace.",code:`LoadModule ldap_module modules/mod_ldap.so
+LoadModule authnz_ldap_module modules/mod_authnz_ldap.so
+# Debian: sudo a2enmod ldap authnz_ldap
+<Directory /usr/local/apache2/htdocs/protected>
+    AuthType Basic
+    AuthName "LDAP Authentication"
+    AuthBasicProvider ldap
+    AuthLDAPURL "ldap://localhost:389/dc=ejemplo,dc=com?uid?sub?(objectClass=person)"
+    AuthLDAPBindDN "cn=admin,dc=ejemplo,dc=com"
+    AuthLDAPBindPassword "MiClave_123"
+    Require valid-user
+</Directory>`},
+
+{t:"Directivas básicas y de seguridad de Apache (Options, DirectoryIndex, ServerTokens, Files, Location)",u:"U1",tipo:"corto",tags:"alias userdir public_html ~usuario directivas basicas options indexes listado directorio directoryindex pagina inicio servertokens ocultar version files location keepalive timeout serveradmin seguridad",expl:"Ajustes habituales: quitar el listado de carpetas, fijar la página de inicio, ocultar la versión de Apache y bloquear ficheros o URL concretas.",code:`# no mostrar versión ni SO (solo en config global)
+ServerTokens Prod
+ServerAdmin webmaster@ejemplo.local
+KeepAlive On
+Timeout 60
+# página de inicio
+DirectoryIndex index.html index.php
+<Directory /var/www/html>
+    # sin index.html -> 403 en vez de listado
+    Options -Indexes
+    AllowOverride None
+</Directory>
+<Directory /var/www>
+    # bloquear ficheros .conf
+    <Files ~ "\\.conf$">
+        Require all denied
+    </Files>
+</Directory>
+# por URL, no por carpeta
+<Location /contenido/protegido>
+    Require all denied
+</Location>
+# publicar una carpeta fuera del DocumentRoot: http://servidor/docs
+Alias /docs /srv/documentos
+<Directory /srv/documentos>
+    Require all granted
+</Directory>
+# webs de usuario (~/public_html -> http://servidor/~usuario1):  sudo a2enmod userdir`},
+
+/* ===================== U1 · HTTPS ===================== */
+{t:"Crear un certificado autofirmado con openssl",u:"U1",tipo:"corto",tags:"lets encrypt letsencrypt certbot renovar certificado autofirmado crear generar openssl req x509 clave privada key crt ssl tls https pruebas common name",expl:"Genera clave y certificado válidos 365 días. En Common Name escribir el dominio. El navegador avisará porque no lo firma una AC reconocida.",code:`sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \\
+  -keyout /etc/ssl/private/granada.key \\
+  -out /etc/ssl/certs/granada.crt
+# -x509 autofirmado · -nodes clave sin contraseña · Common Name = granada.cadena.com
+# Con CSR (AC propia):
+openssl req -new -nodes -keyout tupaginaweb.key -out tupaginaweb.csr
+openssl x509 -in tupaginaweb.csr -out tupaginaweb.crt -req -signkey tupaginaweb.key -days 3650
+# Certificado real gratuito (dominio público): Let's Encrypt con Certbot
+sudo apt install certbot python3-certbot-apache
+sudo certbot --apache -d granada.cadena.com -d www.granada.cadena.com
+sudo certbot renew --dry-run`},
+
+{t:"Configurar HTTPS en un VirtualHost (SSLEngine, puerto 443)",u:"U1",tipo:"corto",tags:"https ssl tls activar configurar 443 sslengine sslcertificatefile sslcertificatekeyfile sslprotocol virtualhost seguro cifrado certificado a2enmod ssl",expl:"Vhost en el 443 con el certificado. Hace falta a2enmod ssl y Listen 443 (ya está en ports.conf). Se endurece quitando protocolos y cifrados débiles.",code:`sudo a2enmod ssl
+grep "Listen 443" /etc/apache2/ports.conf
+# /etc/apache2/sites-available/granada-ssl.conf
+<VirtualHost *:443>
+    ServerName granada.cadena.com
+    DocumentRoot /var/www/granada
+    SSLEngine on
+    SSLCertificateFile    /etc/ssl/certs/granada.crt
+    SSLCertificateKeyFile /etc/ssl/private/granada.key
+    # solo TLS 1.2 y 1.3
+    SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1
+    # sin cifrados débiles
+    SSLCipherSuite HIGH:!aNULL:!MD5:!RC4:!3DES
+    SSLHonorCipherOrder on
+</VirtualHost>
+sudo a2ensite granada-ssl.conf && sudo apachectl configtest && sudo systemctl reload apache2
+curl -k https://granada.cadena.com        # -k acepta el autofirmado`},
+
+{t:"Redirigir todo HTTP a HTTPS",u:"U1",tipo:"corto",tags:"redirect url antigua nueva mover recurso 302 temporal redirigir forzar http a https redireccion permanente 301 redirect permanent puerto 80 443 seguro obligar",expl:"El vhost del puerto 80 solo redirige (301) al mismo dominio en https. El contenido se sirve en el vhost *:443.",code:`<VirtualHost *:80>
+    ServerName granada.cadena.com
+    ServerAlias www.granada.cadena.com
+    Redirect permanent / https://granada.cadena.com/
+</VirtualHost>
+# curl -I http://granada.cadena.com   -> 301  Location: https://granada.cadena.com/
+# Redirigir solo una URL antigua:
+Redirect /recursoantiguo http://www.miejemplo.local/recursonuevo
+# (sin tipo = 302 temporal; con permanent = 301)`},
+
+{t:"HTTPS en Apache dentro de Docker (httpd-ssl.conf)",u:"U1",tipo:"corto",tags:"https ssl docker httpd contenedor httpd-ssl.conf certificado activar mod_ssl loadmodule include 443 apache imagen oficial",expl:"La imagen httpd trae mod_ssl y httpd-ssl.conf comentados: se descomentan en httpd.conf y se ponen server.crt y server.key en conf/. Publicar -p 443:443.",code:`docker run -d --name apache-https-container -p 80:80 -p 443:443 httpd:2.4
+docker exec -it apache-https-container bash
+# --- dentro (cwd = /usr/local/apache2) ---
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 \\
+  -keyout conf/server.key -out conf/server.crt      # rutas que usa httpd-ssl.conf
+sed -i -e 's/^#LoadModule ssl_module/LoadModule ssl_module/' \\
+       -e 's/^#LoadModule socache_shmcb_module/LoadModule socache_shmcb_module/' \\
+       -e 's/^#Include conf\\/extra\\/httpd-ssl.conf/Include conf\\/extra\\/httpd-ssl.conf/' conf/httpd.conf
+# httpd-ssl.conf ya trae <VirtualHost _default_:443> con SSLEngine on y
+#   SSLCertificateFile "/usr/local/apache2/conf/server.crt"
+apachectl configtest && apachectl -k restart
+exit
+curl -k https://localhost`},
+
+/* ===================== U1 · LOGS ===================== */
+{t:"Logs propios por sitio y formato (LogFormat, CustomLog, ErrorLog)",u:"U1",tipo:"corto",tags:"log logs registro acceso errores logformat customlog errorlog transferlog formato common combined por sitio virtualhost personalizado",expl:"Cada vhost puede tener sus propios ficheros. common = IP, usuario, fecha, petición, código y bytes; combined añade Referer y User-Agent.",code:`LogFormat "%h %l %u %t \\"%r\\" %>s %b" common
+LogFormat "%h %l %u %t \\"%r\\" %>s %O \\"%{Referer}i\\" \\"%{User-Agent}i\\"" combined
+# %h IP · %u usuario · %t fecha · %r petición · %>s código · %b bytes
+<VirtualHost *:80>
+    ServerName granada.cadena.com
+    ErrorLog  \${APACHE_LOG_DIR}/granada_error.log
+    CustomLog \${APACHE_LOG_DIR}/granada_access.log combined
+</VirtualHost>
+# Docker (httpd): ErrorLog logs/empresa1_error.log
+#                 CustomLog logs/empresa1_access.log common`},
+
+{t:"Rotar logs con rotatelogs (por tiempo o tamaño)",u:"U1",tipo:"corto",tags:"rotar rotacion logs rotatelogs diario cada dia tamaño 5M 86400 tuberia pipe customlog errorlog dividir",expl:"Apache escribe el log a través de rotatelogs, que abre un fichero nuevo cada 86400 s (un día) o al llegar a un tamaño.",code:`# cada día
+CustomLog "|/usr/bin/rotatelogs /var/log/apache2/access.log 86400" common
+CustomLog "|/usr/bin/rotatelogs -l /var/log/apache2/access.%Y-%m-%d.log 86400" combined
+# cada 5 MB
+CustomLog "|/usr/bin/rotatelogs /var/log/apache2/access.log 5M" common
+# máx. 10 ficheros
+CustomLog "|/usr/bin/rotatelogs -n 10 /var/log/apache2/access.log 5M" common
+ErrorLog  "|/usr/bin/rotatelogs /var/log/apache2/errorlog.%Y-%m-%d-%H_%M_%S 5M"`},
+
+{t:"Rotar logs con logrotate (diario, comprimir, conservar)",u:"U1",tipo:"corto",tags:"logrotate rotar logs diario comprimir compress rotate conservar dias cron probar forzar -d -f etc logrotate.d apache2",expl:"logrotate lo ejecuta cron cada día. Esta configuración rota a diario, guarda 365 ficheros comprimidos y recarga Apache.",code:`# /etc/logrotate.d/apache2
+/var/log/apache2/*.log {
+    # cada día
+    daily
+    # conservar 365
+    rotate 365
+    compress
+    delaycompress
+    missingok
+    notifempty
+    postrotate
+        systemctl reload apache2 > /dev/null
+    endscript
+}
+sudo /usr/sbin/logrotate -d /etc/logrotate.d/apache2   # simular (debug)
+sudo /usr/sbin/logrotate -f /etc/logrotate.conf        # forzar ya
+# /etc/crontab:  0 03 * * * root /usr/sbin/logrotate /etc/logrotate.conf > /dev/null 2>&1`},
+
+{t:"Ver, filtrar y analizar logs de Apache (tail, grep, GoAccess)",u:"U1",tipo:"corto",tags:"ver logs consultar mirar errores tail -f grep 404 401 403 analizar estadisticas goaccess informe html tiempo real access.log error.log",expl:"tail -f sigue el log en directo; grep filtra por código; GoAccess genera estadísticas (visitas, páginas, códigos) en terminal o HTML.",code:`tail -f /var/log/apache2/error.log
+tail -n 50 /var/log/apache2/access.log
+grep " 404 " /var/log/apache2/access.log          # páginas no encontradas
+grep " 401 " /var/log/apache2/access.log          # accesos sin credenciales
+sudo apt install goaccess
+goaccess /var/log/apache2/access.log --log-format=COMBINED
+goaccess /var/log/apache2/access.log --log-format=COMBINED -o informe.html --real-time-html`},
+
+/* ===================== U2 · TOMCAT ===================== */
+{t:"Levantar Tomcat en Docker y explorar sus carpetas",u:"U2",tipo:"corto",tags:"levantar arrancar tomcat docker contenedor tomcat:10.1 8080 webapps webapps.dist 404 server.xml conf logs explorar carpetas",expl:"La imagen oficial trae webapps vacía (404 al abrir localhost:8080); los ejemplos y el Manager están en webapps.dist.",code:`docker run -d --name tomcat-server -p 8080:8080 tomcat:10.1
+docker ps                                 # Up, 0.0.0.0:8080->8080/tcp
+curl -I http://localhost:8080             # 404: webapps vacía
+docker exec -it tomcat-server bash           # cwd = /usr/local/tomcat
+ls webapps                                # vacía
+ls webapps.dist                           # ROOT docs examples manager host-manager
+grep -n "Connector\\|appBase\\|autoDeploy" conf/server.xml
+exit
+# Ver la página de inicio de Tomcat:
+docker exec tomcat-server cp -r /usr/local/tomcat/webapps.dist/ROOT /usr/local/tomcat/webapps/`},
+
+{t:"Desplegar un WAR copiándolo en webapps (despliegue en caliente)",u:"U2",tipo:"corto",tags:"desplegar war subir instalar publicar aplicacion java tomcat webapps copiar docker cp en caliente autodeploy sample.war url contexto",expl:"Con autoDeploy activo, Tomcat detecta el WAR, lo descomprime y lo sirve en /nombre sin reiniciar. El nombre del fichero decide la URL.",code:`# Docker
+docker cp sample.war tomcat-server:/usr/local/tomcat/webapps/
+docker logs tomcat-server | tail     # "Deployment of web application archive ... sample.war"
+curl http://localhost:8080/sample/hello
+# Tomcat instalado a mano / con apt
+sudo cp pedidos.war /opt/tomcat/webapps/
+sudo cp pedidos.war /var/lib/tomcat10/webapps/
+# En la raíz del dominio (http://localhost:8080/):
+sudo cp pedidos.war /var/lib/tomcat10/webapps/ROOT.war
+# Replegar (quitar): borrar el WAR
+docker exec tomcat-server rm /usr/local/tomcat/webapps/sample.war`},
+
+{t:"Crear y listar un WAR con jar",u:"U2",tipo:"corto",tags:"crear generar empaquetar war jar cf tf listar contenido aplicacion java estructura web-inf meta-inf zip",expl:"El WAR es un ZIP con la estructura de la app (WEB-INF/web.xml, classes, lib). -C entra en la carpeta y . empaqueta su contenido.",code:`# Estructura: pedidos/index.jsp  pedidos/WEB-INF/web.xml  WEB-INF/classes  WEB-INF/lib  META-INF/
+jar cf pedidos.war -C pedidos .     # c crear · f fichero · -C carpeta origen
+jar tf pedidos.war                  # listar el contenido
+# Sin JDK:
+cd pedidos && zip -r ../pedidos.war .`},
+
+{t:"Usuarios y roles de Tomcat (tomcat-users.xml)",u:"U2",tipo:"corto",tags:"usuario usuarios roles crear añadir tomcat-users.xml manager-gui manager-script admin-gui host-manager role user password tomcat",expl:"manager-gui = interfaz web del Manager; manager-script = /manager/text (curl, Ant); admin-gui = host-manager. Se lee al arrancar: reiniciar tras editar.",code:`<!-- conf/tomcat-users.xml -->
+<?xml version="1.0" encoding="UTF-8"?>
+<tomcat-users xmlns="http://tomcat.apache.org/xml" version="1.0">
+  <role rolename="manager-gui"/>
+  <role rolename="manager-script"/>
+  <role rolename="usuario"/>
+  <user username="admin"  password="MiClave_123" roles="manager-gui,admin-gui"/>
+  <user username="sadmin" password="MiClave_123" roles="manager-script"/>
+  <user username="usuario1" password="MiClave_123" roles="usuario"/>
+</tomcat-users>
+<!-- Docker: docker cp tomcat-users.xml tomcat-server:/usr/local/tomcat/conf/ && docker restart tomcat-server -->`},
+
+{t:"Habilitar el Manager de Tomcat en Docker y permitir el acceso por IP",u:"U2",tipo:"corto",tags:"manager habilitar activar gestor aplicaciones tomcat docker 403 remoteaddrvalve remotehostvalve valve filtrar restringir denegar context.xml ip permitir acceso webapps.dist manager html",expl:"El Manager está en webapps.dist y su context.xml solo admite 127.0.0.1: desde el anfitrión (172.17.x.x) da 403. Se copia y se amplía el allow.",code:`docker exec tomcat-server cp -r /usr/local/tomcat/webapps.dist/manager /usr/local/tomcat/webapps/
+# context.xml (en el anfitrión):
+<Context antiResourceLocking="false" privileged="true">
+  <Valve className="org.apache.catalina.valves.RemoteAddrValve"
+         allow="127\\.\\d+\\.\\d+\\.\\d+|::1|0:0:0:0:0:0:0:1|172\\.17\\.\\d+\\.\\d+"/>
+</Context>
+docker cp context.xml tomcat-server:/usr/local/tomcat/webapps/manager/META-INF/context.xml
+docker restart tomcat-server
+# http://localhost:8080/manager/html   (usuario con rol manager-gui)
+# Otras válvulas (server.xml o context.xml de cualquier app):
+<Valve className="org.apache.catalina.valves.RemoteAddrValve" deny="127.*"/>
+<Valve className="org.apache.catalina.valves.RemoteHostValve" deny="pc_fp.*"/>`},
+
+{t:"Desplegar, listar y replegar con el Manager por curl (/manager/text)",u:"U2",tipo:"corto",tags:"desplegar replegar undeploy deploy listar list aplicaciones curl manager text remoto manager-script parar arrancar stop start reload",expl:"La interfaz de texto del Manager se usa desde scripts; el usuario necesita el rol manager-script.",code:`curl -u sadmin:MiClave_123 "http://localhost:8080/manager/text/list"
+curl -u sadmin:MiClave_123 -T sample.war "http://localhost:8080/manager/text/deploy?path=/sample&update=true"
+curl -u sadmin:MiClave_123 "http://localhost:8080/manager/text/stop?path=/sample"
+curl -u sadmin:MiClave_123 "http://localhost:8080/manager/text/start?path=/sample"
+curl -u sadmin:MiClave_123 "http://localhost:8080/manager/text/reload?path=/sample"
+curl -u sadmin:MiClave_123 "http://localhost:8080/manager/text/undeploy?path=/sample"
+# Estado del servidor: http://localhost:8080/manager/status/all`},
+
+{t:"web.xml: mapear un servlet a una URL",u:"U2",tipo:"corto",tags:"web.xml descriptor despliegue servlet servlet-mapping url-pattern mapear url session-timeout welcome-file pagina inicio sesion",expl:"servlet declara el nombre y la clase; servlet-mapping une ese nombre con una URL. Va en WEB-INF/web.xml de la aplicación.",code:`<servlet>
+  <servlet-name>hello</servlet-name>
+  <servlet-class>org.ejemplo.HelloServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+  <servlet-name>hello</servlet-name>
+  <url-pattern>/hello</url-pattern>            <!-- /sample/hello -->
+</servlet-mapping>
+<session-config><session-timeout>30</session-timeout></session-config>   <!-- minutos -->
+<welcome-file-list><welcome-file>index.html</welcome-file></welcome-file-list>`},
+
+{t:"web.xml: proteger una aplicación por roles (BASIC)",u:"U2",tipo:"corto",tags:"proteger aplicacion tomcat rol roles security-constraint auth-constraint login-config basic contraseña usuario web.xml restringir 401",expl:"Solo los usuarios con el rol indicado (definidos en tomcat-users.xml) entran. Sin credenciales responde 401.",code:`<security-role><role-name>usuario</role-name></security-role>
+<security-constraint>
+  <web-resource-collection>
+    <web-resource-name>Todo</web-resource-name>
+    <url-pattern>/*</url-pattern>                 <!-- toda la app -->
+  </web-resource-collection>
+  <auth-constraint><role-name>usuario</role-name></auth-constraint>
+</security-constraint>
+<login-config>
+  <auth-method>BASIC</auth-method>
+  <realm-name>Hola</realm-name>
+</login-config>`},
+
+{t:"Logs de Tomcat: registro de accesos (AccessLogValve) y del servidor",u:"U2",tipo:"corto",tags:"logs log registro accesos tomcat accesslogvalve valve localhost_access_log catalina ver consultar pattern docker logs 200 404",expl:"El registro de accesos (una línea por petición) lo escribe la válvula AccessLogValve en server.xml o en el context.xml de una app; el del servidor se ve con docker logs o logs/catalina.*.",code:`<!-- server.xml (dentro de <Host>) o META-INF/context.xml de la app -->
+<Valve className="org.apache.catalina.valves.AccessLogValve"
+       directory="logs" prefix="localhost_access_log" suffix=".txt"
+       pattern="%h %l %u %t &quot;%r&quot; %s %b"/>
+<!-- ver -->
+docker logs tomcat-server
+docker exec tomcat-server sh -c 'tail -n 20 /usr/local/tomcat/logs/localhost_access_log.*.txt'
+tail -f /opt/tomcat/logs/catalina.out          # instalación manual`},
+
+{t:"server.xml: cambiar el puerto o limitar Tomcat a localhost (Connector)",u:"U2",tipo:"corto",tags:"server.xml connector puerto cambiar 8080 8005 8443 address 127.0.0.1 host appbase autodeploy unpackwars engine service configurar tomcat",expl:"El Connector fija el puerto HTTP. address=\"127.0.0.1\" impide el acceso directo desde fuera (útil detrás de Apache, NO en Docker). Reiniciar Tomcat tras editar.",code:`<Server port="8005" shutdown="SHUTDOWN">                 <!-- puerto de apagado -->
+  <Service name="Catalina">
+    <Connector port="8080" protocol="HTTP/1.1" address="127.0.0.1"
+               connectionTimeout="20000" redirectPort="8443"/>
+    <Engine name="Catalina" defaultHost="localhost">
+      <Host name="localhost" appBase="webapps"
+            unpackWARs="true" autoDeploy="true"/>      <!-- despliegue en caliente -->
+    </Engine>
+  </Service>
+</Server>`},
+
+{t:"Dockerfile de Tomcat con un WAR propio",u:"U2",tipo:"corto",tags:"dockerfile tomcat war imagen propia construir build from copy expose 8080 aplicacion java contenedor",expl:"Crea una imagen que ya lleva la aplicación desplegada.",code:`# --- Dockerfile ---
+FROM tomcat:10.1
+COPY pedidos.war /usr/local/tomcat/webapps/
+EXPOSE 8080
+# --- comandos ---
+docker build -t pedidos .
+docker run -d --name pedidos -p 8080:8080 pedidos
+curl http://localhost:8080/pedidos/`},
+
+{t:"Apache como proxy inverso de Tomcat (ProxyPass)",u:"U2",tipo:"corto",tags:"proxy inverso reverse proxypass proxypassreverse apache delante tomcat mod_proxy proxy_http redirigir peticiones 8080 pedidos",expl:"Apache recibe en el puerto 80 y reenvía /pedidos a Tomcat. Requiere los módulos proxy y proxy_http.",code:`sudo a2enmod proxy proxy_http
+# dentro de <VirtualHost *:80> (p. ej. /etc/apache2/sites-available/000-default.conf)
+ProxyPass        "/pedidos" "http://localhost:8080/pedidos"
+ProxyPassReverse "/pedidos" "http://localhost:8080/pedidos"
+sudo apachectl configtest && sudo systemctl reload apache2
+curl http://localhost/pedidos/          # responde Tomcat a través de Apache`},
+
+{t:"Ant: build.xml para compilar y empaquetar (init, compile, build, clean)",u:"U2",tipo:"corto",tags:"ant build.xml compilar empaquetar war jar target depends property javac mkdir delete clean automatizar construir",expl:"Ant ejecuta objetivos (target) en orden según depends. Se lanza con ant (objetivo por defecto) o ant nombre_objetivo.",code:`<project name="pedidos" basedir="." default="build">
+  <property name="src" value="src"/>
+  <property name="build" value="build"/>
+  <target name="init"><mkdir dir="\${build}"/></target>
+  <target name="compile" depends="init">
+    <javac srcdir="\${src}" destdir="\${build}"/>
+  </target>
+  <target name="build" depends="compile">
+    <jar destfile="pedidos.war" basedir="\${build}"/>
+  </target>
+  <target name="clean"><delete dir="\${build}"/></target>
+</project>
+<!-- ant          (ejecuta build y sus dependencias)
+     ant clean -->`},
+
+{t:"Ant: desplegar, parar, arrancar y replegar en Tomcat (catalina-ant)",u:"U2",tipo:"corto",tags:"ant desplegar deploy undeploy replegar start stop catalina-ant.jar taskdef manager text remoto tomcat build.xml",expl:"Las órdenes (task) de catalina-ant usan el Manager de texto: el usuario necesita el rol manager-script. Copiar antes catalina-ant.jar en la carpeta lib de Ant.",code:`cp /opt/tomcat/lib/catalina-ant.jar /usr/share/ant/lib/
+<project name="Ejemplo" default="deploy" basedir=".">
+  <property name="url" value="http://localhost:8080/manager/text"/>
+  <taskdef name="deploy"   classname="org.apache.catalina.ant.DeployTask"/>
+  <taskdef name="undeploy" classname="org.apache.catalina.ant.UndeployTask"/>
+  <taskdef name="start"    classname="org.apache.catalina.ant.StartTask"/>
+  <taskdef name="stop"     classname="org.apache.catalina.ant.StopTask"/>
+  <target name="deploy">
+    <deploy url="\${url}" username="sadmin" password="MiClave_123"
+            path="/ejemplo" update="true" localWar="/srv/webapps/Ejemplo.war"/>
+  </target>
+  <target name="parar"><stop url="\${url}" username="sadmin" password="MiClave_123" path="/ejemplo"/></target>
+  <target name="arrancar"><start url="\${url}" username="sadmin" password="MiClave_123" path="/ejemplo"/></target>
+  <target name="quitar"><undeploy url="\${url}" username="sadmin" password="MiClave_123" path="/ejemplo"/></target>
+</project>
+<!-- ant deploy · ant parar · ant arrancar · ant quitar -->`},
+
+{t:"Maven: pom.xml mínimo para generar un WAR",u:"U2",tipo:"corto",tags:"maven pom.xml mvn package dependencias groupid artifactid version packaging war construir declarativo maven central",expl:"Maven es declarativo: el pom.xml declara las coordenadas, el empaquetado y las dependencias, que descarga solo de Maven Central. mvn package deja el WAR en target/.",code:`<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.ejemplo</groupId>          <!-- coordenadas -->
+  <artifactId>pedidos</artifactId>
+  <version>1.0</version>
+  <packaging>war</packaging>              <!-- genera un WAR -->
+  <dependencies>
+    <dependency>
+      <groupId>jakarta.servlet</groupId>
+      <artifactId>jakarta.servlet-api</artifactId>
+      <version>6.0.0</version>
+      <scope>provided</scope>             <!-- ya lo trae Tomcat -->
+    </dependency>
+  </dependencies>
+</project>
+<!-- mvn package   ->  target/pedidos-1.0.war -->`},
+
+{t:"WildFly en Docker y empaquetar un EAR",u:"U2",tipo:"corto",tags:"wildfly jboss docker ear application.xml servidor aplicaciones jakarta ee consola 9990 add-user empaquetar",expl:"WildFly cubre todo Jakarta EE. La consola de administración está en el 9990 y necesita un usuario creado con add-user.sh. Un EAR agrupa varios módulos (WAR, JAR).",code:`docker pull jboss/wildfly
+docker run -d --name wildfly-server -p 8080:8080 -p 9990:9990 jboss/wildfly
+docker exec -it wildfly-server /opt/jboss/wildfly/bin/add-user.sh admin MiClave_123
+# consola: http://localhost:9990
+# EAR: META-INF/application.xml
+<application version="7">
+  <display-name>EnterpriseApplication1</display-name>
+  <module><web><web-uri>aplicacion-war.war</web-uri><context-root>/otroejemplo</context-root></web></module>
+</application>
+jar cf ejemplo.ear -C ruta_a_la_aplicacion .`},
+
+/* ===================== U3 · FTP / SFTP ===================== */
+{t:"Servidor SFTP en Docker (atmoz/sftp) y conectarse",u:"U3",tipo:"corto",tags:"sftp servidor docker atmoz crear usuario enjaulado conectar 2222 22 ssh subir archivos contenedor levantar",expl:"usuario:clave:UID crea el usuario ya enjaulado en /home/usuario. Se conecta por el puerto publicado (2222).",code:`docker run -d --name sftp-server -p 2222:22 atmoz/sftp usuario1:MiClave_123:1001
+# Con carpeta persistente:
+docker run -d --name sftp-server -p 2222:22 -v webvol:/home/usuario1/web atmoz/sftp usuario1:MiClave_123:1001
+docker exec sftp-server chown 1001:100 /home/usuario1/web   # si no, put da Permission denied
+sftp -P 2222 usuario1@localhost       # "yes" a la huella; la clave no se ve al escribir`},
+
+{t:"Órdenes del cliente sftp (subir, bajar, listar)",u:"U3",tipo:"corto",tags:"sftp cliente ordenes comandos subir put bajar descargar get listar ls lls cd lcd pwd lpwd mkdir rm bye salir local remoto",expl:"Las órdenes con l delante (lls, lcd, lpwd) actúan en el equipo local; sin l, en el servidor.",code:`sftp -P 2222 usuario1@localhost
+pwd              # carpeta en el servidor
+lpwd             # carpeta en mi equipo
+ls               # listar servidor
+lls              # listar mi equipo
+cd web           # cambiar en el servidor
+lcd C:\\sitio     # cambiar en mi equipo
+put index.html   # subir
+get informe.pdf  # descargar
+mkdir imagenes   # crear carpeta en el servidor
+rm viejo.html    # borrar en el servidor
+bye              # salir`},
+
+{t:"Órdenes del cliente ftp (binary, mget, mput)",u:"U3",tipo:"corto",tags:"ftp cliente ordenes comandos conectar open subir put mput bajar get mget binary ascii modo binario listar delete rename bye",expl:"En FTP los ficheros que no son texto (zip, imágenes, exe) se transfieren en modo binary o se corrompen.",code:`ftp 192.168.200.250        # o: ftp  y luego  open servidor
+ls
+cd carpeta
+lcd C:\\temp
+binary                     # modo binario (zip, imágenes, exe)
+ascii                      # modo texto (.txt, .html)
+get archivo.zip
+mget *.zip                 # varios
+put index.html
+mput *.html
+mkdir nueva
+rename viejo.html nuevo.html
+delete archivo.txt
+bye`},
+
+{t:"vsftpd: enjaular usuarios locales, modo pasivo y límites",u:"U3",tipo:"corto",tags:"vsftpd vsftpd.conf enjaular jaula chroot chroot_local_user pasivo pasv_min_port pasv_max_port anonimo local_enable write_enable max_clients max_per_ip configurar ftp",expl:"Configuración típica de /etc/vsftpd.conf: sin anónimo, usuarios locales con escritura y enjaulados, y rango de puertos pasivos (abrirlo en el cortafuegos).",code:`# /etc/vsftpd.conf
+listen=YES
+# sin anónimo
+anonymous_enable=NO
+# usuarios del sistema
+local_enable=YES
+# pueden subir
+write_enable=YES
+# enjaulados en su home
+chroot_local_user=YES
+allow_writeable_chroot=YES
+# modo pasivo
+pasv_enable=YES
+pasv_min_port=49152
+pasv_max_port=49200
+max_clients=20
+max_per_ip=3
+# todos aterrizan en la web
+local_root=/var/www/html
+sudo systemctl restart vsftpd`},
+
+{t:"OpenSSH: usuario SFTP enjaulado (ChrootDirectory)",u:"U3",tipo:"corto",tags:"openssh sshd_config sftp enjaulado jaula chroot chrootdirectory forcecommand internal-sftp match user usuario solo sftp sin shell",expl:"El usuario solo puede usar SFTP y queda encerrado en su carpeta. La carpeta de la jaula debe ser de root; el usuario escribe en una subcarpeta suya.",code:`# al final de /etc/ssh/sshd_config
+Match User usuario1
+    ChrootDirectory /home/usuario1
+    # solo SFTP, sin consola
+    ForceCommand internal-sftp
+    AllowTcpForwarding no
+    X11Forwarding no
+sudo chown root:root /home/usuario1
+sudo mkdir /home/usuario1/web && sudo chown usuario1:usuario1 /home/usuario1/web
+sudo systemctl restart ssh
+sftp usuario1@servidor          # pwd -> /   ;  cd .. no sale de la jaula`},
+
+{t:"ProFTPD: instalar, enjaular (DefaultRoot) y limitar conexiones",u:"U3",tipo:"corto",tags:"proftpd instalar proftpd.conf enjaular defaultroot limitar conexiones maxclients maxclientsperuser maxinstances pasivo passiveports servername port timeoutidle reiniciar",expl:"Directivas principales de /etc/proftpd/proftpd.conf. DefaultRoot ~ encierra a cada usuario en su home. Reiniciar tras editar.",code:`sudo apt-get install proftpd
+# /etc/proftpd/proftpd.conf
+ServerName        "Servidor de Archivos"
+Port              21
+# enjaular en su home
+DefaultRoot       ~
+# máximo a la vez
+MaxClients        20
+# conexiones por usuario
+MaxClientsPerUser 3
+MaxInstances      30
+TimeoutIdle       1200
+# rango pasivo (abrir en cortafuegos)
+PassivePorts      49152 49200
+sudo /etc/init.d/proftpd restart
+# /etc/ftpusers = usuarios del sistema que NO pueden entrar (root...)`},
+
+{t:"ProFTPD: crear usuarios virtuales con ftpasswd",u:"U3",tipo:"corto",tags:"proftpd usuarios virtuales crear añadir ftpasswd authuserfile requirevalidshell bin false sucursal usuario ftp sin cuenta sistema",expl:"Los usuarios virtuales solo existen para el FTP. Usan el UID del usuario ftp y shell /bin/false, por eso hace falta RequireValidShell off.",code:`id ftp                                      # ver UID del usuario ftp
+sudo ftpasswd --passwd --name user-empresa1 --file /etc/passwd.usuarios.virtuales \\
+  --uid $(id -u ftp) --home /var/ftp/empresa1 --shell /bin/false   # pide la clave
+sudo mkdir -p /var/ftp/empresa1 && sudo chown ftp /var/ftp/empresa1
+# proftpd.conf
+AuthUserFile /etc/passwd.usuarios.virtuales
+RequireValidShell off
+DefaultRoot ~
+sudo /etc/init.d/proftpd restart
+ftp 192.168.200.250          # entrar como user-empresa1`},
+
+{t:"ProFTPD: acceso anónimo de solo lectura",u:"U3",tipo:"corto",tags:"proftpd anonimo anonymous solo lectura descargas publicas limit write denyall useralias ftp sin contraseña anonrequirepassword",expl:"Bloque Anonymous: se entra como anonymous o ftp, en la carpeta de ftp, y se bloquea la escritura con Limit WRITE.",code:`<Anonymous ~ftp>
+   User ftp
+   Group nogroup
+   # anonymous = ftp
+   UserAlias anonymous ftp
+   RequireValidShell off
+   MaxClients 10
+   DisplayLogin welcome.msg
+   <Directory *>
+      <Limit WRITE>
+         # nadie puede subir ni borrar
+         DenyAll
+      </Limit>
+   </Directory>
+</Anonymous>
+# Permitir escribir solo desde una red:
+#   <Limit WRITE>  Order allow,deny  Allow from 192.168.200.  Deny from all  </Limit>`},
+
+{t:"ProFTPD: hosts virtuales por sucursal (por nombre o por IP)",u:"U3",tipo:"corto",tags:"proftpd virtualhost hosts virtuales sucursal empresa dominio ip puerto virtuals.conf include defaultroot varios sitios ftp",expl:"Cada sucursal con su nombre, carpeta y usuarios. Por nombre cada uno necesita un puerto distinto; por IP no.",code:`# proftpd.conf:  Include /etc/proftpd/virtuals.conf
+<VirtualHost ftp.empresa1.com>
+   # por nombre: puerto propio
+   Port 2121
+   ServerName "Servidor FTP empresa1"
+   AuthUserFile /etc/passwd.usuarios.virtuales
+   DefaultRoot /var/ftp/empresa1/
+   RequireValidShell off
+   TransferLog /var/log/proftpd/empresa1.log
+</VirtualHost>
+# por IP: sin Port
+<VirtualHost 192.168.200.252>
+   ServerName "Servidor FTP empresa2"
+   AuthUserFile /etc/passwd.usuarios.virtuales
+   DefaultRoot /var/ftp/empresa2/
+   RequireValidShell off
+</VirtualHost>`},
+
+{t:"ProFTPD: cuotas de disco por usuario (ftpquota)",u:"U3",tipo:"corto",tags:"cuota cuotas limite espacio disco ftpquota quotaengine gb subida bajada usuario limitar tamaño proftpd",expl:"Se activa QuotaEngine, se crean las tablas y se añade un límite por usuario (por ejemplo 2 GB de subida).",code:`# proftpd.conf
+<IfModule mod_quotatab.c>
+QuotaEngine on
+QuotaLog /var/log/proftpd/quota.log
+<IfModule mod_quotatab_file.c>
+QuotaLimitTable file:/etc/proftpd/ftpquota.limittab
+QuotaTallyTable file:/etc/proftpd/ftpquota.tallytab
+</IfModule>
+</IfModule>
+# comandos (dentro de /etc/proftpd)
+ftpquota --create-table --type=limit --table-path=/etc/proftpd/ftpquota.limittab
+ftpquota --create-table --type=tally --table-path=/etc/proftpd/ftpquota.tallytab
+ftpquota --add-record --type=limit --name=user-empresa1 --quota-type=user --bytes-upload=2 --units=Gb --table-path=/etc/proftpd/ftpquota.limittab
+ftpquota --show-records --type=limit --table-path=/etc/proftpd/ftpquota.limittab
+ftpquota --delete-record --type=limit --name=user-empresa1 --quota-type=user --table-path=/etc/proftpd/ftpquota.limittab`},
+
+{t:"FTPS: cifrar ProFTPD con TLS explícito",u:"U3",tipo:"corto",tags:"ftps tls ssl cifrar ftp seguro proftpd tls.conf certificado proftpd-gencert openssl auth tls explicito 990 implicito",expl:"FTPS = FTP con TLS (puerto 21 con AUTH TLS, o 990 implícito). Se crea un certificado y se activa tls.conf.",code:`sudo openssl req -x509 -newkey rsa:2048 -nodes -days 3650 \\
+  -keyout /etc/ssl/private/proftpd.key -out /etc/ssl/certs/proftpd.crt
+# o:  sudo proftpd-gencert
+sudo chmod 0600 /etc/ssl/private/proftpd.key
+sudo chmod 0644 /etc/ssl/certs/proftpd.crt
+# proftpd.conf:  Include /etc/proftpd/tls.conf
+# /etc/proftpd/tls.conf (descomentar):
+TLSEngine on
+TLSLog /var/log/proftpd/tls.log
+TLSProtocol TLSv1.2
+TLSRSACertificateFile /etc/ssl/certs/proftpd.crt
+TLSRSACertificateKeyFile /etc/ssl/private/proftpd.key
+# obliga a cifrar
+TLSRequired on
+sudo /etc/init.d/proftpd restart
+tail -f /var/log/proftpd/tls.log`},
+
+{t:"Abrir el cortafuegos para FTP pasivo, SFTP y web (ufw)",u:"U3",tipo:"corto",tags:"cortafuegos firewall ufw abrir puerto permitir allow 21 22 20 pasivo rango 49152 49200 80 443 ftp sftp",expl:"FTP necesita el 21 y el rango pasivo configurado; SFTP solo el 22; la web 80 y 443.",code:`sudo ufw allow 21/tcp                 # control FTP
+sudo ufw allow 49152:49200/tcp        # datos en modo pasivo
+sudo ufw allow 22/tcp                 # SFTP / SSH
+sudo ufw allow 80/tcp && sudo ufw allow 443/tcp
+sudo ufw enable
+sudo ufw status`},
+
+/* ===================== EJERCICIOS COMPLETOS ===================== */
+{t:"Dos sitios por nombre en Apache con Docker (empresa1 y empresa2)",u:"U1",tipo:"completo",tags:"ejercicio completo virtualhost vhost dos sitios dominios por nombre apache docker httpd empresa1 empresa2 serveralias httpd-vhosts.conf include hosts curl",expl:"Servir www.empresa1.com (alias empresa1.com) y www.empresa2.com desde un contenedor httpd:2.4. El primer VirtualHost es el sitio por defecto si el Host no coincide con ninguno.",files:[["comandos.sh",`docker run -d --name apache_server -p 80:80 httpd:2.4
+docker exec -it apache_server bash
+# --- dentro del contenedor (cwd = /usr/local/apache2) ---
+mkdir -p htdocs/empresa1 htdocs/empresa2
+echo "<h1>Empresa 1</h1>" > htdocs/empresa1/index.html
+echo "<h1>Empresa 2</h1>" > htdocs/empresa2/index.html
+cat > conf/extra/httpd-vhosts.conf <<'EOF'
+<VirtualHost *:80>
+    ServerName www.empresa1.com
+    ServerAlias empresa1.com
+    DocumentRoot "/usr/local/apache2/htdocs/empresa1"
+    <Directory "/usr/local/apache2/htdocs/empresa1">
+        Options -Indexes
+        Require all granted
+    </Directory>
+    ErrorLog logs/empresa1_error.log
+    CustomLog logs/empresa1_access.log common
+</VirtualHost>
+<VirtualHost *:80>
+    ServerName www.empresa2.com
+    DocumentRoot "/usr/local/apache2/htdocs/empresa2"
+</VirtualHost>
+EOF
+echo "Include conf/extra/httpd-vhosts.conf" >> conf/httpd.conf   # activar vhosts
+apachectl configtest && apachectl restart
+exit`],["hosts",`# Windows (como administrador): C:\\Windows\\System32\\drivers\\etc\\hosts   ·  Linux: /etc/hosts
+127.0.0.1   www.empresa1.com empresa1.com www.empresa2.com`],["probar.sh",`curl -H "Host: empresa1.com" http://localhost       # <h1>Empresa 1</h1>
+curl -H "Host: www.empresa2.com" http://localhost   # <h1>Empresa 2</h1>
+curl http://www.empresa1.com                         # tras editar hosts
+docker exec apache_server tail /usr/local/apache2/logs/empresa1_access.log`]]},
+
+{t:"HTTPS + redirección + /admin protegido con usuario e IP + rotación de logs (Debian)",u:"U1",tipo:"completo",tags:"ejercicio completo https ssl certificado autofirmado redirigir http a https 301 admin proteger contraseña usuario ip requireall rotatelogs logs debian apache sucursal granada",expl:"Sucursal granada.cadena.com: certificado autofirmado, HTTP redirigido a HTTPS, /admin con usuario (Basic) Y desde la red 192.168.200.x, logs propios y rotación diaria. Comprobaciones: http -> 301; /admin sin usuario -> 401; con usuario desde la red -> 200.",files:[["comandos.sh",`sudo apt install apache2 apache2-utils openssl
+sudo mkdir -p /var/www/granada/admin
+echo "Granada" | sudo tee /var/www/granada/index.html
+echo "Admin" | sudo tee /var/www/granada/admin/index.html
+sudo chown -R www-data:www-data /var/www/granada && sudo chmod -R 755 /var/www/granada
+# Certificado autofirmado (Common Name = granada.cadena.com)
+sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \\
+  -keyout /etc/ssl/private/granada.key -out /etc/ssl/certs/granada.crt
+# Usuario para /admin (-c solo la primera vez: crea el fichero)
+sudo htpasswd -c /etc/apache2/lista_de_usuarios usuario1
+sudo a2enmod ssl auth_basic authn_file authz_user
+# -> copiar granada.conf en /etc/apache2/sites-available/granada.conf
+grep "Listen 443" /etc/apache2/ports.conf
+sudo a2ensite granada.conf && sudo apachectl configtest && sudo systemctl reload apache2`],["granada.conf",`<VirtualHost *:80>
+    ServerName granada.cadena.com
+    ServerAlias www.granada.cadena.com
+    # HTTP -> HTTPS (301)
+    Redirect permanent / https://granada.cadena.com/
+</VirtualHost>
+<VirtualHost *:443>
+    ServerName granada.cadena.com
+    ServerAlias www.granada.cadena.com
+    DocumentRoot /var/www/granada
+    SSLEngine on
+    SSLCertificateFile    /etc/ssl/certs/granada.crt
+    SSLCertificateKeyFile /etc/ssl/private/granada.key
+    SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1
+    SSLCipherSuite HIGH:!aNULL:!MD5:!RC4:!3DES
+    SSLHonorCipherOrder on
+    <Directory /var/www/granada>
+        Options -Indexes
+        AllowOverride None
+        Require all granted
+    </Directory>
+    <Directory /var/www/granada/admin>
+        AuthType Basic
+        AuthName "Administracion Granada"
+        AuthBasicProvider file
+        AuthUserFile /etc/apache2/lista_de_usuarios
+        <RequireAll>
+            # usuario válido
+            Require valid-user
+            # Y desde la red interna
+            Require ip 192.168.200
+        </RequireAll>
+    </Directory>
+    ErrorLog \${APACHE_LOG_DIR}/granada_error.log
+    # rota cada día
+    CustomLog "|/usr/bin/rotatelogs /var/log/apache2/granada_access.log 86400" combined
+</VirtualHost>`],["probar.sh",`# /etc/hosts:  192.168.200.250  granada.cadena.com www.granada.cadena.com
+curl -kI http://granada.cadena.com                         # 301
+curl -k https://granada.cadena.com/admin/                   # 401
+curl -k -u usuario1 https://granada.cadena.com/admin/       # 200 (desde 192.168.200.x)
+tail -f /var/log/apache2/granada_error.log
+ls /var/log/apache2/granada_access.log*`]]},
+
+{t:"Apache + HTTPS + zona protegida en Docker (ejercicio completo)",u:"U1",tipo:"completo",tags:"ejercicio completo apache docker dockerfile https ssl certificado zona protegida contraseña htpasswd redirigir http https imagen propia build run httpd 443 admin",expl:"Imagen propia de httpd:2.4 con certificado autofirmado, redirección de HTTP a HTTPS y /admin protegido con usuario y contraseña. Todo se configura al construir la imagen; cambiar dominio, usuario y clave según el enunciado.",files:[["Dockerfile",`FROM httpd:2.4
+WORKDIR /usr/local/apache2
+RUN apt-get update && apt-get install -y openssl
+# Certificado autofirmado (-subj evita las preguntas interactivas)
+RUN mkdir -p conf/ssl && openssl req -x509 -nodes -days 365 -newkey rsa:2048 \\
+    -subj "/CN=granada.cadena.com" \\
+    -keyout conf/ssl/server.key -out conf/ssl/server.crt
+# Usuario de la zona protegida (-b: clave en la línea, sin preguntar)
+RUN htpasswd -cb /usr/local/apache2/lista_de_usuarios usuario1 MiClave_123
+COPY web/ htdocs/granada/
+COPY granada.conf conf/extra/granada.conf
+# Activar mod_ssl y cargar la configuración propia
+RUN sed -i -e 's/^#LoadModule ssl_module/LoadModule ssl_module/' \\
+           -e 's/^#LoadModule socache_shmcb_module/LoadModule socache_shmcb_module/' conf/httpd.conf \\
+ && echo "Include conf/extra/granada.conf" >> conf/httpd.conf
+EXPOSE 80 443`],["granada.conf",`Listen 443
+<VirtualHost *:80>
+    ServerName granada.cadena.com
+    # HTTP -> HTTPS
+    Redirect permanent / https://granada.cadena.com/
+</VirtualHost>
+<VirtualHost *:443>
+    ServerName granada.cadena.com
+    DocumentRoot "/usr/local/apache2/htdocs/granada"
+    SSLEngine on
+    SSLCertificateFile    "/usr/local/apache2/conf/ssl/server.crt"
+    SSLCertificateKeyFile "/usr/local/apache2/conf/ssl/server.key"
+    SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1
+    <Directory "/usr/local/apache2/htdocs/granada">
+        Options -Indexes
+        Require all granted
+    </Directory>
+    <Directory "/usr/local/apache2/htdocs/granada/admin">
+        AuthType Basic
+        AuthName "Zona segura"
+        AuthBasicProvider file
+        AuthUserFile "/usr/local/apache2/lista_de_usuarios"
+        Require valid-user
+    </Directory>
+    ErrorLog logs/granada_error.log
+    CustomLog logs/granada_access.log combined
+</VirtualHost>`],["comandos.sh",`# Carpeta del proyecto: Dockerfile  granada.conf  web/index.html  web/admin/index.html
+mkdir -p web/admin
+echo "<h1>Granada</h1>" > web/index.html
+echo "<h1>Admin</h1>" > web/admin/index.html
+docker build -t apache-https .
+docker run -d --name apache-https-container -p 80:80 -p 443:443 apache-https
+docker ps
+docker exec apache-https-container apachectl configtest     # Syntax OK
+docker logs apache-https-container
+# hosts: 127.0.0.1 granada.cadena.com
+curl -I http://granada.cadena.com                           # 301 -> https
+curl -k https://granada.cadena.com                          # <h1>Granada</h1>
+curl -kI https://granada.cadena.com/admin/                  # 401
+curl -k -u usuario1:MiClave_123 https://granada.cadena.com/admin/   # 200
+docker exec apache-https-container tail /usr/local/apache2/logs/granada_access.log`]]},
+
+{t:"Dos sucursales con VirtualHost en Debian (granada y malaga) con logs propios",u:"U1",tipo:"completo",tags:"ejercicio completo dos sucursales virtualhost debian granada malaga sitios dominios sites-available a2ensite logs propios hosts cadena apache",expl:"Dos dominios en el mismo servidor Apache de Debian, cada uno con su carpeta y sus logs, y zona .htaccess permitida.",files:[["comandos.sh",`sudo apt install apache2 apache2-utils
+sudo mkdir -p /var/www/granada /var/www/malaga
+echo "<h1>Granada</h1>" | sudo tee /var/www/granada/index.html
+echo "<h1>Malaga</h1>"  | sudo tee /var/www/malaga/index.html
+sudo chown -R www-data:www-data /var/www/granada /var/www/malaga
+sudo chmod -R 755 /var/www/granada /var/www/malaga
+# -> crear granada.conf y malaga.conf en /etc/apache2/sites-available/
+sudo a2ensite granada.conf malaga.conf
+sudo apachectl configtest
+sudo systemctl reload apache2`],["granada.conf",`<VirtualHost *:80>
+    ServerName granada.cadena.com
+    ServerAlias www.granada.cadena.com
+    DocumentRoot "/var/www/granada"
+    <Directory "/var/www/granada">
+        Options -Indexes
+        AllowOverride AuthConfig
+        Require all granted
+    </Directory>
+    ErrorLog \${APACHE_LOG_DIR}/granada_error.log
+    CustomLog \${APACHE_LOG_DIR}/granada_access.log combined
+</VirtualHost>`],["malaga.conf",`<VirtualHost *:80>
+    ServerName malaga.cadena.com
+    ServerAlias www.malaga.cadena.com
+    DocumentRoot "/var/www/malaga"
+    <Directory "/var/www/malaga">
+        Options -Indexes
+        AllowOverride AuthConfig
+        Require all granted
+    </Directory>
+    ErrorLog \${APACHE_LOG_DIR}/malaga_error.log
+    CustomLog \${APACHE_LOG_DIR}/malaga_access.log combined
+</VirtualHost>`],["probar.sh",`# /etc/hosts del cliente:
+# 192.168.200.250  granada.cadena.com www.granada.cadena.com malaga.cadena.com www.malaga.cadena.com
+curl http://www.granada.cadena.com      # Granada
+curl http://malaga.cadena.com           # Malaga
+tail /var/log/apache2/malaga_access.log`]]},
+
+{t:"Publicar una web propia con nginx en Docker (Dockerfile + nginx.conf)",u:"U1",tipo:"completo",tags:"ejercicio completo nginx docker dockerfile web propia publicar nginx.conf alpine build run hello-world 8080",expl:"Comprobar Docker, crear una imagen nginx:alpine con configuración y página propias y publicarla en el puerto 8080. Si cambia el HTML hay que reconstruir la imagen.",files:[["Dockerfile",`# imagen base ligera
+FROM nginx:alpine
+# sustituye el sitio por defecto
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+# carpeta que publica nginx
+COPY index.html /usr/share/nginx/html/
+EXPOSE 80`],["nginx.conf",`server {
+    listen 80;
+    server_name localhost;
+    root /usr/share/nginx/html;
+    index index.html;
+}`],["index.html",`<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Mi web</title></head>
+<body><h1>Mi web en nginx</h1></body></html>`],["comandos.sh",`docker run hello-world                  # comprobar Docker
+docker build -t mi-web-local .           # el punto = contexto (carpeta actual)
+docker run -d --name mi-contenedor-web -p 8080:80 mi-web-local
+docker ps                                # puertos 0.0.0.0:8080->80/tcp
+curl http://localhost:8080               # o abrir en el navegador
+docker logs mi-contenedor-web
+# tras cambiar index.html:
+docker rm -f mi-contenedor-web && docker build -t mi-web-local . && docker run -d --name mi-contenedor-web -p 8080:80 mi-web-local`]]},
+
+{t:"Logs de Apache: formato propio, rotación diaria con logrotate y análisis con GoAccess",u:"U1",tipo:"completo",tags:"ejercicio completo logs registro formato logformat customlog rotar logrotate diario conservar comprimir analizar goaccess informe estadisticas apache",expl:"Registrar los accesos de un sitio en formato combined, rotarlos a diario conservando un año y generar un informe HTML de estadísticas.",files:[["granada.conf (fragmento)",`<VirtualHost *:80>
+    ServerName granada.cadena.com
+    DocumentRoot /var/www/granada
+    ErrorLog  \${APACHE_LOG_DIR}/granada_error.log
+    CustomLog \${APACHE_LOG_DIR}/granada_access.log combined
+</VirtualHost>
+# combined = "%h %l %u %t \\"%r\\" %>s %O \\"%{Referer}i\\" \\"%{User-Agent}i\\""`],["/etc/logrotate.d/apache2",`/var/log/apache2/*.log {
+    daily
+    rotate 365
+    compress
+    delaycompress
+    missingok
+    notifempty
+    postrotate
+        systemctl reload apache2 > /dev/null
+    endscript
+}`],["comandos.sh",`sudo apachectl configtest && sudo systemctl reload apache2
+curl http://granada.cadena.com/ ; curl http://granada.cadena.com/noexiste   # generar 200 y 404
+tail -n 5 /var/log/apache2/granada_access.log
+grep " 404 " /var/log/apache2/granada_access.log
+sudo /usr/sbin/logrotate -d /etc/logrotate.d/apache2      # simular
+sudo /usr/sbin/logrotate -f /etc/logrotate.conf           # forzar la rotación
+ls /var/log/apache2/                                      # granada_access.log.1 ...
+sudo apt install goaccess
+goaccess /var/log/apache2/granada_access.log --log-format=COMBINED -o informe.html
+# Alternativa sin logrotate (en el vhost):
+# CustomLog "|/usr/bin/rotatelogs /var/log/apache2/granada_access.log 86400" combined`]]},
+
+{t:"Tomcat en Docker: desplegar WAR, habilitar el Manager con usuarios y ver el log de accesos",u:"U2",tipo:"completo",tags:"ejercicio completo tomcat docker desplegar war sample manager habilitar usuarios roles tomcat-users context.xml remoteaddrvalve 403 logs accesos curl manager text",expl:"Tomcat 10.1 en Docker: desplegar sample.war, habilitar el Manager (está en webapps.dist), crear usuarios con roles y ver el log de accesos. tomcat-users.xml y context.xml se escriben en el anfitrión y se copian con docker cp.",files:[["comandos.sh",`docker run -d --name tomcat-server -p 8080:8080 tomcat:10.1
+curl -I http://localhost:8080                       # 404: webapps vacía
+docker cp sample.war tomcat-server:/usr/local/tomcat/webapps/
+docker logs tomcat-server | tail                       # "Deployment of web application archive ... sample.war"
+curl http://localhost:8080/sample/hello
+# Manager
+docker exec tomcat-server cp -r /usr/local/tomcat/webapps.dist/manager /usr/local/tomcat/webapps/
+docker cp tomcat-users.xml tomcat-server:/usr/local/tomcat/conf/tomcat-users.xml
+docker cp context.xml tomcat-server:/usr/local/tomcat/webapps/manager/META-INF/context.xml
+docker restart tomcat-server
+# Navegador: http://localhost:8080/manager/html (admin) -> Parar, Arrancar, Recargar, Replegar, subir WAR
+curl -u sadmin:MiClave_123 "http://localhost:8080/manager/text/list"
+curl -u sadmin:MiClave_123 -T sample.war "http://localhost:8080/manager/text/deploy?path=/sample2&update=true"
+curl http://localhost:8080/sample/noexiste          # genera un 404 en el log
+docker exec tomcat-server sh -c 'tail -n 5 /usr/local/tomcat/logs/localhost_access_log.*.txt'`],["tomcat-users.xml",`<?xml version="1.0" encoding="UTF-8"?>
+<tomcat-users xmlns="http://tomcat.apache.org/xml" version="1.0">
+  <role rolename="manager-gui"/>
+  <role rolename="manager-script"/>
+  <user username="admin"  password="MiClave_123" roles="manager-gui"/>     <!-- web -->
+  <user username="sadmin" password="MiClave_123" roles="manager-script"/>  <!-- curl/Ant -->
+</tomcat-users>`],["context.xml",`<!-- webapps/manager/META-INF/context.xml : permite el anfitrión a través de la red de Docker -->
+<Context antiResourceLocking="false" privileged="true">
+  <Valve className="org.apache.catalina.valves.RemoteAddrValve"
+         allow="127\\.\\d+\\.\\d+\\.\\d+|::1|0:0:0:0:0:0:0:1|172\\.17\\.\\d+\\.\\d+"/>
+</Context>`]]},
+
+{t:"Tomcat en Docker paso a paso: comprobaciones (404, carpetas, despliegue, web.xml, log)",u:"U2",tipo:"completo",tags:"ejercicio completo paso a paso comprobar comprobaciones verificar tomcat docker 404 webapps webapps.dist server.xml grep sample war web.xml servlet-mapping log accesos 200 404",expl:"Secuencia completa de comprobaciones: Tomcat arrancado (404 + docker ps), carpetas y server.xml, app desplegada, descriptor web.xml y registro de accesos con un 200 y un 404.",files:[["comandos.sh",`# 1) Tomcat arrancado: 404 en http://localhost:8080 + docker ps
+docker run -d --name tomcat-server -p 8080:8080 tomcat:10.1
+docker ps
+# 2) Carpetas y server.xml
+docker exec -it tomcat-server bash
+ls webapps                    # vacía
+ls webapps.dist               # ROOT docs examples manager host-manager
+grep -n "Connector\\|appBase\\|autoDeploy" conf/server.xml
+exit
+# 3) Desplegar y abrir http://localhost:8080/sample/hello
+docker cp sample.war tomcat-server:/usr/local/tomcat/webapps/
+docker logs tomcat-server | tail
+# 4) Descriptor (bloque <servlet-mapping>)
+docker exec tomcat-server cat /usr/local/tomcat/webapps/sample/WEB-INF/web.xml
+# 5) Registro de accesos: pedir /sample/ (200) y /sample/noexiste (404)
+curl http://localhost:8080/sample/ ; curl http://localhost:8080/sample/noexiste
+docker exec tomcat-server sh -c 'tail -n 20 /usr/local/tomcat/logs/localhost_access_log.*.txt'`],["preguntas_tipicas.txt",`1) 404 al arrancar: la imagen oficial trae webapps vacía por seguridad; los ejemplos están en webapps.dist.
+2) Al copiar un WAR en webapps, con autoDeploy activo Tomcat lo descomprime en una carpeta con su nombre
+   y arranca la aplicación sin reiniciar (despliegue en caliente): sample.war -> /sample.
+3) web.xml (WEB-INF) es el descriptor de despliegue: qué servlet atiende cada URL (servlet-mapping),
+   seguridad, sesión y páginas de inicio o error.`]]},
+
+{t:"Crear un WAR propio protegido por rol con log de accesos propio",u:"U2",tipo:"completo",tags:"ejercicio completo crear war propio aplicacion jsp index.jsp empaquetar jar proteger rol usuario basic web.xml security-constraint accesslogvalve context.xml tomcat desplegar",expl:"Aplicación \"hola\" con index.jsp, empaquetada en WAR, protegida con el rol usuario (BASIC) y con su propio registro de accesos. Para publicarla en la raíz copiarla como ROOT.war.",files:[["comandos.sh",`mkdir -p hola/WEB-INF hola/META-INF
+echo '<html><body>Hola <%= new java.util.Date() %></body></html>' > hola/index.jsp
+# -> copiar web.xml en hola/WEB-INF/ y context.xml en hola/META-INF/
+jar cf hola.war -C hola .          # sin JDK:  cd hola && zip -r ../hola.war .
+jar tf hola.war                    # comprobar el contenido
+# añadir el rol y el usuario en conf/tomcat-users.xml (ver fichero) y copiarlo
+docker cp tomcat-users.xml tomcat-server:/usr/local/tomcat/conf/tomcat-users.xml
+docker cp hola.war tomcat-server:/usr/local/tomcat/webapps/
+docker restart tomcat-server
+curl -I http://localhost:8080/hola/                          # 401
+curl -u usuario1:MiClave_123 http://localhost:8080/hola/     # 200
+docker exec tomcat-server sh -c 'tail /usr/local/tomcat/logs/hola_access_log.*.txt'`],["hola/WEB-INF/web.xml",`<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="5.0">
+  <welcome-file-list><welcome-file>index.jsp</welcome-file></welcome-file-list>
+  <security-role><role-name>usuario</role-name></security-role>
+  <security-constraint>
+    <web-resource-collection>
+      <web-resource-name>Todo</web-resource-name>
+      <url-pattern>/*</url-pattern>
+    </web-resource-collection>
+    <auth-constraint><role-name>usuario</role-name></auth-constraint>
+  </security-constraint>
+  <login-config><auth-method>BASIC</auth-method><realm-name>Hola</realm-name></login-config>
+</web-app>`],["hola/META-INF/context.xml",`<Context>
+  <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs"
+         prefix="hola_access_log" suffix=".txt" pattern="%h %l %u %t &quot;%r&quot; %s %b"/>
+</Context>`],["tomcat-users.xml",`<?xml version="1.0" encoding="UTF-8"?>
+<tomcat-users xmlns="http://tomcat.apache.org/xml" version="1.0">
+  <role rolename="usuario"/>
+  <user username="usuario1" password="MiClave_123" roles="usuario"/>
+</tomcat-users>`]]},
+
+{t:"Apache como proxy inverso de Tomcat en /pedidos (nativo y en Docker)",u:"U2",tipo:"completo",tags:"ejercicio completo proxy inverso apache tomcat proxypass proxypassreverse pedidos mod_proxy proxy_http 8080 address 127.0.0.1 docker network red",expl:"Apache atiende el puerto 80 y reenvía /pedidos a Tomcat (8080 del mismo equipo); Tomcat solo escucha en 127.0.0.1 para que no sea accesible desde fuera. Variante con los dos en Docker compartiendo red.",files:[["comandos.sh",`sudo a2enmod proxy proxy_http
+# -> añadir proxy.conf dentro de <VirtualHost *:80> en /etc/apache2/sites-available/000-default.conf
+# -> en el server.xml de Tomcat (solo instalación nativa) poner el Connector de server.xml
+sudo apachectl configtest && sudo systemctl restart apache2 && sudo systemctl restart tomcat10
+curl http://localhost/pedidos/        # responde Tomcat a través de Apache
+curl http://localhost/index.html      # responde Apache
+curl http://IP_DEL_SERVIDOR:8080      # desde otro equipo: rechazado`],["proxy.conf",`    DocumentRoot /var/www/html
+    ProxyPass        "/pedidos" "http://localhost:8080/pedidos"
+    ProxyPassReverse "/pedidos" "http://localhost:8080/pedidos"`],["server.xml (Connector)",`<!-- Solo en instalación nativa: en Docker address="127.0.0.1" rompe el -p 8080:8080 -->
+<Connector address="127.0.0.1" port="8080" protocol="HTTP/1.1"
+           connectionTimeout="20000" redirectPort="8443"/>`],["docker.sh",`docker network create red
+docker run -d --name tomcat-server --network red tomcat:10.1          # sin -p: no accesible desde fuera
+docker cp pedidos.war tomcat-server:/usr/local/tomcat/webapps/
+docker run -d --name apache_server --network red -p 80:80 httpd:2.4
+docker exec -it apache_server bash
+sed -i -e 's/^#LoadModule proxy_module/LoadModule proxy_module/' \\
+       -e 's/^#LoadModule proxy_http_module/LoadModule proxy_http_module/' conf/httpd.conf
+echo 'ProxyPass "/pedidos" "http://tomcat-server:8080/pedidos"' >> conf/httpd.conf
+echo 'ProxyPassReverse "/pedidos" "http://tomcat-server:8080/pedidos"' >> conf/httpd.conf
+apachectl configtest && apachectl restart
+exit
+curl http://localhost/pedidos/`]]},
+
+{t:"Ant en Docker: compilar, empaquetar y desplegar un WAR en Tomcat",u:"U2",tipo:"completo",tags:"ejercicio completo ant build.xml dockerfile openjdk compilar empaquetar war desplegar tomcat catalina-ant deploy manager-script automatizar",expl:"Contenedor con Ant que compila y empaqueta la aplicación; el objetivo deploy la sube al Manager de Tomcat (usuario con rol manager-script).",files:[["Dockerfile",`FROM openjdk:11
+RUN apt-get update
+RUN apt-get install -y ant
+WORKDIR /usr/src/app
+COPY . /usr/src/app
+CMD ["ant"]`],["build.xml",`<project name="pedidos" basedir="." default="build">
+  <property name="src" value="src"/>
+  <property name="classes" value="web/WEB-INF/classes"/>
+  <property name="url" value="http://localhost:8080/manager/text"/>
+  <target name="init"><mkdir dir="\${classes}"/></target>
+  <target name="compile" depends="init">
+    <javac srcdir="\${src}" destdir="\${classes}"/>
+  </target>
+  <target name="build" depends="compile">
+    <jar destfile="pedidos.war" basedir="web"/>      <!-- web/ contiene WEB-INF/web.xml -->
+  </target>
+  <taskdef name="deploy" classname="org.apache.catalina.ant.DeployTask"/>
+  <target name="deploy" depends="build">
+    <deploy url="\${url}" username="sadmin" password="MiClave_123"
+            path="/pedidos" update="true" localWar="\${basedir}/pedidos.war"/>
+  </target>
+  <target name="clean"><delete dir="\${classes}"/><delete file="pedidos.war"/></target>
+</project>`],["comandos.sh",`# Con Ant instalado en el equipo (y catalina-ant.jar en su lib):
+cp /opt/tomcat/lib/catalina-ant.jar /usr/share/ant/lib/
+ant              # init -> compile -> build : genera pedidos.war
+ant deploy       # lo sube al Manager
+ant clean
+curl -u sadmin:MiClave_123 "http://localhost:8080/manager/text/list"
+# Con Docker:
+docker build -t ant-image .
+docker run --name my-ant-container ant-image       # ejecuta ant (build)
+docker cp my-ant-container:/usr/src/app/pedidos.war .
+docker cp pedidos.war tomcat-server:/usr/local/tomcat/webapps/`]]},
+
+{t:"Publicar una web por SFTP con nginx compartiendo volumen (docker compose)",u:"U3",tipo:"completo",tags:"ejercicio completo sftp nginx docker compose volumen compartido atmoz subir web enjaulado put publicar chown permission denied",expl:"El usuario SFTP (enjaulado) sube la web a un volumen que nginx sirve en el 8080. El chown es necesario: el volumen montado es de root y sin él put da Permission denied.",files:[["docker-compose.yml",`services:
+  sftp:
+    image: atmoz/sftp
+    container_name: sftp-server
+    ports: ["2222:22"]
+    command: usuario1:MiClave_123:1001          # usuario:clave:UID
+    volumes: ["webvol:/home/usuario1/web"]
+  web:
+    image: nginx
+    container_name: nginx-web
+    ports: ["8080:80"]
+    volumes: ["webvol:/usr/share/nginx/html:ro"]   # mismo volumen, solo lectura
+volumes:
+  webvol:`],["comandos.sh",`docker compose up -d
+docker exec sftp-server chown 1001:100 /home/usuario1/web
+sftp -P 2222 usuario1@localhost    # "yes" a la huella y la clave
+# sftp> pwd          ->  /   (enjaulado en /home/usuario1)
+# sftp> cd ..        ->  sigue en /: no puede subir de nivel
+# sftp> cd web
+# sftp> lcd C:\\sitio
+# sftp> put index.html
+# sftp> ls
+# sftp> bye
+curl http://localhost:8080          # se ve la página sin reiniciar nada`],["sin_compose.sh",`docker volume create webvol
+docker run -d --name sftp-server -p 2222:22 -v webvol:/home/usuario1/web atmoz/sftp usuario1:MiClave_123:1001
+docker exec sftp-server chown 1001:100 /home/usuario1/web
+docker run -d --name nginx-web -p 8080:80 -v webvol:/usr/share/nginx/html:ro nginx`]]},
+
+{t:"ProFTPD para sucursales: usuarios virtuales enjaulados, modo pasivo, límites y cuotas",u:"U3",tipo:"completo",tags:"ejercicio completo proftpd sucursales usuarios virtuales ftpasswd enjaulado defaultroot pasivo passiveports maxclientsperuser cuota ftpquota cortafuegos ufw ftp",expl:"Un usuario virtual por sucursal, enjaulado en su carpeta, con modo pasivo, 3 conexiones por usuario y cuota de 2 GB de subida.",files:[["comandos.sh",`sudo apt-get install proftpd
+sudo mkdir -p /var/ftp/empresa1 /var/ftp/empresa2
+sudo ftpasswd --passwd --name user-empresa1 --file /etc/passwd.usuarios.virtuales \\
+  --uid $(id -u ftp) --home /var/ftp/empresa1 --shell /bin/false
+sudo ftpasswd --passwd --name user-empresa2 --file /etc/passwd.usuarios.virtuales \\
+  --uid $(id -u ftp) --home /var/ftp/empresa2 --shell /bin/false
+sudo chown ftp /var/ftp/empresa1 /var/ftp/empresa2
+# -> añadir proftpd_lineas.conf a /etc/proftpd/proftpd.conf
+cd /etc/proftpd
+sudo ftpquota --create-table --type=limit --table-path=/etc/proftpd/ftpquota.limittab
+sudo ftpquota --create-table --type=tally --table-path=/etc/proftpd/ftpquota.tallytab
+sudo ftpquota --add-record --type=limit --name=user-empresa1 --quota-type=user --bytes-upload=2 --units=Gb --table-path=/etc/proftpd/ftpquota.limittab
+sudo ftpquota --add-record --type=limit --name=user-empresa2 --quota-type=user --bytes-upload=2 --units=Gb --table-path=/etc/proftpd/ftpquota.limittab
+sudo ftpquota --show-records --type=limit --table-path=/etc/proftpd/ftpquota.limittab
+sudo ufw allow 21/tcp && sudo ufw allow 49152:49200/tcp
+sudo /etc/init.d/proftpd restart
+ftp 192.168.200.250       # user-empresa1 -> put index.html ; cd .. no sale de su carpeta`],["proftpd_lineas.conf",`# enjaular
+DefaultRoot ~
+# usuarios con /bin/false
+RequireValidShell off
+# usuarios virtuales
+AuthUserFile /etc/passwd.usuarios.virtuales
+# rango pasivo
+PassivePorts 49152 49200
+MaxClients 20
+MaxClientsPerUser 3
+<IfModule mod_quotatab.c>
+QuotaEngine on
+QuotaLog /var/log/proftpd/quota.log
+<IfModule mod_quotatab_file.c>
+QuotaLimitTable file:/etc/proftpd/ftpquota.limittab
+QuotaTallyTable file:/etc/proftpd/ftpquota.tallytab
+</IfModule>
+</IfModule>`]]},
+
+{t:"ProFTPD: hosts virtuales por sucursal con anónimo de solo lectura y FTPS",u:"U3",tipo:"completo",tags:"ejercicio completo proftpd virtualhost hosts virtuales sucursal anonimo solo lectura ftps tls cifrado virtuals.conf tls.conf certificado puerto 2121",expl:"Cada empresa con su host FTP (por nombre, puerto propio), un anónimo de solo descarga y el servidor cifrado con TLS.",files:[["virtuals.conf",`# /etc/proftpd/virtuals.conf   (en proftpd.conf:  Include /etc/proftpd/virtuals.conf)
+<VirtualHost ftp.empresa1.com>
+   Port 2121
+   ServerName "Servidor FTP empresa1"
+   AuthUserFile /etc/passwd.usuarios.virtuales
+   DefaultRoot /var/ftp/empresa1/
+   RequireValidShell off
+   TransferLog /var/log/proftpd/empresa1.log
+</VirtualHost>
+<VirtualHost ftp.empresa2.com>
+   Port 2122
+   ServerName "Servidor FTP empresa2"
+   AuthUserFile /etc/passwd.usuarios.virtuales
+   DefaultRoot /var/ftp/empresa2/
+   RequireValidShell off
+   TransferLog /var/log/proftpd/empresa2.log
+</VirtualHost>`],["anonimo.conf",`# añadir en /etc/proftpd/proftpd.conf
+<Anonymous ~ftp>
+   User ftp
+   Group nogroup
+   UserAlias anonymous ftp
+   RequireValidShell off
+   MaxClients 10
+   <Directory *>
+      <Limit WRITE>
+         DenyAll
+      </Limit>
+   </Directory>
+</Anonymous>`],["tls.conf",`# /etc/proftpd/tls.conf   (en proftpd.conf:  Include /etc/proftpd/tls.conf)
+TLSEngine on
+TLSLog /var/log/proftpd/tls.log
+TLSProtocol TLSv1.2
+TLSRSACertificateFile /etc/ssl/certs/proftpd.crt
+TLSRSACertificateKeyFile /etc/ssl/private/proftpd.key
+TLSRequired on`],["comandos.sh",`sudo openssl req -x509 -newkey rsa:2048 -nodes -days 3650 \\
+  -keyout /etc/ssl/private/proftpd.key -out /etc/ssl/certs/proftpd.crt
+sudo chmod 0600 /etc/ssl/private/proftpd.key && sudo chmod 0644 /etc/ssl/certs/proftpd.crt
+sudo ufw allow 21/tcp && sudo ufw allow 2121:2122/tcp && sudo ufw allow 49152:49200/tcp
+sudo /etc/init.d/proftpd restart
+# /etc/hosts del cliente: 192.168.200.250 ftp.empresa1.com ftp.empresa2.com
+# FileZilla: servidor ftp.empresa1.com, puerto 2121, "Requiere FTP explícito sobre TLS"
+ftp ftp.empresa1.com 2121
+tail -f /var/log/proftpd/tls.log`]]},
+
+{t:"vsftpd y OpenSSH: FTP enjaulado en la carpeta web y SFTP enjaulado",u:"U3",tipo:"completo",tags:"ejercicio completo vsftpd openssh sftp enjaulado chroot pasivo carpeta web var www html usuario diseñador publicar sshd_config internal-sftp",expl:"Un usuario que publica la web: por FTP con vsftpd (enjaulado en /var/www/html, modo pasivo) o, mejor, por SFTP con OpenSSH enjaulado.",files:[["comandos.sh",`sudo apt install vsftpd openssh-server apache2
+sudo adduser usuario1
+sudo chown -R usuario1:www-data /var/www/html
+# -> editar /etc/vsftpd.conf (ver vsftpd.conf)
+sudo systemctl restart vsftpd
+sudo ufw allow 21/tcp && sudo ufw allow 49152:49200/tcp && sudo ufw allow 22/tcp
+ftp 192.168.200.250        # usuario1 -> put index.html ; queda en /var/www/html
+# SFTP enjaulado (añadir sshd_config):
+sudo chown root:root /home/usuario1
+sudo mkdir -p /home/usuario1/web && sudo chown usuario1:usuario1 /home/usuario1/web
+sudo systemctl restart ssh
+sftp usuario1@192.168.200.250   # pwd -> /  ; cd web ; put index.html`],["vsftpd.conf",`listen=YES
+anonymous_enable=NO
+local_enable=YES
+write_enable=YES
+chroot_local_user=YES
+allow_writeable_chroot=YES
+pasv_enable=YES
+pasv_min_port=49152
+pasv_max_port=49200
+max_clients=20
+max_per_ip=3
+local_root=/var/www/html`],["sshd_config (final)",`Match User usuario1
+    ChrootDirectory /home/usuario1
+    ForceCommand internal-sftp
+    AllowTcpForwarding no
+    X11Forwarding no`]]}
+];
+
 /* ===== Despliegue: "Completa el código" en escalera (1 Básico · 2 Medio · 3 Examen) ===== */
 (function(){
 const SLUG=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
@@ -2818,6 +4060,7 @@ const FINAL=[
 ];
 
 PLUS.final=FINAL;
+if(typeof LIMPIA==="function")LIMPIA([["<div class=\"tip\">En las tareas se recomendó <b>3 capas + MVC</b>","<div class=\"tip\">Opción recomendada en un caso típico: <b>3 capas + MVC</b>"],["Tarea presencial 1: tu web en un contenedor nginx","Docker: una web en un contenedor nginx"],["Tarea presencial 1: explica cómo publicaste tu web con Docker","Explica cómo publicar una web con Docker (nginx)"],["Tareas U1: Docker nginx, modelos y directivas","Repaso U1: Docker nginx, modelos y directivas"],["Práctica guiada UD2 (evidencia): qué captura y qué comando","Tomcat en Docker paso a paso: qué comprobar y con qué comando"],["<b>Captura 1 · Tomcat arrancado</b>","<b>Paso 1 · Tomcat arrancado</b>"],["<b>Captura 2 · carpetas y server.xml</b>","<b>Paso 2 · carpetas y server.xml</b>"],["<b>Captura 3 · app desplegada</b>","<b>Paso 3 · app desplegada</b>"],["<b>Captura 4 · web.xml</b>","<b>Paso 4 · web.xml</b>"],["<b>Captura 5 · registro de accesos</b>","<b>Paso 5 · registro de accesos</b>"],["<li><b>Las 3 preguntas</b>: (1) 404 al arrancar","<li><b>Tres preguntas clave</b>: (1) 404 al arrancar"],["Material de apoyo UD2: repaso rápido","Tomcat: repaso rápido"],["<li>Las 3 carpetas de la práctica: <code>conf/</code>","<li>Las 3 carpetas clave: <code>conf/</code>"],["copiar el WAR en webapps (la de la práctica)","copiar el WAR en webapps (la más directa)"],["<li>El material de la unidad usa la imagen de <b>Bitnami</b> (rutas distintas); en clase se usa la <b>oficial</b> <code>tomcat:10.1</code> con <code>/usr/local/tomcat</code>.</li>","<li>La imagen de <b>Bitnami</b> usa rutas distintas; la <b>oficial</b> <code>tomcat:10.1</code> usa <code>/usr/local/tomcat</code>.</li>"],["Tareas U2: práctica guiada y material de apoyo","Repaso U2: Tomcat en Docker"],["En la práctica, ¿qué comando muestra que el contenedor está en marcha y sus puertos?","Con Tomcat en Docker, ¿qué comando muestra que el contenedor está en marcha y sus puertos?"],["¿Qué imagen de Tomcat usa el material de la unidad (con otras rutas)?","¿Qué imagen alternativa de Tomcat usa rutas distintas a la oficial?"],["En clase: la oficial tomcat:10.1 con /usr/local/tomcat.","Bitnami usa otras rutas; la oficial tomcat:10.1 usa /usr/local/tomcat."],["Las 3 carpetas de la práctica: conf, ___ y logs","Las 3 carpetas clave de Tomcat: conf, ___ y logs"],["En la práctica se montan conf (configuración), webapps (aplicaciones) y logs (registros) de /usr/local/tomcat.","Las carpetas clave de /usr/local/tomcat son conf (configuración), webapps (aplicaciones) y logs (registros)."],["<li>Repaso de la tarea 3: anónimo = solo descargas públicas","<li>Resumen del caso de las sucursales: anónimo = solo descargas públicas"],["Tareas U3: ProFTPD por defecto y repaso","Repaso U3: ProFTPD por defecto"],["Límites propuestos en la tarea para cada sucursal:","Límites razonables para cada sucursal en el caso de la cadena:"],["La tarea limita cada sucursal a 2 GB","El caso limita cada sucursal a 2 GB"],["Las 3 preguntas de la evidencia de la práctica UD2","Tomcat en Docker: 404 al arrancar, WAR en webapps y web.xml"],["Repaso del material de apoyo de Tomcat (6 preguntas)","Repaso de Tomcat (6 preguntas)"],["Repaso de los apuntes de la UD3 (6 preguntas)","Repaso de FTP y SFTP (6 preguntas)"],["Tareas presenciales paso a paso","Prácticas con Docker paso a paso"],["P2 · Evidencia Tomcat en Docker (5 capturas)","P2 · Tomcat en Docker (5 comprobaciones)"],["P3 · SFTP + nginx (práctica guiada UD3)","P3 · SFTP + nginx (volumen compartido)"],["Tomcat en Docker (práctica de clase)","Tomcat en Docker (imagen oficial)"],["Comandos y directivas que faltaban (auditoría)","Comandos y directivas complementarios"],["Docker: comandos que faltaban","Docker: comandos complementarios"]],[PLUS]);
 window.PLUS=PLUS;
 /* ===== Mejoras didácticas: repaso espaciado, examen final, esquemas, errores típicos, completa el código ===== */
 (function(){
@@ -3094,7 +4337,7 @@ function vEsq(){
 /* ---------- errores típicos ---------- */
 function vErr(){
   const E=P.errores||[];const okn=E.filter((e,i)=>good("e:"+i)).length;
-  app.innerHTML=`<h1>Errores típicos</h1><div class="card"><b>${okn} de ${E.length}</b> repasados ${meter(okn,E.length)}<p class="mut">Los fallos que más se repiten en exámenes y tareas. Léelos la noche antes del examen.</p></div>`;
+  app.innerHTML=`<h1>Errores típicos</h1><div class="card"><b>${okn} de ${E.length}</b> repasados ${meter(okn,E.length)}<p class="mut">Los fallos que más se repiten en los exámenes. Léelos la noche antes del examen.</p></div>`;
   let grp=null,box=null;
   E.forEach((e,i)=>{if(e.g!==grp){grp=e.g;app.appendChild($(`<h2 class="grp" style="margin-top:6px">${esc(grp||"")}</h2>`));}
     const key="e:"+i;
