@@ -81,7 +81,7 @@ MATERIAS.forEach(m=>{const b=document.createElement("button");b.textContent=m.n;
 const sp=document.createElement("span");sp.className="sp";bar.appendChild(sp);
 const op=document.createElement("a");op.className="open";op.textContent="Abrir sola";op.target="_blank";op.hidden=true;bar.appendChild(op);
 const HORAS={ingles:11,despliegue:21,interfaces:19,cliente:21,servidor:17};
-const RAPIDO=[["interfaces","Interfaces"]];
+const RAPIDO=[["despliegue","Despliegue"],["interfaces","Interfaces"]];
 const leer=k=>{try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}};
 function avance(r){if(!r||!r.n)return 0;const q=r.ok/r.n,t=r.th?r.thok/r.th:0,f=r.best===null||r.best===undefined?0:r.best/10;return Math.min(1,q*0.6+t*0.2+f*0.2);}
 function pintarInicio(){
