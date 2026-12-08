@@ -2291,6 +2291,19 @@ QFIX({
 "u3.b.6":{q:"<meta name=\"___\" content=\"Descripción de la página.\">   (resumen para buscadores)",a:["description"],e:"La meta description resume la página; los buscadores la muestran bajo el título en los resultados."}
 });
 
+/* calidad3: revisión de las preguntas imprescindibles (QIMP) */
+QFIX({
+"u2.xmas.1":{o:["grow 3, shrink 1, basis 400px","shrink 3, grow 1, basis 400px","basis 3, grow 1, shrink 400px","grow 3, basis 1, shrink 400px"],e:"El orden real de flex es flex-grow, flex-shrink y flex-basis: crece 3, encoge 1 y parte de 400px. Nota: el curso escribe la abreviada como basis, grow, shrink; en el código CSS real el orden es grow, shrink, basis."},
+"u2.tar2q.11":{a:["principio|inicio|comienzo"],e:"@import debe ir antes de cualquier otra regla (solo puede precederle @charset); si va después, se ignora."},
+"u2.cs8.26":{a:["use|import"],e:"@use carga un módulo Sass y da acceso a sus variables, mixins y funciones (menu.$colorTexto). Nota: @import también funcionaba en Sass, pero está obsoleto; el curso usa @use."},
+"u2.p.18":{a:["user-invalid|invalid"],e:":user-invalid (la de la Tarea 2) marca el campo inválido solo después de que el usuario haya interactuado con él. :invalid también lo marca, pero desde que carga la página (por ejemplo, un required aún vacío)."},
+"u2.cs5.7":{e:"radial-gradient parte de un punto central y se expande en círculo o elipse. conic-gradient gira los colores alrededor del centro (como una tarta) y linear-gradient avanza en línea recta."},
+"u2.f.4":{e:"aria-label da un nombre accesible que leen los lectores de pantalla aunque no se vea. title solo muestra una pista emergente y no todos los lectores lo anuncian; alt es para imágenes y aria-hidden oculta el elemento al lector."}
+});
+
+/* distractores plausibles (antes: "Fluorescente", "Degradado"…, que delataban la respuesta) */
+QFIX({"u1.c.14":{o:["Acento (acción principal)","Análogo (armonía del fondo)","Complementario (contraste del texto)","Neutro (fondos y bordes)"],e:"El color de acento se usa poco y solo para la acción principal (por ejemplo, el botón de llamada a la acción). Análogos y complementarios son formas de combinar colores en la rueda, no el tercer color de la paleta."}});
+
 QHIDE({"u1.a.2":"= u1.a.3","u1.t.9":"= u1.xus.8","u1.t.10":"= u1.xus.9","u1.gs.12":"= u1.c.11","u1.gs.13":"= u1.c.12","u1.d.11":"= u1.tar1q.13","u1.t.14":"= u1.xus.7","u1.xus.10":"= u1.c.15","u1.w.11":"= u1.i.4","u1.w.15":"= u1.tar1q.14","u2.cs6.9":"= u2.tar2q.4","u2.f.11":"= u2.tar2q.10","u2.x.1":"= u2.p.5","u2.f.5":"= u2.tar2q.7","u2.r.6":"= u2.f.6","u2.r.1":"= u2.f.4","u2.xmas.2":"= u2.tar2q.11","u3.v.0":"= u2.r.4","u3.b.3":"= u2.p.14","u3.tar3q.4":"= u3.e.2","u3.tar3q.3":"= u3.e.4","u3.tar3q.0":"= u3.s.11","u3.v.3":"= u3.e.8","u3.v.5":"= u3.s.8"});
 
 QIMP(["u1.w.5","u1.w.6","u1.w.10","u1.w.16","u1.w.18","u1.w.19","u1.u.0","u1.u.1","u1.u.2","u1.u.3","u1.u.7","u1.u.10","u1.a.0","u1.a.1","u1.a.3","u1.a.4","u1.a.5","u1.a.6","u1.a.7","u1.a.8","u1.t.1","u1.t.2","u1.t.3","u1.t.5","u1.t.12","u1.t.15","u1.c.0","u1.c.3","u1.c.6","u1.c.11","u1.c.12","u1.c.14","u1.c.16","u1.c.17","u1.d.0","u1.d.1","u1.d.8","u1.i.2","u1.i.3","u1.i.4","u1.i.8","u1.i.12","u1.i.14","u1.i.18","u1.i.20","u1.gs.0","u1.gs.1","u1.gs.6","u1.gs.7","u1.gs.16","u1.gs.19","u1.gs.24","u1.xus.0","u1.xus.1","u1.xus.2","u1.xus.6","u1.xus.7","u1.xus.12","u1.tar1q.0","u1.tar1q.2","u1.tar1q.3","u1.tar1q.7","u1.tar1q.8","u1.tar1q.10","u2.cs1.1","u2.cs1.2","u2.cs1.3","u2.cs1.7","u2.cs1.12","u2.cs1.15","u2.cs1.19","u2.cs1.20","u2.cs1.21","u2.cs1.22","u2.cs1.25","u2.cs1.32","u2.cs2.1","u2.cs2.2","u2.cs2.6","u2.cs2.9","u2.cs2.10","u2.cs2.11","u2.cs2.15","u2.cs2.19","u2.cs3.0","u2.cs3.1","u2.cs3.2","u2.cs3.6","u2.cs3.8","u2.cs3.11","u2.cs3.12","u2.cs3.16","u2.cs3.18","u2.cs3.20","u2.cs3.24","u2.cs3.25","u2.cs4.0","u2.cs4.5","u2.cs4.6","u2.cs4.8","u2.cs4.10","u2.cs4.18","u2.cs4.23","u2.cs5.0","u2.cs5.3","u2.cs5.7","u2.cs5.10","u2.cs5.11","u2.cs5.19","u2.cs5.21","u2.cs6.1","u2.cs6.2","u2.cs6.3","u2.cs6.4","u2.cs6.5","u2.cs6.10","u2.cs6.16","u2.cs6.17","u2.cs6.21","u2.cs6.23","u2.cs6.25","u2.cs7.0","u2.cs7.4","u2.cs7.5","u2.cs7.8","u2.cs7.9","u2.cs7.10","u2.cs7.13","u2.cs7.20","u2.cs8.0","u2.cs8.10","u2.cs8.11","u2.cs8.13","u2.cs8.14","u2.cs8.15","u2.cs8.18","u2.cs8.21","u2.cs8.24","u2.cs8.25","u2.cs8.26","u2.cs8.27","u2.cs8.28","u2.f.0","u2.f.1","u2.f.2","u2.f.3","u2.f.4","u2.f.6","u2.f.8","u2.f.10","u2.f.12","u2.f.13","u2.f.17","u2.p.4","u2.p.13","u2.p.15","u2.p.18","u2.r.5","u2.r.9","u2.r.10","u2.r.11","u2.r.12","u2.x.6","u2.x.7","u2.x.8","u2.xmas.1","u2.xmas.4","u2.tar2q.0","u2.tar2q.1","u2.tar2q.2","u2.tar2q.3","u2.tar2q.5","u2.tar2q.6","u2.tar2q.7","u2.tar2q.8","u2.tar2q.10","u2.tar2q.11","u3.b.1","u3.b.4","u3.b.9","u3.s.4","u3.s.5","u3.s.6","u3.s.7","u3.s.10","u3.s.13","u3.e.0","u3.e.2","u3.e.8","u3.e.9","u3.e.12","u3.e.15","u3.e.16","u3.e.17","u3.v.2","u3.xu3.0","u3.tar3q.1"]);
@@ -2654,17 +2667,15 @@ PLUS.rapido={t:"Repaso rápido completo · Interfaces",min:25,secs:[
 <h3>Trampas típicas del test</h3>
 <ul>
 <li>Responsive = <b>2012</b> (2008 = smartphones). Hacia 1998 se <b>abandonan</b> las tablas, no al revés.</li>
-<li>Usabilidad ≠ UX: usabilidad = fácil de usar (9241-<b>11</b>); UX = estar contento (9241-<b>210</b>). Carretera de montaña = poca usabilidad, buena UX.</li>
-<li>Usabilidad <b>disminuye</b> la tasa de rebote.</li>
+<li>Usabilidad ≠ UX: usabilidad = fácil de usar (9241-<b>11</b>); UX = estar contento (9241-<b>210</b>). Usabilidad <b>disminuye</b> el rebote.</li>
 <li>Idioma de la página = <b>Comprensible</b>; teclado = <b>Operable</b>; HTML válido = <b>Robusto</b>.</li>
-<li>Script nunca para párrafos; subrayado solo enlaces; no depender solo del color.</li>
-<li>Iconos solo de adorno u originales = mala práctica; guía de estilo ≠ hoja de estilos.</li>
+<li>Script nunca para párrafos · subrayado solo enlaces · no solo color · iconos de adorno = mala práctica · guía de estilo ≠ hoja de estilos.</li>
 </ul>`},
 {h:"U2 · CSS y formularios accesibles (1/2: CSS)",html:`
 <h3>Aplicar CSS y cascada</h3>
 <ul>
 <li>Regla = selector { propiedad: valor; }. Formas: en línea (<code>style</code>), incrustada (<code>&lt;style&gt;</code>), externa (<code>&lt;link rel="stylesheet"&gt;</code> o <code>@import</code>, que va <b>al principio</b>; solo @charset antes).</li>
-<li>Peso de menor a mayor: vinculada (link) &lt; importada &lt; incrustada &lt; <b>en línea</b> &lt; <b>!important</b> (solo excepciones).</li>
+<li>Peso de menor a mayor: vinculada (link) &lt; importada &lt; incrustada &lt; <b>en línea</b> &lt; <b>!important</b> (solo excepciones). Orden del curso; en CSS real link e @import pesan igual y decide el orden de carga.</li>
 <li>Especificidad: id = <b>100</b> · clase, atributo, pseudoclase = <b>10</b> · elemento, pseudoelemento = <b>1</b>. <code>#pie p</code> = 101 gana a <code>.aviso</code>. Igual peso → gana la <b>última</b>.</li>
 <li><code>media</code> por defecto all; vigentes screen, print, speech; obsoletos handheld, tv, tty…</li>
 <li><code>@media screen and (max-width:640px)</code> = ≤640 px · siguiente tramo con <code>min-width:641px</code>. Viewport: <code>width=device-width, initial-scale=1.0</code> (ancho del dispositivo, zoom 1; bloquear zoom = user-scalable=no).</li>
@@ -2752,7 +2763,6 @@ PLUS.rapido={t:"Repaso rápido completo · Interfaces",min:25,secs:[
 <li>Teclado y orden lógico <b>sí</b> mejoran la UX.</li>
 <li>Validar 5 cifras = <b>pattern</b>, no maxlength ni inputmode.</li>
 <li>Obligatorio solo en rojo → mal: texto + required.</li>
-<li>tabindex="-1" no es "el último": queda fuera del Tab.</li>
 </ul>`},
 {h:"U3 · HTML accesible",html:`
 <ul>
@@ -2783,9 +2793,6 @@ PLUS.rapido={t:"Repaso rápido completo · Interfaces",min:25,secs:[
 <ul>
 <li>h1 en cualquier sitio para agrandar texto → Falso (es CSS).</li>
 <li>div ≠ nav: el div no dice qué contiene.</li>
-<li>strong/em (significado) vs b/i (aspecto).</li>
-<li>Alt de enlace gráfico describe el destino, no el dibujo; decorativa alt vacío, no sin alt.</li>
-<li>aria-hidden="true" solo para SVG decorativo; el informativo usa role="img".</li>
 <li>HTML no es "solo visualización": estructura para lectores y buscadores.</li>
 </ul>`}
 ]};
@@ -2801,7 +2808,7 @@ PLUS.completa.push(
 {id:"tipografia-legible",t:"Tipografía: dos familias y texto legible",u:"U1",n:1,code:`h1, h2, h3 { [[font-family]]: Montserrat, Arial, sans-serif; }
 body { font: [[1rem|16px]]/[[1.5]] "Open Sans", Arial, sans-serif; }`,why:"Máximo 2 familias (Montserrat para títulos, Open Sans para el texto), unos 16 px de letra e interlineado 1,5."},
 {id:"enlaces-foco-visible",t:"Enlaces subrayados y foco visible",u:"U1",n:1,code:`a { color: var(--enlace); text-decoration: [[underline]]; }
-a:[[focus-visible]] { [[outline]]: 3px solid var(--texto); outline-offset: 3px; }`,why:"Los enlaces no se distinguen solo por el color (daltonismo) y el foco del teclado nunca se quita: se hace bien visible."},
+a:[[focus-visible|focus]] { [[outline]]: 3px solid var(--texto); outline-offset: 3px; }`,why:"Los enlaces no se distinguen solo por el color (daltonismo) y el foco del teclado nunca se quita: se hace bien visible."},
 {id:"rejilla-tarjetas",t:"Rejilla de tarjetas responsive",u:"U2",n:1,code:`.tarjetas {
   display: grid;
   grid-template-columns: [[repeat]]([[auto-fit|auto-fill]], [[minmax]](220px, 1fr));
@@ -2814,7 +2821,7 @@ a:[[focus-visible]] { [[outline]]: 3px solid var(--texto); outline-offset: 3px; 
 <svg [[aria-hidden]]="true" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>`,why:"El SVG informativo se anuncia como imagen con su title; el decorativo se oculta a los lectores con aria-hidden."},
 /* ---------- Nivel 2 · Medio ---------- */
 {id:"telefono-pattern",t:"Teléfono con pattern y ayuda asociada",u:"U2",n:2,code:`<label for="telefono">Teléfono <span class="obligatorio">(obligatorio)</span></label>
-<input type="[[tel]]" id="telefono" name="telefono" autocomplete="tel" inputmode="[[numeric]]"
+<input type="[[tel]]" id="telefono" name="telefono" autocomplete="tel" inputmode="[[numeric|tel]]"
        [[pattern]]="[6789][0-9]{8}" title="9 cifras que empiecen por 6, 7, 8 o 9"
        [[aria-describedby]]="ayuda-tel" required>
 <small id="ayuda-tel">9 cifras sin espacios. Ejemplo: 612345678</small>`,why:"pattern valida 9 cifras que empiezan por 6-9 y aria-describedby hace que el lector lea también el texto de ayuda."},
@@ -2825,7 +2832,7 @@ a:[[focus-visible]] { [[outline]]: 3px solid var(--texto); outline-offset: 3px; 
   <input type="radio" id="terraza" name="zona" value="terraza">
   <label for="terraza">Terraza</label>
 </fieldset>`,why:"Los radios del mismo grupo comparten name; el legend del fieldset da el nombre al grupo y cada label se une con for/id."},
-{id:"estados-error-css",t:"Marcar errores y foco en el formulario",u:"U2",n:2,code:`:[[focus-visible]] { outline: 3px solid #d97706; outline-offset: 2px; }
+{id:"estados-error-css",t:"Marcar errores y foco en el formulario",u:"U2",n:2,code:`:[[focus-visible|focus]] { outline: 3px solid #d97706; outline-offset: 2px; }
 input:[[user-invalid|invalid]], textarea:user-invalid { border: 2px solid #b00020; }
 input:user-invalid + small::[[after]] { [[content]]: " Revisa este dato."; color: #b00020; }`,why:":user-invalid marca el error solo después de usar el campo (en navegadores antiguos, :invalid); el aviso se añade con texto, no solo con color."},
 {id:"tabla-accesible",t:"Tabla de datos accesible con filas alternas",u:"U3",n:2,code:`<table>
@@ -2837,7 +2844,7 @@ input:user-invalid + small::[[after]] { [[content]]: " Revisa este dato."; color
     <tr><th>09:00</th><td>Yoga</td><td>Pilates</td></tr>
   </tbody>
 </table>
-<style> tbody tr:[[nth-child]](even) { background-color: #f2f2f2; } </style>`,why:"caption da título a la tabla y las celdas th son cabeceras que el lector asocia a cada dato."},
+<style> tbody tr:[[nth-child|nth-of-type]](even) { background-color: #f2f2f2; } </style>`,why:"caption da título a la tabla y las celdas th son cabeceras que el lector asocia a cada dato."},
 {id:"sass-control",t:"Sass: @if/@else, @each y @for",u:"U2",n:2,code:`@mixin tema($claro: true){
   @[[if]] $claro { background-color: #FAF8F2; color: $texto; }
   @else { background-color: $texto; color: #FAF8F2; }
@@ -2958,6 +2965,8 @@ PLUS.completa.forEach(c=>{if(!c.id)c.id=SLUG(c.t);});
 PLUS.completa.sort((a,b)=>(a.n||2)-(b.n||2));
 })();
 
+PLUS.completa.find(c=>c.id==="bootstrap-fila-y-columnas-responsive").code=PLUS.completa.find(c=>c.id==="bootstrap-fila-y-columnas-responsive").code.replace("[[container]]","[[container|container-fluid]]");
+
 const FINAL=[
 ["m","Según el material sobre la evolución del diseño web, ¿en qué año se presenta el diseño web adaptable (responsive web design)?",["1998","2003","2012","2008"],2,"En 2008 los smartphones empiezan a pedir diseño propio y en 2012 se presenta el diseño responsive. Nota: Ethan Marcotte acuñó el término responsive web design en 2010; 2012 fue el año de su despegue.","U1"],
 ["m","Sobre la evolución del diseño web, ¿cuál es FALSA?",["Hacia 1992 las tablas revolucionaron la organización de los elementos de la página","A mediados de los noventa, Flash y JavaScript trajeron animaciones, pero con largas esperas de carga","La Web 2.0 llegó en 2003, con funciones de CSS3 e información basada en el usuario","Hacia 1998 se abandonó el CSS y se volvió a maquetar con tablas para ganar velocidad"],3,"Hacia 1998 se empezó a experimentar con CSS y PHP: comenzó el diseño SIN tablas, con menos código y más fácil de mantener. Nota: en la realidad las tablas HTML se estandarizaron hacia 1995-1997 (HTML 3.2) y el término Web 2.0 se popularizó en 2004 (O'Reilly).","U1"],
@@ -2987,7 +2996,7 @@ const FINAL=[
 ["m","¿Qué selector aplica estilo solo a los em que son hijos directos de un p, sin niveles intermedios?",["p em","p > em","p + em","p ~ em"],1,"> es el selector de hijo. Con espacio (p em) se selecciona cualquier descendiente.","U2"],
 ["m","Dado h2 ~ p {color:red} y el HTML <h2>T</h2><p>A</p><div>X</div><p>B</p>, todos hermanos, ¿qué texto sale en rojo?",["Solo A","Solo B","A y B","T, A y B"],2,"~ selecciona todos los p hermanos que vienen después del h2, estén pegados o no. Con h2 + p solo sería A.","U2"],
 ["m","¿Qué selector aplica estilo a los enlaces cuyo href termina en .pdf?",["a[href^='.pdf']","a[href*='.pdf']","a[href$='.pdf']","a[href~='.pdf']"],2,"^= empieza por, $= termina en, *= contiene, ~= contiene la palabra separada por espacios.","U2"],
-["m","En una lista de 7 elementos, ¿qué li selecciona li:nth-child(3n)?",["1, 4 y 7","3 y 6","2, 5","Solo el 3"],1,"3n con n=1,2… da 3 y 6 (el 9 ya no existe).","U2"],
+["m","En una lista de 7 elementos, ¿qué li selecciona li:nth-child(3n)?",["1, 4 y 7","3 y 6","2, 5","Solo el 3"],1,"3n con n=0, 1, 2, 3… da 0 (no existe), 3, 6 y 9 (no hay 9 elementos): solo el 3 y el 6.","U2"],
 ["m","¿Cuál de estos es un pseudoelemento y no una pseudoclase?",[":focus",":checked","::placeholder",":hover"],2,"Los pseudoelementos actúan sobre una parte del elemento y llevan dos puntos dobles (::placeholder, ::before, ::marker…).","U2"],
 ["m","Con box-sizing: content-box, un div tiene width:300px; padding:20px; border:5px solid; margin:10px. ¿Cuánto mide de ancho la caja sin contar el margen?",["300px","340px","350px","370px"],2,"300 + 20x2 de relleno + 5x2 de borde = 350px. Con los márgenes serían 370px.","U2"],
 ["m","Un div tiene box-sizing: border-box; width:300px; padding:20px; border:5px solid. ¿Cuánto mide su área de contenido?",["300px","250px","260px","350px"],1,"Con border-box, width incluye relleno y borde: 300 - 40 - 10 = 250px.","U2"],
@@ -3085,7 +3094,9 @@ main :not(pre)>code{overflow-wrap:anywhere;word-break:break-word}
 .plan{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--acc-soft);border:1px solid var(--acc);border-radius:14px;padding:14px 16px}
 .plan b{display:block;font:800 1.05rem var(--disp)}
 .plan .grow{flex:1 1 220px}
-.tema{background:none;border:1px solid var(--line);border-radius:9px;padding:6px 10px;font:600 .8rem var(--body);color:var(--mut);cursor:pointer}
+.tema{background:none;border:1px solid var(--line);border-radius:9px;padding:6px 10px;font:600 .8rem var(--body);color:var(--mut);cursor:pointer;min-height:36px}
+.tema.ico{width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none}
+main input[type=checkbox],main input[type=radio]{width:20px;height:20px;accent-color:var(--acc);flex:none;margin-top:2px}
 @media print{.sidenav,.tabbar,header,.pie,.btn,.tiles,.plan,.timer,.sheet,.sheet-bg{display:none!important}body{padding:0!important}details>*{display:block!important}details{break-inside:avoid}}
 .pie{max-width:760px;margin:0 auto;padding:6px 16px 28px;text-align:center;color:var(--mut);font-size:.85rem}
 .pie a{color:var(--acc);font-weight:600}
@@ -3095,7 +3106,7 @@ main :not(pre)>code{overflow-wrap:anywhere;word-break:break-word}
 details.rap table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0;display:block;overflow-x:auto}
 details.rap th,details.rap td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
 details.rap th{background:var(--bg)}
-details.rap h3{margin:12px 0 4px}
+details.rap h2{margin:12px 0 4px;font-size:1rem}
 details.rap li{margin:3px 0}
 `;
 document.head.appendChild(st);
@@ -3103,8 +3114,11 @@ document.head.appendChild(st);
 const TEMAS=[["auto","Tema: automático"],["light","Tema: claro"],["dark","Tema: oscuro"]];
 const aplicarTema=v=>{if(v==="light"||v==="dark")document.documentElement.setAttribute("data-theme",v);else document.documentElement.removeAttribute("data-theme");};
 let tema=LSg("tema-daw")||"auto";aplicarTema(tema);
-const botonTema=()=>{const b=document.createElement("button");b.type="button";b.className="tema";b.textContent=TEMAS.find(t=>t[0]===tema)[1];
-  b.onclick=()=>{const i=(TEMAS.findIndex(t=>t[0]===tema)+1)%TEMAS.length;tema=TEMAS[i][0];LSs("tema-daw",tema);aplicarTema(tema);document.querySelectorAll(".tema").forEach(x=>x.textContent=TEMAS[i][1]);};return b;};
+/* icono del tema: sol (claro), luna (oscuro), medio círculo (automático) */
+const ICT={auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',dark:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'};
+const pintaTema=x=>{const t=TEMAS.find(y=>y[0]===tema)[1];if(x.classList.contains("ico")){x.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">${ICT[tema]}</svg>`;x.setAttribute("aria-label",t+" (cambiar)");x.title=t;}else x.textContent=t;};
+const botonTema=ico=>{const b=document.createElement("button");b.type="button";b.className="tema"+(ico?" ico":"");pintaTema(b);
+  b.onclick=()=>{const i=(TEMAS.findIndex(t=>t[0]===tema)+1)%TEMAS.length;tema=TEMAS[i][0];LSs("tema-daw",tema);aplicarTema(tema);document.querySelectorAll(".tema").forEach(pintaTema);};return b;};
 window.addEventListener("storage",e=>{if(e.key==="tema-daw"){tema=e.newValue||"auto";aplicarTema(tema);}});
 
 const DEFS="";
@@ -3380,7 +3394,7 @@ function vRapido(){
   <div class="card"><b>${leidas} de ${R.secs.length}</b> secciones leídas ${meter(leidas,R.secs.length)}</div>`;
   const draw=()=>{const o=[...app.querySelectorAll("details.rap")].map(x=>x.open);vRapido();[...app.querySelectorAll("details.rap")].forEach((x,j)=>x.open=o[j]);};
   R.secs.forEach((s,i)=>{const key="r:"+i;
-    const d=$(`<details class="th rap" ${i===prim?"open":""}><summary>${esc(s.h)}${good(key)?'<span class="done">Leído</span>':""}</summary><div class="in">${s.html}<div class="row" style="margin-top:10px"><button class="btn sm">${good(key)?"Quitar marca":"Leído"}</button></div></div></details>`);
+    const d=$(`<details class="th rap" ${i===prim?"open":""}><summary>${esc(s.h)}${good(key)?'<span class="done">Leído</span>':""}</summary><div class="in">${s.html.split("<h3").join("<h2").split("</h3>").join("</h2>")}<div class="row" style="margin-top:10px"><button class="btn sm">${good(key)?"Quitar marca":"Leído"}</button></div></div></details>`);
     d.querySelector("button").onclick=()=>{mark(key,!good(key));draw();};app.appendChild(d);});
   const imp=impItems().filter(x=>!x.set.text);const base=imp.length?imp:allItems().filter(x=>x.q[0]!=="w"&&!x.set.text);
   const flojas=base.filter(x=>!dom("q:"+x.id));
@@ -3509,7 +3523,7 @@ const drawMenus=()=>{
     GR.map(([g,items])=>`<div class="sb-g">${g}</div>`+items.map(h=>`<a href="#${h}" class="${cur===h?"on":""}" ${cur===h?'aria-current="page"':""}>${ico(UN.includes(h)?"unidad":h)}<span class="lbl">${UN.includes(h)?uname(h):esc(LBL[h]||h)}</span></a>`).join("")).join("")+
     `<div class="sb-tema"></div><div class="sb-foot">Material de estudio de 2º DAW · <a href="https://github.com/cristianvianey-es" target="_blank" rel="noopener">Cristian Cáceres Labrador</a></div>`;
   const st=side.querySelector(".sb-tema");if(st){st.style.cssText="padding:12px 10px 0";st.appendChild(botonTema());}
-  const bar=document.querySelector("header .bar");if(bar&&!bar.querySelector(".tema"))bar.appendChild(botonTema());
+  const bar=document.querySelector("header .bar");if(bar&&!bar.querySelector(".tema"))bar.appendChild(botonTema(true));
   const sync=document.getElementById("sync");if(sync&&window.matchMedia("(min-width:980px)").matches){sync.classList.add("sb-sync");side.querySelector(".sb-sync-slot").replaceWith(sync);}
   else if(sync&&!document.querySelector("header .bar #sync")){const bar=document.querySelector("header .bar");if(bar){sync.classList.remove("sb-sync");bar.appendChild(sync);}}
   const inMore=["rapido","corta","completa","practico","esquemas","errores","chuleta","respuestas","writing"].includes(cur);

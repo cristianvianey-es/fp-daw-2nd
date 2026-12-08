@@ -2592,17 +2592,17 @@ PLUS.completa.forEach(c=>{if(!c.n)c.n=NIV[c.t]||((c.code.match(/\[\[/g)||[]).len
 PLUS.completa.push(
 /* ---------- Nivel 1 · Básico ---------- */
 {id:"dockerfile-apache",t:"Dockerfile de Apache con tu web",u:"U1",n:1,code:`[[FROM]] httpd:2.4
-[[COPY]] ./web/ /usr/local/apache2/htdocs/
+[[COPY|ADD]] ./web/ /usr/local/apache2/htdocs/
 [[EXPOSE]] 80`,why:"FROM fija la imagen base, COPY mete tu web en la carpeta que publica httpd y EXPOSE documenta el puerto."},
 {id:"acceso-por-ip",t:"Control de acceso por IP",u:"U1",n:1,code:`<Directory "/var/www/granada/admin">
     Require [[ip]] 192.168.200
 </Directory>
 <Directory /usr/local/apache2/htdocs/prohibido>
     Require all [[denied]]
-</Directory>`,why:"Require ip admite solo una red; Require all denied bloquea a todo el mundo (403)."},
+</Directory>`,why:"Require ip solo deja entrar a la red indicada (192.168.200.x); Require all denied bloquea a todo el mundo (403)."},
 {id:"redirigir-https",t:"Redirigir HTTP a HTTPS",u:"U1",n:1,code:`<VirtualHost *:[[80]]>
     ServerName granada.cadena.com
-    [[Redirect]] [[permanent]] / https://granada.cadena.com/
+    [[Redirect]] [[permanent|301]] / https://granada.cadena.com/
 </VirtualHost>`,why:"El vhost del puerto 80 solo redirige: permanent devuelve un 301 hacia la versión HTTPS."},
 {id:"ufw-ftp-pasivo",t:"Cortafuegos para FTP pasivo",u:"U3",n:1,code:`sudo ufw [[allow]] [[21]]/tcp
 sudo ufw allow [[49152:49200]]/tcp`,why:"Se abre el puerto de control (21) y el mismo rango que PassivePorts para los datos en pasivo."},
@@ -2620,8 +2620,8 @@ EXPOSE [[8080]]
   <[[url-pattern]]>/hello</url-pattern>
 </servlet-mapping>
 <session-config><[[session-timeout]]>30</session-timeout></session-config>`,why:"<servlet> declara nombre y clase; <servlet-mapping> une ese nombre con la URL que atiende."},
-{id:"crear-war",t:"Crear y desplegar un WAR propio",u:"U2",n:2,code:`jar [[cf]] hola.war -C hola .
-jar [[tf]] hola.war
+{id:"crear-war",t:"Crear y desplegar un WAR propio",u:"U2",n:2,code:`jar [[cf|cvf]] hola.war -C hola .
+jar [[tf|tvf]] hola.war
 docker [[cp]] hola.war tomcat-ud2:/usr/local/tomcat/webapps/
 docker [[restart]] tomcat-ud2
 curl [[-u]] ejemplo:ejemplo http://localhost:8080/hola/`,why:"jar cf crea el WAR y jar tf lista su contenido; curl -u manda usuario y clave para la zona protegida (200 en vez de 401)."},
@@ -2641,7 +2641,7 @@ sftp> [[lcd]] C:/sitio
 sftp> cd web
 sftp> [[put]] index.html
 sftp> ls
-sftp> [[bye]]`,why:"La l de lcd/lls es local (tu equipo); put sube del equipo al servidor y get baja."},
+sftp> [[bye|exit|quit]]`,why:"La l de lcd/lls es local (tu equipo); put sube del equipo al servidor y get baja."},
 {id:"ftpasswd-virtuales",t:"Usuarios virtuales con ftpasswd",u:"U3",n:2,code:`ftpasswd [[--passwd]] --name user-empresa1 --file /etc/passwd.usuarios.virtuales \\
   --uid $(id -u ftp) --home /var/ftp/empresa1 --shell [[/bin/false]]
 mkdir -p /var/ftp/empresa1 && chown [[ftp]] /var/ftp/empresa1
@@ -2700,8 +2700,9 @@ docker exec tomcat-ud2 cp -r /usr/local/tomcat/[[webapps.dist]]/manager /usr/loc
 <user username="admin"  password="admin"  roles="manager-gui"/>
 <user username="sadmin" password="sadmin" roles="manager-script"/>
 docker cp tomcat-users.xml tomcat-ud2:/usr/local/tomcat/conf/tomcat-users.xml
+docker cp context.xml tomcat-ud2:/usr/local/tomcat/webapps/manager/[[META-INF]]/context.xml
 docker [[restart]] tomcat-ud2
-curl -u sadmin:sadmin "http://localhost:8080/manager/[[text]]/list"`,why:"La imagen trae webapps vacía: el Manager se copia desde webapps.dist. manager-gui es para la web /manager/html y manager-script para /manager/text."},
+curl -u sadmin:sadmin "http://localhost:8080/manager/[[text]]/list"`,why:"La imagen trae webapps vacía: el Manager se copia desde webapps.dist. manager-gui es para la web /manager/html y manager-script para /manager/text. El context.xml por defecto del Manager solo admite 127.0.0.1 (desde el anfitrión daría 403), por eso se sustituye en manager/META-INF."},
 {id:"e4-war-protegido",t:"E4 · web.xml y context.xml de la app protegida",u:"U2",n:3,code:`<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="5.0">
   <[[welcome-file-list]]><welcome-file>index.jsp</welcome-file></welcome-file-list>
   <security-role><role-name>usuario</role-name></security-role>
@@ -2739,6 +2740,8 @@ curl -u sadmin:sadmin "http://localhost:8080/manager/[[text]]/list"`,why:"La ima
 PLUS.completa.forEach(c=>{if(!c.id)c.id=SLUG(c.t);});
 PLUS.completa.sort((a,b)=>(a.n||2)-(b.n||2));
 })();
+
+PLUS.completa.find(c=>c.id==="activar-el-sitio-y-comprobar").code=PLUS.completa.find(c=>c.id==="activar-el-sitio-y-comprobar").code.replace("[[reload]]","[[reload|restart]]");
 
 const FINAL=[
 ["m","Señala la opción correcta sobre el modelo de arquitectura serverless.",["Divide obligatoriamente la aplicación en Modelo, Vista y Controlador, cada uno en su servidor","El desarrollador solo escribe el código y el proveedor de la nube aprovisiona y escala los recursos","Cada capa (presentación, negocio y datos) se instala en un servidor físico propio de la empresa","Es el modelo más utilizado y la base de la mayoría de aplicaciones web, con servidores dedicados"],1,"En serverless el proveedor cloud gestiona y escala la infraestructura; es ideal para tráfico variable. El más usado es cliente-servidor.","U1"],
@@ -2867,7 +2870,9 @@ main :not(pre)>code{overflow-wrap:anywhere;word-break:break-word}
 .plan{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--acc-soft);border:1px solid var(--acc);border-radius:14px;padding:14px 16px}
 .plan b{display:block;font:800 1.05rem var(--disp)}
 .plan .grow{flex:1 1 220px}
-.tema{background:none;border:1px solid var(--line);border-radius:9px;padding:6px 10px;font:600 .8rem var(--body);color:var(--mut);cursor:pointer}
+.tema{background:none;border:1px solid var(--line);border-radius:9px;padding:6px 10px;font:600 .8rem var(--body);color:var(--mut);cursor:pointer;min-height:36px}
+.tema.ico{width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none}
+main input[type=checkbox],main input[type=radio]{width:20px;height:20px;accent-color:var(--acc);flex:none;margin-top:2px}
 @media print{.sidenav,.tabbar,header,.pie,.btn,.tiles,.plan,.timer,.sheet,.sheet-bg{display:none!important}body{padding:0!important}details>*{display:block!important}details{break-inside:avoid}}
 .pie{max-width:760px;margin:0 auto;padding:6px 16px 28px;text-align:center;color:var(--mut);font-size:.85rem}
 .pie a{color:var(--acc);font-weight:600}
@@ -2877,7 +2882,7 @@ main :not(pre)>code{overflow-wrap:anywhere;word-break:break-word}
 details.rap table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0;display:block;overflow-x:auto}
 details.rap th,details.rap td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
 details.rap th{background:var(--bg)}
-details.rap h3{margin:12px 0 4px}
+details.rap h2{margin:12px 0 4px;font-size:1rem}
 details.rap li{margin:3px 0}
 `;
 document.head.appendChild(st);
@@ -2885,8 +2890,11 @@ document.head.appendChild(st);
 const TEMAS=[["auto","Tema: automático"],["light","Tema: claro"],["dark","Tema: oscuro"]];
 const aplicarTema=v=>{if(v==="light"||v==="dark")document.documentElement.setAttribute("data-theme",v);else document.documentElement.removeAttribute("data-theme");};
 let tema=LSg("tema-daw")||"auto";aplicarTema(tema);
-const botonTema=()=>{const b=document.createElement("button");b.type="button";b.className="tema";b.textContent=TEMAS.find(t=>t[0]===tema)[1];
-  b.onclick=()=>{const i=(TEMAS.findIndex(t=>t[0]===tema)+1)%TEMAS.length;tema=TEMAS[i][0];LSs("tema-daw",tema);aplicarTema(tema);document.querySelectorAll(".tema").forEach(x=>x.textContent=TEMAS[i][1]);};return b;};
+/* icono del tema: sol (claro), luna (oscuro), medio círculo (automático) */
+const ICT={auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',dark:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'};
+const pintaTema=x=>{const t=TEMAS.find(y=>y[0]===tema)[1];if(x.classList.contains("ico")){x.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">${ICT[tema]}</svg>`;x.setAttribute("aria-label",t+" (cambiar)");x.title=t;}else x.textContent=t;};
+const botonTema=ico=>{const b=document.createElement("button");b.type="button";b.className="tema"+(ico?" ico":"");pintaTema(b);
+  b.onclick=()=>{const i=(TEMAS.findIndex(t=>t[0]===tema)+1)%TEMAS.length;tema=TEMAS[i][0];LSs("tema-daw",tema);aplicarTema(tema);document.querySelectorAll(".tema").forEach(pintaTema);};return b;};
 window.addEventListener("storage",e=>{if(e.key==="tema-daw"){tema=e.newValue||"auto";aplicarTema(tema);}});
 
 const DEFS="";
@@ -3162,7 +3170,7 @@ function vRapido(){
   <div class="card"><b>${leidas} de ${R.secs.length}</b> secciones leídas ${meter(leidas,R.secs.length)}</div>`;
   const draw=()=>{const o=[...app.querySelectorAll("details.rap")].map(x=>x.open);vRapido();[...app.querySelectorAll("details.rap")].forEach((x,j)=>x.open=o[j]);};
   R.secs.forEach((s,i)=>{const key="r:"+i;
-    const d=$(`<details class="th rap" ${i===prim?"open":""}><summary>${esc(s.h)}${good(key)?'<span class="done">Leído</span>':""}</summary><div class="in">${s.html}<div class="row" style="margin-top:10px"><button class="btn sm">${good(key)?"Quitar marca":"Leído"}</button></div></div></details>`);
+    const d=$(`<details class="th rap" ${i===prim?"open":""}><summary>${esc(s.h)}${good(key)?'<span class="done">Leído</span>':""}</summary><div class="in">${s.html.split("<h3").join("<h2").split("</h3>").join("</h2>")}<div class="row" style="margin-top:10px"><button class="btn sm">${good(key)?"Quitar marca":"Leído"}</button></div></div></details>`);
     d.querySelector("button").onclick=()=>{mark(key,!good(key));draw();};app.appendChild(d);});
   const imp=impItems().filter(x=>!x.set.text);const base=imp.length?imp:allItems().filter(x=>x.q[0]!=="w"&&!x.set.text);
   const flojas=base.filter(x=>!dom("q:"+x.id));
@@ -3291,7 +3299,7 @@ const drawMenus=()=>{
     GR.map(([g,items])=>`<div class="sb-g">${g}</div>`+items.map(h=>`<a href="#${h}" class="${cur===h?"on":""}" ${cur===h?'aria-current="page"':""}>${ico(UN.includes(h)?"unidad":h)}<span class="lbl">${UN.includes(h)?uname(h):esc(LBL[h]||h)}</span></a>`).join("")).join("")+
     `<div class="sb-tema"></div><div class="sb-foot">Material de estudio de 2º DAW · <a href="https://github.com/cristianvianey-es" target="_blank" rel="noopener">Cristian Cáceres Labrador</a></div>`;
   const st=side.querySelector(".sb-tema");if(st){st.style.cssText="padding:12px 10px 0";st.appendChild(botonTema());}
-  const bar=document.querySelector("header .bar");if(bar&&!bar.querySelector(".tema"))bar.appendChild(botonTema());
+  const bar=document.querySelector("header .bar");if(bar&&!bar.querySelector(".tema"))bar.appendChild(botonTema(true));
   const sync=document.getElementById("sync");if(sync&&window.matchMedia("(min-width:980px)").matches){sync.classList.add("sb-sync");side.querySelector(".sb-sync-slot").replaceWith(sync);}
   else if(sync&&!document.querySelector("header .bar #sync")){const bar=document.querySelector("header .bar");if(bar){sync.classList.remove("sb-sync");bar.appendChild(sync);}}
   const inMore=["rapido","corta","completa","practico","esquemas","errores","chuleta","respuestas","writing"].includes(cur);
