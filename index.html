@@ -7,8 +7,8 @@
 <meta name="description" content="Material de estudio de 2º DAW: Inglés, Despliegue, Interfaces, Cliente y Servidor con teoría, test, repaso espaciado, examen final y ejercicios resueltos.">
 <meta name="theme-color" content="#2447d6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10141c" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/icono.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 /* Layout: barra superior con las materias, el resto del alto lo ocupa la página elegida. */
 :root[data-theme="dark"]{--bg:#10141c;--card:#19202c;--ink:#e8ecf4;--mut:#9aa6ba;--line:#2b3545;--acc:#8ea2ff;color-scheme:dark}
@@ -127,7 +127,7 @@ window.addEventListener("popstate",()=>go((location.hash||"").slice(1)));
 (()=>{const t=localStorage.getItem("tema-daw");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);
   window.addEventListener("storage",e=>{if(e.key==="tema-daw"){const v=e.newValue;if(v==="light"||v==="dark")document.documentElement.setAttribute("data-theme",v);else document.documentElement.removeAttribute("data-theme");}});
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
-  if("serviceWorker" in navigator&&location.protocol==="https:"&&/.netlify.app$|.github.io$/.test(location.hostname))navigator.serviceWorker.register("/sw.js").catch(()=>{});})();
+  if("serviceWorker" in navigator&&location.protocol==="https:"&&/.netlify.app$|.github.io$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});})();
 /* copia de seguridad del progreso */
 function exportar(){const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);d[k]=localStorage.getItem(k);}
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"fp-daw-2nd",fecha:new Date().toISOString(),datos:d})],{type:"application/json"}));a.download="progreso-2daw-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}

@@ -2,13 +2,13 @@
   "name": "Estudio 2º DAW",
   "short_name": "2º DAW",
   "description": "Teoría, test, repaso espaciado, examen final y ejercicios resueltos de 2º DAW.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#10141c",
   "theme_color": "#2447d6",
   "lang": "es",
   "icons": [
-    { "src": "/icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
 }
