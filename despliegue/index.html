@@ -2347,7 +2347,7 @@ const good=key=>S.k[key]>0, seen=key=>key in S.k;
 const $=(h)=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild;};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s).toLowerCase().replace(/[’`]/g,"'").replace(/é/g,"e").replace(/won't/g,"will not").replace(/can't|cannot/g,"can not").replace(/n't/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/'ll\b/g," will").replace(/'ve\b/g," have").replace(/[.,!?;:"]/g," ").replace(/\s+/g," ").trim();
-const match=(v,alts)=>alts.split("|").some(a=>norm(a)===norm(v));
+const match=(v,alts)=>alts.split("|").some(a=>{const A=norm(a);return A?A===norm(v):String(v).replace(/\s+/g,"")!==""&&String(a).replace(/\s+/g,"")===String(v).replace(/\s+/g,"");});
 const app=document.getElementById("app");
 let running=false;
 const allQ=u=>u.sets.flatMap(s=>s.qs.map((q,i)=>({id:u.id+"."+s.id+"."+i,q,set:s,u})).filter(x=>!x.q.oc&&(!window.MCORTO||x.q.imp)));
