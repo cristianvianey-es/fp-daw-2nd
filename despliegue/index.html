@@ -1451,6 +1451,8 @@ function QFIX(map){let n=0;for(const u of UNITS)for(const s of u.sets)s.qs.forEa
   else if(f.e)q[3]=f.e;});return n;}
 /* oculta preguntas que repiten exactamente otra (no se borran: el progreso guardado sigue en su sitio) */
 function QHIDE(map){let n=0;for(const u of UNITS)for(const s of u.sets)s.qs.forEach((q,k)=>{if(map[u.id+"."+s.id+"."+k]){q.oc=1;n++;}});return n;}
+/* marca las preguntas imprescindibles (versión corta de estudio) */
+function QIMP(keys){const K=new Set(keys);let n=0;for(const u of UNITS)for(const s of u.sets)s.qs.forEach((q,k)=>{if(K.has(u.id+"."+s.id+"."+k)){q.imp=1;n++;}});return n;}
 
 /* ===== Despliegue: correcciones de la auditoría ===== */
 function chNote(t,n){for(const g of CHULETA)for(const it of g.items)if(it[0].includes(t)){it[1]=n+"\n"+it[1];return;}console.warn("chNote",t);}
@@ -2288,6 +2290,8 @@ QFIX({
 
 QHIDE({"u2.a1.7":"= u2.a6.1","u2.a4.2":"= u2.a2.7","u2.a2.16":"= u2.a6.17","u2.a3.4":"= u2.a6.23","u2.a3.0":"= u2.a5.1","u2.a5.0":"= u1.xdir.5","u2.a3.9":"= u2.a4.14","u3.f5.36":"= u3.f2.1","u3.f2.2":"= u3.f5.35","u3.f5.3":"= u3.f2.14","u3.f3.5":"= u3.f5.14","u2.a6.18":"= u2.a2.18","u1.xdir.7":"= u1.t7.5","u2.a5.10":"= u1.t3.9","u2.xtom.0":"= u2.a3.2","u3.f5.4":"= u3.tar3q.1","u3.f5.5":"= u3.tar3q.0","u2.a5.4":"= u1.t3.10"});
 
+QIMP(["u1.t1.2","u1.t1.3","u1.t1.6","u1.t1.12","u1.t2.2","u1.t3.3","u1.t3.4","u1.t3.8","u1.t3.10","u1.t3.12","u1.t3.14","u1.t3.16","u1.t4.0","u1.t4.4","u1.t4.5","u1.t4.6","u1.t4.7","u1.t4.8","u1.t4.10","u1.t4.12","u1.t4.13","u1.t5.3","u1.t5.4","u1.t5.6","u1.t5.7","u1.t5.8","u1.t5.16","u1.t5.17","u1.t5.18","u1.t6.0","u1.t6.3","u1.t6.5","u1.t6.8","u1.t6.9","u1.t7.0","u1.t7.3","u1.t7.5","u1.t7.11","u1.t7.16","u1.t7.17","u1.t7.18","u1.t7.19","u1.t7.21","u1.t7.24","u1.t7.26","u1.t7.27","u1.xdir.0","u1.xdir.3","u1.xdir.5","u1.xdir.6","u1.tar1q.0","u1.tar1q.1","u1.tar1q.2","u1.tar1q.3","u1.tar1q.5","u1.tar1q.6","u1.tar1q.7","u1.tar1q.8","u1.tar1q.9","u1.tar1q.11","u1.tar1q.12","u1.tar1q.13","u1.tar1q.14","u1.tar1q.15","u1.tar1q.16","u2.a1.1","u2.a1.5","u2.a1.10","u2.a1.11","u2.a1.12","u2.a1.13","u2.a1.16","u2.a2.1","u2.a2.2","u2.a2.4","u2.a2.5","u2.a2.6","u2.a2.10","u2.a2.12","u2.a2.14","u2.a2.17","u2.a2.20","u2.a3.1","u2.a3.2","u2.a3.5","u2.a3.6","u2.a3.10","u2.a3.15","u2.a3.17","u2.a4.0","u2.a4.1","u2.a4.4","u2.a4.5","u2.a4.6","u2.a4.11","u2.a4.12","u2.a4.14","u2.a5.1","u2.a5.2","u2.a5.5","u2.a5.6","u2.a5.8","u2.a6.2","u2.a6.5","u2.a6.10","u2.a6.11","u2.a6.14","u2.a6.25","u2.a6.35","u2.a6.37","u2.xtom.2","u2.xtom.5","u2.tar2q.0","u2.tar2q.1","u2.tar2q.2","u2.tar2q.3","u2.tar2q.4","u2.tar2q.6","u2.tar2q.9","u3.f1.0","u3.f1.1","u3.f1.5","u3.f1.7","u3.f1.8","u3.f1.11","u3.f1.12","u3.f1.13","u3.f2.0","u3.f2.1","u3.f2.3","u3.f2.9","u3.f2.12","u3.f2.14","u3.f2.16","u3.f2.17","u3.f2.18","u3.f3.0","u3.f3.3","u3.f3.9","u3.f3.10","u3.f3.14","u3.f3.15","u3.f4.0","u3.f4.2","u3.f4.3","u3.f4.5","u3.f4.6","u3.f4.8","u3.f5.9","u3.f5.11","u3.f5.13","u3.f5.16","u3.f5.19","u3.f5.20","u3.f5.23","u3.f5.24","u3.f5.27","u3.f5.35","u3.f5.38","u3.xftp.0","u3.tar3q.0","u3.tar3q.1","u3.tar3q.2","u3.tar3q.3"]);
+
 if(typeof CHULETA!=="undefined")CHULETA.unshift({"h":"Ejercicios de examen resueltos (copiar y pegar)","items":[["E1 · Apache Docker dos sitios por nombre — ENUNCIADO y pasos","ENUNCIADO\nServir www.empresa1.com (alias empresa1.com) y www.empresa2.com desde un contenedor httpd:2.4 con\nhosts virtuales por nombre, y comprobarlo.\n\nPASOS: ejecuta comandos.sh paso a paso (el bloque cat > ... EOF crea el fichero de vhosts dentro del\ncontenedor). En Windows edita C:\\Windows\\System32\\drivers\\etc\\hosts como administrador.\nEl primer VirtualHost es el sitio por defecto si el Host no coincide con ninguno."],["E1 · Apache Docker dos sitios por nombre — comandos.sh","docker run -d --name apache_server -p 80:80 httpd:2.4\ndocker exec -it apache_server bash\n# --- dentro del contenedor (cwd = /usr/local/apache2) ---\nmkdir -p htdocs/empresa1 htdocs/empresa2\necho \"<h1>Empresa 1<\/h1>\" > htdocs/empresa1/index.html\necho \"<h1>Empresa 2<\/h1>\" > htdocs/empresa2/index.html\ncat > conf/extra/httpd-vhosts.conf <<'EOF'\n<VirtualHost *:80>\n    ServerName www.empresa1.com\n    ServerAlias empresa1.com\n    DocumentRoot \"/usr/local/apache2/htdocs/empresa1\"\n    <Directory \"/usr/local/apache2/htdocs/empresa1\">\n        Options -Indexes\n        Require all granted\n    <\/Directory>\n    ErrorLog logs/empresa1_error.log\n    CustomLog logs/empresa1_access.log common\n<\/VirtualHost>\n<VirtualHost *:80>\n    ServerName www.empresa2.com\n    DocumentRoot \"/usr/local/apache2/htdocs/empresa2\"\n<\/VirtualHost>\nEOF\necho \"Include conf/extra/httpd-vhosts.conf\" >> conf/httpd.conf\napachectl configtest && apachectl restart\nexit\n# --- en el anfitrión ---\n# hosts:  127.0.0.1 www.empresa1.com empresa1.com www.empresa2.com\ncurl -H \"Host: empresa1.com\" http://localhost\ncurl -H \"Host: www.empresa2.com\" http://localhost"],["E2 · HTTPS admin protegido redireccion — ENUNCIADO y pasos","ENUNCIADO\nSucursal granada.cadena.com en Debian/Ubuntu con Apache: HTTPS con certificado autofirmado,\nredirección permanente de HTTP a HTTPS, /admin protegido con usuario (Basic) Y por IP (192.168.200.x),\nlogs propios y rotación diaria del log de accesos.\n\nPASOS: comandos.sh (instalación, certificado, usuarios, módulos) -> granada.conf en\n/etc/apache2/sites-available/ -> activar y probar (final de comandos.sh).\nComprobaciones: http -> 301; /admin sin usuario -> 401; con usuario desde la red -> 200."],["E2 · HTTPS admin protegido redireccion — comandos.sh","sudo apt install apache2 apache2-utils openssl\nsudo mkdir -p /var/www/granada/admin\necho \"Granada\" | sudo tee /var/www/granada/index.html\necho \"Admin\" | sudo tee /var/www/granada/admin/index.html\nsudo chown -R www-data:www-data /var/www/granada && sudo chmod -R 755 /var/www/granada\n# Certificado autofirmado (Common Name = granada.cadena.com)\nsudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \\\n  -keyout /etc/ssl/private/granada.key -out /etc/ssl/certs/granada.crt\n# Usuario para /admin (-c solo la primera vez: crea el fichero)\nsudo htpasswd -c /etc/apache2/lista_de_usuarios admin_granada\nsudo a2enmod ssl auth_basic authn_file authz_user\n# -> copiar granada.conf en /etc/apache2/sites-available/granada.conf\ngrep \"Listen 443\" /etc/apache2/ports.conf\nsudo a2ensite granada.conf && sudo apachectl configtest && sudo systemctl reload apache2\ncurl -kI http://granada.cadena.com                          # 301\ncurl -k https://granada.cadena.com/admin/                    # 401\ncurl -k -u admin_granada https://granada.cadena.com/admin/   # 200 (desde 192.168.200.x)\ntail -f /var/log/apache2/granada_error.log"],["E2 · HTTPS admin protegido redireccion — granada.conf","<VirtualHost *:80>\n    ServerName granada.cadena.com\n    ServerAlias www.granada.cadena.com\n    Redirect permanent / https://granada.cadena.com/\n<\/VirtualHost>\n<VirtualHost *:443>\n    ServerName granada.cadena.com\n    ServerAlias www.granada.cadena.com\n    DocumentRoot /var/www/granada\n    SSLEngine on\n    SSLCertificateFile    /etc/ssl/certs/granada.crt\n    SSLCertificateKeyFile /etc/ssl/private/granada.key\n    SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1\n    SSLCipherSuite HIGH:!aNULL:!MD5:!RC4:!3DES\n    SSLHonorCipherOrder on\n    <Directory /var/www/granada>\n        Options -Indexes\n        AllowOverride None\n        Require all granted\n    <\/Directory>\n    <Directory /var/www/granada/admin>\n        AuthType Basic\n        AuthName \"Administracion Granada\"\n        AuthBasicProvider file\n        AuthUserFile /etc/apache2/lista_de_usuarios\n        <RequireAll>\n            Require valid-user\n            Require ip 192.168.200\n        <\/RequireAll>\n    <\/Directory>\n    ErrorLog ${APACHE_LOG_DIR}/granada_error.log\n    CustomLog \"|/usr/bin/rotatelogs /var/log/apache2/granada_access.log 86400\" combined\n<\/VirtualHost>"],["E3 · Tomcat Docker WAR Manager logs — ENUNCIADO y pasos","ENUNCIADO\nTomcat 10.1 en Docker: desplegar sample.war, habilitar el Manager (la imagen trae webapps VACÍA:\nlas apps de ejemplo y el manager están en webapps.dist), crear usuarios con roles y ver el log de accesos.\n\nPASOS: comandos.sh. tomcat-users.xml y context.xml se escriben en el anfitrión y se copian con docker cp.\nRESPUESTAS TEÓRICAS TÍPICAS\n- 404 al arrancar: webapps viene vacía (ejemplos en webapps.dist).\n- Al copiar un WAR se despliega en caliente: Tomcat lo descomprime en webapps/sample y lo sirve en /sample.\n- web.xml = descriptor de despliegue: mapeo de URLs (servlet-mapping), seguridad, páginas de inicio.\n- El context.xml por defecto del Manager solo permite 127.0.0.1: desde el anfitrión (172.17.x.x) da 403."],["E3 · Tomcat Docker WAR Manager logs — comandos.sh","docker run -d --name tomcat-ud2 -p 8080:8080 tomcat:10.1\ncurl -I http://localhost:8080                       # 404: webapps vacía\ndocker cp sample.war tomcat-ud2:/usr/local/tomcat/webapps/\ndocker logs tomcat-ud2 | tail                       # \"Deployment of web application archive ... sample.war\"\ncurl http://localhost:8080/sample/hello\ndocker exec tomcat-ud2 cp -r /usr/local/tomcat/webapps.dist/manager /usr/local/tomcat/webapps/\ndocker cp tomcat-users.xml tomcat-ud2:/usr/local/tomcat/conf/tomcat-users.xml\ndocker cp context.xml tomcat-ud2:/usr/local/tomcat/webapps/manager/META-INF/context.xml\ndocker restart tomcat-ud2\n# Navegador: http://localhost:8080/manager/html  (admin/admin) -> Parar, Arrancar, Recargar, Replegar, subir WAR\ncurl -u sadmin:sadmin \"http://localhost:8080/manager/text/list\"\ncurl -u sadmin:sadmin -T sample.war \"http://localhost:8080/manager/text/deploy?path=/sample2&update=true\"\ndocker exec tomcat-ud2 sh -c 'tail -n 5 /usr/local/tomcat/logs/localhost_access_log.*.txt'"],["E3 · Tomcat Docker WAR Manager logs — context.xml","<!-- webapps/manager/META-INF/context.xml : permite el anfitrión a través de la red de Docker -->\n<Context antiResourceLocking=\"false\" privileged=\"true\">\n  <Valve className=\"org.apache.catalina.valves.RemoteAddrValve\"\n         allow=\"127\\.\\d+\\.\\d+\\.\\d+|::1|0:0:0:0:0:0:0:1|172\\.17\\.\\d+\\.\\d+\"/>\n<\/Context>"],["E3 · Tomcat Docker WAR Manager logs — tomcat-users.xml","<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<tomcat-users xmlns=\"http://tomcat.apache.org/xml\" version=\"1.0\">\n  <role rolename=\"manager-gui\"/>\n  <role rolename=\"manager-script\"/>\n  <user username=\"admin\"  password=\"admin\"  roles=\"manager-gui\"/>\n  <user username=\"sadmin\" password=\"sadmin\" roles=\"manager-script\"/>\n<\/tomcat-users>"],["E4 · Crear WAR propio protegido — ENUNCIADO y pasos","ENUNCIADO\nCrear una aplicación \"hola\" (index.jsp), empaquetarla como WAR, protegerla con el rol \"usuario\"\n(autenticación BASIC en web.xml) y registrar sus accesos en un log propio (AccessLogValve).\n\nPASOS: comandos.sh. Añadir en conf/tomcat-users.xml:\n  <role rolename=\"usuario\"/>\n  <user username=\"ejemplo\" password=\"ejemplo\" roles=\"usuario\"/>\nPara publicarla en la raíz del dominio: copiarla como ROOT.war."],["E4 · Crear WAR propio protegido — comandos.sh","mkdir -p hola/WEB-INF hola/META-INF\necho '<html><body>Hola <%= new java.util.Date() %><\/body><\/html>' > hola/index.jsp\n# -> copiar web.xml en hola/WEB-INF/ y context.xml en hola/META-INF/\njar cf hola.war -C hola .          # sin JDK:  cd hola && zip -r ../hola.war .\njar tf hola.war                    # lista el contenido\ndocker cp hola.war tomcat-ud2:/usr/local/tomcat/webapps/\ndocker restart tomcat-ud2\ncurl -I http://localhost:8080/hola/                 # 401\ncurl -u ejemplo:ejemplo http://localhost:8080/hola/ # 200"],["E4 · Crear WAR propio protegido — hola/META-INF/context.xml","<Context>\n  <Valve className=\"org.apache.catalina.valves.AccessLogValve\" directory=\"logs\"\n         prefix=\"hola_access_log\" suffix=\".txt\" pattern=\"%h %l %u %t &quot;%r&quot; %s %b\"/>\n<\/Context>"],["E4 · Crear WAR propio protegido — hola/WEB-INF/web.xml","<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<web-app xmlns=\"https://jakarta.ee/xml/ns/jakartaee\" version=\"5.0\">\n  <welcome-file-list><welcome-file>index.jsp<\/welcome-file><\/welcome-file-list>\n  <security-role><role-name>usuario<\/role-name><\/security-role>\n  <security-constraint>\n    <web-resource-collection>\n      <web-resource-name>Todo<\/web-resource-name>\n      <url-pattern>/*<\/url-pattern>\n    <\/web-resource-collection>\n    <auth-constraint><role-name>usuario<\/role-name><\/auth-constraint>\n  <\/security-constraint>\n  <login-config><auth-method>BASIC<\/auth-method><realm-name>Hola<\/realm-name><\/login-config>\n<\/web-app>"],["E5 · Apache proxy inverso Tomcat — ENUNCIADO y pasos","ENUNCIADO\nApache (Debian) como proxy inverso de Tomcat (mismo equipo, puerto 8080) en la ruta /pedidos, y que\nTomcat no sea accesible directamente desde fuera.\n\nPASOS: comandos.sh + fragmento de 000-default.conf + Connector de server.xml (SOLO en instalación nativa:\nen Docker, address=\"127.0.0.1\" rompe el -p 8080:8080). Variante con los dos en Docker al final."],["E5 · Apache proxy inverso Tomcat — comandos.sh","sudo a2enmod proxy proxy_http\n# -> añadir proxy.conf dentro de <VirtualHost *:80> en /etc/apache2/sites-available/000-default.conf\n# -> en el server.xml de Tomcat (instalación nativa):\n#    <Connector address=\"127.0.0.1\" port=\"8080\" protocol=\"HTTP/1.1\" connectionTimeout=\"20000\" redirectPort=\"8443\"/>\nsudo apachectl configtest && sudo systemctl restart apache2 && sudo systemctl restart tomcat10\ncurl http://localhost/pedidos/        # responde Tomcat a través de Apache\ncurl http://localhost/index.html      # responde Apache\n\n# ---- Variante con los dos en Docker ----\ndocker network create red\ndocker run -d --name tomcat-ud2 --network red tomcat:10.1\ndocker run -d --name apache_server --network red -p 80:80 httpd:2.4\n# en httpd.conf descomentar: LoadModule proxy_module ... y LoadModule proxy_http_module ...\n# y usar: ProxyPass \"/pedidos\" \"http://tomcat-ud2:8080/pedidos\""],["E5 · Apache proxy inverso Tomcat — proxy.conf","    DocumentRoot /var/www/html\n    ProxyPass        \"/pedidos\" \"http://localhost:8080/pedidos\"\n    ProxyPassReverse \"/pedidos\" \"http://localhost:8080/pedidos\""],["E6 · SFTP nginx y ProFTPD virtuales — ENUNCIADO y pasos","ENUNCIADO\nPublicar una web por SFTP (usuario ana enjaulado) y servirla con nginx compartiendo un volumen.\nVariante: ProFTPD con usuarios virtuales enjaulados y modo pasivo.\n\nPASOS: docker-compose.yml -> comandos.sh. El chown es necesario: el volumen montado pertenece a root y\nsin él \"put\" da \"Permission denied\"."],["E6 · SFTP nginx y ProFTPD virtuales — comandos.sh","docker compose up -d\ndocker exec sftp-ud3 chown 1001:100 /home/ana/web\nsftp -P 2222 ana@localhost      # \"yes\" a la huella y luego la clave 1234\n# sftp> pwd          ->  /   (enjaulada en /home/ana)\n# sftp> cd ..        ->  sigue en /: no puede subir de nivel\n# sftp> cd web\n# sftp> lcd C:\\sitio\n# sftp> put index.html\n# sftp> ls\n# sftp> bye\ncurl http://localhost:8080       # se ve la página sin reiniciar nada\n\n# ---- Variante ProFTPD (Debian) con usuarios virtuales ----\nftpasswd --passwd --name user-empresa1 --file /etc/passwd.usuarios.virtuales \\\n  --uid $(id -u ftp) --home /var/ftp/empresa1 --shell /bin/false\nmkdir -p /var/ftp/empresa1 && chown ftp /var/ftp/empresa1\n/etc/init.d/proftpd restart\nufw allow 21/tcp && ufw allow 49152:49200/tcp\nftp 192.168.200.250       # user-empresa1 -> put index.html; cd .. no sale de su carpeta"],["E6 · SFTP nginx y ProFTPD virtuales — docker-compose.yml","services:\n  sftp:\n    image: atmoz/sftp\n    container_name: sftp-ud3\n    ports: [\"2222:22\"]\n    command: ana:1234:1001\n    volumes: [\"webvol:/home/ana/web\"]\n  web:\n    image: nginx\n    container_name: nginx-ud3\n    ports: [\"8080:80\"]\n    volumes: [\"webvol:/usr/share/nginx/html:ro\"]\nvolumes:\n  webvol:"],["E6 · SFTP nginx y ProFTPD virtuales — proftpd_lineas.conf","# añadir en /etc/proftpd/proftpd.conf\nDefaultRoot ~\nRequireValidShell off\nAuthUserFile /etc/passwd.usuarios.virtuales\nPassivePorts 49152 49200\nMaxClientsPerUser 3"]]});
 
 /*EXTRA-END*/
@@ -2329,7 +2333,7 @@ const norm=s=>String(s).toLowerCase().replace(/[’`]/g,"'").replace(/é/g,"e").
 const match=(v,alts)=>alts.split("|").some(a=>norm(a)===norm(v));
 const app=document.getElementById("app");
 let running=false;
-const allQ=u=>u.sets.flatMap(s=>s.qs.map((q,i)=>({id:u.id+"."+s.id+"."+i,q,set:s,u})).filter(x=>!x.q.oc));
+const allQ=u=>u.sets.flatMap(s=>s.qs.map((q,i)=>({id:u.id+"."+s.id+"."+i,q,set:s,u})).filter(x=>!x.q.oc&&(!window.MCORTO||x.q.imp)));
 const stat=items=>({n:items.length,ok:items.filter(x=>window.DOM?window.DOM("q:"+x.id):good("q:"+x.id)).length});
 const meter=(a,b)=>`<div class="meter" role="img" aria-label="${a} de ${b}"><i style="width:${b?Math.round(a/b*100):0}%"></i></div>`;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -2364,7 +2368,7 @@ function unit(u){
       p.appendChild(d);});
   }else if(t==="practica"){
     const c=$(`<div class="card"></div>`);
-    u.sets.forEach(s=>{const items=s.qs.map((q,i)=>({id:u.id+"."+s.id+"."+i,q,set:s,u})).filter(x=>!x.q.oc);const st=stat(items);
+    u.sets.forEach(s=>{const items=s.qs.map((q,i)=>({id:u.id+"."+s.id+"."+i,q,set:s,u})).filter(x=>!x.q.oc&&(!window.MCORTO||x.q.imp));const st=stat(items);
       const bad=items.filter(x=>seen("q:"+x.id)&&!good("q:"+x.id));const pend=items.filter(x=>!good("q:"+x.id));
       const r=$(`<div class="set"><div class="grow"><b>${esc(s.name)}</b></div><span class="pill ${st.ok===st.n?"full":""}">${st.ok}/${st.n}</span><button class="btn sm pri">${st.ok===st.n?"Repetir":pend.length<st.n?"Seguir":"Empezar"}</button>${bad.length?`<button class="btn sm" data-b="1">Falladas (${bad.length})</button>`:""}</div>`);
       r.querySelector(".pri").onclick=()=>run(st.ok===st.n?items:pend,s.name,()=>unit(u));
@@ -2810,6 +2814,12 @@ const LSs=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 const SUBJ=P.subj||"materia";
 const DAY=86400, INT=[0,1,3,7,16,35];
 const $id=id=>document.getElementById(id);
+/* versión corta: solo preguntas imprescindibles (marcadas con QIMP) */
+const qsDe=u=>u.sets.flatMap(s=>s.qs.map((q,i)=>({id:u.id+"."+s.id+"."+i,q,set:s,u})));
+const HAY_IMP=UNITS.some(u=>u.sets.some(s=>s.qs.some(q=>q.imp&&!q.oc)));
+window.MCORTO=HAY_IMP&&LSg("corto-"+SUBJ)==="1";
+const visAll=()=>UNITS.flatMap(qsDe).filter(x=>!x.q.oc);
+const impItems=()=>UNITS.flatMap(qsDe).filter(x=>x.q.imp&&!x.q.oc&&x.q[0]!=="w");
 
 /* ---------- estilos ---------- */
 const st=document.createElement("style");
@@ -2861,6 +2871,14 @@ main :not(pre)>code{overflow-wrap:anywhere;word-break:break-word}
 @media print{.sidenav,.tabbar,header,.pie,.btn,.tiles,.plan,.timer,.sheet,.sheet-bg{display:none!important}body{padding:0!important}details>*{display:block!important}details{break-inside:avoid}}
 .pie{max-width:760px;margin:0 auto;padding:6px 16px 28px;text-align:center;color:var(--mut);font-size:.85rem}
 .pie a{color:var(--acc);font-weight:600}
+.modo-c{background:var(--acc-soft);border:1px solid var(--acc);border-radius:10px;padding:6px 12px;font-size:.88rem;max-width:728px;margin:10px auto 0}
+.modo-c[hidden]{display:none}
+.modo-c a{color:var(--acc);font-weight:700}
+details.rap table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0;display:block;overflow-x:auto}
+details.rap th,details.rap td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+details.rap th{background:var(--bg)}
+details.rap h3{margin:12px 0 4px}
+details.rap li{margin:3px 0}
 `;
 document.head.appendChild(st);
 /* tema: automático / claro / oscuro */
@@ -2922,7 +2940,7 @@ function resumen(){try{const a=allItems();const ok=a.filter(x=>dom("q:"+x.id)).l
   const th=UNITS.reduce((n,u)=>n+u.theory.length,0),thok=UNITS.reduce((n,u)=>n+u.theory.filter(t=>good("t:"+u.id+"."+t.id)).length,0);
   const tn=now();const next=a.map(x=>dueAt("q:"+x.id)).filter(t=>isFinite(t)&&t>tn).sort((x,y)=>x-y).slice(0,3000);
   const dias=(S.d.dias&&S.d.dias.d)||{};
-  LSs("resumen-"+SUBJ,JSON.stringify({dias,next,n:a.length,ok,due:dueItems().length+dueCards().length,nuevas:newItems().length,best,ultima:f.length?f[f.length-1].nota:null,th,thok,ts:Date.now()}));}catch(e){}}
+  LSs("resumen-"+SUBJ,JSON.stringify({dias,next,n:a.length,ok,due:dueItems().length+dueCards().length,nuevas:newItems().length,best,ultima:f.length?f[f.length-1].nota:null,th,thok,corta:!!window.MCORTO,frac:HAY_IMP?impItems().length/Math.max(1,visAll().length):1,ts:Date.now()}));}catch(e){}}
 
 /* ---------- vistas nuevas ---------- */
 let tick=null,examOn=false;
@@ -3094,7 +3112,7 @@ const _unit=unit;
 unit=function(u){_unit(u);const t=tab[u.id]||"teoria";const pane=document.getElementById("pane");if(!pane)return;
   if(t==="teoria"){const ds=[...pane.querySelectorAll("details.th")];
     u.theory.forEach((th,i)=>{const d=ds[i];if(!d)return;const sets=SETS_TH[u.id+"."+th.id]||[];
-      let items=u.sets.filter(s=>sets.includes(s.id)).flatMap(s=>s.qs.map((q,k)=>({id:u.id+"."+s.id+"."+k,q,set:s,u}))).filter(x=>x.q[0]!=="w"&&!x.set.text&&!x.q.oc);
+      let items=u.sets.filter(s=>sets.includes(s.id)).flatMap(s=>s.qs.map((q,k)=>({id:u.id+"."+s.id+"."+k,q,set:s,u}))).filter(x=>x.q[0]!=="w"&&!x.set.text&&!x.q.oc&&(!window.MCORTO||x.q.imp));
       if(!items.length)return;const row=$(`<div class="row" style="margin-top:8px"><button class="btn sm pri">Comprueba lo leído (3 preguntas)</button><span class="mut">Si aciertas 2 de 3 se marca como repasado.</span></div>`);
       row.querySelector("button").onclick=()=>{const tres=shuffle(items).slice(0,3);run(tres,"Comprobación · "+th.h,()=>{const bien=tres.filter(x=>good("q:"+x.id)).length;if(bien>=2)mark("t:"+u.id+"."+th.id,true);location.hash="#"+u.id;tab[u.id]="teoria";unit(u);});};
       const inn=d.querySelector(".in");if(inn)inn.appendChild(row);});
@@ -3121,10 +3139,48 @@ function vPract(){
     d.querySelector('[data-a="ok"]').onclick=()=>{mark(key,true);clearInterval(iv);vPract();};
     app.appendChild(d);});
 }
+/* ---------- versión corta ---------- */
+function vCorta(){
+  const all=visAll().length,imp=impItems(),on=!!window.MCORTO;const di=imp.filter(x=>dom("q:"+x.id)).length;
+  app.innerHTML=`<h1>Versión corta de estudio</h1>
+  <div class="card"><p>Solo las <b>preguntas imprescindibles</b>: lo que más cae en los exámenes tipo test y lo que sale de tus tareas. Se quitan las preguntas más teóricas, anecdóticas o repetidas. Siguen cubiertas <b>todas las unidades</b>.</p>
+  <div class="tiles" style="margin-top:10px"><div class="tile hot"><span class="big">${imp.length}</span><b>imprescindibles</b><span class="mut">de ${all} preguntas (${Math.round(imp.length/Math.max(1,all)*100)} %)</span></div>
+  <div class="tile"><span class="big">${di}</span><b>ya dominadas</b>${meter(di,imp.length)}</div></div>
+  <p class="mut" style="margin-top:10px">${on?"<b>Está activada.</b> ":""}Con la versión corta activada, la práctica de cada unidad, el Repaso de hoy y los contadores usan solo estas preguntas. La teoría, la chuleta, Completa el código y el Examen final no cambian. Puedes volver a la versión completa cuando quieras sin perder nada.</p>
+  <div class="row" style="margin-top:10px"><button class="btn pri" id="ct">${on?"Volver a la versión completa":"Activar versión corta"}</button>${P.rapido?'<a class="btn" href="#rapido">Repaso rápido completo</a>':""}</div></div>
+  <div class="card"><h2>Imprescindibles por unidad</h2>${UNITS.map(u=>{const it=imp.filter(x=>x.u===u);const d=it.filter(x=>dom("q:"+x.id)).length;
+    return `<div class="row" style="margin:8px 0;flex-wrap:wrap"><div class="grow" style="min-width:180px"><b>${esc(u.n)}</b> · ${esc(u.title)}<div style="margin-top:4px">${meter(d,it.length)}</div></div><span class="mut">${d}/${it.length}</span><button class="btn sm" data-u="${u.id}" ${it.length?"":"disabled"}>Practicar</button></div>`;}).join("")}</div>`;
+  $id("ct").onclick=()=>{window.MCORTO=!on;LSs("corto-"+SUBJ,window.MCORTO?"1":"0");resumen();vCorta();};
+  app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const u=UNITS.find(x=>x.id===b.dataset.u);const it=imp.filter(x=>x.u===u);const pend=it.filter(x=>!dom("q:"+x.id));
+    run(shuffle(pend.length?pend:it).slice(0,20),u.n+" · imprescindibles",()=>{location.hash="#corta";vCorta();});});
+}
+/* ---------- repaso rápido completo (el día antes del examen) ---------- */
+function vRapido(){
+  const R=P.rapido;const leidas=R.secs.filter((s,i)=>good("r:"+i)).length;const prim=Math.max(0,R.secs.findIndex((s,i)=>!good("r:"+i)));
+  app.innerHTML=`<h1>${esc(R.t)}</h1>
+  <div class="plan"><div class="grow"><span class="mut">Plan para el día antes del examen</span><b>1. Lee este repaso (unos ${R.min} min) · 2. Test de imprescindibles · 3. Un examen final cronometrado · 4. Repasa lo que falles</b></div></div>
+  <div class="card"><b>${leidas} de ${R.secs.length}</b> secciones leídas ${meter(leidas,R.secs.length)}</div>`;
+  const draw=()=>{const o=[...app.querySelectorAll("details.rap")].map(x=>x.open);vRapido();[...app.querySelectorAll("details.rap")].forEach((x,j)=>x.open=o[j]);};
+  R.secs.forEach((s,i)=>{const key="r:"+i;
+    const d=$(`<details class="th rap" ${i===prim?"open":""}><summary>${esc(s.h)}${good(key)?'<span class="done">Leído</span>':""}</summary><div class="in">${s.html}<div class="row" style="margin-top:10px"><button class="btn sm">${good(key)?"Quitar marca":"Leído"}</button></div></div></details>`);
+    d.querySelector("button").onclick=()=>{mark(key,!good(key));draw();};app.appendChild(d);});
+  const imp=impItems().filter(x=>!x.set.text);const base=imp.length?imp:allItems().filter(x=>x.q[0]!=="w"&&!x.set.text);
+  const flojas=base.filter(x=>!dom("q:"+x.id));
+  app.appendChild($(`<div class="card"><h2>Ahora ponte a prueba</h2><p class="mut">Preguntas imprescindibles de todo el temario, corregidas al momento con su explicación.</p>
+    <div class="row" style="margin-top:8px"><button class="btn pri" id="rt">Test de imprescindibles (${Math.min(40,base.length)})</button><button class="btn" id="rf" ${flojas.length?"":"disabled"}>Solo las que aún no domino (${Math.min(40,flojas.length)})</button><a class="btn" href="#examen">Examen final</a>${(P.errores||[]).length?'<a class="btn" href="#errores">Errores típicos</a>':""}</div></div>`));
+  const back=()=>{location.hash="#rapido";vRapido();};
+  $id("rt").onclick=()=>run(shuffle(base).slice(0,40),"Test de imprescindibles",back);
+  $id("rf").onclick=()=>run(shuffle(flojas).slice(0,40),"Imprescindibles que no domino",back);
+}
 const MY={hoy:vHoy,examen:vExamen,esquemas:vEsq,errores:vErr};
+if(HAY_IMP)MY.corta=vCorta;
+if(P.rapido&&P.rapido.secs&&P.rapido.secs.length)MY.rapido=vRapido;
 if(EXS.length)MY.practico=vPract;
 if((P.completa||[]).length)MY.completa=vComp;
-const add=[["hoy","Repaso de hoy"]];
+const add=[];
+if(MY.rapido)add.push(["rapido","Repaso rápido completo"]);
+if(MY.corta)add.push(["corta","Versión corta"]);
+add.push(["hoy","Repaso de hoy"]);
 if(MY.completa)add.push(["completa","Completa"]);
 if(MY.practico)add.push(["practico","Examen práctico"]);
 add.push(["esquemas","Esquemas"],["errores","Errores"]);
@@ -3139,7 +3195,10 @@ route=function(){
   if(examOn){const h=location.hash||"#inicio";if(h===examHash)return;history.replaceState(null,"",examHash);
     ask("¿Abandonar el examen? Se perderán las respuestas.","Abandonar","Seguir en el examen").then(ok=>{if(ok){examOn=false;clearInterval(tick);running=false;history.replaceState(null,"",h);route();}});return;}
   clearInterval(tick);shadow=Object.assign({},S.k);if(location.hash==="#simulacro")history.replaceState(null,"","#examen");const h=(location.hash||"").slice(1);
-  if(MY[h]){running=false;nav(h);window.scrollTo(0,0);MY[h]();}else _route();resumen();};
+  if(MY[h]){running=false;nav(h);window.scrollTo(0,0);MY[h]();}else _route();
+  modoC.hidden=!(window.MCORTO&&h!=="corta");
+  resumen();};
+const modoC=document.createElement("div");modoC.className="modo-c";modoC.hidden=true;modoC.innerHTML='Versión corta activada: solo preguntas imprescindibles · <a href="#corta">cambiar</a>';app.before(modoC);
 
 
 /* ---------- menú: lateral en PC, barra inferior tipo app en móvil ---------- */
@@ -3147,6 +3206,8 @@ const IC={
  inicio:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
  unidad:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',
  hoy:'<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>',
+ rapido:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ corta:'<path d="M3 6h18"/><path d="M6 12h12"/><path d="M10 18h4"/>',
  completa:'<path d="M8 6l-6 6 6 6"/><path d="M16 6l6 6-6 6"/>',
  esquemas:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4.5a2 2 0 0 1 2 2V14"/>',
  errores:'<path d="M12 3l10 18H2z"/><path d="M12 10v4"/><path d="M12 17.5v.5"/>',
@@ -3162,7 +3223,7 @@ const ico=k=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke
 const LBL={};NAV.forEach(([h,t])=>LBL[h]=t);
 const has=h=>NAV.some(n=>n[0]===h);
 const UN=UNITS.map(u=>u.id);
-const GR=[["Estudiar",["inicio",...UN]],["Practicar",["hoy","completa","practico","examen"].filter(has)],["Repasar",["esquemas","errores","chuleta","respuestas","writing"].filter(has)]];
+const GR=[["Estudiar",["inicio",...["rapido","corta"].filter(has),...UN]],["Practicar",["hoy","completa","practico","examen"].filter(has)],["Repasar",["esquemas","errores","chuleta","respuestas","writing"].filter(has)]];
 const uname=id=>{const u=UNITS.find(x=>x.id===id);return u?`<span class="un">${esc(u.n)}</span>${esc(u.title)}`:esc(LBL[id]||id);};
 const brandEl=document.querySelector(".brand");
 const st2=document.createElement("style");
@@ -3220,7 +3281,7 @@ sheet.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...sheet.q
 sbg.onclick=closeSheet;document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
 const openSheet=kind=>{
   if(kind==="temas")sheet.innerHTML=`<div class="grab"></div><h3 id="sh-t">Unidades</h3><div class="list">${UN.map(id=>`<a href="#${id}" class="${cur===id?"on":""}">${uname(id)}</a>`).join("")}</div>`;
-  else{const it=["completa","practico","esquemas","errores","chuleta","respuestas","writing"].filter(has);
+  else{const it=["rapido","corta","completa","practico","esquemas","errores","chuleta","respuestas","writing"].filter(has);
     sheet.innerHTML=`<div class="grab"></div><h3 id="sh-t">Más</h3><div class="grid">${it.map(h=>`<a href="#${h}" class="${cur===h?"on":""}">${ico(h)}<span>${esc(LBL[h])}</span></a>`).join("")}</div>`;}
   sheet.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeSheet));
   sheet.inert=false;sheet.classList.add("open");sbg.classList.add("open");document.body.style.overflow="hidden";opener=tbar.querySelector(`[data-s="${kind}"]`);if(opener)opener.setAttribute("aria-expanded","true");const f=sheet.querySelector("a");if(f)f.focus();};
@@ -3233,7 +3294,7 @@ const drawMenus=()=>{
   const bar=document.querySelector("header .bar");if(bar&&!bar.querySelector(".tema"))bar.appendChild(botonTema());
   const sync=document.getElementById("sync");if(sync&&window.matchMedia("(min-width:980px)").matches){sync.classList.add("sb-sync");side.querySelector(".sb-sync-slot").replaceWith(sync);}
   else if(sync&&!document.querySelector("header .bar #sync")){const bar=document.querySelector("header .bar");if(bar){sync.classList.remove("sb-sync");bar.appendChild(sync);}}
-  const inMore=["completa","practico","esquemas","errores","chuleta","respuestas","writing"].includes(cur);
+  const inMore=["rapido","corta","completa","practico","esquemas","errores","chuleta","respuestas","writing"].includes(cur);
   tbar.innerHTML=[["inicio","Inicio","inicio"],["temas","Temas","temas"],["hoy","Repaso","hoy"],["examen","Examen","examen"],["mas","Más","mas"]].map(([h,t,ic])=>{
     const on=h==="temas"?UN.includes(cur):h==="mas"?inMore:cur===h;
     return h==="temas"||h==="mas"?`<button type="button" data-s="${h}" class="${on?"on":""}" aria-haspopup="dialog" aria-expanded="false">${ico(ic)}<span>${t}</span></button>`:`<a href="#${h}" class="${on?"on":""}" ${on?'aria-current="page"':""}>${ico(ic)}<span>${t}</span></a>`;}).join("");
@@ -3265,6 +3326,8 @@ const _home=home;
 home=function(){_home();app.querySelectorAll('a[href="#simulacro"]').forEach(a=>{a.href="#hoy";a.textContent="Repaso de hoy";});
   const d=dueItems().length,f=(S.d.final&&S.d.final.h)||[];const best=f.length?Math.max(...f.map(x=>x.nota)):null;
   const t=$(`<div class="tiles">
+    ${MY.rapido?`<a class="tile hot" href="#rapido"><span class="big">⚡</span><b>Repaso rápido completo</b><span class="mut">todo el temario en ~${P.rapido.min} min + test</span></a>`:""}
+    ${MY.corta?`<a class="tile ${window.MCORTO?"hot":""}" href="#corta"><span class="big">${impItems().length}</span><b>Versión corta${window.MCORTO?" (activada)":""}</b><span class="mut">solo las preguntas imprescindibles</span></a>`:""}
     <a class="tile ${d?"hot":""}" href="#hoy"><span class="big">${d}</span><b>Repaso de hoy</b><span class="mut">repaso espaciado</span></a>
     <a class="tile" href="#examen"><span class="big">${best===null?"—":best.toFixed(1)}</span><b>Examen final</b><span class="mut">${best===null?"tipo test de todo el temario":"tu mejor nota"}</span></a>
     ${MY.completa?`<a class="tile" href="#completa"><span class="big">${(P.completa||[]).filter((c,i)=>good(CK(c,i))).length}/${(P.completa||[]).length}</span><b>Completa el código</b><span class="mut">práctica para el examen</span></a>`:""}
@@ -3280,6 +3343,7 @@ function planHoy(){
   const flojo=UNITS.slice().sort((a,b)=>pct(a)-pct(b))[0];
   let txt,sub,href,btn;
   if(!vistas){txt="Empieza por "+UNITS[0].n+": "+UNITS[0].title;sub="Lee la teoría (unos 10 min) y luego pulsa Practicar.";href="#"+UNITS[0].id;btn="Empezar";}
+  else if(dias!==null&&dias>=0&&dias<=1&&MY.rapido){txt="Examen "+(dias?"mañana":"hoy")+": repaso rápido completo";sub="Todo el temario resumido (~"+P.rapido.min+" min), luego el test de imprescindibles y un examen final.";href="#rapido";btn="Repaso rápido";}
   else if(dias!==null&&dias>=0&&dias<=1){txt="Examen "+(dias?"mañana":"hoy")+": repaso ligero";sub="Lee los errores típicos y los esquemas. Nada de temas nuevos.";href="#errores";btn="Errores típicos";}
   else if(dias!==null&&dias<=7&&dias>=2&&!((S.d.final&&S.d.final.h)||[]).some(x=>now()-x.t<2*DAY)){txt="Semana de examen: haz un examen final";sub="Un examen cronometrado cada 2 días y, entre medias, el repaso de las unidades con la barra más corta.";href="#examen";btn="Examen final";}
   else if(due){const hoy=Math.min(due,TOPE);txt="Repasa "+hoy+" pregunta"+(hoy>1?"s":"")+(due>TOPE?" (de "+due+")":"");sub="Unos "+Math.max(1,Math.round(hoy*0.5))+" min. Primero las falladas y las de tu unidad más floja.";href="#hoy";btn="Repasar ahora";}

@@ -1475,6 +1475,8 @@ function QFIX(map){let n=0;for(const u of UNITS)for(const s of u.sets)s.qs.forEa
   else if(f.e)q[3]=f.e;});return n;}
 /* oculta preguntas que repiten exactamente otra (no se borran: el progreso guardado sigue en su sitio) */
 function QHIDE(map){let n=0;for(const u of UNITS)for(const s of u.sets)s.qs.forEach((q,k)=>{if(map[u.id+"."+s.id+"."+k]){q.oc=1;n++;}});return n;}
+/* marca las preguntas imprescindibles (versión corta de estudio) */
+function QIMP(keys){const K=new Set(keys);let n=0;for(const u of UNITS)for(const s of u.sets)s.qs.forEach((q,k)=>{if(K.has(u.id+"."+s.id+"."+k)){q.imp=1;n++;}});return n;}
 
 /* ===== Interfaces: correcciones de la auditoría ===== */
 chFix("Fuente propia (@font-face)","@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300&display=swap');","/* (el @import va arriba del todo) */");
@@ -2291,6 +2293,8 @@ QFIX({
 
 QHIDE({"u1.a.2":"= u1.a.3","u1.t.9":"= u1.xus.8","u1.t.10":"= u1.xus.9","u1.gs.12":"= u1.c.11","u1.gs.13":"= u1.c.12","u1.d.11":"= u1.tar1q.13","u1.t.14":"= u1.xus.7","u1.xus.10":"= u1.c.15","u1.w.11":"= u1.i.4","u1.w.15":"= u1.tar1q.14","u2.cs6.9":"= u2.tar2q.4","u2.f.11":"= u2.tar2q.10","u2.x.1":"= u2.p.5","u2.f.5":"= u2.tar2q.7","u2.r.6":"= u2.f.6","u2.r.1":"= u2.f.4","u2.xmas.2":"= u2.tar2q.11","u3.v.0":"= u2.r.4","u3.b.3":"= u2.p.14","u3.tar3q.4":"= u3.e.2","u3.tar3q.3":"= u3.e.4","u3.tar3q.0":"= u3.s.11","u3.v.3":"= u3.e.8","u3.v.5":"= u3.s.8"});
 
+QIMP(["u1.w.5","u1.w.6","u1.w.10","u1.w.16","u1.w.18","u1.w.19","u1.u.0","u1.u.1","u1.u.2","u1.u.3","u1.u.7","u1.u.10","u1.a.0","u1.a.1","u1.a.3","u1.a.4","u1.a.5","u1.a.6","u1.a.7","u1.a.8","u1.t.1","u1.t.2","u1.t.3","u1.t.5","u1.t.12","u1.t.15","u1.c.0","u1.c.3","u1.c.6","u1.c.11","u1.c.12","u1.c.14","u1.c.16","u1.c.17","u1.d.0","u1.d.1","u1.d.8","u1.i.2","u1.i.3","u1.i.4","u1.i.8","u1.i.12","u1.i.14","u1.i.18","u1.i.20","u1.gs.0","u1.gs.1","u1.gs.6","u1.gs.7","u1.gs.16","u1.gs.19","u1.gs.24","u1.xus.0","u1.xus.1","u1.xus.2","u1.xus.6","u1.xus.7","u1.xus.12","u1.tar1q.0","u1.tar1q.2","u1.tar1q.3","u1.tar1q.7","u1.tar1q.8","u1.tar1q.10","u2.cs1.1","u2.cs1.2","u2.cs1.3","u2.cs1.7","u2.cs1.12","u2.cs1.15","u2.cs1.19","u2.cs1.20","u2.cs1.21","u2.cs1.22","u2.cs1.25","u2.cs1.32","u2.cs2.1","u2.cs2.2","u2.cs2.6","u2.cs2.9","u2.cs2.10","u2.cs2.11","u2.cs2.15","u2.cs2.19","u2.cs3.0","u2.cs3.1","u2.cs3.2","u2.cs3.6","u2.cs3.8","u2.cs3.11","u2.cs3.12","u2.cs3.16","u2.cs3.18","u2.cs3.20","u2.cs3.24","u2.cs3.25","u2.cs4.0","u2.cs4.5","u2.cs4.6","u2.cs4.8","u2.cs4.10","u2.cs4.18","u2.cs4.23","u2.cs5.0","u2.cs5.3","u2.cs5.7","u2.cs5.10","u2.cs5.11","u2.cs5.19","u2.cs5.21","u2.cs6.1","u2.cs6.2","u2.cs6.3","u2.cs6.4","u2.cs6.5","u2.cs6.10","u2.cs6.16","u2.cs6.17","u2.cs6.21","u2.cs6.23","u2.cs6.25","u2.cs7.0","u2.cs7.4","u2.cs7.5","u2.cs7.8","u2.cs7.9","u2.cs7.10","u2.cs7.13","u2.cs7.20","u2.cs8.0","u2.cs8.10","u2.cs8.11","u2.cs8.13","u2.cs8.14","u2.cs8.15","u2.cs8.18","u2.cs8.21","u2.cs8.24","u2.cs8.25","u2.cs8.26","u2.cs8.27","u2.cs8.28","u2.f.0","u2.f.1","u2.f.2","u2.f.3","u2.f.4","u2.f.6","u2.f.8","u2.f.10","u2.f.12","u2.f.13","u2.f.17","u2.p.4","u2.p.13","u2.p.15","u2.p.18","u2.r.5","u2.r.9","u2.r.10","u2.r.11","u2.r.12","u2.x.6","u2.x.7","u2.x.8","u2.xmas.1","u2.xmas.4","u2.tar2q.0","u2.tar2q.1","u2.tar2q.2","u2.tar2q.3","u2.tar2q.5","u2.tar2q.6","u2.tar2q.7","u2.tar2q.8","u2.tar2q.10","u2.tar2q.11","u3.b.1","u3.b.4","u3.b.9","u3.s.4","u3.s.5","u3.s.6","u3.s.7","u3.s.10","u3.s.13","u3.e.0","u3.e.2","u3.e.8","u3.e.9","u3.e.12","u3.e.15","u3.e.16","u3.e.17","u3.v.2","u3.xu3.0","u3.tar3q.1"]);
+
 if(typeof CHULETA!=="undefined")CHULETA.unshift({"h":"Ejercicios de examen resueltos (copiar y pegar)","items":[["E1 · Portada accesible EcoVergeles — ENUNCIADO y pasos","ENUNCIADO (HTML5 semántico + CSS: variables, flexbox, grid, responsive, foco visible)\nMaqueta la portada de EcoVergeles con HTML5 semántico y una hoja externa:\n- Variables CSS con la paleta (principal #2E7D32, secundario #6D4C41, acento #F9A825,\n  fondo #FAF8F2, texto #263238, enlaces #1B5E20).\n- Menú horizontal con flexbox; bloque principal a 2 columnas con grid que se apila a <= 640 px.\n- Botón principal en color acento con texto oscuro (contraste 6,7:1); foco visible; tarjetas responsive.\n\nPASOS\n1. index.html + estilos.css en la misma carpeta (las imágenes pueden faltar: el alt las describe).\n2. Validar en validator.w3.org y comprobar con Lighthouse / WAVE."],["E1 · Portada accesible EcoVergeles — estilos.css",":root{\n  --principal:#2E7D32; --secundario:#6D4C41; --acento:#F9A825;\n  --fondo:#FAF8F2; --texto:#263238; --enlace:#1B5E20;\n}\n*{box-sizing:border-box;}\nbody{margin:0;font:1rem/1.5 \"Open Sans\",Arial,sans-serif;color:var(--texto);background-color:var(--fondo);}\nh1,h2,h3{font-family:Montserrat,Arial,sans-serif;color:var(--principal);}\na{color:var(--enlace);text-decoration:underline;}\na:focus-visible{outline:3px solid var(--texto);outline-offset:3px;}\n.cabecera{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem 1.5rem;background-color:var(--principal);}\n.cabecera ul{display:flex;gap:1.5rem;margin:0;padding:0;list-style:none;}\n.cabecera a{color:#fff;font-weight:bold;}\n.cabecera a:focus-visible{outline-color:#fff;}\nmain{max-width:1100px;margin:0 auto;padding:1rem 1.5rem;}\n.hero{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;}\n.hero img{max-width:100%;height:auto;border-radius:8px;}\n.btn{display:inline-block;padding:.6rem 1.2rem;margin:.25rem 0;border-radius:6px;font-weight:bold;text-decoration:none;}\n.btn-principal{background-color:var(--acento);color:var(--texto);}      /* contraste 6,7:1 */\n.btn-secundario{border:2px solid var(--secundario);color:var(--secundario);}\n.btn:hover{box-shadow:0 2px 6px rgba(0,0,0,.25);}\n.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;}\n.tarjeta{background:#fff;padding:1rem;border:1px solid #ddd;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.1);}\nfooter{background-color:var(--secundario);color:#fff;text-align:center;padding:1rem;}\nfooter a{color:#fff;}\n@media screen and (max-width:640px){\n  .hero{grid-template-columns:1fr;}\n  .cabecera{justify-content:center;}\n  .cabecera ul{flex-wrap:wrap;justify-content:center;gap:.75rem;}\n}"],["E1 · Portada accesible EcoVergeles — index.html","<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asociación vecinal EcoVergeles: reciclaje y talleres.\">\n  <title>EcoVergeles | Reciclaje y talleres en tu barrio<\/title>\n  <link rel=\"stylesheet\" href=\"estilos.css\">\n<\/head>\n<body>\n  <header class=\"cabecera\">\n    <a href=\"index.html\"><img src=\"logo.png\" alt=\"EcoVergeles, ir a la página de inicio\" width=\"48\" height=\"48\"><\/a>\n    <nav aria-label=\"Menú principal\">\n      <ul>\n        <li><a href=\"#inicio\">Inicio<\/a><\/li>\n        <li><a href=\"#talleres\">Talleres<\/a><\/li>\n        <li><a href=\"#reciclaje\">Reciclaje<\/a><\/li>\n        <li><a href=\"#contacto\">Contacto<\/a><\/li>\n      <\/ul>\n    <\/nav>\n  <\/header>\n  <main>\n    <section id=\"inicio\" class=\"hero\">\n      <div>\n        <h1>Cuidamos juntos de nuestro barrio<\/h1>\n        <p>Te damos la bienvenida a <strong>EcoVergeles<\/strong>: reciclaje, talleres y actividades para familias y jóvenes.<\/p>\n        <p>\n          <a href=\"#talleres\" class=\"btn btn-principal\">Apúntate a un taller<\/a>\n          <a href=\"#reciclaje\" class=\"btn btn-secundario\">Cómo reciclar<\/a>\n        <\/p>\n      <\/div>\n      <figure>\n        <img src=\"vecinos.jpg\" alt=\"Vecinos plantando un árbol en el parque\" width=\"480\" height=\"320\">\n        <figcaption>Plantación de primavera en el parque del barrio.<\/figcaption>\n      <\/figure>\n    <\/section>\n    <section id=\"talleres\">\n      <h2>Próximos talleres<\/h2>\n      <div class=\"tarjetas\">\n        <article class=\"tarjeta\"><h3>Compostaje<\/h3><p>Sábado, 10:00. Haz compost en casa.<\/p><\/article>\n        <article class=\"tarjeta\"><h3>Reparación de bicis<\/h3><p>Domingo, 11:00. Trae tu bici.<\/p><\/article>\n        <article class=\"tarjeta\"><h3>Ropa reutilizada<\/h3><p>Viernes, 18:00. Dale otra vida a tu ropa.<\/p><\/article>\n      <\/div>\n    <\/section>\n    <section id=\"reciclaje\">\n      <h2>Cómo reciclar<\/h2>\n      <ul>\n        <li>Amarillo: envases y plásticos<\/li>\n        <li>Azul: papel y cartón<\/li>\n        <li>Verde: vidrio<\/li>\n      <\/ul>\n    <\/section>\n  <\/main>\n  <footer id=\"contacto\">\n    <p><a href=\"mailto:info@ecovergeles.es\">Escribir a info@ecovergeles.es<\/a><\/p>\n    <p>&copy; EcoVergeles. Todos los derechos reservados.<\/p>\n  <\/footer>\n<\/body>\n<\/html>"],["E2 · Formulario accesible reserva — ENUNCIADO y pasos","ENUNCIADO (formulario accesible)\nFormulario de reserva del Café Alhambra:\n- fieldset y legend; label en todos los campos; obligatorios indicados con TEXTO (no solo color).\n- Teléfono de 9 cifras que empiece por 6-9 (pattern) con ayuda asociada (aria-describedby).\n- Hora entre 8:00 y 20:00, de 1 a 10 personas; radios de zona; select; textarea; privacidad obligatoria.\n- autocomplete; foco visible; marca de error tras usar el campo (:user-invalid; si el navegador es\n  antiguo, usar :invalid)."],["E2 · Formulario accesible reserva — reserva.css","body{margin:0;font-family:Arial,Helvetica,sans-serif;font-size:1rem;line-height:1.5;color:#1a1a1a;background:#fff;}\nmain{max-width:700px;margin:0 auto;padding:1rem;}\nfieldset{border:1px solid #555;margin:0 0 1rem;padding:.5rem 1rem 1rem;min-width:0;}\nlegend{font-weight:bold;padding:0 .3rem;}\n.campo{margin-bottom:.8rem;}\n.campo label{display:block;margin-bottom:.2rem;}\n.campo input[type=\"checkbox\"] + label{display:inline;}\ninput,select,textarea,button{font:inherit;}\ninput:not([type=\"radio\"]):not([type=\"checkbox\"]),select,textarea{\n  width:100%;padding:.4rem;border:1px solid #555;border-radius:4px;box-sizing:border-box;}\n.fila{display:flex;flex-wrap:wrap;gap:1rem;}\n.fila .campo{flex:1 1 150px;}                 /* flex: grow shrink basis */\n.obligatorio{color:#b00020;font-size:.9rem;} /* 7,33:1 y además con texto, no solo color */\nsmall{color:#444;}\n:focus-visible{outline:3px solid #d97706;outline-offset:2px;}\ninput:user-invalid,textarea:user-invalid{border:2px solid #b00020;}\ninput:user-invalid + small::after{content:\" Revisa este dato.\";color:#b00020;font-weight:bold;}\nbutton{background-color:#2E7D32;color:#fff;border:0;border-radius:4px;padding:.6rem 1.4rem;cursor:pointer;}\nbutton:hover{background-color:#1B5E20;}"],["E2 · Formulario accesible reserva — reserva.html","<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Reservar mesa | Café Alhambra<\/title>\n  <link rel=\"stylesheet\" href=\"reserva.css\">\n<\/head>\n<body>\n<main>\n  <h1>Reservar mesa<\/h1>\n  <form action=\"#\" method=\"post\">\n    <fieldset>\n      <legend>Datos de contacto<\/legend>\n      <div class=\"campo\">\n        <label for=\"nombre\">Nombre y apellidos <span class=\"obligatorio\">(obligatorio)<\/span><\/label>\n        <input type=\"text\" id=\"nombre\" name=\"nombre\" autocomplete=\"name\" minlength=\"3\" maxlength=\"60\" required>\n      <\/div>\n      <div class=\"campo\">\n        <label for=\"telefono\">Teléfono <span class=\"obligatorio\">(obligatorio)<\/span><\/label>\n        <input type=\"tel\" id=\"telefono\" name=\"telefono\" autocomplete=\"tel\" inputmode=\"numeric\"\n               pattern=\"[6789][0-9]{8}\" title=\"9 cifras que empiecen por 6, 7, 8 o 9\"\n               aria-describedby=\"ayuda-tel\" required>\n        <small id=\"ayuda-tel\">9 cifras sin espacios. Ejemplo: 612345678<\/small>\n      <\/div>\n      <div class=\"campo\">\n        <label for=\"email\">Correo electrónico <span class=\"obligatorio\">(obligatorio)<\/span><\/label>\n        <input type=\"email\" id=\"email\" name=\"email\" autocomplete=\"email\" required>\n      <\/div>\n    <\/fieldset>\n    <fieldset>\n      <legend>Datos de la reserva<\/legend>\n      <div class=\"fila\">\n        <div class=\"campo\"><label for=\"fecha\">Fecha <span class=\"obligatorio\">(obligatorio)<\/span><\/label>\n          <input type=\"date\" id=\"fecha\" name=\"fecha\" required><\/div>\n        <div class=\"campo\"><label for=\"hora\">Hora <span class=\"obligatorio\">(obligatorio)<\/span><\/label>\n          <input type=\"time\" id=\"hora\" name=\"hora\" min=\"08:00\" max=\"20:00\" required><\/div>\n        <div class=\"campo\"><label for=\"personas\">Personas <span class=\"obligatorio\">(obligatorio)<\/span><\/label>\n          <input type=\"number\" id=\"personas\" name=\"personas\" min=\"1\" max=\"10\" value=\"2\" required><\/div>\n      <\/div>\n      <fieldset>\n        <legend>Zona <span class=\"obligatorio\">(obligatorio)<\/span><\/legend>\n        <input type=\"radio\" id=\"interior\" name=\"zona\" value=\"interior\" required>\n        <label for=\"interior\">Interior<\/label>\n        <input type=\"radio\" id=\"terraza\" name=\"zona\" value=\"terraza\">\n        <label for=\"terraza\">Terraza<\/label>\n      <\/fieldset>\n      <div class=\"campo\">\n        <label for=\"ocasion\">Ocasión<\/label>\n        <select id=\"ocasion\" name=\"ocasion\">\n          <option value=\"\">Ninguna en especial<\/option>\n          <option value=\"cumple\">Cumpleaños<\/option>\n          <option value=\"trabajo\">Reunión de trabajo<\/option>\n        <\/select>\n      <\/div>\n      <div class=\"campo\">\n        <label for=\"comentarios\">Comentarios<\/label>\n        <textarea id=\"comentarios\" name=\"comentarios\" rows=\"4\" maxlength=\"300\"><\/textarea>\n      <\/div>\n    <\/fieldset>\n    <div class=\"campo\">\n      <input type=\"checkbox\" id=\"privacidad\" name=\"privacidad\" required>\n      <label for=\"privacidad\">Acepto la política de privacidad <span class=\"obligatorio\">(obligatorio)<\/span><\/label>\n    <\/div>\n    <button type=\"submit\">Reservar mesa<\/button>\n  <\/form>\n<\/main>\n<\/body>\n<\/html>"],["E3 · Corregir errores accesibilidad — ENUNCIADO y pasos","ENUNCIADO (detecta y corrige los errores de accesibilidad, estilo U3)\nCódigo de partida:\n<html><head><title>Inicio<\/title><\/head><body>\n<div id=\"cabecera\"><img src=\"logo.png\"><font size=\"6\"><b>Librería Lorca<\/b><\/font><\/div>\n<div id=\"menu\"><a href=\"#\">Inicio<\/a> | <a href=\"#\">Libros<\/a><\/div>\n<h3>Novedades<\/h3>\n- La casa de Bernarda Alba<br>- Romancero gitano<br>\n<p>Para comprar <a href=\"tienda.html\" style=\"color:red;text-decoration:none\">haz clic aquí<\/a><\/p>\n<img src=\"separador.png\">\n<div id=\"pie\">(c) Librería Lorca<\/div><\/body><\/html>\n\nERRORES A SEÑALAR\n- Falta DOCTYPE, lang, charset y viewport; el title no es descriptivo.\n- div en lugar de header, nav, main y footer (no semánticos).\n- Logo sin alt; separador decorativo sin alt=\"\".\n- font y b para dar formato (eso es CSS) y no hay h1; salto de h1 a h3.\n- Enlaces vacíos href=\"#\"; lista hecha con guiones y <br>.\n- \"Haz clic aquí\" (texto de enlace no descriptivo) y enlace que solo se distingue por el color.\n- (c) en lugar de &copy;.\nLa solución corregida está en index.html."],["E3 · Corregir errores accesibilidad — index.html","<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Librería Lorca | Novedades en Granada<\/title>\n  <style>\n    h1{font-size:2rem;}\n    nav ul{display:flex;gap:1rem;list-style:none;padding:0;}\n    a{color:#b00020;text-decoration:underline;font-weight:bold;}\n    a:focus-visible{outline:3px solid #b00020;outline-offset:2px;}\n  <\/style>\n<\/head>\n<body>\n  <header>\n    <a href=\"index.html\"><img src=\"logo.png\" alt=\"Librería Lorca, ir a la página de inicio\" width=\"60\" height=\"60\"><\/a>\n    <h1>Librería Lorca<\/h1>\n    <nav aria-label=\"Menú principal\">\n      <ul>\n        <li><a href=\"index.html\">Inicio<\/a><\/li>\n        <li><a href=\"libros.html\">Libros<\/a><\/li>\n      <\/ul>\n    <\/nav>\n  <\/header>\n  <main>\n    <h2>Novedades<\/h2>\n    <ul>\n      <li><cite>La casa de Bernarda Alba<\/cite><\/li>\n      <li><cite>Romancero gitano<\/cite><\/li>\n    <\/ul>\n    <p><a href=\"tienda.html\">Comprar en la tienda online<\/a><\/p>\n    <img src=\"separador.png\" alt=\"\" width=\"300\" height=\"12\">\n  <\/main>\n  <footer><p>&copy; Librería Lorca. Todos los derechos reservados.<\/p><\/footer>\n<\/body>\n<\/html>"],["E4 · Grid areas tabla accesible — ENUNCIADO y pasos","ENUNCIADO (Grid por áreas + tabla de datos accesible)\nPágina de horario de un gimnasio: cabecera, menú, contenido a 3/4 y lateral a 1/4, y pie, con\ngrid-template-areas; en móvil una sola columna. Tabla con caption, cabeceras th en thead, filas alternas\n(nth-child(even)) y resaltado al pasar el ratón."],["E4 · Grid areas tabla accesible — grid.css","*{box-sizing:border-box;}\nbody{margin:0;font:1rem/1.5 Arial,Helvetica,sans-serif;color:#222;}\n.pagina{\n  display:grid; min-height:100vh; gap:10px;\n  grid-template-columns:3fr 1fr;\n  grid-template-rows:auto auto 1fr auto;\n  grid-template-areas:\n    \"cabecera cabecera\"\n    \"menu     menu\"\n    \"principal lateral\"\n    \"pie      pie\";\n}\nheader{grid-area:cabecera;background-color:#1565C0;color:#fff;padding:0 1rem;}\nnav{grid-area:menu;background-color:#E3F2FD;}\nmain{grid-area:principal;padding:0 1rem;overflow-x:auto;}\naside{grid-area:lateral;background-color:#FFF8E1;padding:0 1rem;}\nfooter{grid-area:pie;background-color:#263238;color:#fff;text-align:center;}\nnav ul{display:flex;gap:1rem;margin:0;padding:.5rem 1rem;list-style:none;}\nnav a{color:#0D47A1;font-weight:bold;}\na:focus-visible{outline:3px solid #d97706;outline-offset:2px;}\ntable{width:100%;border-collapse:collapse;}\ncaption{caption-side:top;font-weight:bold;text-align:left;margin-bottom:.5rem;}\nth,td{border:1px solid #999;padding:.5rem;text-align:center;}\nthead th{background-color:#1565C0;color:#fff;}\ntbody tr:nth-child(even){background-color:#f2f2f2;}\ntbody td:hover{background-color:#FFF59D;}\n@media screen and (max-width:640px){\n  .pagina{grid-template-columns:1fr;\n          grid-template-areas:\"cabecera\" \"menu\" \"principal\" \"lateral\" \"pie\";}\n  nav ul{flex-direction:column;gap:.25rem;}\n}"],["E4 · Grid areas tabla accesible — index.html","<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Horario de clases | Gimnasio Zaidín<\/title>\n  <link rel=\"stylesheet\" href=\"grid.css\">\n<\/head>\n<body>\n<div class=\"pagina\">\n  <header><h1>Gimnasio Zaidín<\/h1><\/header>\n  <nav aria-label=\"Menú principal\">\n    <ul>\n      <li><a href=\"index.html\">Inicio<\/a><\/li>\n      <li><a href=\"horario.html\">Horario<\/a><\/li>\n      <li><a href=\"tarifas.html\">Tarifas<\/a><\/li>\n    <\/ul>\n  <\/nav>\n  <main>\n    <h2>Horario de clases<\/h2>\n    <table>\n      <caption>Clases colectivas de la semana<\/caption>\n      <thead>\n        <tr><th>Hora<\/th><th>Lunes<\/th><th>Miércoles<\/th><th>Viernes<\/th><\/tr>\n      <\/thead>\n      <tbody>\n        <tr><th>09:00<\/th><td>Yoga<\/td><td>Pilates<\/td><td>Yoga<\/td><\/tr>\n        <tr><th>18:00<\/th><td>Spinning<\/td><td>Sin clase<\/td><td>Zumba<\/td><\/tr>\n        <tr><th>20:00<\/th><td>Boxeo<\/td><td>Spinning<\/td><td>Boxeo<\/td><\/tr>\n      <\/tbody>\n    <\/table>\n  <\/main>\n  <aside><h2>Aviso<\/h2><p>En agosto solo hay clases de mañana.<\/p><\/aside>\n  <footer><p>&copy; Gimnasio Zaidín<\/p><\/footer>\n<\/div>\n<\/body>\n<\/html>"],["E5 · Bootstrap tarjetas y Sass — ENUNCIADO y pasos","ENUNCIADO (Bootstrap 5 por CDN + Sass)\nPágina de talleres con Bootstrap: fila de 8/4 columnas; tarjetas a 1 columna en móvil, 2 en tablet (md)\ny 3 en escritorio (lg); botón con el color acento propio. Después, los estilos propios en Sass\n(variables, anidamiento, mixins con @if/@else, @each con mapa y @for).\n\nPASOS\n1. talleres.html funciona con conexión a Internet (CDN de Bootstrap).\n2. estilos.scss: compílalo con la extensión Live Sass Compiler de VS Code (genera estilos.css).\n   Recuerda: @for ... through 3 incluye el 3; ... to 3 NO lo incluye."],["E5 · Bootstrap tarjetas y Sass — estilos.scss","$principal: #2E7D32;\n$acento: #F9A825;\n$texto: #263238;\n\n@mixin boton($fondo, $color){\n  display: inline-block; padding: .6rem 1.2rem; border-radius: 6px;\n  background-color: $fondo; color: $color; font-weight: bold; text-decoration: none;\n}\n@mixin tema($claro: true){\n  @if $claro { background-color: #FAF8F2; color: $texto; }\n  @else { background-color: $texto; color: #FAF8F2; }\n}\nnav{\n  background-color: $principal;\n  ul{ list-style: none; display: flex; gap: 1rem;\n    a{ color: white; padding: 10px; }\n  }\n}\n.btn-acento{ @include boton($acento, $texto); }\n.banner-claro{ @include tema(true); }\n.banner-oscuro{ @include tema(false); }\n$tamanos: (h1: 2rem, h2: 1.5rem, h3: 1.25rem);\n@each $etiqueta, $tam in $tamanos{\n  #{$etiqueta}{ font-size: $tam; color: $principal; }\n}\n@for $i from 1 through 3 { .mt-propio-#{$i}{ margin-top: 0.5rem * $i; } }  // \"to 3\" daría solo 1 y 2"],["E5 · Bootstrap tarjetas y Sass — talleres.html","<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Talleres | EcoVergeles<\/title>\n  <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\n  <style>\n    .cabecera{background-color:#2E7D32;}\n    .btn-acento{background-color:#F9A825;color:#263238;font-weight:bold;}\n    .btn-acento:hover{background-color:#F57F17;color:#263238;}\n  <\/style>\n<\/head>\n<body>\n  <header class=\"cabecera text-white py-3\">\n    <div class=\"container\"><h1 class=\"m-0\">EcoVergeles<\/h1><\/div>\n  <\/header>\n  <main class=\"container mt-5\">\n    <div class=\"row\">\n      <div class=\"col-12 col-md-8\">\n        <h2>Talleres de otoño<\/h2>\n        <p>Actividades gratuitas para familias y jóvenes del barrio.<\/p>\n      <\/div>\n      <div class=\"col-12 col-md-4 text-md-end\">\n        <a href=\"inscripcion.html\" class=\"btn btn-acento\">Apúntate a un taller<\/a>\n      <\/div>\n    <\/div>\n    <div class=\"row mt-4\">\n      <div class=\"col-12 col-md-6 col-lg-4 mb-4\">\n        <article class=\"card h-100\">\n          <img src=\"compost.jpg\" class=\"card-img-top\" alt=\"Cubo de compost con restos de fruta\">\n          <div class=\"card-body\">\n            <h3 class=\"card-title h5\">Compostaje<\/h3>\n            <p class=\"card-text\">Sábado a las 10:00.<\/p>\n            <a href=\"compostaje.html\" class=\"btn btn-success\">Ver el taller de compostaje<\/a>\n          <\/div>\n        <\/article>\n      <\/div>\n      <div class=\"col-12 col-md-6 col-lg-4 mb-4\">\n        <article class=\"card h-100\">\n          <img src=\"bici.jpg\" class=\"card-img-top\" alt=\"Persona ajustando la cadena de una bicicleta\">\n          <div class=\"card-body\">\n            <h3 class=\"card-title h5\">Reparación de bicis<\/h3>\n            <p class=\"card-text\">Domingo a las 11:00.<\/p>\n            <a href=\"bicis.html\" class=\"btn btn-success\">Ver el taller de bicis<\/a>\n          <\/div>\n        <\/article>\n      <\/div>\n      <div class=\"col-12 col-md-6 col-lg-4 mb-4\">\n        <article class=\"card h-100\">\n          <img src=\"ropa.jpg\" class=\"card-img-top\" alt=\"Camisetas viejas convertidas en bolsas\">\n          <div class=\"card-body\">\n            <h3 class=\"card-title h5\">Ropa reutilizada<\/h3>\n            <p class=\"card-text\">Viernes a las 18:00.<\/p>\n            <a href=\"ropa.html\" class=\"btn btn-success\">Ver el taller de ropa<\/a>\n          <\/div>\n        <\/article>\n      <\/div>\n    <\/div>\n  <\/main>\n  <footer class=\"container-fluid bg-dark text-white text-center py-3 mt-5\">\n    <p class=\"m-0\">&copy; EcoVergeles<\/p>\n  <\/footer>\n  <script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js\"><\/script>\n<\/body>\n<\/html>"]]});
 
 /*EXTRA-END*/
@@ -2332,7 +2336,7 @@ const norm=s=>String(s).toLowerCase().replace(/[’`]/g,"'").replace(/é/g,"e").
 const match=(v,alts)=>alts.split("|").some(a=>norm(a)===norm(v));
 const app=document.getElementById("app");
 let running=false;
-const allQ=u=>u.sets.flatMap(s=>s.qs.map((q,i)=>({id:u.id+"."+s.id+"."+i,q,set:s,u})).filter(x=>!x.q.oc));
+const allQ=u=>u.sets.flatMap(s=>s.qs.map((q,i)=>({id:u.id+"."+s.id+"."+i,q,set:s,u})).filter(x=>!x.q.oc&&(!window.MCORTO||x.q.imp)));
 const stat=items=>({n:items.length,ok:items.filter(x=>window.DOM?window.DOM("q:"+x.id):good("q:"+x.id)).length});
 const meter=(a,b)=>`<div class="meter" role="img" aria-label="${a} de ${b}"><i style="width:${b?Math.round(a/b*100):0}%"></i></div>`;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -2367,7 +2371,7 @@ function unit(u){
       p.appendChild(d);});
   }else if(t==="practica"){
     const c=$(`<div class="card"></div>`);
-    u.sets.forEach(s=>{const items=s.qs.map((q,i)=>({id:u.id+"."+s.id+"."+i,q,set:s,u})).filter(x=>!x.q.oc);const st=stat(items);
+    u.sets.forEach(s=>{const items=s.qs.map((q,i)=>({id:u.id+"."+s.id+"."+i,q,set:s,u})).filter(x=>!x.q.oc&&(!window.MCORTO||x.q.imp));const st=stat(items);
       const bad=items.filter(x=>seen("q:"+x.id)&&!good("q:"+x.id));const pend=items.filter(x=>!good("q:"+x.id));
       const r=$(`<div class="set"><div class="grow"><b>${esc(s.name)}</b></div><span class="pill ${st.ok===st.n?"full":""}">${st.ok}/${st.n}</span><button class="btn sm pri">${st.ok===st.n?"Repetir":pend.length<st.n?"Seguir":"Empezar"}</button>${bad.length?`<button class="btn sm" data-b="1">Falladas (${bad.length})</button>`:""}</div>`);
       r.querySelector(".pri").onclick=()=>run(st.ok===st.n?items:pend,s.name,()=>unit(u));
@@ -2579,6 +2583,213 @@ h1 { color: [[var]](--principal); }`},
 ];
 
 (PLUS.completa||[]).forEach((c,i)=>{c.i0=i;});
+PLUS.rapido={t:"Repaso rápido completo · Interfaces",min:25,secs:[
+{h:"U1 · Planificación de interfaces",html:`
+<h3>Historia de la web</h3>
+<ul>
+<li>Tim Berners-Lee (no Steve Jobs) crea la Web: pilares <b>HTML, HTTP y URL</b>; funda el <b>W3C</b> en <b>octubre de 1994</b>.</li>
+<li>Cronología: <b>1992</b> tablas revolucionan la maquetación · mediados 90 <b>Flash y JS</b> (animaciones, cargas lentas) · <b>~1998</b> CSS y PHP: diseño <b>sin tablas</b> · <b>2003</b> Web 2.0 (CSS3, contenido del usuario) · <b>2008</b> smartphones · <b>2012</b> diseño <b>responsive</b>.</li>
+<li>Web 2.0 → sitios dinámicos, interactivos y sociales. Responsive → un único desarrollo que se adapta. Mobile first → se diseña primero para móvil.</li>
+<li>Flash: obsoleto. SVG: vectorial, ligero, no pierde calidad. Neomorfismo: suave, 3D con luces y sombras. WebXR: API de realidad aumentada/virtual.</li>
+<li>Tendencias: 2010-14 responsive + Bootstrap · 2015-18 flat y Material Design · 2019-22 <b>PWA</b> (sin conexión, como app) · 2023+ IA, SPA, modo oscuro.</li>
+<li>Logos: 2000-2010 <b>esqueumorfismo</b> (brillos, 3D) → hoy <b>flat/minimalismo</b>. Google: 1998 serif con relieve → 2015 <b>Product Sans</b> plana.</li>
+<li>Herramientas: <b>Wayback Machine</b> (archive.org) = versiones antiguas · <b>Feedly</b> = lector RSS · Behance, Dribbble, Awwwards = escaparates de tendencias. Inspirarse = adaptar la idea, no copiar.</li>
+</ul>
+<h3>IPO, usabilidad, UX, UI</h3>
+<ul>
+<li><b>IPO = HCI</b>: disciplina del diseño, evaluación e implementación de sistemas interactivos para personas. Organizaciones: ACM y SIGCHI.</li>
+<li>Interfaces: <b>CLI</b> terminal · <b>GUI</b> ventanas e iconos · <b>NUI</b> voz, gestos, tacto.</li>
+<li>Estándares web: URI, HTTP, HTML (Internet Explorer NO es un estándar).</li>
+</ul>
+<table><thead><tr><th>Concepto</th><th>Qué es</th><th>Norma</th></tr></thead><tbody>
+<tr><td>Usabilidad</td><td>Fácil de usar: eficacia, eficiencia, satisfacción. ¿Logró su objetivo?</td><td>ISO 9241-11</td></tr>
+<tr><td>UX</td><td>Experiencia antes, durante y después; que esté contento. UX = utilidad + usabilidad + deseabilidad + experiencia de marca</td><td>ISO 9241-210</td></tr>
+<tr><td>UI</td><td>Parte visual: colores, tipografía, iconos, botones</td><td>—</td></tr>
+</tbody></table>
+<ul>
+<li>Metáfora: <b>autopista</b> = muy usable pero monótona · <b>carretera de montaña</b> = poco usable pero buena UX.</li>
+<li>Usabilidad depende de quien diseña la UI; la UX exige a todos los departamentos (informática, marketing, diseño, postventa).</li>
+<li>Usabilidad: mejora UX, <b>aumenta</b> retención y conversión, <b>disminuye</b> la tasa de rebote, mejora SEO y confianza.</li>
+<li>Interfaz web: usable, visual (coherente, no solo adorno), <b>educativa</b> (fácil de aprender y recordar), <b>actualizada</b>. No inventar elementos gráficos que sorprendan.</li>
+<li>Componentes: <b>identificación</b> (título, logo) · <b>navegación</b> (menú, enlaces, migas de pan = camino desde la portada) · <b>contenidos</b> (párrafos, imágenes) · <b>interacción</b> (formularios, botones). Radio = excluyentes; checkbox = no excluyentes. Logo → enlaza a la portada.</li>
+<li>Estructuras: <b>lineal</b> (como un libro) · <b>reticular</b> (todas relacionadas; webs pequeñas) · <b>jerárquica</b> (la más común) · <b>lineal jerárquica</b>. Mapa web: enlace en encabezado o pie.</li>
+</ul>
+<h3>Accesibilidad (WCAG 2.1)</h3>
+<table><thead><tr><th>Principio (POUR)</th><th>Ejemplos</th></tr></thead><tbody>
+<tr><td>Perceptible</td><td>alt, subtítulos, contraste</td></tr>
+<tr><td>Operable</td><td>todo con teclado, áreas grandes, foco visible</td></tr>
+<tr><td>Comprensible</td><td>idioma de la página y cambios de idioma, etiquetas claras, menú ordenado, mensajes de error</td></tr>
+<tr><td>Robusto</td><td>HTML válido y semántico que interpreten navegadores y lectores</td></tr>
+</tbody></table>
+<ul>
+<li>Jerarquía: principios → pautas → criterios de conformidad <b>A</b> (mínimo), <b>AA</b>, <b>AAA</b>. <b>RD 1112/2018</b>: sector público → <b>AA</b>.</li>
+<li>Contraste mínimo AA: <b>4,5:1</b> texto normal (1.4.3) · 3:1 texto grande. #333 sobre blanco = 12,6:1; blanco sobre #F9A825 ≈ 2:1 (no vale).</li>
+<li>Colectivos: daltonismo → no solo color · esfuerzo repetitivo/movilidad → teclado · auditiva → subtítulos · ciegos → alt y estructura · TDAH → quitar o pausar animaciones · mayores → letra grande, áreas amplias.</li>
+<li>Auditoría Ábacos: errores solo en rojo → texto o icono · botones pequeños → áreas mayores · estilos distintos → guía de estilo (problema de <b>usabilidad</b>).</li>
+</ul>
+<h3>Tipografía, color, iconos</h3>
+<table><thead><tr><th>Familia</th><th>Rasgo</th><th>Uso / ejemplo</th></tr></thead><tbody>
+<tr><td>Serif</td><td>con remates; tradición, seriedad</td><td>Times New Roman, NYT; banco → Merriweather</td></tr>
+<tr><td>Sans serif</td><td>sin remates; modernidad, claridad</td><td>Arial, Google; tecnológica → Inter</td></tr>
+<tr><td>Decorativa</td><td>formas originales, solo títulos</td><td>guardería → Fredoka</td></tr>
+<tr><td>Script</td><td>escritura a mano; nombres/títulos cortos, nunca párrafos</td><td>Coca-Cola; boda → Great Vibes</td></tr>
+</tbody></table>
+<ul>
+<li>Pautas: máx. <b>2 fuentes</b> · cuerpo <b>16 px</b>, interlineado <b>1,5</b>, <b>45-75 caracteres</b>/línea · <b>subrayado solo enlaces</b> · negrita para fijar la atención · texto oscuro sobre fondo claro y liso · no todo en mayúsculas. Fuentes web (Google Fonts, DaFont).</li>
+<li>Color: <b>tono</b> = el color · <b>saturación</b> = intensidad/pureza · <b>brillo</b> = luz. Azul confianza, rojo energía/urgencia, verde naturaleza.</li>
+<li>RGB aditivo, 8 bits/canal = 256 niveles → <b>16.777.216</b> colores; todo al máximo = blanco. Guía de estilo: RGB en <b>hexadecimal y decimal</b>.</li>
+<li>Rueda: 12 colores; primarios rojo, amarillo, azul; secundarios verde, púrpura, naranja; 6 terciarios. <b>Complementarios</b> (opuestos) = contraste · <b>análogos</b> (juntos) = armonía. Fríos: amarillo-verdoso a púrpura.</li>
+<li>Web-safe: <b>216</b> colores, cada canal 00, 33, 66, 99, CC, FF (ej. #3399CC).</li>
+<li>Paleta: principal, secundario y <b>acento</b> (solo acción principal). Herramientas: Paletton, Adobe Color.</li>
+<li>Iconos: simples, familiares, estilo coherente (una biblioteca, 24×24, trazo 2 px), SVG o PNG; Flaticon, Font Awesome. Contacto = sobre (papelera NO); Talleres = llave.</li>
+</ul>
+<h3>Diseño, Gestalt, guía de estilo</h3>
+<ul>
+<li>Elementos: <b>conceptuales</b> punto, línea, plano, volumen (línea = movimiento de un punto) · <b>visuales</b> forma, medida, color, textura · <b>de relación</b> dirección, posición (se perciben), espacio, gravedad (se sienten) · <b>prácticos</b> representación, significado, función.</li>
+<li>Relaciones entre formas: intersección = solo se ve la parte común. Contraste de color = llamar la atención.</li>
+<li>Gestalt: proximidad (cercanos) · semejanza (parecidos) · simetría · continuidad · cierre (completar) · área (pequeño = figura) · figura-fondo · <b>pregnancia/simplicidad</b> (recoge todas). Busca eficacia, eficiencia, satisfacción.</li>
+<li>Fases: análisis (se fijan las pautas) → desarrollo → pruebas y documentación (en paralelo). Guía de estilo: fotos, logos, iconos, colores, fuentes, maquetación; <b>imprescindible si trabaja un equipo</b>; no es la hoja de estilos.</li>
+<li>XHTML = etiquetas HTML con sintaxis XML; XML = metalenguaje del W3C. Un solo <code>&lt;main&gt;</code>. Maquetar con div/semánticas + CSS, no tablas ni marcos.</li>
+</ul>
+<h3>Trampas típicas del test</h3>
+<ul>
+<li>Responsive = <b>2012</b> (2008 = smartphones). Hacia 1998 se <b>abandonan</b> las tablas, no al revés.</li>
+<li>Usabilidad ≠ UX: usabilidad = fácil de usar (9241-<b>11</b>); UX = estar contento (9241-<b>210</b>). Carretera de montaña = poca usabilidad, buena UX.</li>
+<li>Usabilidad <b>disminuye</b> la tasa de rebote.</li>
+<li>Idioma de la página = <b>Comprensible</b>; teclado = <b>Operable</b>; HTML válido = <b>Robusto</b>.</li>
+<li>Script nunca para párrafos; subrayado solo enlaces; no depender solo del color.</li>
+<li>Iconos solo de adorno u originales = mala práctica; guía de estilo ≠ hoja de estilos.</li>
+</ul>`},
+{h:"U2 · CSS y formularios accesibles (1/2: CSS)",html:`
+<h3>Aplicar CSS y cascada</h3>
+<ul>
+<li>Regla = selector { propiedad: valor; }. Formas: en línea (<code>style</code>), incrustada (<code>&lt;style&gt;</code>), externa (<code>&lt;link rel="stylesheet"&gt;</code> o <code>@import</code>, que va <b>al principio</b>; solo @charset antes).</li>
+<li>Peso de menor a mayor: vinculada (link) &lt; importada &lt; incrustada &lt; <b>en línea</b> &lt; <b>!important</b> (solo excepciones).</li>
+<li>Especificidad: id = <b>100</b> · clase, atributo, pseudoclase = <b>10</b> · elemento, pseudoelemento = <b>1</b>. <code>#pie p</code> = 101 gana a <code>.aviso</code>. Igual peso → gana la <b>última</b>.</li>
+<li><code>media</code> por defecto all; vigentes screen, print, speech; obsoletos handheld, tv, tty…</li>
+<li><code>@media screen and (max-width:640px)</code> = ≤640 px · siguiente tramo con <code>min-width:641px</code>. Viewport: <code>width=device-width, initial-scale=1.0</code> (ancho del dispositivo, zoom 1; bloquear zoom = user-scalable=no).</li>
+</ul>
+<h3>Selectores</h3>
+<table><thead><tr><th>Selector</th><th>Selecciona</th></tr></thead><tbody>
+<tr><td><code>p em</code></td><td>descendientes a cualquier nivel</td></tr>
+<tr><td><code>p &gt; em</code></td><td>hijos directos</td></tr>
+<tr><td><code>h2 + p</code></td><td>solo el hermano inmediato</td></tr>
+<tr><td><code>h2 ~ p</code></td><td>todos los p hermanos siguientes</td></tr>
+<tr><td><code>h1.especial</code> / <code>table .nuevo</code></td><td>h1 con clase / clase dentro de tabla</td></tr>
+<tr><td><code>[a^="x"] [a$="x"] [a*="x"] [a~="x"]</code></td><td>empieza · termina · contiene · contiene la palabra</td></tr>
+</tbody></table>
+<ul>
+<li>Pseudoclases (<b>:</b>, estado): orden enlaces <b>LVHA</b> (link, visited, hover, active) · <code>:nth-child(2n+1)</code> = 1,3,5 · <code>3n</code> = 3,6,9 · <code>3n+4</code> = 4,7,10 · :first-child, :only-child, :first-of-type · :focus, :invalid, :checked, :not(), <b>:has()</b> (padre según contenido), :empty · :matches() → hoy :is().</li>
+<li>Pseudoelementos (<b>::</b>, una parte): ::before/::after (con content), ::first-letter, ::first-line, <b>::placeholder</b>, ::marker, ::selection (solo color, background, text-shadow).</li>
+</ul>
+<h3>Caja, display, position</h3>
+<ul>
+<li>Caja de dentro afuera: contenido → padding → border → margin. Orden de valores: top right bottom left; 2 valores = vertical/horizontal; 3 = izq. = dcha.</li>
+<li><b>content-box</b> (defecto): width + padding + borde (300+40+10 = <b>350</b>; +márgenes 370). <b>border-box</b>: width ya incluye padding y borde (contenido 300−40−10 = <b>250</b>).</li>
+<li>Márgenes verticales <b>colapsan</b> (queda el mayor: 15 y 25 → 25); padding nunca. <code>margin: 0 auto</code> centra.</li>
+<li>Borde: <b>border-style</b> obligatorio; border-width por defecto medium; color = color del texto. outline no ocupa espacio.</li>
+<li>Bloque (p, div, h1) vs en línea (span, a, em, strong); inline-block admite width/height.</li>
+<li><b>display:none</b> quita el hueco · <b>visibility:hidden</b> lo mantiene.</li>
+<li>position: static (defecto) · relative (conserva hueco) · absolute (sale del flujo; contenedor posicionado o body) · fixed (ventana) · <b>sticky</b> (relative + fixed al llegar a top). z-index = apilamiento. float requiere tamaño definido; clear: both.</li>
+<li>Variables: <code>--color: aqua;</code> en <code>:root</code>, uso <code>var(--color)</code>. rem = tamaño del html; vw/vh = 1 % ventana.</li>
+</ul>
+<h3>Texto, color, fondos</h3>
+<ul>
+<li>font-family: genérica <b>al final</b> · <code>font: 0.9em/1.4 Arial</code> (tamaño/interlineado) · small-caps = font-variant · @font-face con .woff2/.woff.</li>
+<li>text-transform: capitalize · line-through tacha · text-indent sangra 1ª línea · text-overflow: ellipsis · hyphens: auto según lang · column-span: all.</li>
+<li>rgba alfa 0–1 · hsl matiz 0–360 · #00F = #0000FF · background-color no se hereda (transparent) · imagen sobre color · cover recorta, contain entera · opacity 0 invisible · filtros separados por espacio.</li>
+<li>box-shadow: X Y <b>blur spread</b> color [inset]; varias con comas; negativos hacia arriba/izquierda.</li>
+</ul>
+<h3>Flexbox y Grid</h3>
+<ul>
+<li>Flex: unidimensional, <code>display:flex</code> en el <b>padre</b>. <b>justify-content</b> = eje principal · <b>align-items</b> = eje secundario (defecto stretch) · align-content = varias líneas · align-self = un hijo. flex-wrap defecto nowrap; flex-flow = direction + wrap.</li>
+<li>Hijos: flex-grow (crece), flex-shrink (encoge), flex-basis; <b>order</b> defecto 0, negativo = al principio. <code>flex</code> en el curso = basis, grow, shrink; en CSS real <code>flex: grow shrink basis</code>.</li>
+<li>Grid: bidimensional. <b>fr</b> = fracción del espacio libre (800px, 2fr 1fr 1fr → <b>400px</b>). repeat(3,1fr), minmax(). auto-fill deja hueco; auto-fit reparte.</li>
+<li><code>grid-column: 2 / 4</code> = líneas → columnas <b>2 y 3</b>; <code>1 / span 3</code> = ocupa 3. grid-template-areas + grid-area (<code>.</code> = celda vacía). dense rellena huecos. gap = grid-gap.</li>
+<li>Tablas: border-collapse: collapse une bordes; border-spacing solo con separate; table-layout: fixed más rápido. list-style: none quita viñetas.</li>
+</ul>
+<h3>Bootstrap, Sass, herramientas</h3>
+<ul>
+<li>Bootstrap 5: grid <b>12 columnas</b> con flexbox, container → row → col; CDN; bundle incluye Popper. Breakpoints: sm 576 · <b>md 768</b> · <b>lg 992</b> · xl 1200 · xxl 1400. <code>col-12 col-md-6 col-lg-3</code> a 800 px → <b>6</b>. Por debajo del bp se apila. container-fluid = 100 % siempre.</li>
+<li>Frameworks CSS: Bootstrap, Foundation (React/Angular/Vue = JS). Desventaja: pesan más, menos personalización.</li>
+<li>Sass (.scss): variables <code>$</code>; <b>@mixin + @include</b> (bloque de CSS) vs @function + @return (valor); módulo <code>_menu.scss</code> → <code>@use "menu";</code> y <code>menu.$colorTexto</code>; @if/@else, @while, @each, @for (<b>through</b> incluye el último, <b>to</b> no); interpolación <code>#{$i}</code>. Compilar con Live Sass Compiler.</li>
+<li>Prefijos: -webkit- Chrome/Safari · -moz- Firefox · -o- Opera · -ms- IE/Edge. Validador W3C (HTML y CSS), F12, Can I use.</li>
+</ul>
+<h3>Trampas típicas del test</h3>
+<ul>
+<li>link (azul) + style cabecera (verde) + atributo style (rojo) → <b>rojo</b>; <code>!important</code> gana aunque vaya antes.</li>
+<li><code>+</code> solo el siguiente; <code>~</code> todos los siguientes; espacio = descendiente, <code>&gt;</code> = hijo directo.</li>
+<li>::placeholder es pseudoelemento; :hover/:focus son pseudoclases.</li>
+<li>content-box suma padding y borde; border-box los resta del contenido. Los márgenes colapsan → el mayor, no la suma.</li>
+<li>justify-content ≠ align-items (depende del eje, no de horizontal/vertical); flex se pone en el padre.</li>
+<li>grid-column 2 / 4 son líneas: columnas 2 y 3. Sass: mixin se usa con @include, no @use.</li>
+</ul>`},
+{h:"U2 · CSS y formularios accesibles (2/2: formularios)",html:`
+<table><thead><tr><th>Atributo / etiqueta</th><th>Función</th></tr></thead><tbody>
+<tr><td><code>&lt;label for&gt;</code> + <code>id</code></td><td>for del label = id del input: da nombre (lector) y amplía la zona de clic. NO hace navegable con teclado (eso lo dan los controles nativos)</td></tr>
+<tr><td><code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code></td><td>agrupa campos y titula el grupo ("Preferencias, grupo"); imprescindible en radios</td></tr>
+<tr><td><code>required</code></td><td>no deja enviar vacío, sin JS; en radios basta en uno</td></tr>
+<tr><td><code>aria-label</code></td><td>nombre para el lector ("Enviar consulta, botón"); solo lo oyen lectores</td></tr>
+<tr><td><code>aria-describedby</code></td><td>enlaza con texto de ayuda "(Campo obligatorio)"</td></tr>
+<tr><td><code>pattern</code> + <code>title</code></td><td>valida con expresión regular; title explica el formato en el error</td></tr>
+<tr><td><code>maxlength</code> · <code>inputmode="numeric"</code></td><td>limita caracteres · teclado numérico (no validan formato)</td></tr>
+<tr><td><code>placeholder</code></td><td>pista; <b>no sustituye al label</b> (desaparece, poco contraste)</td></tr>
+<tr><td><code>autofocus</code> · <code>autocomplete</code></td><td>foco en el primer campo · autorrelleno</td></tr>
+<tr><td><code>tabindex</code></td><td>positivos primero de menor a mayor, luego 0/sin tabindex en orden del código; <b>-1</b> no se alcanza con Tab</td></tr>
+<tr><td><code>novalidate</code> (form)</td><td>desactiva la validación del navegador</td></tr>
+</tbody></table>
+<ul>
+<li>Tipos: email, tel, date, password, number, radio (mismo <code>name</code> = grupo), checkbox; <code>&lt;select&gt;</code> lista; <code>&lt;textarea&gt;</code> varias líneas.</li>
+<li>Regex: <code>[0-9]{5}</code> CP · <code>[0-9]{2}</code> edad · <code>[0-9]{9}</code> teléfono · <code>{1,40}</code> de 1 a 40 · <code>{2,}</code> 2 o más · + 1 o más · * 0 o más · ? 0 o 1.</li>
+<li>Tarea 2: contraseñas con <code>setCustomValidity</code>; radios de género en su propio fieldset; CSS <code>:focus { outline: 3px solid }</code> (nunca outline:none), <code>:user-invalid</code>.</li>
+<li>Criterios: 1.3.1 info y relaciones (label, fieldset) A · 1.4.1 uso del color A · 1.4.3 contraste AA · 2.1.1 teclado A · 2.4.3 orden del foco A · 2.4.7 foco visible AA · 3.1.1 idioma A · 3.3.2 etiquetas A · 4.1.2 nombre, función y valor A.</li>
+<li>Pruebas: validador W3C (0 errores), Lighthouse (no analiza <code>file://</code>; 94 por tabindex positivo), teclado a mano, Chrome/Edge/Firefox, móvil 320 y 390 px, Narrador. Las pruebas automáticas no lo detectan todo.</li>
+<li>Maquetar formularios: marcos no, tablas no, div + CSS sí, fieldset/legend/label sí.</li>
+</ul>
+<h3>Trampas típicas del test</h3>
+<ul>
+<li>"label hace los campos navegables con teclado" → <b>Falso</b>. "aria-label ayuda al lector" → Verdadero.</li>
+<li>Teclado y orden lógico <b>sí</b> mejoran la UX.</li>
+<li>Validar 5 cifras = <b>pattern</b>, no maxlength ni inputmode.</li>
+<li>Obligatorio solo en rojo → mal: texto + required.</li>
+<li>tabindex="-1" no es "el último": queda fuera del Tab.</li>
+</ul>`},
+{h:"U3 · HTML accesible",html:`
+<ul>
+<li><code>&lt;!DOCTYPE html&gt;</code>: corta y activa el <b>modo estándar</b> (sin ella, modo <b>quirks</b>).</li>
+<li><code>&lt;html lang="es"&gt;</code> + <code>&lt;span lang="en"&gt;</code> para frases en otro idioma: el lector pronuncia bien; lo usan traductores y buscadores.</li>
+<li>Metadatos: <code>charset="UTF-8"</code>, viewport (sin él la web se ve diminuta en móvil), description, author, <code>&lt;title&gt;</code> (lo primero que lee el lector; pestaña, historial, Google).</li>
+<li>Lenguaje de marcas: estructura contenido, sin algoritmos ni variables. HTML lo normalizan W3C y WHATWG (desde 2004). Validar en validator.w3.org.</li>
+<li>Semánticas: header, nav, main (uno), section, article, aside, footer, figure → <b>puntos de referencia</b> para saltar y SEO. div/span no son semánticos.</li>
+<li>Encabezados: un h1, sin saltar niveles; son el índice; agrandar texto = CSS. Párrafos con <code>&lt;p&gt;</code>, no varios br.</li>
+<li>Listas: <code>&lt;ol&gt;</code> orden importa (<code>type="A"</code> mayúsculas, "a", "I") · <code>&lt;ul&gt;</code> (menú) · <code>&lt;dl&gt;</code> + <code>&lt;dt&gt;</code> término + <code>&lt;dd&gt;</code> definición. El lector anuncia "lista de 3 elementos".</li>
+<li><code>&lt;strong&gt;</code>/<code>&lt;em&gt;</code> = significado (cambia la entonación) · <code>&lt;b&gt;</code>/<code>&lt;i&gt;</code> = solo formato.</li>
+</ul>
+<table><thead><tr><th>Caso</th><th>Solución</th></tr></thead><tbody>
+<tr><td>Texto de enlace</td><td>descriptivo ("Ver más servicios"), nunca "haz clic aquí"; sin href="#" vacíos; no solo color</td></tr>
+<tr><td>Pestaña nueva</td><td><code>target="_blank" rel="noopener noreferrer"</code> + title que avise</td></tr>
+<tr><td>Correo / teléfono</td><td><code>href="mailto:…"</code> / <code>href="tel:…"</code></td></tr>
+<tr><td>©</td><td><code>&amp;copy;</code> · <code>&amp;#169;</code> · <code>&amp;#xA9;</code></td></tr>
+<tr><td>Enlace gráfico (solo logo)</td><td>alt = <b>destino</b> ("CaceLab, ir a la página de inicio")</td></tr>
+<tr><td>Imagen decorativa / icono junto a texto</td><td><code>alt=""</code> (sin alt lee el nombre del archivo)</td></tr>
+<tr><td>Imagen con descripción</td><td><code>&lt;figure&gt;</code> + <code>&lt;figcaption&gt;</code></td></tr>
+<tr><td>SVG informativo</td><td><code>role="img"</code> + <code>&lt;title&gt;</code> y <code>&lt;desc&gt;</code> con <code>aria-labelledby</code></td></tr>
+<tr><td>SVG decorativo</td><td><code>aria-hidden="true"</code></td></tr>
+</tbody></table>
+<ul>
+<li>Lighthouse (F12) en la versión con errores: <b>imágenes sin alt, enlace sin nombre, html sin lang</b> → corregido = <b>100</b>.</li>
+</ul>
+<h3>Trampas típicas del test</h3>
+<ul>
+<li>h1 en cualquier sitio para agrandar texto → Falso (es CSS).</li>
+<li>div ≠ nav: el div no dice qué contiene.</li>
+<li>strong/em (significado) vs b/i (aspecto).</li>
+<li>Alt de enlace gráfico describe el destino, no el dibujo; decorativa alt vacío, no sin alt.</li>
+<li>aria-hidden="true" solo para SVG decorativo; el informativo usa role="img".</li>
+<li>HTML no es "solo visualización": estructura para lectores y buscadores.</li>
+</ul>`}
+]};
+
 /* ===== Interfaces: "Completa el código" en escalera (1 Básico · 2 Medio · 3 Examen) ===== */
 (function(){
 const SLUG=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
@@ -2821,6 +3032,12 @@ const LSs=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 const SUBJ=P.subj||"materia";
 const DAY=86400, INT=[0,1,3,7,16,35];
 const $id=id=>document.getElementById(id);
+/* versión corta: solo preguntas imprescindibles (marcadas con QIMP) */
+const qsDe=u=>u.sets.flatMap(s=>s.qs.map((q,i)=>({id:u.id+"."+s.id+"."+i,q,set:s,u})));
+const HAY_IMP=UNITS.some(u=>u.sets.some(s=>s.qs.some(q=>q.imp&&!q.oc)));
+window.MCORTO=HAY_IMP&&LSg("corto-"+SUBJ)==="1";
+const visAll=()=>UNITS.flatMap(qsDe).filter(x=>!x.q.oc);
+const impItems=()=>UNITS.flatMap(qsDe).filter(x=>x.q.imp&&!x.q.oc&&x.q[0]!=="w");
 
 /* ---------- estilos ---------- */
 const st=document.createElement("style");
@@ -2872,6 +3089,14 @@ main :not(pre)>code{overflow-wrap:anywhere;word-break:break-word}
 @media print{.sidenav,.tabbar,header,.pie,.btn,.tiles,.plan,.timer,.sheet,.sheet-bg{display:none!important}body{padding:0!important}details>*{display:block!important}details{break-inside:avoid}}
 .pie{max-width:760px;margin:0 auto;padding:6px 16px 28px;text-align:center;color:var(--mut);font-size:.85rem}
 .pie a{color:var(--acc);font-weight:600}
+.modo-c{background:var(--acc-soft);border:1px solid var(--acc);border-radius:10px;padding:6px 12px;font-size:.88rem;max-width:728px;margin:10px auto 0}
+.modo-c[hidden]{display:none}
+.modo-c a{color:var(--acc);font-weight:700}
+details.rap table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0;display:block;overflow-x:auto}
+details.rap th,details.rap td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+details.rap th{background:var(--bg)}
+details.rap h3{margin:12px 0 4px}
+details.rap li{margin:3px 0}
 `;
 document.head.appendChild(st);
 /* tema: automático / claro / oscuro */
@@ -2933,7 +3158,7 @@ function resumen(){try{const a=allItems();const ok=a.filter(x=>dom("q:"+x.id)).l
   const th=UNITS.reduce((n,u)=>n+u.theory.length,0),thok=UNITS.reduce((n,u)=>n+u.theory.filter(t=>good("t:"+u.id+"."+t.id)).length,0);
   const tn=now();const next=a.map(x=>dueAt("q:"+x.id)).filter(t=>isFinite(t)&&t>tn).sort((x,y)=>x-y).slice(0,3000);
   const dias=(S.d.dias&&S.d.dias.d)||{};
-  LSs("resumen-"+SUBJ,JSON.stringify({dias,next,n:a.length,ok,due:dueItems().length+dueCards().length,nuevas:newItems().length,best,ultima:f.length?f[f.length-1].nota:null,th,thok,ts:Date.now()}));}catch(e){}}
+  LSs("resumen-"+SUBJ,JSON.stringify({dias,next,n:a.length,ok,due:dueItems().length+dueCards().length,nuevas:newItems().length,best,ultima:f.length?f[f.length-1].nota:null,th,thok,corta:!!window.MCORTO,frac:HAY_IMP?impItems().length/Math.max(1,visAll().length):1,ts:Date.now()}));}catch(e){}}
 
 /* ---------- vistas nuevas ---------- */
 let tick=null,examOn=false;
@@ -3105,7 +3330,7 @@ const _unit=unit;
 unit=function(u){_unit(u);const t=tab[u.id]||"teoria";const pane=document.getElementById("pane");if(!pane)return;
   if(t==="teoria"){const ds=[...pane.querySelectorAll("details.th")];
     u.theory.forEach((th,i)=>{const d=ds[i];if(!d)return;const sets=SETS_TH[u.id+"."+th.id]||[];
-      let items=u.sets.filter(s=>sets.includes(s.id)).flatMap(s=>s.qs.map((q,k)=>({id:u.id+"."+s.id+"."+k,q,set:s,u}))).filter(x=>x.q[0]!=="w"&&!x.set.text&&!x.q.oc);
+      let items=u.sets.filter(s=>sets.includes(s.id)).flatMap(s=>s.qs.map((q,k)=>({id:u.id+"."+s.id+"."+k,q,set:s,u}))).filter(x=>x.q[0]!=="w"&&!x.set.text&&!x.q.oc&&(!window.MCORTO||x.q.imp));
       if(!items.length)return;const row=$(`<div class="row" style="margin-top:8px"><button class="btn sm pri">Comprueba lo leído (3 preguntas)</button><span class="mut">Si aciertas 2 de 3 se marca como repasado.</span></div>`);
       row.querySelector("button").onclick=()=>{const tres=shuffle(items).slice(0,3);run(tres,"Comprobación · "+th.h,()=>{const bien=tres.filter(x=>good("q:"+x.id)).length;if(bien>=2)mark("t:"+u.id+"."+th.id,true);location.hash="#"+u.id;tab[u.id]="teoria";unit(u);});};
       const inn=d.querySelector(".in");if(inn)inn.appendChild(row);});
@@ -3132,10 +3357,48 @@ function vPract(){
     d.querySelector('[data-a="ok"]').onclick=()=>{mark(key,true);clearInterval(iv);vPract();};
     app.appendChild(d);});
 }
+/* ---------- versión corta ---------- */
+function vCorta(){
+  const all=visAll().length,imp=impItems(),on=!!window.MCORTO;const di=imp.filter(x=>dom("q:"+x.id)).length;
+  app.innerHTML=`<h1>Versión corta de estudio</h1>
+  <div class="card"><p>Solo las <b>preguntas imprescindibles</b>: lo que más cae en los exámenes tipo test y lo que sale de tus tareas. Se quitan las preguntas más teóricas, anecdóticas o repetidas. Siguen cubiertas <b>todas las unidades</b>.</p>
+  <div class="tiles" style="margin-top:10px"><div class="tile hot"><span class="big">${imp.length}</span><b>imprescindibles</b><span class="mut">de ${all} preguntas (${Math.round(imp.length/Math.max(1,all)*100)} %)</span></div>
+  <div class="tile"><span class="big">${di}</span><b>ya dominadas</b>${meter(di,imp.length)}</div></div>
+  <p class="mut" style="margin-top:10px">${on?"<b>Está activada.</b> ":""}Con la versión corta activada, la práctica de cada unidad, el Repaso de hoy y los contadores usan solo estas preguntas. La teoría, la chuleta, Completa el código y el Examen final no cambian. Puedes volver a la versión completa cuando quieras sin perder nada.</p>
+  <div class="row" style="margin-top:10px"><button class="btn pri" id="ct">${on?"Volver a la versión completa":"Activar versión corta"}</button>${P.rapido?'<a class="btn" href="#rapido">Repaso rápido completo</a>':""}</div></div>
+  <div class="card"><h2>Imprescindibles por unidad</h2>${UNITS.map(u=>{const it=imp.filter(x=>x.u===u);const d=it.filter(x=>dom("q:"+x.id)).length;
+    return `<div class="row" style="margin:8px 0;flex-wrap:wrap"><div class="grow" style="min-width:180px"><b>${esc(u.n)}</b> · ${esc(u.title)}<div style="margin-top:4px">${meter(d,it.length)}</div></div><span class="mut">${d}/${it.length}</span><button class="btn sm" data-u="${u.id}" ${it.length?"":"disabled"}>Practicar</button></div>`;}).join("")}</div>`;
+  $id("ct").onclick=()=>{window.MCORTO=!on;LSs("corto-"+SUBJ,window.MCORTO?"1":"0");resumen();vCorta();};
+  app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const u=UNITS.find(x=>x.id===b.dataset.u);const it=imp.filter(x=>x.u===u);const pend=it.filter(x=>!dom("q:"+x.id));
+    run(shuffle(pend.length?pend:it).slice(0,20),u.n+" · imprescindibles",()=>{location.hash="#corta";vCorta();});});
+}
+/* ---------- repaso rápido completo (el día antes del examen) ---------- */
+function vRapido(){
+  const R=P.rapido;const leidas=R.secs.filter((s,i)=>good("r:"+i)).length;const prim=Math.max(0,R.secs.findIndex((s,i)=>!good("r:"+i)));
+  app.innerHTML=`<h1>${esc(R.t)}</h1>
+  <div class="plan"><div class="grow"><span class="mut">Plan para el día antes del examen</span><b>1. Lee este repaso (unos ${R.min} min) · 2. Test de imprescindibles · 3. Un examen final cronometrado · 4. Repasa lo que falles</b></div></div>
+  <div class="card"><b>${leidas} de ${R.secs.length}</b> secciones leídas ${meter(leidas,R.secs.length)}</div>`;
+  const draw=()=>{const o=[...app.querySelectorAll("details.rap")].map(x=>x.open);vRapido();[...app.querySelectorAll("details.rap")].forEach((x,j)=>x.open=o[j]);};
+  R.secs.forEach((s,i)=>{const key="r:"+i;
+    const d=$(`<details class="th rap" ${i===prim?"open":""}><summary>${esc(s.h)}${good(key)?'<span class="done">Leído</span>':""}</summary><div class="in">${s.html}<div class="row" style="margin-top:10px"><button class="btn sm">${good(key)?"Quitar marca":"Leído"}</button></div></div></details>`);
+    d.querySelector("button").onclick=()=>{mark(key,!good(key));draw();};app.appendChild(d);});
+  const imp=impItems().filter(x=>!x.set.text);const base=imp.length?imp:allItems().filter(x=>x.q[0]!=="w"&&!x.set.text);
+  const flojas=base.filter(x=>!dom("q:"+x.id));
+  app.appendChild($(`<div class="card"><h2>Ahora ponte a prueba</h2><p class="mut">Preguntas imprescindibles de todo el temario, corregidas al momento con su explicación.</p>
+    <div class="row" style="margin-top:8px"><button class="btn pri" id="rt">Test de imprescindibles (${Math.min(40,base.length)})</button><button class="btn" id="rf" ${flojas.length?"":"disabled"}>Solo las que aún no domino (${Math.min(40,flojas.length)})</button><a class="btn" href="#examen">Examen final</a>${(P.errores||[]).length?'<a class="btn" href="#errores">Errores típicos</a>':""}</div></div>`));
+  const back=()=>{location.hash="#rapido";vRapido();};
+  $id("rt").onclick=()=>run(shuffle(base).slice(0,40),"Test de imprescindibles",back);
+  $id("rf").onclick=()=>run(shuffle(flojas).slice(0,40),"Imprescindibles que no domino",back);
+}
 const MY={hoy:vHoy,examen:vExamen,esquemas:vEsq,errores:vErr};
+if(HAY_IMP)MY.corta=vCorta;
+if(P.rapido&&P.rapido.secs&&P.rapido.secs.length)MY.rapido=vRapido;
 if(EXS.length)MY.practico=vPract;
 if((P.completa||[]).length)MY.completa=vComp;
-const add=[["hoy","Repaso de hoy"]];
+const add=[];
+if(MY.rapido)add.push(["rapido","Repaso rápido completo"]);
+if(MY.corta)add.push(["corta","Versión corta"]);
+add.push(["hoy","Repaso de hoy"]);
 if(MY.completa)add.push(["completa","Completa"]);
 if(MY.practico)add.push(["practico","Examen práctico"]);
 add.push(["esquemas","Esquemas"],["errores","Errores"]);
@@ -3150,7 +3413,10 @@ route=function(){
   if(examOn){const h=location.hash||"#inicio";if(h===examHash)return;history.replaceState(null,"",examHash);
     ask("¿Abandonar el examen? Se perderán las respuestas.","Abandonar","Seguir en el examen").then(ok=>{if(ok){examOn=false;clearInterval(tick);running=false;history.replaceState(null,"",h);route();}});return;}
   clearInterval(tick);shadow=Object.assign({},S.k);if(location.hash==="#simulacro")history.replaceState(null,"","#examen");const h=(location.hash||"").slice(1);
-  if(MY[h]){running=false;nav(h);window.scrollTo(0,0);MY[h]();}else _route();resumen();};
+  if(MY[h]){running=false;nav(h);window.scrollTo(0,0);MY[h]();}else _route();
+  modoC.hidden=!(window.MCORTO&&h!=="corta");
+  resumen();};
+const modoC=document.createElement("div");modoC.className="modo-c";modoC.hidden=true;modoC.innerHTML='Versión corta activada: solo preguntas imprescindibles · <a href="#corta">cambiar</a>';app.before(modoC);
 
 
 /* ---------- menú: lateral en PC, barra inferior tipo app en móvil ---------- */
@@ -3158,6 +3424,8 @@ const IC={
  inicio:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
  unidad:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',
  hoy:'<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>',
+ rapido:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ corta:'<path d="M3 6h18"/><path d="M6 12h12"/><path d="M10 18h4"/>',
  completa:'<path d="M8 6l-6 6 6 6"/><path d="M16 6l6 6-6 6"/>',
  esquemas:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4.5a2 2 0 0 1 2 2V14"/>',
  errores:'<path d="M12 3l10 18H2z"/><path d="M12 10v4"/><path d="M12 17.5v.5"/>',
@@ -3173,7 +3441,7 @@ const ico=k=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke
 const LBL={};NAV.forEach(([h,t])=>LBL[h]=t);
 const has=h=>NAV.some(n=>n[0]===h);
 const UN=UNITS.map(u=>u.id);
-const GR=[["Estudiar",["inicio",...UN]],["Practicar",["hoy","completa","practico","examen"].filter(has)],["Repasar",["esquemas","errores","chuleta","respuestas","writing"].filter(has)]];
+const GR=[["Estudiar",["inicio",...["rapido","corta"].filter(has),...UN]],["Practicar",["hoy","completa","practico","examen"].filter(has)],["Repasar",["esquemas","errores","chuleta","respuestas","writing"].filter(has)]];
 const uname=id=>{const u=UNITS.find(x=>x.id===id);return u?`<span class="un">${esc(u.n)}</span>${esc(u.title)}`:esc(LBL[id]||id);};
 const brandEl=document.querySelector(".brand");
 const st2=document.createElement("style");
@@ -3231,7 +3499,7 @@ sheet.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...sheet.q
 sbg.onclick=closeSheet;document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
 const openSheet=kind=>{
   if(kind==="temas")sheet.innerHTML=`<div class="grab"></div><h3 id="sh-t">Unidades</h3><div class="list">${UN.map(id=>`<a href="#${id}" class="${cur===id?"on":""}">${uname(id)}</a>`).join("")}</div>`;
-  else{const it=["completa","practico","esquemas","errores","chuleta","respuestas","writing"].filter(has);
+  else{const it=["rapido","corta","completa","practico","esquemas","errores","chuleta","respuestas","writing"].filter(has);
     sheet.innerHTML=`<div class="grab"></div><h3 id="sh-t">Más</h3><div class="grid">${it.map(h=>`<a href="#${h}" class="${cur===h?"on":""}">${ico(h)}<span>${esc(LBL[h])}</span></a>`).join("")}</div>`;}
   sheet.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeSheet));
   sheet.inert=false;sheet.classList.add("open");sbg.classList.add("open");document.body.style.overflow="hidden";opener=tbar.querySelector(`[data-s="${kind}"]`);if(opener)opener.setAttribute("aria-expanded","true");const f=sheet.querySelector("a");if(f)f.focus();};
@@ -3244,7 +3512,7 @@ const drawMenus=()=>{
   const bar=document.querySelector("header .bar");if(bar&&!bar.querySelector(".tema"))bar.appendChild(botonTema());
   const sync=document.getElementById("sync");if(sync&&window.matchMedia("(min-width:980px)").matches){sync.classList.add("sb-sync");side.querySelector(".sb-sync-slot").replaceWith(sync);}
   else if(sync&&!document.querySelector("header .bar #sync")){const bar=document.querySelector("header .bar");if(bar){sync.classList.remove("sb-sync");bar.appendChild(sync);}}
-  const inMore=["completa","practico","esquemas","errores","chuleta","respuestas","writing"].includes(cur);
+  const inMore=["rapido","corta","completa","practico","esquemas","errores","chuleta","respuestas","writing"].includes(cur);
   tbar.innerHTML=[["inicio","Inicio","inicio"],["temas","Temas","temas"],["hoy","Repaso","hoy"],["examen","Examen","examen"],["mas","Más","mas"]].map(([h,t,ic])=>{
     const on=h==="temas"?UN.includes(cur):h==="mas"?inMore:cur===h;
     return h==="temas"||h==="mas"?`<button type="button" data-s="${h}" class="${on?"on":""}" aria-haspopup="dialog" aria-expanded="false">${ico(ic)}<span>${t}</span></button>`:`<a href="#${h}" class="${on?"on":""}" ${on?'aria-current="page"':""}>${ico(ic)}<span>${t}</span></a>`;}).join("");
@@ -3276,6 +3544,8 @@ const _home=home;
 home=function(){_home();app.querySelectorAll('a[href="#simulacro"]').forEach(a=>{a.href="#hoy";a.textContent="Repaso de hoy";});
   const d=dueItems().length,f=(S.d.final&&S.d.final.h)||[];const best=f.length?Math.max(...f.map(x=>x.nota)):null;
   const t=$(`<div class="tiles">
+    ${MY.rapido?`<a class="tile hot" href="#rapido"><span class="big">⚡</span><b>Repaso rápido completo</b><span class="mut">todo el temario en ~${P.rapido.min} min + test</span></a>`:""}
+    ${MY.corta?`<a class="tile ${window.MCORTO?"hot":""}" href="#corta"><span class="big">${impItems().length}</span><b>Versión corta${window.MCORTO?" (activada)":""}</b><span class="mut">solo las preguntas imprescindibles</span></a>`:""}
     <a class="tile ${d?"hot":""}" href="#hoy"><span class="big">${d}</span><b>Repaso de hoy</b><span class="mut">repaso espaciado</span></a>
     <a class="tile" href="#examen"><span class="big">${best===null?"—":best.toFixed(1)}</span><b>Examen final</b><span class="mut">${best===null?"tipo test de todo el temario":"tu mejor nota"}</span></a>
     ${MY.completa?`<a class="tile" href="#completa"><span class="big">${(P.completa||[]).filter((c,i)=>good(CK(c,i))).length}/${(P.completa||[]).length}</span><b>Completa el código</b><span class="mut">práctica para el examen</span></a>`:""}
@@ -3291,6 +3561,7 @@ function planHoy(){
   const flojo=UNITS.slice().sort((a,b)=>pct(a)-pct(b))[0];
   let txt,sub,href,btn;
   if(!vistas){txt="Empieza por "+UNITS[0].n+": "+UNITS[0].title;sub="Lee la teoría (unos 10 min) y luego pulsa Practicar.";href="#"+UNITS[0].id;btn="Empezar";}
+  else if(dias!==null&&dias>=0&&dias<=1&&MY.rapido){txt="Examen "+(dias?"mañana":"hoy")+": repaso rápido completo";sub="Todo el temario resumido (~"+P.rapido.min+" min), luego el test de imprescindibles y un examen final.";href="#rapido";btn="Repaso rápido";}
   else if(dias!==null&&dias>=0&&dias<=1){txt="Examen "+(dias?"mañana":"hoy")+": repaso ligero";sub="Lee los errores típicos y los esquemas. Nada de temas nuevos.";href="#errores";btn="Errores típicos";}
   else if(dias!==null&&dias<=7&&dias>=2&&!((S.d.final&&S.d.final.h)||[]).some(x=>now()-x.t<2*DAY)){txt="Semana de examen: haz un examen final";sub="Un examen cronometrado cada 2 días y, entre medias, el repaso de las unidades con la barra más corta.";href="#examen";btn="Examen final";}
   else if(due){const hoy=Math.min(due,TOPE);txt="Repasa "+hoy+" pregunta"+(hoy>1?"s":"")+(due>TOPE?" (de "+due+")":"");sub="Unos "+Math.max(1,Math.round(hoy*0.5))+" min. Primero las falladas y las de tu unidad más floja.";href="#hoy";btn="Repasar ahora";}
