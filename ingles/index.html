@@ -1582,6 +1582,8 @@ QFIX({
 "u4.tar4q.10":{q:"Interviewer: \"Tell me about a time you ___ a team.\"",o:["led","leaded","have led","leading"],e:"Se habla de un momento concreto del pasado (a time you…) → past simple; lead es irregular: led (leaded no es el pasado de lead)."}
 });
 
+QHIDE({"u2.cm.6":"= u2.xu2.3","u2.xu2.2":"= u2.hs.8","u3.mv.16":"= u3.tar3q.8","u3.cv.7":"= u4.v2.7","u3.xu3.7":"= u3.cv.14","u4.te.1":"= u4.tar4q.12","u2.vb.1":"= u4.v1.3","u4.v2.17":"= u4.v1.3","u3.mv.6":"= u3.mv.13","u2.vb.3":"= u4.v1.4","u2.vw.0":"= u2.vb.7","u2.vb.9":"= u4.v1.9","u2.vw.9":"= u4.v1.5","u4.v1.2":"= u4.te.8","u4.te.11":"= u4.tar4q.11","u4.v2.4":"= u3.cv.6","u3.cv.13":"= u4.te.2","u2.ei.9":"= u2.ei.5","u2.cm.7":"= u2.cm.2","u1.mix.11":"= u1.tar1q.18","u3.rw.7":"= u3.rw.0","u3.fu.9":"= u3.fu.12","u3.fu.13":"= u3.fu.12","u3.fu.11":"= u3.fu.10"});
+
 /*EXTRA-END*/
 /* ============ ESTADO Y GUARDADO ============ */
 const LS="ingles-daw-v1";
@@ -1621,7 +1623,7 @@ const norm=s=>String(s).toLowerCase().replace(/[’`]/g,"'").replace(/é/g,"e").
 const match=(v,alts)=>alts.split("|").some(a=>norm(a)===norm(v));
 const app=document.getElementById("app");
 let running=false;
-const allQ=u=>u.sets.flatMap(s=>s.qs.map((q,i)=>({id:u.id+"."+s.id+"."+i,q,set:s,u})));
+const allQ=u=>u.sets.flatMap(s=>s.qs.map((q,i)=>({id:u.id+"."+s.id+"."+i,q,set:s,u})).filter(x=>!x.q.oc));
 const stat=items=>({n:items.length,ok:items.filter(x=>window.DOM?window.DOM("q:"+x.id):good("q:"+x.id)).length});
 const meter=(a,b)=>`<div class="meter" role="img" aria-label="${a} de ${b}"><i style="width:${b?Math.round(a/b*100):0}%"></i></div>`;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -1654,7 +1656,7 @@ function unit(u){
       p.appendChild(d);});
   }else if(t==="practica"){
     const c=$(`<div class="card"></div>`);
-    u.sets.forEach(s=>{const items=s.qs.map((q,i)=>({id:u.id+"."+s.id+"."+i,q,set:s,u}));const st=stat(items);
+    u.sets.forEach(s=>{const items=s.qs.map((q,i)=>({id:u.id+"."+s.id+"."+i,q,set:s,u})).filter(x=>!x.q.oc);const st=stat(items);
       const bad=items.filter(x=>seen("q:"+x.id)&&!good("q:"+x.id));const pend=items.filter(x=>!good("q:"+x.id));
       const r=$(`<div class="set"><div class="grow"><b>${esc(s.name)}</b></div><span class="pill ${st.ok===st.n?"full":""}">${st.ok}/${st.n}</span><button class="btn sm pri">${st.ok===st.n?"Repetir":pend.length<st.n?"Seguir":"Empezar"}</button>${bad.length?`<button class="btn sm" data-b="1">Falladas (${bad.length})</button>`:""}</div>`);
       r.querySelector(".pri").onclick=()=>run(st.ok===st.n?items:pend,s.name,()=>unit(u));
