@@ -3996,6 +3996,38 @@ PLUS.completa.sort((a,b)=>(a.n||2)-(b.n||2));
 
 PLUS.completa.find(c=>c.id==="activar-el-sitio-y-comprobar").code=PLUS.completa.find(c=>c.id==="activar-el-sitio-y-comprobar").code.replace("[[reload]]","[[reload|restart]]");
 
+/* ===== Despliegue: enunciado real para cada "Completa el código" ===== */
+(function(){
+const SLUG=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
+const E={
+"virtualhost-por-nombre":"Apache debe servir el sitio granada.cadena.com (y también www.granada.cadena.com) desde /var/www/granada, escuchando en el puerto HTTP estándar. Cada sitio tiene su propio log de errores y de accesos, y el de accesos usa el formato completo. Completa el VirtualHost.",
+"activar-el-sitio-y-comprobar":"Has creado granada.conf en sites-available de un Apache en Debian/Ubuntu. Actívalo, comprueba que la sintaxis de la configuración es correcta y aplica los cambios sin cortar las conexiones activas.",
+"zona-protegida-con-usuario":"La carpeta /var/www/granada/admin solo debe ser accesible con usuario y contraseña. Crea el fichero de usuarios con el usuario admin y configura la autenticación básica para que entre cualquier usuario válido de esa lista.",
+"virtualhost-https":"Publica granada.cadena.com por HTTPS: activa el módulo necesario, escucha en el puerto seguro, enciende el motor SSL y señala el certificado y la clave privada.",
+"docker-apache-con-volumen":"Levanta un contenedor Apache (httpd:2.4) en segundo plano llamado apache_server, publica su puerto 80 en el 8080 del equipo y monta tu carpeta web como htdocs. Después lista todos los contenedores, entra en una shell dentro del suyo y mira sus logs.",
+"tomcat-users-xml":"Da de alta en Tomcat un usuario admin con acceso a la interfaz web del Manager. Define el rol y asígnaselo al usuario.",
+"desplegar-un-war-en-tomcat-docker":"Tienes un contenedor Tomcat 10.1 en marcha. Copia sample.war a la carpeta donde Tomcat despliega aplicaciones y comprueba con curl que la app responde en su ruta.",
+"apache-como-proxy-de-tomcat":"Apache (puerto 80) debe actuar de proxy inverso: las peticiones a /pedidos se envían a la aplicación que corre en Tomcat, en http://localhost:8080/pedidos, y las redirecciones de vuelta se reescriben. Activa los módulos y escribe las dos directivas.",
+"proftpd-conf-jaula-y-pasivo":"Configura ProFTPD para que cada usuario quede encerrado en su carpeta personal, acepte usuarios virtuales cuya shell no figura en /etc/shells, los lea del fichero de usuarios virtuales, use el rango pasivo 49152-49200 y limite a 3 las conexiones simultáneas por usuario.",
+"dockerfile-apache-con-tu-web":"Escribe el Dockerfile que construye una imagen a partir de httpd:2.4, copia tu carpeta ./web dentro del directorio que publica Apache y documenta que el contenedor escucha en el puerto 80.",
+"control-de-acceso-por-ip":"En /admin solo debe entrar la red 192.168.200.x. La carpeta /prohibido no debe ser accesible para nadie (debe devolver 403). Escribe las directivas de control de acceso de ambas.",
+"redirigir-http-a-https":"Todo el tráfico que llegue por HTTP (puerto 80) a granada.cadena.com debe enviarse a la versión HTTPS con una redirección permanente (código 301).",
+"cortafuegos-para-ftp-pasivo":"El servidor FTP usa el puerto de control estándar y el rango pasivo 49152-49200. Abre en ufw esos puertos para TCP.",
+"dockerfile-de-tomcat-con-tu-war":"Escribe el Dockerfile que parte de Tomcat 10, copia pedidos.war a la carpeta de despliegue automático y expone el puerto 8080. En el comentario final, el comando que construye la imagen.",
+"web-xml-mapeo-de-servlet":"En el web.xml de tu aplicación, declara el servlet hello (clase org.ejemplo.HelloServlet), asócialo a la URL /hello y fija que la sesión caduque a los 30 minutos.",
+"crear-war":"Empaqueta la carpeta hola como hola.war, comprueba su contenido, cópialo al contenedor tomcat-ud2, reinícialo y prueba con curl la aplicación protegida usando el usuario ejemplo con clave ejemplo.",
+"logrotate-apache":"Configura logrotate para los logs de Apache: rotación diaria, 365 copias, comprimidas (la última sin comprimir aún), sin error si falta el log ni rotar si está vacío, y recargando Apache al terminar la rotación.",
+"sesion-sftp":"Conéctate por sftp al servidor local (puerto 2222) como ana, sitúate en tu carpeta C:/sitio del equipo, entra en web en el servidor, sube index.html, lista el contenido y cierra la sesión.",
+"ftpasswd-virtuales":"Crea el usuario virtual user-empresa1 en el fichero de usuarios virtuales (sin consola de login), prepara su carpeta home con el propietario correcto e indica en proftpd.conf de dónde leer los usuarios.",
+"e1-docker-dos-sitios":"EXAMEN. En un contenedor httpd:2.4 aloja dos sitios por nombre: www.empresa1.com (alias empresa1.com, sin listado de directorios y acceso permitido) y www.empresa2.com. Los vhosts van en un fichero aparte que hay que incluir desde httpd.conf. Valida la configuración, reinicia y prueba el sitio con curl sin tocar el DNS.",
+"e2-granada-conf":"EXAMEN. granada.conf: redirección de HTTP a HTTPS, sitio HTTPS con su certificado y clave, y /admin accesible solo con usuario válido Y desde la red 192.168.200. El log de accesos rota cada día (86400 s) con una utilidad de Apache.",
+"e3-tomcat-manager":"EXAMEN. Tomcat en Docker: despliega un WAR, copia la aplicación Manager desde la carpeta de originales, crea los roles manager-gui y manager-script, sustituye el context.xml del Manager para permitir el acceso remoto, reinicia y lista las aplicaciones por la interfaz de texto con curl.",
+"e4-war-protegido":"EXAMEN. Protege toda la aplicación con autenticación BASIC para el rol usuario (web.xml) y registra los accesos en un log propio con la válvula de Tomcat (context.xml). Define también el fichero de bienvenida.",
+"e6-compose-sftp-nginx":"EXAMEN. docker-compose con dos servicios que comparten un volumen: un servidor SFTP (usuario ana) y nginx, que lo sirve en solo lectura. Levanta todo en segundo plano y arregla el permiso de la carpeta para poder subir ficheros."
+};
+(PLUS.completa||[]).forEach(c=>{const k=c.id||SLUG(c.t);if(E[k]&&!c.ins)c.ins=E[k];});
+})();
+
 const FINAL=[
 ["m","Señala la opción correcta sobre el modelo de arquitectura serverless.",["Divide obligatoriamente la aplicación en Modelo, Vista y Controlador, cada uno en su servidor","El desarrollador solo escribe el código y el proveedor de la nube aprovisiona y escala los recursos","Cada capa (presentación, negocio y datos) se instala en un servidor físico propio de la empresa","Es el modelo más utilizado y la base de la mayoría de aplicaciones web, con servidores dedicados"],1,"En serverless el proveedor cloud gestiona y escala la infraestructura; es ideal para tráfico variable. El más usado es cliente-servidor.","U1"],
 ["m","Según la unidad, ¿cuáles son los cuatro componentes de una plataforma web (como LAMP o WISA)?",["Sistema operativo, servidor web, gestor de bases de datos y lenguaje de programación interpretado","Navegador, proxy inverso, cortafuegos perimetral y servidor web con su certificado TLS","Front-end, back-end, API REST y servidor DNS que resuelve el dominio de la aplicación","Docker como contenedor, Kubernetes como orquestador, Apache como servidor y MySQL como BD"],0,"Plataforma web = SO + servidor web + SGBD + lenguaje interpretado. LAMP: Linux, Apache, MySQL, PHP; WISA: Windows, IIS, SQL Server, ASP.","U1"],
@@ -4357,7 +4389,7 @@ function vComp(){
   C.forEach((c,i)=>{const key=CK(c,i);const ans=[];
     if(c.n&&c.n!==nv){nv=c.n;const tot=C.filter(x=>x.n===nv),hech=tot.filter(x=>good(CK(x,C.indexOf(x)))).length;app.appendChild($(`<h2 class="grp" style="margin-top:6px">${NIV[nv]||"Nivel "+nv} <span class="mut" style="font-size:.85rem">${hech}/${tot.length}</span></h2>`));}
     const html=esc(c.code).replace(/\[\[(.+?)\]\]/g,(m,a)=>{const k=ans.length;const raw=a.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");ans.push(raw);const w=Math.max(3,raw.split("|")[0].length+1);return `<input data-k="${k}" style="width:${Math.max(6,Math.min(w,14))}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="hueco ${k+1}">`;});
-    const d=$(`<details class="th" ${i===(primera<0?0:primera)?"open":""}><summary>${esc(c.t)}${c.u?` <span class="mut">· ${esc(c.u)}</span>`:""}${good(key)?'<span class="done">Hecho</span>':""}</summary><div class="in">${c.ins?`<p class="mut">${esc(c.ins)}</p>`:""}<pre class="cz">${html}</pre>
+    const d=$(`<details class="th" ${i===(primera<0?0:primera)?"open":""}><summary>${esc(c.t)}${c.u?` <span class="mut">· ${esc(c.u)}</span>`:""}${good(key)?'<span class="done">Hecho</span>':""}</summary><div class="in">${c.ins?`<p style="margin:0 0 10px"><b>Enunciado.</b> ${esc(c.ins)}</p>`:""}<pre class="cz">${html}</pre>
       <div class="row"><button class="btn pri sm" data-a="ck">Comprobar</button><button class="btn sm" data-a="sol">Ver solución</button><button class="btn sm" data-a="rs">Borrar</button></div><div class="fbc" role="status" aria-live="polite"></div></div></details>`);
     const ins=[...d.querySelectorAll("pre.cz input")];
     const exact=v=>v.trim().replace(/\s+/g," ");

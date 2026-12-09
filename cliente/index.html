@@ -3494,7 +3494,7 @@ function vComp(){
   C.forEach((c,i)=>{const key=CK(c,i);const ans=[];
     if(c.n&&c.n!==nv){nv=c.n;const tot=C.filter(x=>x.n===nv),hech=tot.filter(x=>good(CK(x,C.indexOf(x)))).length;app.appendChild($(`<h2 class="grp" style="margin-top:6px">${NIV[nv]||"Nivel "+nv} <span class="mut" style="font-size:.85rem">${hech}/${tot.length}</span></h2>`));}
     const html=esc(c.code).replace(/\[\[(.+?)\]\]/g,(m,a)=>{const k=ans.length;const raw=a.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");ans.push(raw);const w=Math.max(3,raw.split("|")[0].length+1);return `<input data-k="${k}" style="width:${Math.max(6,Math.min(w,14))}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="hueco ${k+1}">`;});
-    const d=$(`<details class="th" ${i===(primera<0?0:primera)?"open":""}><summary>${esc(c.t)}${c.u?` <span class="mut">· ${esc(c.u)}</span>`:""}${good(key)?'<span class="done">Hecho</span>':""}</summary><div class="in">${c.ins?`<p class="mut">${esc(c.ins)}</p>`:""}<pre class="cz">${html}</pre>
+    const d=$(`<details class="th" ${i===(primera<0?0:primera)?"open":""}><summary>${esc(c.t)}${c.u?` <span class="mut">· ${esc(c.u)}</span>`:""}${good(key)?'<span class="done">Hecho</span>':""}</summary><div class="in">${c.ins?`<p style="margin:0 0 10px"><b>Enunciado.</b> ${esc(c.ins)}</p>`:""}<pre class="cz">${html}</pre>
       <div class="row"><button class="btn pri sm" data-a="ck">Comprobar</button><button class="btn sm" data-a="sol">Ver solución</button><button class="btn sm" data-a="rs">Borrar</button></div><div class="fbc" role="status" aria-live="polite"></div></div></details>`);
     const ins=[...d.querySelectorAll("pre.cz input")];
     const exact=v=>v.trim().replace(/\s+/g," ");
