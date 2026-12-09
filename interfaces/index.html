@@ -3625,7 +3625,7 @@ function ocultarModelos(min,esIngles){document.querySelectorAll("main details.th
   const aviso=$(`<div class="card" style="margin:6px 0"><span class="mut">Escribe primero tu versión (al menos ${min} palabras). Después podrás ver el modelo y compararlo.</span> <button class="btn sm">Ver el modelo ya</button></div>`);
   const n=()=>(ta.value.trim().match(/\S+/g)||[]).length;const upd=()=>{const ver=n()>=min||d.dataset.ver==="1";wrap.hidden=!ver;if(cp)cp.hidden=!ver;aviso.hidden=ver;};
   aviso.querySelector("button").onclick=()=>{d.dataset.ver="1";upd();};wrap.before(aviso);ta.addEventListener("input",upd);upd();
-  if(esIngles){const w=WRITING[i];if(!w)return;const key="rb:"+w.id;const st=(S.d[key]&&S.d[key].c)||[];
+  if(esIngles){const w=WRITING.find(x=>ta.id==="ta-"+x.id);if(!w)return;const key="rb:"+w.id;const st=(S.d[key]&&S.d[key].c)||[];
     const rb=$(`<div class="card" style="margin-top:8px"><b>Autoevaluación con rúbrica</b><div class="mut" data-auto></div>${w.req.map((r,j)=>`<label style="display:flex;gap:8px;margin:4px 0"><input type="checkbox" data-j="${j}" ${st[j]?"checked":""}> <span>${esc(r)}</span></label>`).join("")}<div class="mut" data-pt></div></div>`);
     const auto=()=>{const t=ta.value,nw=n();const con=(t.match(CONECT)||[]).length;const contr=(t.match(/\b\w+'(s|re|ve|ll|d|m|t)\b/gi)||[]).length;
       rb.querySelector("[data-auto]").innerHTML=`Palabras: <b>${nw}</b>${w.max?` (objetivo ${w.min}–${w.max})`:""} · conectores: <b>${con}</b>${con<3?" (usa más: however, moreover, firstly…)":""} · contracciones: <b>${contr}</b>${contr?" (en un texto formal, mejor la forma completa)":""}`;
