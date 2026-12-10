@@ -2540,7 +2540,7 @@ function run(items,title,exit){
   if(!items.length){exit();return;}
   running=true;let i=window.RUNPOS||0,okc=window.RUNOK||0;window.RUNPOS=0;window.RUNOK=0;window.scrollTo(0,0);
   const next=()=>{i++;if(i>=items.length)end();else show();};
-  const end=()=>{running=false;window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();app.innerHTML=`<h1>${esc(title)}</h1><div class="card"><h2>${okc} de ${items.length} correctas</h2><div style="margin:10px 0">${meter(okc,items.length)}</div><div class="row"><button class="btn pri" id="bk">Volver</button>${okc<items.length?`<button class="btn" id="rt">Repetir las falladas</button>`:""}</div></div>`;
+  const end=()=>{running=false;window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();app.innerHTML=`<h1>${esc(title)}</h1><div class="card"><h2>${okc} de ${items.length} correctas</h2><div style="margin:10px 0">${meter(okc,items.length)}</div><div class="row"><button class="btn pri" id="bk">Volver</button>${okc<items.length?`<button class="btn" id="rt">Repetir las falladas</button>`:""}</div></div>`;
     document.getElementById("bk").onclick=exit;const rt=document.getElementById("rt");if(rt)rt.onclick=()=>run(items.filter(x=>!good("q:"+x.id)),title,exit);};
   const show=()=>{window.SESSAVE&&SESSAVE(items,i,okc,title);const it=items[i],q=it.q,key="q:"+it.id,s=it.set;
     app.innerHTML=`<div class="row"><button class="btn sm" id="out">Salir</button><div class="grow mut">${esc(title)} · ${i+1}/${items.length}</div></div>${meter(i,items.length)}
@@ -2960,19 +2960,6 @@ Require valid-user`},
     </RequireAll>
 </Directory>`},
 
-{t:"Autenticación contra LDAP",u:"U1",tipo:"corto",tags:"ldap autenticacion directorio usuarios authldapurl authbasicprovider ldap authnz_ldap active directory login",expl:"Valida los usuarios contra un servidor LDAP en lugar de un fichero. Cambiar la URL, la base dc=... y el usuario de enlace.",code:`LoadModule ldap_module modules/mod_ldap.so
-LoadModule authnz_ldap_module modules/mod_authnz_ldap.so
-# Debian: sudo a2enmod ldap authnz_ldap
-<Directory /usr/local/apache2/htdocs/protected>
-    AuthType Basic
-    AuthName "LDAP Authentication"
-    AuthBasicProvider ldap
-    AuthLDAPURL "ldap://localhost:389/dc=ejemplo,dc=com?uid?sub?(objectClass=person)"
-    AuthLDAPBindDN "cn=admin,dc=ejemplo,dc=com"
-    AuthLDAPBindPassword "MiClave_123"
-    Require valid-user
-</Directory>`},
-
 {t:"Directivas básicas y de seguridad de Apache (Options, DirectoryIndex, ServerTokens, Files, Location)",u:"U1",tipo:"corto",tags:"alias userdir public_html ~usuario directivas basicas options indexes listado directorio directoryindex pagina inicio servertokens ocultar version files location keepalive timeout serveradmin seguridad",expl:"Ajustes habituales: quitar el listado de carpetas, fijar la página de inicio, ocultar la versión de Apache y bloquear ficheros o URL concretas.",code:`# no mostrar versión ni SO (solo en config global)
 ServerTokens Prod
 ServerAdmin webmaster@ejemplo.local
@@ -3167,17 +3154,6 @@ curl -u sadmin:MiClave_123 "http://localhost:8080/manager/text/reload?path=/samp
 curl -u sadmin:MiClave_123 "http://localhost:8080/manager/text/undeploy?path=/sample"
 # Estado del servidor: http://localhost:8080/manager/status/all`},
 
-{t:"web.xml: mapear un servlet a una URL",u:"U2",tipo:"corto",tags:"web.xml descriptor despliegue servlet servlet-mapping url-pattern mapear url session-timeout welcome-file pagina inicio sesion",expl:"servlet declara el nombre y la clase; servlet-mapping une ese nombre con una URL. Va en WEB-INF/web.xml de la aplicación.",code:`<servlet>
-  <servlet-name>hello</servlet-name>
-  <servlet-class>org.ejemplo.HelloServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-  <servlet-name>hello</servlet-name>
-  <url-pattern>/hello</url-pattern>            <!-- /sample/hello -->
-</servlet-mapping>
-<session-config><session-timeout>30</session-timeout></session-config>   <!-- minutos -->
-<welcome-file-list><welcome-file>index.html</welcome-file></welcome-file-list>`},
-
 {t:"web.xml: proteger una aplicación por roles (BASIC)",u:"U2",tipo:"corto",tags:"proteger aplicacion tomcat rol roles security-constraint auth-constraint login-config basic contraseña usuario web.xml restringir 401",expl:"Solo los usuarios con el rol indicado (definidos en tomcat-users.xml) entran. Sin credenciales responde 401.",code:`<security-role><role-name>usuario</role-name></security-role>
 <security-constraint>
   <web-resource-collection>
@@ -3276,18 +3252,6 @@ curl http://localhost/pedidos/          # responde Tomcat a través de Apache`},
 </project>
 <!-- mvn package   ->  target/pedidos-1.0.war -->`},
 
-{t:"WildFly en Docker y empaquetar un EAR",u:"U2",tipo:"corto",tags:"wildfly jboss docker ear application.xml servidor aplicaciones jakarta ee consola 9990 add-user empaquetar",expl:"WildFly cubre todo Jakarta EE. La consola de administración está en el 9990 y necesita un usuario creado con add-user.sh. Un EAR agrupa varios módulos (WAR, JAR).",code:`docker pull jboss/wildfly
-docker run -d --name wildfly-server -p 8080:8080 -p 9990:9990 jboss/wildfly
-docker exec -it wildfly-server /opt/jboss/wildfly/bin/add-user.sh admin MiClave_123
-# consola: http://localhost:9990
-# EAR: META-INF/application.xml
-<application version="7">
-  <display-name>EnterpriseApplication1</display-name>
-  <module><web><web-uri>aplicacion-war.war</web-uri><context-root>/otroejemplo</context-root></web></module>
-</application>
-jar cf ejemplo.ear -C ruta_a_la_aplicacion .`},
-
-/* ===================== U3 · FTP / SFTP ===================== */
 {t:"Servidor SFTP en Docker (atmoz/sftp) y conectarse",u:"U3",tipo:"corto",tags:"sftp servidor docker atmoz crear usuario enjaulado conectar 2222 22 ssh subir archivos contenedor levantar",expl:"usuario:clave:UID crea el usuario ya enjaulado en /home/usuario. Se conecta por el puerto publicado (2222).",code:`docker run -d --name sftp-server -p 2222:22 atmoz/sftp usuario1:MiClave_123:1001
 # Con carpeta persistente:
 docker run -d --name sftp-server -p 2222:22 -v webvol:/home/usuario1/web atmoz/sftp usuario1:MiClave_123:1001
