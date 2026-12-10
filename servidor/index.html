@@ -3673,7 +3673,7 @@ function run(items,title,exit){
   if(!items.length){exit();return;}
   running=true;let i=window.RUNPOS||0,okc=window.RUNOK||0;window.RUNPOS=0;window.RUNOK=0;window.scrollTo(0,0);
   const next=()=>{i++;if(i>=items.length)end();else show();};
-  const end=()=>{running=false;window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();app.innerHTML=`<h1>${esc(title)}</h1><div class="card"><h2>${okc} de ${items.length} correctas</h2><div style="margin:10px 0">${meter(okc,items.length)}</div><div class="row"><button class="btn pri" id="bk">Volver</button>${okc<items.length?`<button class="btn" id="rt">Repetir las falladas</button>`:""}</div></div>`;
+  const end=()=>{running=false;window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();app.innerHTML=`<h1>${esc(title)}</h1><div class="card"><h2>${okc} de ${items.length} correctas</h2><div style="margin:10px 0">${meter(okc,items.length)}</div><div class="row"><button class="btn pri" id="bk">Volver</button>${okc<items.length?`<button class="btn" id="rt">Repetir las falladas</button>`:""}</div></div>`;
     document.getElementById("bk").onclick=exit;const rt=document.getElementById("rt");if(rt)rt.onclick=()=>run(items.filter(x=>!good("q:"+x.id)),title,exit);};
   const show=()=>{window.SESSAVE&&SESSAVE(items,i,okc,title);const it=items[i],q=it.q,key="q:"+it.id,s=it.set;
     app.innerHTML=`<div class="row"><button class="btn sm" id="out">Salir</button><div class="grow mut">${esc(title)} · ${i+1}/${items.length}</div></div>${meter(i,items.length)}
@@ -4004,6 +4004,41 @@ PLUS.recetas=(PLUS.recetas||[]).concat([
 {t:"Ejemplo de teoría: Query Builder, migrate:fresh y claves foráneas",u:"U5",tipo:"corto",tags:"Query Builder, migrate:fresh y claves foráneas Laravel $vuelos table vuelos where aerol nea Epsilon get colecci insert destino Nueva York update fecha_salida delete",expl:"Código de ejemplo de la teoría «Query Builder, migrate:fresh y claves foráneas» (Laravel). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"$vuelos = DB::table('vuelos')->where('aerolínea', 'Epsilon')->get(); // colección\nDB::table('vuelos')->insert(['destino' => 'Nueva York', ...]);\nDB::table('vuelos')->where('destino', 'Nueva York')->update(['fecha_salida' => ...]);\nDB::table('vuelos')->where('destino', 'Nueva York')->delete();"},
 {t:"Ejemplo de teoría: Relaciones Eloquent y uso",u:"U5",tipo:"corto",tags:"Relaciones Eloquent y uso Laravel public function pinturas HasMany return $this hasMany Pintura class pintor BelongsTo belongsTo Pintor $pintor whereNombre Diego Vel zquez first foreach $pintura echo tulo whereT Las",expl:"Código de ejemplo de la teoría «Relaciones Eloquent y uso» (Laravel). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"public function pinturas(): HasMany { return $this->hasMany(Pintura::class); }\npublic function pintor(): BelongsTo { return $this->belongsTo(Pintor::class); }\n\n$pintor = Pintor::whereNombre('Diego Velázquez')->first();\nforeach ($pintor->pinturas as $pintura) { echo $pintura->título; }\n$pintura = Pintura::whereTítulo('Las meninas')->first();\necho $pintura->pintor->nombre;"},
 {t:"Ejemplo de teoría: Autenticación y validación",u:"U5",tipo:"corto",tags:"Autenticación y validación Laravel Auth attempt $credentials $request session regenerate evita secuestro sesi return redirect route perfil",expl:"Código de ejemplo de la teoría «Autenticación y validación» (Laravel). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"if (Auth::attempt($credentials)) {\n    $request->session()->regenerate();   // evita secuestro de sesión\n    return redirect()->route('perfil');\n}"}
+]);
+
+/* Ejemplos de conceptos que faltaban en el buscador (auditoría de entregas): con datos distintos a los enunciados */
+PLUS.recetas=(PLUS.recetas||[]).concat([
+{t:"Cookie y escritura en fichero",u:"U3",tipo:"corto",tags:"cookie setcookie fichero file_put_contents append visitas guardar archivo",expl:"setcookie debe ejecutarse antes de cualquier salida. FILE_APPEND añade al final del fichero sin borrarlo.",code:`<?php
+$fichero = 'visitas.txt';
+file_put_contents($fichero, date('Y-m-d H:i') . PHP_EOL, FILE_APPEND);
+setcookie('ultima_visita', date('Y-m-d H:i'), time() + 3600, '/');
+echo 'Visita registrada';`},
+{t:"Visibilidad en herencia: private, protected y public",u:"U4",tipo:"corto",tags:"visibilidad private protected public herencia extends clase hija padre acceso propiedad",expl:"private solo se ve dentro de la clase; protected también en las hijas; public en cualquier sitio.",code:`<?php
+class Vehiculo {
+    private $matricula = 'A-1';   // solo dentro de Vehiculo
+    protected $ruedas = 4;        // dentro de Vehiculo y de sus hijas
+    public $color = 'rojo';       // en cualquier sitio
+}
+class Coche extends Vehiculo {
+    public function info() {
+        echo $this->ruedas;       // OK: protected
+        // echo $this->matricula; // Error: private
+    }
+}
+$c = new Coche();
+echo $c->color;                   // OK: public
+// echo $c->ruedas;               // Error desde fuera: protected`},
+{t:"Parámetro tipado por interface",u:"U4",tipo:"corto",tags:"interface tipado parametro implements polimorfismo function clase objeto metodo",expl:"Si el parámetro se tipa con una interface, sirve cualquier clase que la implemente.",code:`<?php
+interface Motorizado {
+    public function arrancar(): void;
+}
+class Moto implements Motorizado {
+    public function arrancar(): void { echo 'Moto en marcha'; }
+}
+function encender(Motorizado $vehiculo): void {
+    $vehiculo->arrancar();
+}
+encender(new Moto());`}
 ]);
 
 /* ===== Servidor: "Completa el código" en escalera (1 Básico · 2 Medio · 3 Examen) ===== */

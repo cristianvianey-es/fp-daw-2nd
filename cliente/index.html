@@ -2747,7 +2747,7 @@ function run(items,title,exit){
   if(!items.length){exit();return;}
   running=true;let i=window.RUNPOS||0,okc=window.RUNOK||0;window.RUNPOS=0;window.RUNOK=0;window.scrollTo(0,0);
   const next=()=>{i++;if(i>=items.length)end();else show();};
-  const end=()=>{running=false;window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();app.innerHTML=`<h1>${esc(title)}</h1><div class="card"><h2>${okc} de ${items.length} correctas</h2><div style="margin:10px 0">${meter(okc,items.length)}</div><div class="row"><button class="btn pri" id="bk">Volver</button>${okc<items.length?`<button class="btn" id="rt">Repetir las falladas</button>`:""}</div></div>`;
+  const end=()=>{running=false;window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();app.innerHTML=`<h1>${esc(title)}</h1><div class="card"><h2>${okc} de ${items.length} correctas</h2><div style="margin:10px 0">${meter(okc,items.length)}</div><div class="row"><button class="btn pri" id="bk">Volver</button>${okc<items.length?`<button class="btn" id="rt">Repetir las falladas</button>`:""}</div></div>`;
     document.getElementById("bk").onclick=exit;const rt=document.getElementById("rt");if(rt)rt.onclick=()=>run(items.filter(x=>!good("q:"+x.id)),title,exit);};
   const show=()=>{window.SESSAVE&&SESSAVE(items,i,okc,title);const it=items[i],q=it.q,key="q:"+it.id,s=it.set;
     app.innerHTML=`<div class="row"><button class="btn sm" id="out">Salir</button><div class="grow mut">${esc(title)} · ${i+1}/${items.length}</div></div>${meter(i,items.length)}
@@ -3071,6 +3071,94 @@ PLUS.recetas=(PLUS.recetas||[]).concat([
 {t:"Ejemplo de teoría: Clases ES6, privados, herencia y estáticos",u:"U2",tipo:"completo",tags:"Clases ES6, privados, herencia y estáticos Funciones, arrays y objetos class SerVivo _peso privado ES2022 declara antes inicializa constructor peso this llama setter para validar get return set nuevo nombre distinto propiedad toString static areaCuadrado",expl:"Código de ejemplo de la teoría «Clases ES6, privados, herencia y estáticos» (Funciones, arrays y objetos). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"class SerVivo {\n  #_peso;                       // privado (ES2022): se declara antes y se inicializa en el constructor\n  constructor(peso) { this.peso = peso; }          // llama al setter para validar\n  get peso() { return this.#_peso; }\n  set peso(nuevo) { this.#_peso = nuevo >= 0 ? nuevo : 0; }   // nombre distinto de la propiedad (_peso / #_peso)\n  toString() { return \"El peso es \" + this.peso; }\n  static areaCuadrado(lado) { return lado * lado; }           // se usa sin instanciar: SerVivo.areaCuadrado(2)\n}\nclass Vegetal extends SerVivo {\n  constructor(peso, altura) { super(peso); this._altura = altura; }\n  toString() { return super.toString() + \", altura \" + this._altura; }\n}\nlet planta = new Vegetal(13, 12);"},
 {t:"Ejemplo de teoría: async / await",u:"U5",tipo:"completo",tags:"async / await Asincronía y API async function obtenerUsuario try console log Buscando usuario const respuesta await fetch https jsonplaceholder typicode com users throw new Error Usuario encontrado json name catch",expl:"Código de ejemplo de la teoría «async / await» (Asincronía y API). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"async function obtenerUsuario(id) {\n  try {\n    console.log(\"Buscando usuario...\");\n    const respuesta = await fetch(\"https://jsonplaceholder.typicode.com/users/\" + id);\n    if (!respuesta.ok) throw new Error(\"Usuario no encontrado\");\n    const usuario = await respuesta.json();\n    console.log(usuario.name);\n  } catch (error) {\n    console.error(error.message);\n  } finally {\n    console.log(\"Búsqueda finalizada\");\n  }\n}"},
 {t:"Ejemplo de teoría: Expresiones regulares",u:"U6",tipo:"corto",tags:"Expresiones regulares Formularios, validación, regex y cookies DNI digo postal tel fono email sencillo",expl:"Código de ejemplo de la teoría «Expresiones regulares» (Formularios, validación, regex y cookies). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"/^\\d{8}[A-Za-z]$/            // DNI\n/^\\d{5}$/                    // código postal\n/^\\d{9}$/                    // teléfono\n/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/  // email sencillo"}
+]);
+
+/* Ejemplos de conceptos que faltaban en el buscador (auditoría de entregas): con datos distintos a los enunciados */
+PLUS.recetas=(PLUS.recetas||[]).concat([
+{t:"Servidor Node.js mínimo (server.js)",u:"U1",tipo:"corto",tags:"node servidor http createServer listen res end puerto servidor local",expl:"Se ejecuta con node server.js. createServer recibe una función que se llama en cada petición; listen abre el puerto.",code:`// Servidor HTTP mínimo: responde a cualquier petición con un texto
+const http = require('http');
+
+const servidor = http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+  res.end('Hola desde Node.js');
+});
+
+servidor.listen(3000, () => console.log('Escuchando en http://localhost:3000'));`},
+{t:"Identificadores válidos e inválidos",u:"U1",tipo:"corto",tags:"variables nombres validos invalidos identificador palabra reservada guion numero",expl:"Un nombre válido empieza por letra, _ o $; después puede llevar números. No puede tener guiones ni ser palabra reservada.",code:`// Válidos
+let nombre = 'Ana';
+let _total = 10;
+let $precio = 3.5;
+let cantidad2 = 4;
+
+// Inválidos (error de sintaxis si se descomentan):
+// let 2cantidad = 4;   // empieza por número
+// let mi-nombre = 1;   // el guion no es válido
+// let class = 'x';     // palabra reservada`},
+{t:"Depurar con debugger y breakpoints",u:"U1",tipo:"corto",tags:"depurar debugger breakpoint devtools f12 sources step over step into consola",expl:"Con las DevTools abiertas (F12), debugger detiene la ejecución. Un breakpoint se pone haciendo clic en el número de línea.",code:`function calcularIva(base) {
+  const iva = base * 0.21;
+  debugger; // se detiene aquí si las DevTools están abiertas
+  return base + iva;
+}
+console.log(calcularIva(100));`},
+{t:"TDZ: usar let antes de declararlo",u:"U1",tipo:"corto",tags:"tdz zona muerta temporal let hoisting referenceerror try catch",expl:"Con let, la variable existe pero no se puede usar hasta su declaración: lanza ReferenceError. try/catch permite capturarlo.",code:`try {
+  console.log(edad);   // ReferenceError: edad está en la zona muerta temporal
+  let edad = 20;
+} catch (e) {
+  console.log('Error capturado:', e.name, e.message);
+}`},
+{t:"Hoisting: var frente a let",u:"U1",tipo:"corto",tags:"hoisting elevacion var let undefined referenceerror orden declaracion",expl:"var se eleva y vale undefined antes de la línea; let no se puede leer antes de declararse.",code:`console.log(a); // undefined: var se eleva y vale undefined
+var a = 1;
+// console.log(b); // ReferenceError si se descomenta
+let b = 2;`},
+{t:"TypeError al llamar a un método que no existe",u:"U1",tipo:"corto",tags:"depuracion typeerror tupercase metodo no existe tostring convertir string",expl:"Un número no tiene toUpperCase. Se convierte a texto antes de usar métodos de texto.",code:`let texto = 42;
+// texto.toUpperCase() daría TypeError: texto.toUpperCase is not a function
+let seguro = String(texto).toUpperCase();
+console.log(seguro);`},
+{t:"Script embebido y onclick",u:"U1",tipo:"corto",tags:"script embebido onclick boton evento alert funcion html",expl:"El atributo onclick llama a una función definida en un bloque script de la misma página.",code:`<button onclick="saludar()">Saludar</button>
+<script>
+  function saludar() {
+    alert('Hola');
+  }
+<\/script>`},
+{t:"Fase de captura en eventos (capture: true)",u:"U3",tipo:"corto",tags:"eventos captura bubbling addEventListener capture true fase orden document",expl:"El tercer parámetro true hace que el listener escuche en la fase de captura, antes que el objetivo.",code:`const caja = document.querySelector('#caja');
+document.addEventListener('click', () => console.log('captura en document'), true);
+caja.addEventListener('click', () => console.log('objetivo'));`},
+{t:"keydown: event.key frente a event.code",u:"U3",tipo:"corto",tags:"teclado keydown event key code tecla wasd distribucion",expl:"event.key es el carácter pulsado (depende del idioma); event.code es la tecla física (por ejemplo KeyW).",code:`document.addEventListener('keydown', (e) => {
+  console.log(e.key);   // 'w' o 'W'
+  console.log(e.code);  // 'KeyW'
+});`},
+{t:"Convertir un callback en promesa",u:"U4",tipo:"corto",tags:"callback promesa promisify resolve reject then catch async await error primero",expl:"Se envuelve la función con callback en new Promise; luego se consume con then/catch o con async/await.",code:`// Función con callback estilo Node: (error, resultado)
+function leerDato(id, callback) {
+  setTimeout(() => {
+    if (id <= 0) return callback(new Error('id no válido'));
+    callback(null, { id, valor: 'ok' });
+  }, 100);
+}
+
+// Versión con promesa
+function leerDatoP(id) {
+  return new Promise((resolve, reject) => {
+    leerDato(id, (err, res) => (err ? reject(err) : resolve(res)));
+  });
+}
+
+leerDatoP(1).then(r => console.log(r)).catch(e => console.log(e.message));
+
+// Mismo consumo con async/await
+async function main() {
+  try {
+    console.log(await leerDatoP(2));
+  } catch (e) {
+    console.log(e.message);
+  }
+}
+main();`},
+{t:"document.write y createAttribute / setAttributeNode",u:"U3",tipo:"corto",tags:"document write createattribute setattributenode atributo crear nodo append dom",expl:"document.write escribe solo durante la carga (evítalo). createAttribute crea un atributo que se asigna con setAttributeNode.",code:`document.write('<p>Escrito con document.write</p>');
+const div = document.createElement('div');
+const attr = document.createAttribute('data-info');
+attr.value = 'ejemplo';
+div.setAttributeNode(attr);
+document.body.appendChild(div);`}
 ]);
 
 /* ===== Cliente: "Completa el código" en escalera (1 Básico · 2 Medio · 3 Examen) ===== */
