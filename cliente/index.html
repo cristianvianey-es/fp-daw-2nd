@@ -2747,7 +2747,7 @@ function run(items,title,exit){
   if(!items.length){exit();return;}
   running=true;let i=window.RUNPOS||0,okc=window.RUNOK||0;window.RUNPOS=0;window.RUNOK=0;window.scrollTo(0,0);
   const next=()=>{i++;if(i>=items.length)end();else show();};
-  const end=()=>{running=false;window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();app.innerHTML=`<h1>${esc(title)}</h1><div class="card"><h2>${okc} de ${items.length} correctas</h2><div style="margin:10px 0">${meter(okc,items.length)}</div><div class="row"><button class="btn pri" id="bk">Volver</button>${okc<items.length?`<button class="btn" id="rt">Repetir las falladas</button>`:""}</div></div>`;
+  const end=()=>{running=false;window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();app.innerHTML=`<h1>${esc(title)}</h1><div class="card"><h2>${okc} de ${items.length} correctas</h2><div style="margin:10px 0">${meter(okc,items.length)}</div><div class="row"><button class="btn pri" id="bk">Volver</button>${okc<items.length?`<button class="btn" id="rt">Repetir las falladas</button>`:""}</div></div>`;
     document.getElementById("bk").onclick=exit;const rt=document.getElementById("rt");if(rt)rt.onclick=()=>run(items.filter(x=>!good("q:"+x.id)),title,exit);};
   const show=()=>{window.SESSAVE&&SESSAVE(items,i,okc,title);const it=items[i],q=it.q,key="q:"+it.id,s=it.set;
     app.innerHTML=`<div class="row"><button class="btn sm" id="out">Salir</button><div class="grow mut">${esc(title)} · ${i+1}/${items.length}</div></div>${meter(i,items.length)}
@@ -3159,6 +3159,24 @@ const attr = document.createAttribute('data-info');
 attr.value = 'ejemplo';
 div.setAttributeNode(attr);
 document.body.appendChild(div);`}
+]);
+
+/* Quiz de conceptos de las tareas (preguntas tipo test; cada una tiene su explicación) */
+addSet("u1","quiz_conceptos","Quiz de conceptos (tareas)",[
+["m","¿Qué imprime este código?\n```\nconsole.log(typeof variableInexistente);\n```",["undefined","ReferenceError","null","variableInexistente"],0,"typeof de una variable no declarada devuelve el texto 'undefined' y no lanza error."],
+["m","¿Qué ocurre al ejecutar?\n```\nconsole.log(x);\nlet x = 5;\n```",["Imprime undefined","Imprime 5","ReferenceError","Imprime null"],2,"let está en la zona muerta temporal hasta su declaración: lanza ReferenceError."],
+["m","¿Qué imprime este código?\n```\nconsole.log(a);\nvar a = 1;\n```",["1","undefined","ReferenceError","null"],1,"var se eleva a la parte superior y vale undefined hasta la asignación."],
+["m","¿Cuál de estos nombres de variable es inválido?",["_total","$precio","mi-nombre","cantidad2"],2,"El guion no es válido en un identificador."],
+["m","¿Qué resultado devuelve typeof null?",["'null'","'object'","'undefined'","'boolean'"],1,"Es un error histórico de JavaScript: typeof null devuelve 'object'."],
+["m","¿Qué hace la palabra debugger?",["Imprime un mensaje en consola","Detiene la ejecución si las DevTools están abiertas","Borra las variables","Recarga la página"],1,"Con las herramientas de desarrollo abiertas, la ejecución se detiene en esa línea."]
+]);
+addSet("u3","quiz_conceptos","Quiz de conceptos (tareas)",[
+["m","En addEventListener('click', f, true), ¿en qué fase escucha f?",["Burbujeo","Captura","Solo en el objetivo","En ninguna"],1,"El tercer parámetro true activa la fase de captura, que va de fuera hacia dentro."],
+["m","Al pulsar la tecla W en un teclado en español, ¿qué devuelve event.code?",["'w'","'W'","'KeyW'","'Keyboard'"],2,"event.code es la tecla física; event.key es el carácter y depende del idioma."]
+]);
+addSet("u4","quiz_conceptos","Quiz de conceptos (tareas)",[
+["m","¿Qué devuelve siempre una función async?",["Un número","Una promesa","undefined","Un callback"],1,"async envuelve el resultado en una promesa."],
+["m","¿Dónde se captura un error lanzado con await?",["En un catch sin try","En un bloque try/catch","Solo con then","Solo con finally"],1,"El await que falla lanza el error dentro del try, que lo captura en el catch."]
 ]);
 
 /* ===== Cliente: "Completa el código" en escalera (1 Básico · 2 Medio · 3 Examen) ===== */
@@ -3965,7 +3983,7 @@ function buscaCodigo(q,tipo){const toks=nrm(q).split(" ").filter(w=>w.length>1);
   return I.map(x=>{let s=0,hit=0;toks.forEach(w=>{const g=[...(SINMAP[w]||[w])];if(!g.includes(w))g.push(w);let best=0;
       g.forEach(v=>{if(has(x.nt,v))best=Math.max(best,v===w?6:5);else if(has(x.ng,v))best=Math.max(best,v===w?4:3);else if(has(x.nc,v))best=Math.max(best,v===w?2:1);});
       if(best){hit++;s+=best;}});
-    return {x,s:hit*10+s+(x.k==="completo"&&hit===toks.length?2:0)};}).filter(r=>r.s>0&&r.s>=(toks.length>1?Math.min(toks.length,2)*10:10)).sort((a,b)=>b.s-a.s).map(r=>r.x);}
+    return {x,s:hit*10+s+(x.k==="completo"&&hit===toks.length?2:0)};}).filter(r=>r.s>0&&r.s>=(toks.length>1?Math.min(toks.length,2)*10:10)).sort((a,b)=>b.s-a.s).map(r=>r.x).filter((x,i,arr)=>arr.findIndex(y=>y.nc===x.nc)===i);} /* sin repetir el mismo código: se queda el primero (el de mayor puntuación) */
 /* Nombre que se muestra para cada tipo de resultado */
 const KLBL={corto:"Ejemplo corto",completo:"Programa completo",chuleta:"Chuleta",examen:"Ejercicio de examen resuelto",completa:"Solución de Completa"};
 /* resaltaBusq: pinta el código con HL y marca las palabras buscadas (también en comentarios); abre y enfoca la primera */
@@ -4084,7 +4102,7 @@ const has=h=>NAV.some(n=>n[0]===h);
 /* Ids de las unidades */
 const UN=UNITS.map(u=>u.id);
 /* Grupos del menú lateral: Estudiar, Practicar y Repasar */
-const GR=[["Estudiar",["inicio",...["codigo","rapido","corta"].filter(has),...UN]],["Practicar",["hoy","completa","practico","examen"].filter(has)],["Repasar",["esquemas","errores","chuleta","respuestas","writing"].filter(has)]];
+const GR=[["Estudiar",["inicio","indice",...["codigo","rapido","corta"].filter(has),...UN]],["Practicar",["hoy","completa","practico","examen"].filter(has)],["Repasar",["esquemas","errores","chuleta","respuestas","writing"].filter(has)]];
 /* Nombre de una unidad para el menú (número y título) */
 const uname=id=>{const u=UNITS.find(x=>x.id===id);return u?`<span class="un">${esc(u.n)}</span>${esc(u.title)}`:esc(LBL[id]||id);};
 /* Marca de la cabecera, para copiarla al menú lateral */
@@ -4221,6 +4239,23 @@ function retomar(){const s=sesionPendiente();if(!s)return;const byId=new Map(all
   const pos=s.ids.slice(0,s.i).filter(id=>byId.has(id)).length;
   window.RUNPOS=Math.min(pos,items.length-1);window.RUNOK=s.okc||0;
   run(items,s.t||"Práctica",()=>{location.hash="#inicio";});}
+
+/* ---------- índice por temas: todas las unidades y sus apartados de teoría, con filtro ---------- */
+NAV.push(["indice","Índice"]);
+/* vIndice: pinta la lista de apartados de teoría, filtrada por el texto escrito */
+function vIndice(){
+  app.innerHTML=`<h1>Índice por temas</h1><div class="card"><input id="ixq" class="search" type="search" placeholder="Filtra por tema, por ejemplo flexbox o cookies…" aria-label="Filtrar índice" autocomplete="off"></div><div id="ixl"></div>`;
+  const L=document.getElementById("ixl");
+  /* draw: vuelve a pintar las unidades con los apartados que cumplen el filtro */
+  const draw=()=>{const f=(document.getElementById("ixq").value||"").toLowerCase().trim();
+    L.innerHTML=UNITS.map(u=>{const its=u.theory.filter(t=>!f||String(t.h).toLowerCase().includes(f));
+      if(!its.length)return "";
+      return `<h2 class="grp">${esc(u.n)} · ${esc(u.title)}</h2>`+its.map(t=>`<a class="card" style="display:block;margin:6px 0;text-decoration:none;color:inherit" href="#${u.id}/${t.id}">${esc(t.h)}</a>`).join("");}).join("");};
+  document.getElementById("ixq").oninput=draw;draw();
+}
+/* route: si la dirección es #indice muestra el índice; el resto sigue como antes */
+const _route0=route;
+route=function(){if((location.hash||"").slice(1)==="indice"){nav("indice");window.scrollTo(0,0);vIndice();return;}_route0();};
 
 /* ---------- portada: accesos rápidos ---------- */
 /* Envoltura de home(): portada con accesos rápidos, plan de hoy y práctica a medias */
