@@ -1170,7 +1170,89 @@ function LIMPIA(pairs,roots){const fix=s=>{for(const [a,b] of pairs)if(s.include
     else if(o&&typeof o==="object"){for(const k in o){if(typeof o[k]==="string")o[k]=fix(o[k]);else if(o[k]&&typeof o[k]==="object")walk(o[k]);}}};
   (roots||[]).forEach(r=>{if(r)walk(r);});}
 /* bloques de código en los enunciados: ```…``` se muestra como código */
-function codq(s){return String(s).replace(/```\n?([\s\S]*?)\n?```/g,'<pre class="cod-q">$1</pre>');}
+function codq(s){return String(s).replace(/```\n?([\s\S]*?)\n?```/g,(m,c)=>'<pre class="cod-q">'+HL(HLU(c))+'</pre>');}
+/* ---------- resaltado de sintaxis estilo VS Code (sin librerías) ---------- */
+var HLE=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+var HLU=s=>String(s).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&");
+var HLKC=new Set("if else elseif elif switch case default break continue return for foreach while do try catch finally throw yield await new instanceof echo print require require_once include include_once import export from match unset isset empty".split(" "));
+var HLKD=new Set("const let var function class extends implements interface trait abstract final static public private protected readonly enum namespace use true false null undefined NaN this self parent super void int string float double bool boolean char long array object".split(" "));
+var HLSQL=new Set("SELECT FROM WHERE INSERT INTO VALUES UPDATE SET DELETE CREATE TABLE DATABASE ALTER DROP JOIN LEFT RIGHT INNER OUTER ON GROUP BY ORDER HAVING LIMIT OFFSET AND OR NOT NULL PRIMARY KEY FOREIGN REFERENCES DEFAULT UNIQUE LIKE IN BETWEEN IS COUNT SUM AVG MAX MIN DISTINCT USE SHOW GRANT".split(" "));
+/* adivina el lenguaje del bloque: php | html | css | sql | bash | js (por defecto, sirve también para Java) */
+function HLLANG(t){
+  if(/<\?php|<\?=/.test(t)||(/\$\w+\s*(=|->|\[|;|\))/.test(t)&&!/document\.|\bconst\b|\blet\b|=>/.test(t)))return "php";
+  if(/<!doctype|<\/?(html|head|body|div|form|input|span|p|h[1-6]|ul|li|a|table|tr|td|script|style|link|meta|button|select|option|label|section|nav|header|footer|main|img|textarea|br|iframe|template)\b/i.test(t))return "html";
+  if(/(^|\n)\s*[.#\w][\w\s,>:.#*\[\]=-]*\{[^{}]*\b[\w-]+\s*:\s*[^;{}]+;/.test(t)&&!/\bfunction\b|=>|\bclass\b|\bif\s*\(/.test(t))return "css";
+  if(/\b(SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP)\b[\s\S]*\b(FROM|INTO|TABLE|SET|DATABASE|VALUES|WHERE)\b/.test(t))return "sql";
+  if(/^\s*(\$\s*)?(sudo |apt |cd |ls\b|git |php artisan|composer |npm |npx |docker |chmod |mkdir |cp |mv |rm |systemctl |service |a2en|a2dis|mysql |mariadb|openssl |ssh |scp |curl |wget |export |source )/m.test(t))return "bash";
+  return "js";
+}
+/* devuelve HTML con <span class="hl-x"> por token; el texto visible es idéntico al original */
+function HL(src,lang){
+  const t=String(src),L=lang||HLLANG(t),n=t.length,html=(L==="html"||L==="php"),hash=(L==="php"||L==="bash"||L==="sql"),dash=(L==="sql");
+  const out=[];let i=0;
+  const at=re=>{re.lastIndex=i;return re.exec(t);};
+  while(i<n){
+    const ch=t[i];let m=null,c="";
+    if(ch==="/"&&t[i+1]==="*"){m=at(/\/\*[\s\S]*?(?:\*\/|$)/y);c="c";}
+    else if(ch==="/"&&t[i+1]==="/"&&(i===0||t[i-1]!==":")&&L!=="css"){m=at(/\/\/[^\n]*/y);c="c";}
+    else if(ch==="<"&&t.startsWith("<!--",i)){m=at(/<!--[\s\S]*?(?:-->|$)/y);c="c";}
+    else if(ch==="#"&&hash&&(i===0||/\s/.test(t[i-1]))){m=at(/#[^\n]*/y);c="c";}
+    else if(ch==="-"&&dash&&t[i+1]==="-"){m=at(/--[^\n]*/y);c="c";}
+    else if(ch==='"'||ch==="'"||ch==="`"){m=at(ch==='"'?/"(?:\\[\s\S]|[^"\\\n])*"?/y:ch==="'"?/'(?:\\[\s\S]|[^'\\\n])*'?/y:/`(?:\\[\s\S]|[^`\\])*`?/y);c="s";}
+    else if(ch==="$"&&/[A-Za-z_]/.test(t[i+1]||"")){m=at(/\$[A-Za-z_]\w*/y);c="v";}
+    else if(ch==="<"&&html&&/[\/A-Za-z]/.test(t[i+1]||"")){m=at(/<\/?[A-Za-z][\w:.-]*/y);c="g";}
+    else if(/\d/.test(ch)&&(i===0||!/[\w$]/.test(t[i-1]))){m=at(/0x[\da-fA-F]+|\d+(?:\.\d+)?(?:e[+-]?\d+)?/y);c="n";}
+    else if(/[A-Za-z_]/.test(ch)&&(i===0||!/[\w$]/.test(t[i-1]))){
+      m=at(/[A-Za-z_]\w*/y);const w=m[0];const nx=(t.slice(i+w.length).match(/^\s*(\S)/)||[])[1]||"";const bf=t.slice(Math.max(0,i-2),i);
+      if(html&&nx==="=")c="a";
+      else if(HLKC.has(w))c="k";
+      else if(HLKD.has(w)||(L==="sql"&&HLSQL.has(w.toUpperCase())))c="d";
+      else if(/(->|\.)$/.test(bf))c="v";
+      else if(/::$/.test(bf))c=nx==="("?"f":"x";
+      else if(nx==="(")c="f";
+      else if(/^[A-Z][A-Z0-9_]+$/.test(w)&&w.length>1)c="x";
+      else if(/^[A-Z]/.test(w))c="t";
+      else c="";
+    }
+    else m=null;
+    if(!m){m=[ch];c="";}
+    const txt=m[0];
+    out.push(c?'<span class="hl-'+c+'">'+HLE(txt)+'</span>':HLE(txt));
+    i+=txt.length;
+  }
+  return out.join("");
+}
+/* ---------- huecos con selector de 5 opciones (1 correcta + 4 distractores) ---------- */
+function XH(s){let h=2166136261;for(const ch of String(s)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+var GPOOLC=null;
+function GPOOLF(){if(GPOOLC)return GPOOLC;GPOOLC=[];const add=a=>{const x=String(a).split("|")[0].trim();if(x&&x.length<=60&&!GPOOLC.includes(x))GPOOLC.push(x);};
+  try{UNITS.forEach(u=>u.sets.forEach(s=>s.qs.forEach(q=>{if(q[0]==="g"&&q[2])q[2].forEach(add);})));}catch(e){}
+  try{((window.PLUS&&PLUS.completa)||[]).forEach(c=>(String(c.code).match(/\[\[(.+?)\]\]/g)||[]).forEach(m=>add(m.slice(2,-2))));}catch(e){}
+  return GPOOLC;}
+/* raw = respuesta ("a|b" = alternativas), ctx = enunciado; devuelve 5 opciones en orden estable */
+function GOPTS(raw,ctx){
+  const alts=String(raw).split("|").map(s=>s.trim()),main=alts[0];
+  const nk=s=>String(s).replace(/\s+/g,"").toLowerCase(),bad=new Set(alts.map(nk));
+  const seed=String(ctx).slice(0,120)+"|"+main;
+  const fences=String(ctx).match(/```[\s\S]*?```/g),cod=fences?fences.join(" "):String(ctx);
+  const loc=[...new Set(cod.match(/\$\w+|[A-Za-z_]\w*(?=\s*\()|\w+(?=::|->)|[A-Z][A-Za-z]\w*|\w+_\w+/g)||[])].filter(w=>w.length>=2&&!w.includes("___")&&!bad.has(nk(w))&&!/^_+$/.test(w));
+  const ds=[];
+  loc.sort((a,b)=>XH(seed+a)-XH(seed+b)).forEach(w=>{if(ds.length<2&&!ds.includes(w))ds.push(w);});
+  const sh=x=>/^[A-Za-z]/.test(x)?"w":"s";
+  const cand=GPOOLF().filter(p=>!bad.has(nk(p))&&!ds.includes(p)&&p!==main);
+  const sc=p=>Math.abs(p.length-main.length)+(sh(p)!==sh(main)?50:0);
+  cand.sort((a,b)=>sc(a)-sc(b)||XH(seed+a)-XH(seed+b)).forEach(p=>{if(ds.length<4)ds.push(p);});
+  ["true","false","null","0"].forEach(p=>{if(ds.length<4&&!bad.has(nk(p))&&!ds.includes(p))ds.push(p);});
+  return [main].concat(ds.slice(0,4)).sort((a,b)=>XH(seed+"#"+a)-XH(seed+"#"+b));
+}
+/* selector HTML para un hueco de código (n = índice dentro del enunciado) */
+function GSEL(raw,n,ctx){
+  const o=GOPTS(raw,ctx);
+  return '<select class="gap" data-g="'+n+'" aria-label="hueco '+(n+1)+'"><option value="">Elige…</option>'+o.map(x=>'<option value="'+HLE(x)+'">'+HLE(x)+'</option>').join("")+'</select>';}
+/* hueco de una pregunta de prueba: en código, selector; en Inglés, el cuadro de siempre */
+function GAPSEL(q,n){
+  if(window.PLUS&&PLUS.subj==="ingles")return '<input class="gap" data-g="'+n+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="hueco">';
+  return GSEL((q[2]||[])[n]||"",n,q[1]);}
 
 /* ===== Servidor: correcciones de la auditoría ===== */
 setMC("sin ^ y $ permite…",["Según los apuntes, coincidencia parcial; en realidad el navegador ancla pattern solo (equivale a ^(?:…)$)","Solo letras","Nada nunca"],"Según los apuntes, coincidencia parcial; en realidad el navegador ancla pattern solo (equivale a ^(?:…)$)","En PHP sí hacen falta ^ y $ con preg_match.");
@@ -3563,8 +3645,8 @@ function run(items,title,exit){
       qb.innerHTML=`<div class="q">${codq(esc(q[1]))}</div><div class="opts">${q[2].map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join("")}</div>`;
       qb.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;qb.querySelectorAll(".opts button").forEach((x,k)=>{x.disabled=true;if(k===q[3]){x.classList.add("ok");x.insertAdjacentText("afterbegin","✓ ");}else if(k===j){x.classList.add("bad");x.insertAdjacentText("afterbegin","✗ ");}});done(j===q[3],q[4]?esc(q[4]):"");});
     }else if(q[0]==="g"){
-      let n=0;qb.innerHTML=`<div class="q">${codq(esc(q[1])).replace(/_{3}/g,()=>{const a=q[2][n]||"";const w=a.split("|")[0].length>10;return `<input id="g${n++}" class="${w?"wide":""}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="hueco ${n}">`;})}</div>`;
-      const ins=[...qb.querySelectorAll("input")];
+      let n=0;qb.innerHTML=`<div class="q">${codq(esc(q[1])).replace(/_{3}/g,()=>GAPSEL(q,n++))}</div>`;
+      const ins=[...qb.querySelectorAll("input,select")];
       const check=()=>{let ok=true;ins.forEach((x,k)=>{const r=match(x.value,q[2][k]);x.classList.add(r?"ok":"bad");x.setAttribute("aria-invalid",String(!r));x.disabled=true;if(!r)ok=false;});
         done(ok,(ok?"":`Respuesta: <code>${esc(q[2].map(a=>a.split("|")[0]).join(" · "))}</code>`)+(q[3]?(ok?"":"<br>")+esc(q[3]):""));};
       act.innerHTML=`<button class="btn pri" id="ck">Comprobar</button>`;document.getElementById("ck").onclick=check;
@@ -3856,6 +3938,28 @@ PLUS.recetas=[
 {t:"Eloquent con migración y seeders: insertar, actualizar y borrar películas",u:"U5",tipo:"completo",tags:"programa completo laravel eloquent migracion seeder seeders insertar actualizar modificar borrar eliminar create save update delete destroy where first DatabaseSeeder call db:seed migrate:fresh listado ruta closure vista tabla peliculas",expl:"Ejercicio típico de Eloquent: migración de la tabla peliculas, modelo con $fillable, un seeder que inserta, otro que actualiza de tres formas (save, where()->update y update sobre el objeto), otro que borra, DatabaseSeeder que los llama en orden y una ruta que lista el resultado en una tabla Blade. Pasos: make:model Pelicula -m, make:seeder (uno por seeder), php artisan migrate:fresh --seed, php artisan serve y abrir /peliculas.",files:[["database/migrations/2025_01_01_000000_create_peliculas_table.php","<?php\n// database/migrations/xxxx_create_peliculas_table.php\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    public function up(): void\n    {\n        Schema::create('peliculas', function (Blueprint $table) {\n            $table->id();\n            $table->string('titulo');\n            $table->string('director');\n            $table->integer('anio');\n            $table->integer('duracion');                  // minutos\n            $table->decimal('nota', 3, 1);                // ej. 8.5\n            $table->timestamps();\n        });\n    }\n\n    public function down(): void\n    {\n        Schema::dropIfExists('peliculas');\n    }\n};"],["app/Models/Pelicula.php","<?php\n// app/Models/Pelicula.php\nnamespace App\\Models;\n\nuse Illuminate\\Database\\Eloquent\\Model;\n\nclass Pelicula extends Model\n{\n    protected $fillable = ['titulo', 'director', 'anio', 'duracion', 'nota'];\n}"],["database/seeders/PeliculasInsertSeeder.php","<?php\n// database/seeders/PeliculasInsertSeeder.php\nnamespace Database\\Seeders;\n\nuse Illuminate\\Database\\Seeder;\nuse App\\Models\\Pelicula;\n\nclass PeliculasInsertSeeder extends Seeder\n{\n    public function run(): void\n    {\n        $datos = [\n            ['titulo' => 'Película A', 'director' => 'Director1', 'anio' => 1999, 'duracion' => 136, 'nota' => 8.7],\n            ['titulo' => 'Película B', 'director' => 'Director2', 'anio' => 2010, 'duracion' => 148, 'nota' => 8.8],\n            ['titulo' => 'Película C', 'director' => 'Director2', 'anio' => 2014, 'duracion' => 169, 'nota' => 8.6],\n            ['titulo' => 'Película D', 'director' => 'Director3', 'anio' => 1940, 'duracion' => 120, 'nota' => 7.9],\n        ];\n        foreach ($datos as $d) {\n            Pelicula::create($d);                          // necesita $fillable\n        }\n        $p = new Pelicula();                               // otra forma: new + save\n        $p->titulo = 'Película E'; $p->director = 'Director3'; $p->anio = 2019;\n        $p->duracion = 132; $p->nota = 8.5;\n        $p->save();\n        $this->command->info('Películas insertadas: ' . Pelicula::count());\n    }\n}"],["database/seeders/PeliculasUpdateSeeder.php","<?php\n// database/seeders/PeliculasUpdateSeeder.php\nnamespace Database\\Seeders;\n\nuse Illuminate\\Database\\Seeder;\nuse App\\Models\\Pelicula;\n\nclass PeliculasUpdateSeeder extends Seeder\n{\n    public function run(): void\n    {\n        // 1) Buscar, cambiar la propiedad y save()\n        $p = Pelicula::where('titulo', 'Película A')->first();\n        if ($p) {\n            $p->nota = 9.1;\n            $p->save();\n        }\n        // 2) Varios registros a la vez con where()->update()\n        $n = Pelicula::where('director', 'Director2')->update(['nota' => 9.0]);\n        $this->command->info(\"Películas de Director2 actualizadas: $n\");\n\n        // 3) update() sobre un objeto\n        $otra = Pelicula::where('titulo', 'Película E')->first();\n        if ($otra) {\n            $otra->update(['duracion' => 135]);\n        }\n    }\n}"],["database/seeders/PeliculasDeleteSeeder.php","<?php\n// database/seeders/PeliculasDeleteSeeder.php\nnamespace Database\\Seeders;\n\nuse Illuminate\\Database\\Seeder;\nuse App\\Models\\Pelicula;\n\nclass PeliculasDeleteSeeder extends Seeder\n{\n    public function run(): void\n    {\n        Pelicula::where('anio', '<', 1950)->delete();      // borrar con condición\n        $p = Pelicula::where('titulo', 'Película C')->first();\n        $p?->delete();                                     // borrar un objeto (si existe)\n        // Pelicula::destroy(3);                           // borrar por id\n        $this->command->info('Quedan ' . Pelicula::count() . ' películas');\n    }\n}"],["database/seeders/DatabaseSeeder.php","<?php\n// database/seeders/DatabaseSeeder.php\nnamespace Database\\Seeders;\n\nuse Illuminate\\Database\\Seeder;\n\nclass DatabaseSeeder extends Seeder\n{\n    public function run(): void\n    {\n        $this->call([                                      // se ejecutan en este orden\n            PeliculasInsertSeeder::class,\n            PeliculasUpdateSeeder::class,\n            PeliculasDeleteSeeder::class,\n        ]);\n    }\n}"],["routes/web.php","<?php\n// routes/web.php\nuse Illuminate\\Support\\Facades\\Route;\nuse App\\Models\\Pelicula;\n\nRoute::get('/peliculas', function () {\n    $peliculas = Pelicula::orderByDesc('nota')->get();\n    return view('peliculas.index', compact('peliculas'));\n});"],["resources/views/peliculas/index.blade.php","{{-- resources/views/peliculas/index.blade.php --}}\n<!DOCTYPE html>\n<html lang=\"es\">\n<head><meta charset=\"UTF-8\"><title>Películas</title></head>\n<body>\n  <h1>Listado de películas</h1>\n  <table border=\"1\" cellpadding=\"4\">\n    <tr><th>Título</th><th>Director</th><th>Año</th><th>Duración</th><th>Nota</th></tr>\n    @forelse ($peliculas as $p)\n      <tr>\n        <td>{{ $p->titulo }}</td><td>{{ $p->director }}</td><td>{{ $p->anio }}</td>\n        <td>{{ $p->duracion }} min</td><td>{{ number_format($p->nota, 1) }}</td>\n      </tr>\n    @empty\n      <tr><td colspan=\"5\">No hay películas.</td></tr>\n    @endforelse\n  </table>\n</body>\n</html>"]]}
 ];
 
+/* Ejemplos de la teoría que no estaban en el buscador de código (añadidos al índice) */
+PLUS.recetas=(PLUS.recetas||[]).concat([
+{t:"Ejemplo de teoría: MySQLi: conexión, preparadas y fetch",u:"U2",tipo:"corto",tags:"MySQLi: conexión, preparadas y fetch Bases de datos con PHP mysqli_report MYSQLI_REPORT_ERROR MYSQLI_REPORT_STRICT try $mysqli new mysqli localhost comuser comercio set_charset utf8mb4 catch mysqli_sql_exception die Error conexi getMessage",expl:"Código de ejemplo de la teoría «MySQLi: conexión, preparadas y fetch» (Bases de datos con PHP). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);\ntry { $mysqli = new mysqli(\"localhost\",\"comuser\",\"1234\",\"comercio\"); $mysqli->set_charset(\"utf8mb4\"); }\ncatch (mysqli_sql_exception $e) { die(\"Error de conexión: \".$e->getMessage()); }"},
+{t:"Ejemplo de teoría: PDO: conexión, CRUD y transacciones",u:"U2",tipo:"corto",tags:"PDO: conexión, CRUD y transacciones Bases de datos con PHP $dsn mysql host localhost dbname empresa2 charset utf8mb4 $opciones PDO ATTR_ERRMODE ERRMODE_EXCEPTION ATTR_DEFAULT_FETCH_MODE FETCH_ASSOC ATTR_EMULATE_PREPARES false try $pdo new $user $pass catch PDOException die Error",expl:"Código de ejemplo de la teoría «PDO: conexión, CRUD y transacciones» (Bases de datos con PHP). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"$dsn = \"mysql:host=localhost;dbname=empresa2;charset=utf8mb4\";\n$opciones = [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC, PDO::ATTR_EMULATE_PREPARES=>false];\ntry { $pdo = new PDO($dsn,$user,$pass,$opciones); } catch (PDOException $e) { die(\"Error: \".$e->getMessage()); }\n$st = $pdo->prepare(\"SELECT * FROM empleados WHERE salario > :min\");\n$st->execute([\":min\"=>1000]);   $filas = $st->fetchAll();"},
+{t:"Ejemplo de teoría: SQL, usuarios y privilegios (XAMPP)",u:"U2",tipo:"corto",tags:"SQL, usuarios y privilegios (XAMPP) Bases de datos con PHP CREATE DATABASE empresa CHARACTER SET utf8mb4 TABLE empleados INT AUTO_INCREMENT PRIMARY KEY nombre VARCHAR NOT NULL salario DECIMAL productos precio tienda_id FOREIGN REFERENCES tiendas USER",expl:"Código de ejemplo de la teoría «SQL, usuarios y privilegios (XAMPP)» (Bases de datos con PHP). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"CREATE DATABASE empresa CHARACTER SET utf8mb4;\nCREATE TABLE empleados (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(50) NOT NULL, salario DECIMAL(8,2));\nCREATE TABLE productos (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(50), precio DECIMAL(8,2),\n  tienda_id INT, FOREIGN KEY (tienda_id) REFERENCES tiendas(id));\nCREATE USER 'appuser'@'localhost' IDENTIFIED BY '1234';\nGRANT SELECT, INSERT, UPDATE, DELETE ON empresa.* TO 'appuser'@'localhost';\nFLUSH PRIVILEGES;\nSELECT p.nombre, t.ciudad FROM productos p INNER JOIN tiendas t ON p.tienda_id = t.id;"},
+{t:"Ejemplo de teoría: Seguridad: inyección SQL",u:"U2",tipo:"corto",tags:"Seguridad: inyección SQL Bases de datos con PHP $query SELECT FROM users WHERE username $username AND password $password",expl:"Código de ejemplo de la teoría «Seguridad: inyección SQL» (Bases de datos con PHP). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"$query = \"SELECT * FROM users WHERE username = '$username' AND password = '$password'\";\n// username = ' OR '1'='1' --\nSELECT * FROM users WHERE username = '' OR '1'='1' --' AND password = ''"},
+{t:"Ejemplo de teoría: Cabeceras HTTP y autenticación HTTP Basic",u:"U3",tipo:"corto",tags:"Cabeceras HTTP y autenticación HTTP Basic Cookies y sesiones $_SERVER PHP_AUTH_USER dwes PHP_AUTH_PW abc123 header WWW Authenticate Basic Realm Contenido restringido HTTP Unauthorized echo Usuario reconocido exit",expl:"Código de ejemplo de la teoría «Cabeceras HTTP y autenticación HTTP Basic» (Cookies y sesiones). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"if ($_SERVER['PHP_AUTH_USER'] != 'dwes' || $_SERVER['PHP_AUTH_PW'] != 'abc123.') {\n    header('WWW-Authenticate: Basic Realm=\"Contenido restringido\"');\n    header('HTTP/1.0 401 Unauthorized');\n    echo \"Usuario no reconocido!\";\n    exit;\n}"},
+{t:"Ejemplo de teoría: Resúmenes hash de contraseñas",u:"U3",tipo:"corto",tags:"Resúmenes hash de contraseñas Cookies y sesiones SELECT usuario FROM usuarios WHERE AND contrasena SHA2",expl:"Código de ejemplo de la teoría «Resúmenes hash de contraseñas» (Cookies y sesiones). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"SELECT usuario FROM usuarios\nWHERE usuario = :usuario AND contrasena = SHA2(:contrasena, 256);"},
+{t:"Ejemplo de teoría: Cookies: componentes, Set-Cookie, varios datos y validación",u:"U3",tipo:"corto",tags:"Cookies: componentes, Set-Cookie, varios datos y validación Cookies y sesiones Set Cookie nombre valor Expires Thu Dec GMT Path Domain ejemplo Secure HttpOnly",expl:"Código de ejemplo de la teoría «Cookies: componentes, Set-Cookie, varios datos y validación» (Cookies y sesiones). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"Set-Cookie: nombre=valor; Expires=Thu, 31 Dec 2023 23:59:59 GMT; Path=/fp; Domain=ejemplo.es; Secure; HttpOnly"},
+{t:"Ejemplo de teoría: Cookies: componentes, Set-Cookie, varios datos y validación",u:"U3",tipo:"corto",tags:"Cookies: componentes, Set-Cookie, varios datos y validación Cookies y sesiones setcookie datos serialize $datos time verificacion hash sha256 recibir $_COOKIE verificada else borrar ambas cookies",expl:"Código de ejemplo de la teoría «Cookies: componentes, Set-Cookie, varios datos y validación» (Cookies y sesiones). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"setcookie('datos', serialize($datos), time()+600);\nsetcookie('verificacion', hash('sha256', serialize($datos)), time()+600);\n// al recibir:\nif (hash('sha256', $_COOKIE['datos']) === $_COOKIE['verificacion']) { /* verificada */ }\nelse { /* borrar ambas cookies */ }"},
+{t:"Ejemplo de teoría: Depuración: logs y XDebug",u:"U3",tipo:"corto",tags:"Depuración: logs y XDebug Cookies y sesiones XDebug zend_extension xdebug mode develop debug trace start_with_request yes idekey netbeans",expl:"Código de ejemplo de la teoría «Depuración: logs y XDebug» (Cookies y sesiones). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"[XDebug]\nzend_extension=xdebug\nxdebug.mode=develop,debug,trace\nxdebug.start_with_request=yes\nxdebug.idekey=\"netbeans-xdebug\""},
+{t:"Ejemplo de teoría: Clases, objetos y visibilidad",u:"U4",tipo:"corto",tags:"Clases, objetos y visibilidad Programación orientada a objetos class Empleado public function __construct protected string $nombre private float $salario promoci PHP getSalario return $this salario setSalario void throw new InvalidArgumentException Salario lido __toString",expl:"Código de ejemplo de la teoría «Clases, objetos y visibilidad» (Programación orientada a objetos). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"class Empleado {\n  public function __construct(protected string $nombre, private float $salario = 1500) {}   // promoción (PHP 8)\n  public function getSalario(): float { return $this->salario; }\n  public function setSalario(float $s): void {\n    if ($s < 0) { throw new InvalidArgumentException(\"Salario no válido\"); }\n    $this->salario = $s;\n  }\n  public function __toString(): string { return \"{$this->nombre}: {$this->salario}\"; }\n}\n$e = new Empleado(\"Ana\"); echo $e->getSalario();"},
+{t:"Ejemplo de teoría: Herencia, polimorfismo, abstract, interface y trait",u:"U4",tipo:"corto",tags:"Herencia, polimorfismo, abstract, interface y trait Programación orientada a objetos interface Pagable public function calcularPago float trait Logger log string void echo LOG class Empleado implements use return $this salario Directivo extends __construct private $bonus",expl:"Código de ejemplo de la teoría «Herencia, polimorfismo, abstract, interface y trait» (Programación orientada a objetos). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"interface Pagable { public function calcularPago(): float; }\ntrait Logger { public function log(string $m): void { echo \"[LOG] $m\"; } }\nclass Empleado implements Pagable { use Logger; … public function calcularPago(): float { return $this->salario; } }\nclass Directivo extends Empleado { public function __construct(string $n, float $s, private float $bonus) { parent::__construct($n,$s); }\n  public function calcularPago(): float { return parent::calcularPago() + $this->bonus; } }"},
+{t:"Ejemplo de teoría: JSON: json_encode, json_decode y JsonSerializable",u:"U4",tipo:"corto",tags:"JSON: json_encode, json_decode y JsonSerializable Programación orientada a objetos class LineaPedido implements JsonSerializable private $cod $unidades public function jsonSerialize mixed return cod $this unidades echo json_encode new A10",expl:"Código de ejemplo de la teoría «JSON: json_encode, json_decode y JsonSerializable» (Programación orientada a objetos). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"class LineaPedido implements JsonSerializable {\n  private $cod; private $unidades;\n  public function jsonSerialize(): mixed {\n    return ['cod'=>$this->cod,'unidades'=>$this->unidades];\n  }\n}\necho json_encode(new LineaPedido('A10',3)); // {\"cod\":\"A10\",\"unidades\":3}"},
+{t:"Ejemplo de teoría: Rutas, controladores y vistas Blade",u:"U5",tipo:"corto",tags:"Rutas, controladores y vistas Blade Laravel use App Http Controllers PaginaController Route get saludo EjemploController class pisos show name hola function return Hola mundo closure Controlador php artisan make controller public",expl:"Código de ejemplo de la teoría «Rutas, controladores y vistas Blade» (Laravel). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"use App\\Http\\Controllers\\PaginaController;\nRoute::get('/saludo', [EjemploController::class, 'saludo']);\nRoute::get('/pisos/{id}', [PaginaController::class, 'show'])->name('pisos.show');\nRoute::get('/hola', function () { return '¡Hola, mundo!'; });      // closure\n\n// Controlador:   php artisan make:controller PaginaController\npublic function autos() { $coches = [...]; return view('paginas.transportes', compact('coches')); }"},
+{t:"Ejemplo de teoría: Rutas: opciones avanzadas y middleware",u:"U5",tipo:"corto",tags:"Rutas: opciones avanzadas y middleware Laravel Route get libro name function string $nombre null par metro opcional item $id where restricci hola return redirect saludo redirecci controller PedidoController class group grupo",expl:"Código de ejemplo de la teoría «Rutas: opciones avanzadas y middleware» (Laravel). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"Route::get('/libro/{name?}', function (string $nombre = null) { ... }); // parámetro opcional\nRoute::get('/item/{id}', function (string $id) { ... })->where('id', '[0-9]+'); // restricción\nRoute::get('/hola', function () { return redirect('/saludo'); });        // redirección\n\nRoute::controller(PedidoController::class)->group(function () {      // grupo\n    Route::get('/pedido/{id}', 'show');\n    Route::post('/pedido', 'store');\n});\n\nRoute::get('/vuelos', function () { ... })->middleware('auth');      // solo autenticados"},
+{t:"Ejemplo de teoría: Controladores de recursos (CRUD) y Artisan",u:"U5",tipo:"corto",tags:"Controladores de recursos (CRUD) y Artisan Laravel php artisan make controller FotoController resource model Foto Route fotos class",expl:"Código de ejemplo de la teoría «Controladores de recursos (CRUD) y Artisan» (Laravel). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"php artisan make:controller FotoController --resource\nphp artisan make:controller FotoController --model=Foto --resource\nRoute::resource('fotos', FotoController::class);"},
+{t:"Ejemplo de teoría: Query Builder, migrate:fresh y claves foráneas",u:"U5",tipo:"corto",tags:"Query Builder, migrate:fresh y claves foráneas Laravel $vuelos table vuelos where aerol nea Epsilon get colecci insert destino Nueva York update fecha_salida delete",expl:"Código de ejemplo de la teoría «Query Builder, migrate:fresh y claves foráneas» (Laravel). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"$vuelos = DB::table('vuelos')->where('aerolínea', 'Epsilon')->get(); // colección\nDB::table('vuelos')->insert(['destino' => 'Nueva York', ...]);\nDB::table('vuelos')->where('destino', 'Nueva York')->update(['fecha_salida' => ...]);\nDB::table('vuelos')->where('destino', 'Nueva York')->delete();"},
+{t:"Ejemplo de teoría: Relaciones Eloquent y uso",u:"U5",tipo:"corto",tags:"Relaciones Eloquent y uso Laravel public function pinturas HasMany return $this hasMany Pintura class pintor BelongsTo belongsTo Pintor $pintor whereNombre Diego Vel zquez first foreach $pintura echo tulo whereT Las",expl:"Código de ejemplo de la teoría «Relaciones Eloquent y uso» (Laravel). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"public function pinturas(): HasMany { return $this->hasMany(Pintura::class); }\npublic function pintor(): BelongsTo { return $this->belongsTo(Pintor::class); }\n\n$pintor = Pintor::whereNombre('Diego Velázquez')->first();\nforeach ($pintor->pinturas as $pintura) { echo $pintura->título; }\n$pintura = Pintura::whereTítulo('Las meninas')->first();\necho $pintura->pintor->nombre;"},
+{t:"Ejemplo de teoría: Autenticación y validación",u:"U5",tipo:"corto",tags:"Autenticación y validación Laravel Auth attempt $credentials $request session regenerate evita secuestro sesi return redirect route perfil",expl:"Código de ejemplo de la teoría «Autenticación y validación» (Laravel). Sirve de patrón: cambia los nombres por los de tu práctica.",code:"if (Auth::attempt($credentials)) {\n    $request->session()->regenerate();   // evita secuestro de sesión\n    return redirect()->route('perfil');\n}"}
+]);
+
 /* ===== Servidor: "Completa el código" en escalera (1 Básico · 2 Medio · 3 Examen) ===== */
 (function(){
 const SLUG=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
@@ -4142,6 +4246,13 @@ st.textContent=`
 .exq .r-ok{border-color:var(--ok)!important;background:var(--ok-soft)!important}
 .exq .r-bad{border-color:var(--bad)!important;background:var(--bad-soft)!important}
 .exq input.gap{width:9em;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+:root{--hl-c:#008000;--hl-s:#a31515;--hl-n:#098658;--hl-k:#af00db;--hl-d:#0000ff;--hl-f:#795e26;--hl-t:#267f99;--hl-v:#001080;--hl-g:#800000;--hl-a:#e50000;--hl-x:#0070c1;--code-bg:#fbfbfb;--code-ink:#1f1f1f;--code-line:#d9dfe8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hl-c:#6a9955;--hl-s:#ce9178;--hl-n:#b5cea8;--hl-k:#c586c0;--hl-d:#569cd6;--hl-f:#dcdcaa;--hl-t:#4ec9b0;--hl-v:#9cdcfe;--hl-g:#569cd6;--hl-a:#9cdcfe;--hl-x:#4fc1ff;--code-bg:#1e1e1e;--code-ink:#d4d4d4;--code-line:#3c3c3c}}
+:root[data-theme="dark"]{--hl-c:#6a9955;--hl-s:#ce9178;--hl-n:#b5cea8;--hl-k:#c586c0;--hl-d:#569cd6;--hl-f:#dcdcaa;--hl-t:#4ec9b0;--hl-v:#9cdcfe;--hl-g:#569cd6;--hl-a:#9cdcfe;--hl-x:#4fc1ff;--code-bg:#1e1e1e;--code-ink:#d4d4d4;--code-line:#3c3c3c}
+.hl-c{color:var(--hl-c)}.hl-s{color:var(--hl-s)}.hl-n{color:var(--hl-n)}.hl-k{color:var(--hl-k)}.hl-d{color:var(--hl-d)}.hl-f{color:var(--hl-f)}.hl-t{color:var(--hl-t)}.hl-v{color:var(--hl-v)}.hl-g{color:var(--hl-g)}.hl-a{color:var(--hl-a)}.hl-x{color:var(--hl-x)}
+pre.model,pre.cod-q,pre.cz{background:var(--code-bg)!important;color:var(--code-ink)!important;border-color:var(--code-line)!important}
+select.gap{font:inherit;font-family:var(--mono);font-size:.92em;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%;vertical-align:baseline;cursor:pointer}
+select.gap.ok{border-color:var(--ok)!important}select.gap.bad{border-color:var(--bad)!important}
 .nota{font:800 2.4rem/1 var(--disp)}
 .err{display:grid;gap:6px}
 .err .mal,.err .bien{overflow-wrap:anywhere}
@@ -4329,7 +4440,7 @@ function exam(list,timed,pen){
   app.innerHTML=`${timed?`<div class="timer" id="tm" role="timer" aria-live="off"></div>`:""}<h1>Examen final · ${list.length} preguntas</h1>
   <div class="card" id="xq">${list.map((p,k)=>{const q=p.q;
     if(q[0]==="m")return `<div class="exq" data-k="${k}"><div class="mut">Pregunta ${k+1} · ${esc(p.u)}</div><div class="q"><b>${(window.codq||String)(esc(q[1]))}</b></div>${q[2].map((o,j)=>`<label><input type="radio" name="x${k}" value="${j}"> <span>${esc(o)}</span></label>`).join("")}<div class="fbx"></div></div>`;
-    let g=0;return `<div class="exq" data-k="${k}"><div class="mut">Pregunta ${k+1} · ${esc(p.u)}</div><div class="q"><b>${(window.codq||String)(esc(q[1])).replace(/_{3}/g,()=>`<input class="gap" data-g="${g++}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="hueco">`)}</b></div><div class="fbx"></div></div>`;}).join("")}
+    let g=0;return `<div class="exq" data-k="${k}"><div class="mut">Pregunta ${k+1} · ${esc(p.u)}</div><div class="q"><b>${(window.codq||String)(esc(q[1])).replace(/_{3}/g,()=>GAPSEL(q,g++))}</b></div><div class="fbx"></div></div>`;}).join("")}
   <div class="row" style="margin-top:16px"><button class="btn pri" id="xend">Entregar examen</button><button class="btn" id="xout">Salir sin entregar</button></div></div>`;
   const fin=()=>{clearInterval(tick);examOn=false;running=false;grade(list,pen);};
   $id("xend").onclick=async()=>{const blank=list.filter((p,k)=>!answered(k,p)).length;if(blank&&!(await ask(`Tienes ${blank} sin contestar. ¿Entregar igualmente?`,"Entregar","Seguir contestando")))return;fin();};
@@ -4338,7 +4449,7 @@ function exam(list,timed,pen){
     draw();tick=setInterval(()=>{left=Math.max(0,Math.round((fin_t-Date.now())/1000));draw();if(left<=0){fin();ask("Se acabó el tiempo: el examen se ha entregado y corregido.","Ver la nota");}},1000);}
 }
 function answered(k,p){const box=document.querySelector(`.exq[data-k="${k}"]`);if(!box)return false;
-  if(p.q[0]==="m")return !!box.querySelector("input:checked");return [...box.querySelectorAll("input.gap")].some(x=>x.value.trim());}
+  if(p.q[0]==="m")return !!box.querySelector("input:checked");return [...box.querySelectorAll(".gap")].some(x=>x.value.trim());}
 function grade(list,pen){
   if(!list.length){vExamen();return;}
   let ok=0,bad=0,blank=0;const byU={};const failed=[];
@@ -4347,7 +4458,7 @@ function grade(list,pen){
       box.querySelectorAll("label").forEach((l,j)=>{if(j===q[3])l.classList.add("r-ok");else if(c&&+c.value===j)l.classList.add("r-bad");});
       box.querySelectorAll("input").forEach(x=>x.disabled=true);
       r=!c?0:(+c.value===q[3]?1:-1);}
-    else{const ins=[...box.querySelectorAll("input.gap")];const any=ins.some(x=>x.value.trim());
+    else{const ins=[...box.querySelectorAll(".gap")];const any=ins.some(x=>x.value.trim());
       let all=true;ins.forEach((x,g)=>{const m=match(x.value,q[2][g]||"");x.style.borderColor=m?"var(--ok)":"var(--bad)";x.disabled=true;if(!m)all=false;});
       r=!any?0:(all?1:-1);if(r!==1)box.querySelector(".fbx").innerHTML=`<div class="mut">Respuesta: <code>${esc(q[2].map(a=>a.split("|")[0]).join(" · "))}</code></div>`;}
     if(p.ex)box.querySelector(".fbx").insertAdjacentHTML("beforeend",`<div class="fb ${r===1?"ok":"bad"}" style="margin-top:6px">${r===1?"Correcta":r===0?"Sin contestar":"Incorrecta"} · ${esc(p.ex)}</div>`);
@@ -4392,6 +4503,23 @@ function vErr(){
     app.appendChild(c);});
 }
 
+/* ---------- resaltado de código (estilo VS Code) en teoría, chuleta, buscador y ejemplos ---------- */
+(function(){
+  if(SUBJ==="ingles")return;
+  const pinta=el=>{
+    if(el.closest('[lang="en"]')||el.querySelector("input,select,textarea,button"))return;
+    if(el.tagName!=="PRE"&&(el.closest("pre")||el.children.length))return;
+    const t=el.textContent;
+    if(!t||t.length>(el.tagName==="PRE"?200000:400)||el._hls===t)return;
+    el._hls=t;el.innerHTML=HL(t);
+  };
+  let pend=false;
+  const todo=()=>{pend=false;document.querySelectorAll("pre,code").forEach(pinta);};
+  const pide=()=>{if(!pend){pend=true;requestAnimationFrame(todo);}};
+  new MutationObserver(pide).observe(document.body,{childList:true,subtree:true,characterData:true});
+  todo();
+})();
+
 /* ---------- completa el código ---------- */
 const CK=(c,i)=>"c:"+(c.id||i);
 (function(){let ch=false;(P.completa||[]).forEach(c=>{if(c.id&&c.i0!==undefined&&("c:"+c.i0) in S.k&&!(("c:"+c.id) in S.k)){S.k["c:"+c.id]=S.k["c:"+c.i0];ch=true;}});
@@ -4402,17 +4530,20 @@ function vComp(){
   app.innerHTML=`<h1>Completa el código</h1><div class="card"><b>${okn} de ${C.length}</b> completados ${meter(okn,C.length)}<p class="mut">Código de examen con las líneas clave borradas. Escribe lo que falta (sin mirar) y pulsa Comprobar. Es la mejor práctica para el examen en ordenador.</p>${C.some(c=>c.n)?'<p class="mut">Van de <b>fácil a difícil</b>: empieza por el nivel 1 y sube cuando lo tengas.</p>':""}</div>`;
   C.forEach((c,i)=>{const key=CK(c,i);const ans=[];
     if(c.n&&c.n!==nv){nv=c.n;const tot=C.filter(x=>x.n===nv),hech=tot.filter(x=>good(CK(x,C.indexOf(x)))).length;app.appendChild($(`<h2 class="grp" style="margin-top:6px">${NIV[nv]||"Nivel "+nv} <span class="mut" style="font-size:.85rem">${hech}/${tot.length}</span></h2>`));}
-    const html=esc(c.code).replace(/\[\[(.+?)\]\]/g,(m,a)=>{const k=ans.length;const raw=a.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");ans.push(raw);const w=Math.max(3,raw.split("|")[0].length+1);return `<input data-k="${k}" style="width:${Math.max(6,Math.min(w,14))}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="hueco ${k+1}">`;});
+    /* cada hueco [[respuesta]] se cambia por un carácter reservado, se resalta el código y luego se sustituye por el selector de 5 opciones */
+    const SRC=c.code.replace(/\[\[(.+?)\]\]/g,(m,a)=>{ans.push(a);return String.fromCharCode(0xE100+ans.length-1);});
+    const ctxC=c.code.replace(/\[\[(.+?)\]\]/g,"$1");
+    const html=HL(SRC).replace(/[-]/g,ch=>{const k=ch.charCodeAt(0)-0xE100;return GSEL(ans[k],k,ctxC);});
     const d=$(`<details class="th" ${i===(primera<0?0:primera)?"open":""}><summary>${esc(c.t)}${c.u?` <span class="mut">· ${esc(c.u)}</span>`:""}${good(key)?'<span class="done">Hecho</span>':""}</summary><div class="in">${c.ins?`<p style="margin:0 0 10px"><b>Enunciado.</b> ${esc(c.ins)}</p>`:""}<pre class="cz">${html}</pre>
       <div class="row"><button class="btn pri sm" data-a="ck">Comprobar</button><button class="btn sm" data-a="sol">Ver solución</button><button class="btn sm" data-a="rs">Borrar</button></div><div class="fbc" role="status" aria-live="polite"></div></div></details>`);
-    const ins=[...d.querySelectorAll("pre.cz input")];
+    const ins=[...d.querySelectorAll("pre.cz select,pre.cz input")];
     const exact=v=>v.trim().replace(/\s+/g," ");
     const okv=(v,a)=>a.split("|").some(x=>exact(x)===exact(v));
     d.querySelector('[data-a="ck"]').onclick=()=>{let all=true;ins.forEach((x,k)=>{const r=okv(x.value,ans[k]);x.classList.toggle("ok",r);x.classList.toggle("bad",!r);x.setAttribute("aria-invalid",String(!r));if(!r)all=false;});
       mark(key,all);d.querySelector(".fbc").innerHTML=`<div class="fb ${all?"ok":"bad"}"><b>${all?"¡Todo correcto!":"Revisa los huecos en rojo"}</b>${c.why?"<br>"+esc(c.why):""}</div>`;};
     d.querySelector('[data-a="sol"]').onclick=()=>{ins.forEach((x,k)=>{x.value=ans[k].split("|")[0];x.classList.remove("ok","bad");});mark(key,false);};
     d.querySelector('[data-a="rs"]').onclick=()=>{ins.forEach(x=>{x.value="";x.style.width="6ch";x.classList.remove("ok","bad");x.removeAttribute("aria-invalid");});d.querySelector(".fbc").innerHTML="";if(good(key))mark(key,false);};
-    ins.forEach((x,k)=>{x.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();(ins[k+1]||x).focus();}};x.oninput=()=>{x.style.width=Math.max(6,x.value.length+2)+"ch";};});
+    ins.forEach((x,k)=>{x.onkeydown=e=>{if(e.key==="Enter"&&x.tagName==="INPUT"){e.preventDefault();(ins[k+1]||x).focus();}};if(x.tagName==="INPUT")x.oninput=()=>{x.style.width=Math.max(6,x.value.length+2)+"ch";};});
     app.appendChild(d);});
 }
 
