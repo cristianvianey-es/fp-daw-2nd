@@ -1310,19 +1310,33 @@ console.log(Math.round(4.6), Math.ceil(4.1), Math.max(1, 8, 3), Math.pow(2, 3), 
 (function(){const fixed=["Verdadero","Falso","True","False","Hard skill","Soft skill","Sí","No"];UNITS.forEach(u=>u.sets.forEach(s=>s.qs.forEach(q=>{if(q[0]!=="m"||q[2].some(o=>fixed.includes(o)))return;const c=q[2][q[3]];const a=q[2].slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}q[2]=a;q[3]=a.indexOf(c);})));})();
 
 /*EXTRA-START*/
-/* helpers comunes de ampliación (se antepone a cada extras/<m>.js) */
+/* helpers comunes de ampliación: se anteponen a cada extras/<materia>.js al construir la página */
+
+/* XU: busca una unidad por su id (u1, u2...) */
 var XU=id=>UNITS.find(u=>u.id===id);
+/* XSH: baraja un array in situ (Fisher-Yates) y lo devuelve */
 var XSH=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+/* XFIX: opciones de verdadero/falso: no se barajan porque su orden es fijo */
 var XFIX=["Verdadero","Falso","True","False","Sí","No"];
+/* xPrep: prepara una pregunta nueva: baraja las opciones de test y añade "___" a los huecos sin marca */
 function xPrep(q){if(q[0]==="m"&&!q[2].some(o=>XFIX.includes(o))){const c=q[2][q[3]];const a=XSH(q[2].slice());q[2]=a;q[3]=a.indexOf(c);}if(q[0]==="g"&&!/___/.test(q[1]))q[1]+=" ___";return q;}
+/* addSet: añade un conjunto de preguntas a una unidad */
 function addSet(uid,sid,name,qs){const u=XU(uid);if(!u){console.warn("addSet",uid);return;}u.sets.push({id:sid,name,qs:qs.map(xPrep)});}
+/* addTh: añade un bloque de teoría a una unidad */
 function addTh(uid,t){const u=XU(uid);if(u)u.theory.push(t);else console.warn("addTh",uid);}
+/* addVoc: añade tarjetas de concepto a una unidad */
 function addVoc(uid,v){const u=XU(uid);if(u&&u.vocab)u.vocab.push(...v);}
+/* qFind: busca la primera pregunta cuyo enunciado contiene un texto */
 function qFind(sub){for(const u of UNITS)for(const s of u.sets)for(const q of s.qs)if(q[1].includes(sub))return q;console.warn("qFind",sub);return null;}
+/* setMC: cambia las opciones de una pregunta de test (la correcta, "ok", se baraja) */
 function setMC(sub,opts,ok,expl){const q=qFind(sub);if(!q)return;q[2]=XSH(opts.slice());q[3]=q[2].indexOf(ok);if(expl)q[4]=expl;}
+/* thFix: reemplaza un texto dentro de la primera teoría que lo contiene */
 function thFix(sub,a,b){for(const u of UNITS)for(const t of u.theory)if(t.html.includes(sub)){t.html=t.html.split(a).join(b);return;}console.warn("thFix",sub);}
+/* thAppend: añade HTML al final de la primera teoría que contiene un texto */
 function thAppend(sub,html){for(const u of UNITS)for(const t of u.theory)if(t.html.includes(sub)||t.h.includes(sub)){t.html+=html;return;}console.warn("thAppend",sub);}
+/* chFix: reemplaza un texto dentro de un ítem de la chuleta cuyo título contiene "title" */
 function chFix(title,a,b){if(typeof CHULETA==="undefined")return;for(const g of CHULETA)for(const it of g.items)if(it[0].includes(title)){it[1]=it[1].split(a).join(b);return;}console.warn("chFix",title);}
+/* addCh: añade un grupo nuevo a la chuleta */
 function addCh(h,items){if(typeof CHULETA!=="undefined")CHULETA.push({h,items});}
 /* QFIX: mejora de preguntas por clave "unidad.set.índice": o = opciones (la correcta primero), e = explicación */
 function QFIX(map){let n=0;for(const u of UNITS)for(const s of u.sets)s.qs.forEach((q,k)=>{const f=map[u.id+"."+s.id+"."+k];if(!f)return;n++;
@@ -1332,22 +1346,29 @@ function QFIX(map){let n=0;for(const u of UNITS)for(const s of u.sets)s.qs.forEa
   else if(f.e)q[3]=f.e;});return n;}
 /* oculta preguntas que repiten exactamente otra (no se borran: el progreso guardado sigue en su sitio) */
 function QHIDE(map){let n=0;for(const u of UNITS)for(const s of u.sets)s.qs.forEach((q,k)=>{if(map[u.id+"."+s.id+"."+k]){q.oc=1;n++;}});return n;}
-/* marca las preguntas imprescindibles (versión corta de estudio) */
+/* QIMP: marca las preguntas imprescindibles (versión corta de estudio) */
 function QIMP(keys){const K=new Set(keys);let n=0;for(const u of UNITS)for(const s of u.sets)s.qs.forEach((q,k)=>{if(K.has(u.id+"."+s.id+"."+k)){q.imp=1;n++;}});return n;}
-/* sustituye textos en todos los datos (teoría, preguntas, tarjetas, chuleta, modelos): para quitar referencias personales */
+/* LIMPIA: sustituye textos en todos los datos (teoría, preguntas, tarjetas, chuleta, modelos) para quitar referencias personales */
 function LIMPIA(pairs,roots){const fix=s=>{for(const [a,b] of pairs)if(s.includes(a))s=s.split(a).join(b);return s;};
+  /* walk: recorre recursivamente arrays y objetos aplicando fix a cada cadena */
   const walk=o=>{if(Array.isArray(o)){for(let i=0;i<o.length;i++){if(typeof o[i]==="string")o[i]=fix(o[i]);else if(o[i]&&typeof o[i]==="object")walk(o[i]);}}
     else if(o&&typeof o==="object"){for(const k in o){if(typeof o[k]==="string")o[k]=fix(o[k]);else if(o[k]&&typeof o[k]==="object")walk(o[k]);}}};
   (roots||[]).forEach(r=>{if(r)walk(r);});}
-/* bloques de código en los enunciados: ```…``` se muestra como código */
+/* codq: convierte bloques ```...``` de un enunciado en <pre> con resaltado de código */
 function codq(s){return String(s).replace(/```\n?([\s\S]*?)\n?```/g,(m,c)=>'<pre class="cod-q">'+HL(HLU(c))+'</pre>');}
+
 /* ---------- resaltado de sintaxis estilo VS Code (sin librerías) ---------- */
+/* HLE: escapa & < > " para meter texto en HTML */
 var HLE=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+/* HLU: deshace el escape HTML (inverso de HLE) */
 var HLU=s=>String(s).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&");
+/* HLKC: palabras clave de control de flujo (se colorean como "control") */
 var HLKC=new Set("if else elseif elif switch case default break continue return for foreach while do try catch finally throw yield await new instanceof echo print require require_once include include_once import export from match unset isset empty".split(" "));
+/* HLKD: palabras clave de declaración y tipos (se colorean como "declaración") */
 var HLKD=new Set("const let var function class extends implements interface trait abstract final static public private protected readonly enum namespace use true false null undefined NaN this self parent super void int string float double bool boolean char long array object".split(" "));
+/* HLSQL: palabras clave de SQL (solo se marcan en bloques SQL) */
 var HLSQL=new Set("SELECT FROM WHERE INSERT INTO VALUES UPDATE SET DELETE CREATE TABLE DATABASE ALTER DROP JOIN LEFT RIGHT INNER OUTER ON GROUP BY ORDER HAVING LIMIT OFFSET AND OR NOT NULL PRIMARY KEY FOREIGN REFERENCES DEFAULT UNIQUE LIKE IN BETWEEN IS COUNT SUM AVG MAX MIN DISTINCT USE SHOW GRANT".split(" "));
-/* adivina el lenguaje del bloque: php | html | css | sql | bash | js (por defecto, sirve también para Java) */
+/* HLLANG: adivina el lenguaje del bloque: php | html | css | sql | bash | js (por defecto; sirve también para Java) */
 function HLLANG(t){
   if(/<\?php|<\?=/.test(t)||(/\$\w+\s*(=|->|\[|;|\))/.test(t)&&!/document\.|\bconst\b|\blet\b|=>/.test(t)))return "php";
   if(/<!doctype|<\/?(html|head|body|div|form|input|span|p|h[1-6]|ul|li|a|table|tr|td|script|style|link|meta|button|select|option|label|section|nav|header|footer|main|img|textarea|br|iframe|template)\b/i.test(t))return "html";
@@ -1356,35 +1377,44 @@ function HLLANG(t){
   if(/^\s*(\$\s*)?(sudo |apt |cd |ls\b|git |php artisan|composer |npm |npx |docker |chmod |mkdir |cp |mv |rm |systemctl |service |a2en|a2dis|mysql |mariadb|openssl |ssh |scp |curl |wget |export |source )/m.test(t))return "bash";
   return "js";
 }
-/* devuelve HTML con <span class="hl-x"> por token; el texto visible es idéntico al original */
+/* HL: devuelve HTML con <span class="hl-x"> por cada token; el texto visible queda igual que el original */
 function HL(src,lang){
+  /* L: lenguaje; html/hash/dash: qué comentarios y etiquetas se reconocen */
   const t=String(src),L=lang||HLLANG(t),n=t.length,html=(L==="html"||L==="php"),hash=(L==="php"||L==="bash"||L==="sql"),dash=(L==="sql");
   const out=[];let i=0;
+  /* at: prueba una expresión regular fijada en la posición i */
   const at=re=>{re.lastIndex=i;return re.exec(t);};
   while(i<n){
     const ch=t[i];let m=null,c="";
+    /* comentarios /* ... *\/, // ..., <!-- -->, # ... (según lenguaje) y -- ... (SQL) */
     if(ch==="/"&&t[i+1]==="*"){m=at(/\/\*[\s\S]*?(?:\*\/|$)/y);c="c";}
     else if(ch==="/"&&t[i+1]==="/"&&(i===0||t[i-1]!==":")&&L!=="css"){m=at(/\/\/[^\n]*/y);c="c";}
     else if(ch==="<"&&t.startsWith("<!--",i)){m=at(/<!--[\s\S]*?(?:-->|$)/y);c="c";}
     else if(ch==="#"&&hash&&(i===0||/\s/.test(t[i-1]))){m=at(/#[^\n]*/y);c="c";}
     else if(ch==="-"&&dash&&t[i+1]==="-"){m=at(/--[^\n]*/y);c="c";}
+    /* cadenas entre comillas dobles, simples o invertidas */
     else if(ch==='"'||ch==="'"||ch==="`"){m=at(ch==='"'?/"(?:\\[\s\S]|[^"\\\n])*"?/y:ch==="'"?/'(?:\\[\s\S]|[^'\\\n])*'?/y:/`(?:\\[\s\S]|[^`\\])*`?/y);c="s";}
+    /* variables PHP/JS con $ */
     else if(ch==="$"&&/[A-Za-z_]/.test(t[i+1]||"")){m=at(/\$[A-Za-z_]\w*/y);c="v";}
+    /* etiquetas HTML: <div, </p... */
     else if(ch==="<"&&html&&/[\/A-Za-z]/.test(t[i+1]||"")){m=at(/<\/?[A-Za-z][\w:.-]*/y);c="g";}
+    /* números (decimales, exponentes y hexadecimales) */
     else if(/\d/.test(ch)&&(i===0||!/[\w$]/.test(t[i-1]))){m=at(/0x[\da-fA-F]+|\d+(?:\.\d+)?(?:e[+-]?\d+)?/y);c="n";}
+    /* identificadores: palabra clave, tipo, función, propiedad o constante según contexto */
     else if(/[A-Za-z_]/.test(ch)&&(i===0||!/[\w$]/.test(t[i-1]))){
       m=at(/[A-Za-z_]\w*/y);const w=m[0];const nx=(t.slice(i+w.length).match(/^\s*(\S)/)||[])[1]||"";const bf=t.slice(Math.max(0,i-2),i);
-      if(html&&nx==="=")c="a";
-      else if(HLKC.has(w))c="k";
-      else if(HLKD.has(w)||(L==="sql"&&HLSQL.has(w.toUpperCase())))c="d";
-      else if(/(->|\.)$/.test(bf))c="v";
-      else if(/::$/.test(bf))c=nx==="("?"f":"x";
-      else if(nx==="(")c="f";
-      else if(/^[A-Z][A-Z0-9_]+$/.test(w)&&w.length>1)c="x";
-      else if(/^[A-Z]/.test(w))c="t";
-      else c="";
+      if(html&&nx==="=")c="a";            /* atributo HTML (antes de =) */
+      else if(HLKC.has(w))c="k";          /* control de flujo */
+      else if(HLKD.has(w)||(L==="sql"&&HLSQL.has(w.toUpperCase())))c="d"; /* declaración, tipo, SQL */
+      else if(/(->|\.)$/.test(bf))c="v";  /* propiedad tras -> o . */
+      else if(/::$/.test(bf))c=nx==="("?"f":"x"; /* miembro estático PHP */
+      else if(nx==="(")c="f";             /* llamada a función */
+      else if(/^[A-Z][A-Z0-9_]+$/.test(w)&&w.length>1)c="x"; /* constante en mayúsculas */
+      else if(/^[A-Z]/.test(w))c="t";     /* nombre de clase/tipo */
+      else c="";                          /* identificador normal: sin color */
     }
     else m=null;
+    /* cualquier otro carácter pasa tal cual */
     if(!m){m=[ch];c="";}
     const txt=m[0];
     out.push(c?'<span class="hl-'+c+'">'+HLE(txt)+'</span>':HLE(txt));
@@ -1392,34 +1422,46 @@ function HL(src,lang){
   }
   return out.join("");
 }
+
 /* ---------- huecos con selector de 5 opciones (1 correcta + 4 distractores) ---------- */
+/* XH: hash determinista (FNV-1a) de un texto; sirve para barajar siempre igual */
 function XH(s){let h=2166136261;for(const ch of String(s)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+/* GPOOLC: caché de respuestas de todas las preguntas con hueco (para elegir distractores) */
 var GPOOLC=null;
+/* GPOOLF: devuelve la lista (sin repetir) de respuestas de huecos de toda la materia */
 function GPOOLF(){if(GPOOLC)return GPOOLC;GPOOLC=[];const add=a=>{const x=String(a).split("|")[0].trim();if(x&&x.length<=60&&!GPOOLC.includes(x))GPOOLC.push(x);};
   try{UNITS.forEach(u=>u.sets.forEach(s=>s.qs.forEach(q=>{if(q[0]==="g"&&q[2])q[2].forEach(add);})));}catch(e){}
   try{((window.PLUS&&PLUS.completa)||[]).forEach(c=>(String(c.code).match(/\[\[(.+?)\]\]/g)||[]).forEach(m=>add(m.slice(2,-2))));}catch(e){}
   return GPOOLC;}
-/* raw = respuesta ("a|b" = alternativas), ctx = enunciado; devuelve 5 opciones en orden estable */
+/* GOPTS: crea las 5 opciones de un hueco: la respuesta + 4 distractores, en orden estable */
 function GOPTS(raw,ctx){
+  /* alts: alternativas aceptadas ("a|b"); main: la que se muestra como correcta */
   const alts=String(raw).split("|").map(s=>s.trim()),main=alts[0];
+  /* nk: normaliza para comparar; bad: respuestas que no pueden ser distractores */
   const nk=s=>String(s).replace(/\s+/g,"").toLowerCase(),bad=new Set(alts.map(nk));
   const seed=String(ctx).slice(0,120)+"|"+main;
+  /* cod: el código del enunciado (los bloques ```), o el enunciado entero */
   const fences=String(ctx).match(/```[\s\S]*?```/g),cod=fences?fences.join(" "):String(ctx);
+  /* loc: identificadores del propio código, primeros candidatos a distractor */
   const loc=[...new Set(cod.match(/\$\w+|[A-Za-z_]\w*(?=\s*\()|\w+(?=::|->)|[A-Z][A-Za-z]\w*|\w+_\w+/g)||[])].filter(w=>w.length>=2&&!w.includes("___")&&!bad.has(nk(w))&&!/^_+$/.test(w));
   const ds=[];
+  /* hasta 2 identificadores del propio código */
   loc.sort((a,b)=>XH(seed+a)-XH(seed+b)).forEach(w=>{if(ds.length<2&&!ds.includes(w))ds.push(w);});
+  /* sh: clase de forma (palabra o símbolo) para no mezclar tipos */
   const sh=x=>/^[A-Za-z]/.test(x)?"w":"s";
+  /* cand: respuestas de otras preguntas, las de longitud y forma parecidas primero */
   const cand=GPOOLF().filter(p=>!bad.has(nk(p))&&!ds.includes(p)&&p!==main);
   const sc=p=>Math.abs(p.length-main.length)+(sh(p)!==sh(main)?50:0);
   cand.sort((a,b)=>sc(a)-sc(b)||XH(seed+a)-XH(seed+b)).forEach(p=>{if(ds.length<4)ds.push(p);});
+  /* relleno de último recurso si faltan distractores */
   ["true","false","null","0"].forEach(p=>{if(ds.length<4&&!bad.has(nk(p))&&!ds.includes(p))ds.push(p);});
   return [main].concat(ds.slice(0,4)).sort((a,b)=>XH(seed+"#"+a)-XH(seed+"#"+b));
 }
-/* selector HTML para un hueco de código (n = índice dentro del enunciado) */
+/* GSEL: HTML de un selector (<select>) para un hueco de código; n = número de hueco dentro del enunciado */
 function GSEL(raw,n,ctx){
   const o=GOPTS(raw,ctx);
   return '<select class="gap" data-g="'+n+'" aria-label="hueco '+(n+1)+'"><option value="">Elige…</option>'+o.map(x=>'<option value="'+HLE(x)+'">'+HLE(x)+'</option>').join("")+'</select>';}
-/* hueco de una pregunta de prueba: en código, selector; en Inglés, el cuadro de siempre */
+/* GAPSEL: hueco de una pregunta de prueba: selector en materias de código; en Inglés, el cuadro de siempre */
 function GAPSEL(q,n){
   if(window.PLUS&&PLUS.subj==="ingles")return '<input class="gap" data-g="'+n+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="hueco">';
   return GSEL((q[2]||[])[n]||"",n,q[1]);}
@@ -2703,11 +2745,11 @@ function flash(u,p){
 /* ---- motor de preguntas ---- */
 function run(items,title,exit){
   if(!items.length){exit();return;}
-  running=true;let i=0,okc=0;window.scrollTo(0,0);
+  running=true;let i=window.RUNPOS||0,okc=window.RUNOK||0;window.RUNPOS=0;window.RUNOK=0;window.scrollTo(0,0);
   const next=()=>{i++;if(i>=items.length)end();else show();};
-  const end=()=>{running=false;app.innerHTML=`<h1>${esc(title)}</h1><div class="card"><h2>${okc} de ${items.length} correctas</h2><div style="margin:10px 0">${meter(okc,items.length)}</div><div class="row"><button class="btn pri" id="bk">Volver</button>${okc<items.length?`<button class="btn" id="rt">Repetir las falladas</button>`:""}</div></div>`;
+  const end=()=>{running=false;window.SESSCLEAR&&SESSCLEAR();window.SESSCLEAR&&SESSCLEAR();app.innerHTML=`<h1>${esc(title)}</h1><div class="card"><h2>${okc} de ${items.length} correctas</h2><div style="margin:10px 0">${meter(okc,items.length)}</div><div class="row"><button class="btn pri" id="bk">Volver</button>${okc<items.length?`<button class="btn" id="rt">Repetir las falladas</button>`:""}</div></div>`;
     document.getElementById("bk").onclick=exit;const rt=document.getElementById("rt");if(rt)rt.onclick=()=>run(items.filter(x=>!good("q:"+x.id)),title,exit);};
-  const show=()=>{const it=items[i],q=it.q,key="q:"+it.id,s=it.set;
+  const show=()=>{window.SESSAVE&&SESSAVE(items,i,okc,title);const it=items[i],q=it.q,key="q:"+it.id,s=it.set;
     app.innerHTML=`<div class="row"><button class="btn sm" id="out">Salir</button><div class="grow mut">${esc(title)} · ${i+1}/${items.length}</div></div>${meter(i,items.length)}
       ${s.text?`<details class="th" ${i===0||!items[i-1]||items[i-1].set!==s?"open":""}><summary>Texto: ${esc(s.name)}</summary><div class="in"><div class="read">${s.text}</div></div></details>`:""}
       <div class="card">${s.ins?`<div class="mut">${esc(s.ins)}</div>`:""}<div id="qb"></div><div id="fb" role="status" aria-live="polite"></div><div class="row" style="margin-top:12px" id="act"></div></div>`;
@@ -2776,7 +2818,9 @@ route();cloud();
 </script>
 <script>/*PLUGIN-START*/
 /* utilidades para dibujar esquemas SVG (el texto se ajusta al ancho de cada caja) */
+/* WRAP: parte un texto en líneas de como máximo "max" caracteres (cuenta entidades como 1) */
 var WRAP=(t,max)=>{const out=[];let cur="";String(t).split(" ").forEach(w=>{const n=cur?cur+" "+w:w;if(n.replace(/&[a-z]+;/g,"x").length>max&&cur){out.push(cur);cur=w;}else cur=n;});if(cur)out.push(cur);return out;};
+/* BX: dibuja una caja SVG con título (y subtítulo opcional) centrada; reduce la letra si no cabe */
 var BX=(x,y,w,h,t,s,c)=>{
   let tf=13,sf=11;let tl=WRAP(t,Math.floor((w-14)/(tf*0.6))),sl=s?WRAP(s,Math.floor((w-14)/(sf*0.56))):[];
   const alto=()=>tl.length*(tf+3)+sl.length*(sf+3);
@@ -2785,12 +2829,14 @@ var BX=(x,y,w,h,t,s,c)=>{
   tl.forEach(l=>{o+=`<text class="tt" x="${x+w/2}" y="${yy}" text-anchor="middle" font-size="${tf}">${l}</text>`;yy+=tf+3;});
   sl.forEach(l=>{o+=`<text class="sm" x="${x+w/2}" y="${yy}" text-anchor="middle" font-size="${sf}">${l}</text>`;yy+=sf+3;});
   return o;};
+/* AR: dibuja una flecha SVG entre dos puntos con una etiqueta opcional encima */
 var AR=(x1,y1,x2,y2,t,dy)=>`<path class="ln" d="M${x1},${y1} L${x2},${y2}"/>${t?`<text class="sm" x="${(x1+x2)/2}" y="${(y1+y2)/2+(dy===undefined?-6:dy)}" text-anchor="middle">${t}</text>`:""}`;
 /* texto suelto: si es largo se parte en líneas de ~max caracteres hacia abajo */
 var TX=(x,y,t,c,a,max)=>{const L=WRAP(t,max||(c==="tt"?60:100));return L.map((l,i)=>`<text class="${c||"sm"}" x="${x}" y="${y+i*14}" text-anchor="${a||"middle"}">${l}</text>`).join("");};
 /* flujo horizontal: items [[titulo,subtitulo,clase]], etiquetas de flechas */
 var FLOW=(items,lab,y,w,h,W)=>{W=W||640;w=w||110;h=h||58;y=y||40;const n=items.length;const gap=(W-n*w)/(n+1);let s="";
   items.forEach((it,i)=>{const x=gap+i*(w+gap);s+=BX(x,y,w,h,it[0],it[1],it[2]);if(i<n-1){const lb=(lab||[])[i]||"";s+=AR(x+w+2,y+h/2,x+w+gap-2,y+h/2,lb,lb.length*6.3>gap-6?h/2+16:-6);}});return s;};
+/* PLUS: contenedor global de los datos extra de la materia (preguntas, recetas, completa...) */
 var PLUS={};
 
 PLUS.subj="cliente";
@@ -3292,17 +3338,25 @@ window.PLUS=PLUS;
 /* ===== Mejoras didácticas: repaso espaciado, examen final, esquemas, errores típicos, completa el código ===== */
 (function(){
 "use strict";
+/* P: datos de la materia (preguntas, teoría, esquemas), cargados por la página */
 const P=window.PLUS||{};
+/* Leer y guardar en localStorage; si el navegador lo bloquea, no falla */
 const LSg=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
 const LSs=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+/* Nombre de la materia: separa el progreso guardado de cada asignatura */
 const SUBJ=P.subj||"materia";
+/* DAY: un día en segundos. INT: días de espera entre repasos según el nivel */
 const DAY=86400, INT=[0,1,3,7,16,35];
+/* Atajo para document.getElementById */
 const $id=id=>document.getElementById(id);
-/* versión corta: solo preguntas imprescindibles (marcadas con QIMP) */
+/* qsDe: aplana las preguntas de una unidad en una lista con id único */
 const qsDe=u=>u.sets.flatMap(s=>s.qs.map((q,i)=>({id:u.id+"."+s.id+"."+i,q,set:s,u})));
+/* HAY_IMP: hay preguntas imprescindibles. MCORTO: versión corta activada por el usuario */
 const HAY_IMP=UNITS.some(u=>u.sets.some(s=>s.qs.some(q=>q.imp&&!q.oc)));
 window.MCORTO=HAY_IMP&&LSg("corto-"+SUBJ)==="1";
+/* Preguntas visibles de todas las unidades (sin las ocultas) */
 const visAll=()=>UNITS.flatMap(qsDe).filter(x=>!x.q.oc);
+/* Preguntas imprescindibles y visibles */
 const impItems=()=>UNITS.flatMap(qsDe).filter(x=>x.q.imp&&!x.q.oc);
 
 /* ---------- estilos ---------- */
@@ -3387,30 +3441,43 @@ details.rap li{margin:3px 0}
 document.head.appendChild(st);
 /* tema: automático / claro / oscuro */
 const TEMAS=[["auto","Tema: automático"],["light","Tema: claro"],["dark","Tema: oscuro"]];
+/* Pone o quita data-theme en <html> según el tema: claro, oscuro o automático */
 const aplicarTema=v=>{if(v==="light"||v==="dark")document.documentElement.setAttribute("data-theme",v);else document.documentElement.removeAttribute("data-theme");};
+/* Tema elegido por el usuario (guardado en el navegador) */
 let tema=LSg("tema-daw")||"auto";aplicarTema(tema);
 /* icono del tema: sol (claro), luna (oscuro), medio círculo (automático) */
 const ICT={auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',dark:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'};
+/* Pone el texto o el icono en el botón de tema */
 const pintaTema=x=>{const t=TEMAS.find(y=>y[0]===tema)[1];if(x.classList.contains("ico")){x.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">${ICT[tema]}</svg>`;x.setAttribute("aria-label",t+" (cambiar)");x.title=t;}else x.textContent=t;};
+/* Crea el botón de tema: al pulsarlo pasa a la siguiente opción */
 const botonTema=ico=>{const b=document.createElement("button");b.type="button";b.className="tema"+(ico?" ico":"");pintaTema(b);
   b.onclick=()=>{const i=(TEMAS.findIndex(t=>t[0]===tema)+1)%TEMAS.length;tema=TEMAS[i][0];LSs("tema-daw",tema);aplicarTema(tema);document.querySelectorAll(".tema:not(.lupa)").forEach(pintaTema);};return b;};
+/* Si se cambia el tema en otra pestaña, se aplica también aquí */
 window.addEventListener("storage",e=>{if(e.key==="tema-daw"){tema=e.newValue||"auto";aplicarTema(tema);}});
 
 const DEFS="";
+/* Marcador de flecha para los esquemas (SVG) */
 const DEFS_G=`<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor" style="fill:var(--mut)"/></marker></defs>`;
 
+/* Inserta en la página el SVG oculto con la flecha de los esquemas */
 document.body.insertAdjacentHTML("afterbegin",'<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">'+DEFS_G+'</svg>');
 /* diálogo propio (alert/confirm pueden estar bloqueados dentro de claude.ai) */
+/* Diálogo HTML reutilizable para ask() */
 const dlg=document.createElement("dialog");dlg.className="dlg";dlg.setAttribute("aria-labelledby","dlg-t");document.body.appendChild(dlg);
+/* Aviso con botones que devuelve una promesa: true si acepta, false si cancela */
 function ask(msg,ok,cancel){return new Promise(res=>{dlg.innerHTML=`<p id="dlg-t">${esc(msg)}</p><div class="row" style="justify-content:flex-end;margin-top:12px">${cancel?`<button class="btn" data-r="0">${esc(cancel)}</button>`:""}<button class="btn pri" data-r="1">${esc(ok||"Aceptar")}</button></div>`;
   dlg.querySelectorAll("button").forEach(b=>b.onclick=()=>{dlg.close();res(b.dataset.r==="1");});dlg.oncancel=()=>res(false);
   try{dlg.showModal();}catch(e){res(cancel?window.confirm(msg):true);}dlg.querySelector('[data-r="1"]').focus();});}
+/* Pide al navegador que no borre los datos de estudio guardados */
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});}catch(e){}
 
 /* ---------- repaso espaciado ---------- */
+/* Niveles de repaso (1 a 5) de cada pregunta, guardados en S.d.srs */
 function lv(){if(!S.d.srs||!S.d.srs.l)S.d.srs={ts:now(),l:{}};return S.d.srs.l;}
+/* Copia del estado anterior, para detectar qué se ha respondido */
 let shadow=Object.assign({},S.k);
 const _save=save;
+/* Al guardar: sube de nivel lo acertado (en días distintos) y baja a 0 lo fallado */
 save=function(){const L=lv();let ch=false;
   for(const k in S.k){if(/^[qf]:/.test(k)&&S.k[k]!==shadow[k]){const prev=shadow[k],lv0=L[k]===undefined?1:L[k];if(S.k[k]>0){const tocaba=prev===undefined||prev<0||Math.abs(prev)+INT[lv0]*DAY<=now();L[k]=tocaba?Math.min((prev===undefined?0:(L[k]||0))+1,5):lv0;}else L[k]=0;ch=true;}}
   let resp=0;for(const k in S.k)if(/^[qf]:/.test(k)&&S.k[k]!==shadow[k])resp++;
@@ -3418,20 +3485,30 @@ save=function(){const L=lv();let ch=false;
   shadow=Object.assign({},S.k);if(ch)S.d.srs.ts=now();_save();clearTimeout(window.__rt);window.__rt=setTimeout(resumen,800);};
 /* dominada = acertada en al menos dos días distintos (nivel >= 2) y la última vez bien */
 const dom=k=>good(k)&&(lv()[k]||0)>=2;window.DOM=dom;
+/* Fecha de hoy en formato AAAA-MM-DD */
 const hoyStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+/* Cuándo toca repasar un ítem: 0 si falló, Infinity si no se ha visto, o fecha prevista */
 function dueAt(k){if(!(k in S.k))return Infinity;const v=S.k[k];if(v<0)return 0;const L=lv();const l=L[k]===undefined?1:L[k];return Math.abs(v)+INT[l]*DAY;}
+/* Todas las preguntas de todas las unidades */
 const allItems=()=>UNITS.flatMap(allQ);
+/* Preguntas que toca repasar hoy */
 function dueItems(){const t=now();return allItems().filter(x=>dueAt("q:"+x.id)<=t);}
+/* Preguntas que aún no se han visto */
 function newItems(){return allItems().filter(x=>!seen("q:"+x.id));}
+/* Todas las tarjetas de vocabulario (término y traducción) */
 const allCards=()=>UNITS.flatMap(u=>(u.vocab||[]).map(v=>({v,key:"f:"+u.id+":"+v[0],u})));
+/* Tarjetas de vocabulario que toca repasar hoy */
 function dueCards(){const t=now();return allCards().filter(c=>seen(c.key)&&dueAt(c.key)<=t);}
+/* Texto del botón de la tarjeta según la materia */
 const TOCA=SUBJ==="ingles"?"Toca para ver la traducción":"Toca para ver la definición";
+/* Recorre tarjetas: ver el término, pulsar para ver la respuesta y marcar si la sabías */
 function cardRun(p,cards,fin,mix){let i=0,rev=false,ok=0;
   const draw=()=>{if(i>=cards.length){fin(ok,cards.length);return;}const c=cards[i];
     p.innerHTML=`<div class="mut">Tarjeta ${i+1} de ${cards.length}${mix?" · "+esc(c.u.n):""}</div><div class="card flash" id="fc" tabindex="0" role="button" aria-label="Mostrar la respuesta"><div class="w">${esc(c.v[0])}</div>${rev?`<div class="t">${esc(c.v[1])}</div>`:`<div class="mut">${TOCA}</div>`}</div>${rev?`<div class="row"><button class="btn grow" id="no">No la sabía</button><button class="btn pri grow" id="yes">La sabía</button></div>`:""}`;
     const f=$id("fc");const ver=()=>{rev=true;draw();const y=$id("yes");if(y)y.focus();};f.onclick=ver;f.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();ver();}};
     if(rev){const sig=()=>{i++;rev=false;draw();const f2=$id("fc");if(f2)f2.focus();};$id("yes").onclick=()=>{mark(c.key,true);ok++;sig();};$id("no").onclick=()=>{mark(c.key,false);sig();};}};
   draw();}
+/* Pantalla de tarjetas de una unidad: cuántas dominadas y botón para repasar */
 flash=function(u,p){const cards=allCards().filter(c=>c.u===u);
   const inicio=(msg)=>{const t=now();const pend=cards.filter(c=>!seen(c.key)||dueAt(c.key)<=t);const d=cards.filter(c=>dom(c.key)).length;
     p.innerHTML=`<div class="card">${msg?`<p><b>${msg}</b></p>`:""}<b>${d} de ${cards.length}</b> dominadas ${meter(d,cards.length)}
@@ -3442,6 +3519,7 @@ flash=function(u,p){const cards=allCards().filter(c=>c.u===u);
   inicio("");};
 
 /* ---------- resumen para el panel del hub ---------- */
+/* Guarda las cifras del panel de inicio (dominadas, pendientes, mejor nota) */
 function resumen(){try{const a=allItems();const ok=a.filter(x=>dom("q:"+x.id)).length;
   const f=((S.d.final&&S.d.final.h)||[]).filter(x=>isFinite(x.nota));const best=f.length?Math.max(...f.map(x=>+x.nota)):null;
   const th=UNITS.reduce((n,u)=>n+u.theory.length,0),thok=UNITS.reduce((n,u)=>n+u.theory.filter(t=>good("t:"+u.id+"."+t.id)).length,0);
@@ -3450,13 +3528,20 @@ function resumen(){try{const a=allItems();const ok=a.filter(x=>dom("q:"+x.id)).l
   LSs("resumen-"+SUBJ,JSON.stringify({dias,next,n:a.length,ok,due:dueItems().length+dueCards().length,nuevas:newItems().length,best,ultima:f.length?f[f.length-1].nota:null,th,thok,corta:!!window.MCORTO,frac:HAY_IMP?impItems().length/Math.max(1,visAll().length):1,ts:Date.now()}));}catch(e){}}
 
 /* ---------- vistas nuevas ---------- */
+/* tick: temporizador del examen. examOn: hay un examen en curso */
 let tick=null,examOn=false;
+/* Ruta a la que volver si se navega fuera del examen */
 let examHash="#examen";
+/* Avisa antes de cerrar la página si hay un examen en curso */
 window.addEventListener("beforeunload",e=>{if(examOn){e.preventDefault();e.returnValue="";}});
+/* Porcentaje de preguntas dominadas de una unidad */
 const pctU=u=>{const it=allQ(u);return it.length?Math.round(it.filter(x=>dom("q:"+x.id)).length/it.length*100):0;};
+/* Orden de repaso: falladas primero, luego unidades más flojas, luego las más atrasadas */
 function prioridad(lista){const pu={};UNITS.forEach(u=>pu[u.id]=pctU(u));
   return lista.slice().sort((a,b)=>{const fa=S.k["q:"+a.id]<0?0:1,fb=S.k["q:"+b.id]<0?0:1;if(fa!==fb)return fa-fb;if(pu[a.u.id]!==pu[b.u.id])return pu[a.u.id]-pu[b.u.id];return dueAt("q:"+a.id)-dueAt("q:"+b.id);});}
+/* Máximo de preguntas por sesión de repaso */
 const TOPE=40;
+/* Pantalla Repaso de hoy: botones para repasar pendientes o añadir nuevas */
 function vHoy(){
   const d=prioridad(dueItems()),n=newItems();
   app.innerHTML=`<h1>Repaso de hoy</h1>
@@ -3469,10 +3554,12 @@ function vHoy(){
     <button class="btn" id="r3" ${n.length?"":"disabled"}>Solo 15 nuevas</button></div></div>
   <div class="card"><h2>Cómo funciona</h2><p>Cada pregunta que aciertas vuelve más tarde: a <b>1 día</b>, luego a <b>3</b>, <b>7</b>, <b>16</b> y <b>35 días</b>. Si fallas, vuelve <b>hoy</b> y empieza de cero. Así repasas justo antes de olvidarlo y no pierdes tiempo en lo que ya sabes.</p>
   <p class="mut">Primero salen las que fallaste y las de la unidad que menos dominas. Una pregunta cuenta como <b>dominada</b> cuando la aciertas en dos días distintos. Si aciertas de chiripa, pulsa <b>Ha sido suerte</b> y volverá pronto.</p></div>`;
+  /* Tarjetas de vocabulario pendientes: si hay, se muestra un bloque aparte */
   const dc=dueCards();
   if(dc.length){const c=$(`<div class="card"><div class="row"><div class="grow"><b>${Math.min(dc.length,30)} ${dc.length>1?"tarjetas":"tarjeta"} de conceptos para hoy</b><div class="mut">${dc.length>30?"de "+dc.length+" pendientes · ":""}Las tarjetas también vuelven a 1, 3, 7… días.</div></div><button class="btn pri" id="rc">Repasar tarjetas</button></div></div>`);
     app.querySelector(".card").after(c);c.querySelector("#rc").onclick=()=>{app.innerHTML='<h1>Tarjetas de hoy</h1><div id="fp" style="display:flex;flex-direction:column;gap:12px"></div>';window.scrollTo(0,0);running=true;
       cardRun($id("fp"),shuffle(dc).slice(0,30),(ok,n)=>{running=false;$id("fp").innerHTML=`<div class="card"><h2>${ok} de ${n} sabidas</h2><button class="btn pri" id="bk">Volver al repaso</button></div>`;$id("bk").onclick=back;},true);};}
+  /* Vuelve a Repaso de hoy al terminar */
   const back=()=>{location.hash="#hoy";vHoy();};
   $id("r1").onclick=()=>run(shuffle(d.slice(0,25)),"Repaso de hoy",back);
   $id("r2").onclick=()=>run(shuffle(d.slice(0,25).concat(shuffle(n).slice(0,10))),"Repaso + nuevas",back);
@@ -3480,10 +3567,13 @@ function vHoy(){
 }
 
 /* ---------- examen final ---------- */
+/* Respuestas que no se barajan (verdadero/falso, sí/no) */
 const FIX=["Verdadero","Falso","True","False","Sí","No"];
+/* Banco del examen final: baraja las opciones de test y guarda unidad y explicación */
 const POOL=(P.final||[]).map((q,i)=>{q=q.slice();
   if(q[0]==="m"&&!q[2].some(o=>FIX.includes(o))){const c=q[2][q[3]];const a=shuffle(q[2]);q[2]=a;q[3]=a.indexOf(c);}
   const u=q[0]==="m"?q[5]:q[4];const ex=q[0]==="m"?q[4]:q[3];return {i,q,u:u||"",ex:ex||""};});
+/* Pantalla del examen final: empezar examen, simulacro y tus intentos anteriores */
 function vExamen(){
   if(!POOL.length){app.innerHTML=`<h1>Examen final</h1><div class="card">Todavía no hay banco de preguntas para esta materia.</div>`;return;}
   const h=((S.d.final&&S.d.final.h)||[]).filter(x=>isFinite(x.nota));const bad=((S.d.final&&S.d.final.bad)||[]).filter(i=>POOL.some(p=>p.i===i));
@@ -3497,44 +3587,56 @@ function vExamen(){
   <div class="card"><h2>Simulacro rápido</h2><p>20 preguntas de práctica de todas las unidades, <b>corregidas al momento</b> con su explicación. Sirve para calentar; el examen de arriba es el que se parece al real.</p>
   <div class="row" style="margin-top:8px"><button class="btn" id="sgo">20 al azar</button><button class="btn" id="sweak">Solo las que aún no domino</button></div></div>
   ${h.length?`<div class="card"><h2>Tus intentos</h2><div class="mut">${h.slice(-8).reverse().map(x=>`${new Date(x.t*1000).toLocaleDateString("es-ES")} · <b>${(+x.nota||0).toFixed(2)}</b> / 10 (${x.ok}/${x.n})`).join("<br>")}</div></div>`:""}`;
+  /* Crea la lista del examen (mitad banco oficial, mitad práctica) y lo arranca */
   $id("xgo").onclick=()=>{const n=+$id("xn").value;const vistas=new Set((S.d.final&&S.d.final.vistas)||[]);
     const fin=shuffle(POOL).slice(0,Math.ceil(n/2));
     const pr=shuffle(allItems().filter(x=>x.q[0]!=="w"&&!x.set.text&&(!seen("q:"+x.id)||(lv()["q:"+x.id]||0)<=1))).slice(0,n-fin.length)
       .map(x=>({i:"p:"+x.id,pid:x.id,q:x.q,u:x.u.n,ex:x.q[0]==="m"?(x.q[4]||""):(x.q[3]||"")}));
     const lista=fin.concat(pr);window.__vistoPct=Math.round(fin.filter(p=>vistas.has(p.i)).length/Math.max(1,lista.length)*100);
     exam(lista,$id("xt").checked,$id("xp").checked);};
+  /* Repetir solo las preguntas que se fallaron en el último examen */
   if($id("xbad"))$id("xbad").onclick=()=>{window.__vistoPct=0;exam(POOL.filter(p=>bad.includes(p.i)),false,false);};
+  /* Todas las preguntas de práctica (sin textos ni ilustraciones) para el simulacro */
   const simAll=allItems().filter(x=>x.q[0]!=="w"&&!x.set.text);const simBack=()=>{location.hash="#examen";vExamen();};
   $id("sgo").onclick=()=>run(shuffle(simAll).slice(0,20),"Simulacro rápido",simBack);
+  /* Preguntas de práctica que aún no se dominan */
   const weak=simAll.filter(x=>!dom("q:"+x.id));if(!weak.length)$id("sweak").disabled=true;
   $id("sweak").onclick=()=>run(shuffle(weak).slice(0,20),"Simulacro · las que no domino",simBack);
 }
+/* Examen cronometrado: dibuja las preguntas y corrige al entregar */
 function exam(list,timed,pen){
   running=true;clearInterval(tick);window.scrollTo(0,0);
   // ordenar por unidad como un examen real
   list=list.slice().sort((a,b)=>a.u.localeCompare(b.u));
+  /* 60 segundos por pregunta */
   let left=list.length*60;const fin_t=Date.now()+left*1000;examOn=true;
   app.innerHTML=`${timed?`<div class="timer" id="tm" role="timer" aria-live="off"></div>`:""}<h1>Examen final · ${list.length} preguntas</h1>
   <div class="card" id="xq">${list.map((p,k)=>{const q=p.q;
     if(q[0]==="m")return `<div class="exq" data-k="${k}"><div class="mut">Pregunta ${k+1} · ${esc(p.u)}</div><div class="q"><b>${(window.codq||String)(esc(q[1]))}</b></div>${q[2].map((o,j)=>`<label><input type="radio" name="x${k}" value="${j}"> <span>${esc(o)}</span></label>`).join("")}<div class="fbx"></div></div>`;
     let g=0;return `<div class="exq" data-k="${k}"><div class="mut">Pregunta ${k+1} · ${esc(p.u)}</div><div class="q"><b>${(window.codq||String)(esc(q[1])).replace(/_{3}/g,()=>GAPSEL(q,g++))}</b></div><div class="fbx"></div></div>`;}).join("")}
   <div class="row" style="margin-top:16px"><button class="btn pri" id="xend">Entregar examen</button><button class="btn" id="xout">Salir sin entregar</button></div></div>`;
+  /* Entrega: para el reloj y corrige el examen */
   const fin=()=>{clearInterval(tick);examOn=false;running=false;grade(list,pen);};
   $id("xend").onclick=async()=>{const blank=list.filter((p,k)=>!answered(k,p)).length;if(blank&&!(await ask(`Tienes ${blank} sin contestar. ¿Entregar igualmente?`,"Entregar","Seguir contestando")))return;fin();};
   $id("xout").onclick=async()=>{if(await ask("¿Salir sin entregar? Se perderán las respuestas.","Salir","Seguir en el examen")){clearInterval(tick);examOn=false;running=false;vExamen();}};
+  /* Cuenta atrás: al llegar a 0 el examen se entrega solo */
   if(timed){const tm=$id("tm");const draw=()=>{const m=Math.floor(left/60),s=left%60;tm.textContent=`${m}:${String(s).padStart(2,"0")}`;tm.classList.toggle("low",left<120);};
     draw();tick=setInterval(()=>{left=Math.max(0,Math.round((fin_t-Date.now())/1000));draw();if(left<=0){fin();ask("Se acabó el tiempo: el examen se ha entregado y corregido.","Ver la nota");}},1000);}
 }
+/* ¿Ha contestado la pregunta k? (opción marcada o hueco escrito) */
 function answered(k,p){const box=document.querySelector(`.exq[data-k="${k}"]`);if(!box)return false;
   if(p.q[0]==="m")return !!box.querySelector("input:checked");return [...box.querySelectorAll(".gap")].some(x=>x.value.trim());}
+/* Corrige el examen: marca aciertos y fallos, calcula la nota y guarda intentos y errores */
 function grade(list,pen){
   if(!list.length){vExamen();return;}
   let ok=0,bad=0,blank=0;const byU={};const failed=[];
   list.forEach((p,k)=>{const box=document.querySelector(`.exq[data-k="${k}"]`);const q=p.q;let r;
+    /* Test: en verde la correcta y en rojo la elegida si falla */
     if(q[0]==="m"){const c=box.querySelector("input:checked");
       box.querySelectorAll("label").forEach((l,j)=>{if(j===q[3])l.classList.add("r-ok");else if(c&&+c.value===j)l.classList.add("r-bad");});
       box.querySelectorAll("input").forEach(x=>x.disabled=true);
       r=!c?0:(+c.value===q[3]?1:-1);}
+    /* Huecos: cada hueco se compara con su respuesta válida */
     else{const ins=[...box.querySelectorAll(".gap")];const any=ins.some(x=>x.value.trim());
       let all=true;ins.forEach((x,g)=>{const m=match(x.value,q[2][g]||"");x.style.borderColor=m?"var(--ok)":"var(--bad)";x.disabled=true;if(!m)all=false;});
       r=!any?0:(all?1:-1);if(r!==1)box.querySelector(".fbx").innerHTML=`<div class="mut">Respuesta: <code>${esc(q[2].map(a=>a.split("|")[0]).join(" · "))}</code></div>`;}
@@ -3542,22 +3644,27 @@ function grade(list,pen){
     const u=p.u||"—";byU[u]=byU[u]||{ok:0,n:0};byU[u].n++;
     if(p.pid)mark("q:"+p.pid,r===1);
     if(r===1){ok++;byU[u].ok++;}else{if(r===-1)bad++;else blank++;if(!p.pid)failed.push(p.i);}});
+  /* Nota sobre 10. Si los errores restan, cada fallo quita 1/3 de acierto */
   const n=list.length;let nota=(ok-(pen?bad/3:0))/n*10;nota=Math.max(0,Math.round(nota*100)/100);
   if(!S.d.final)S.d.final={ts:now(),h:[],bad:[]};
   S.d.final.h=(S.d.final.h||[]).concat([{t:now(),nota,ok,n}]).slice(-30);
+  /* Falladas: se quitan las que ahora están bien y se añaden las nuevas */
   const prevBad=new Set(S.d.final.bad||[]);list.forEach(p=>prevBad.delete(p.i));failed.forEach(i=>prevBad.add(i));
   S.d.final.bad=[...prevBad];S.d.final.vistas=[...new Set([...(S.d.final.vistas||[]),...list.filter(p=>!p.pid).map(p=>p.i)])];S.d.final.ts=now();save();
+  /* Tarjeta de resultado con la nota y el desglose por unidad */
   const res=$(`<div class="card"><div class="row"><div class="grow"><div class="nota" style="color:${nota>=5?"var(--ok)":"var(--bad)"}">${nota.toFixed(2)} / 10</div>
     <div class="mut">${ok} correctas · ${bad} incorrectas · ${blank} sin contestar${pen?" · los errores restan 1/3":""}</div>${(window.__vistoPct||0)>=30?`<div class="mut">Ojo: ya habías visto el ${window.__vistoPct} % de estas preguntas, así que la nota puede salir más alta de lo real.</div>`:""}</div>
     <button class="btn pri" id="xagain">Volver al examen</button></div>
     <h3>Por unidad</h3>${Object.entries(byU).sort().map(([u,v])=>`<div class="row"><span style="width:3.5em"><b>${esc(u)}</b></span><div class="grow">${meter(v.ok,v.n)}</div><span class="mut">${v.ok}/${v.n}</span></div>`).join("")}
     <p class="mut" style="margin-top:8px">Debajo tienes cada pregunta corregida con su explicación. Repasa la teoría de las unidades con barra más corta.</p></div>`);
+  /* Pone la tarjeta de resultado encima y quita el botón Entregar */
   const xq=$id("xq");xq.parentNode.insertBefore(res,xq);xq.querySelector(".row:last-child").remove();
   document.getElementById("xagain").onclick=()=>{location.hash="#examen";vExamen();};
   const tm=$id("tm");if(tm)tm.remove();window.scrollTo(0,0);
 }
 
 /* ---------- esquemas ---------- */
+/* Pantalla de esquemas: cada dibujo se despliega y se marca al entenderlo */
 function vEsq(){
   const E=P.esquemas||[];
   app.innerHTML=`<h1>Esquemas</h1><p class="mut">Lo que más se confunde, en un dibujo. Míralo, tápalo e intenta explicarlo en voz alta.</p>`;
@@ -3569,6 +3676,7 @@ function vEsq(){
 }
 
 /* ---------- errores típicos ---------- */
+/* Pantalla de errores típicos, agrupados, con botón para marcar cada uno como repasado */
 function vErr(){
   const E=P.errores||[];const okn=E.filter((e,i)=>good("e:"+i)).length;
   app.innerHTML=`<h1>Errores típicos</h1><div class="card"><b>${okn} de ${E.length}</b> repasados ${meter(okn,E.length)}<p class="mut">Los fallos que más se repiten en los exámenes. Léelos la noche antes del examen.</p></div>`;
@@ -3581,8 +3689,10 @@ function vErr(){
 }
 
 /* ---------- resaltado de código (estilo VS Code) en teoría, chuleta, buscador y ejemplos ---------- */
+/* Colorea el código al estilo VS Code (no se aplica en inglés) */
 (function(){
   if(SUBJ==="ingles")return;
+  /* Colorea un bloque de código una sola vez (no toca los que tienen botones) */
   const pinta=el=>{
     if(el.closest('[lang="en"]')||el.querySelector("input,select,textarea,button"))return;
     if(el.tagName!=="PRE"&&(el.closest("pre")||el.children.length))return;
@@ -3590,18 +3700,24 @@ function vErr(){
     if(!t||t.length>(el.tagName==="PRE"?200000:400)||el._hls===t)return;
     el._hls=t;el.innerHTML=HL(t);
   };
+  /* Agrupa cambios seguidos: colorea una sola vez en el siguiente frame */
   let pend=false;
   const todo=()=>{pend=false;document.querySelectorAll("pre,code").forEach(pinta);};
   const pide=()=>{if(!pend){pend=true;requestAnimationFrame(todo);}};
+  /* Vigila la página: si aparece código nuevo, lo colorea */
   new MutationObserver(pide).observe(document.body,{childList:true,subtree:true,characterData:true});
   todo();
 })();
 
 /* ---------- completa el código ---------- */
+/* Clave con la que se guarda cada ejercicio de Completa */
 const CK=(c,i)=>"c:"+(c.id||i);
+/* Migra el progreso de Completa si cambia el id de algún ejercicio */
 (function(){let ch=false;(P.completa||[]).forEach(c=>{if(c.id&&c.i0!==undefined&&("c:"+c.i0) in S.k&&!(("c:"+c.id) in S.k)){S.k["c:"+c.id]=S.k["c:"+c.i0];ch=true;}});
   (P.completa||[]).forEach(c=>{if(c.id&&c.i0!==undefined)delete S.k["c:"+c.i0];});if(ch)save();})();
+/* Nombres de los niveles de dificultad (1 fácil, 3 como en el examen) */
 const NIV=["","Nivel 1 · Básico","Nivel 2 · Medio","Nivel 3 · Como en el examen"];
+/* Pantalla Completa el código: ejercicios agrupados por nivel, con huecos para rellenar */
 function vComp(){
   const C=P.completa||[];const okn=C.filter((c,i)=>good(CK(c,i))).length;let nv=-1;const primera=C.findIndex((c,i)=>!good(CK(c,i)));
   app.innerHTML=`<h1>Completa el código</h1><div class="card"><b>${okn} de ${C.length}</b> completados ${meter(okn,C.length)}<p class="mut">Código de examen con las líneas clave borradas. Escribe lo que falta (sin mirar) y pulsa Comprobar. Es la mejor práctica para el examen en ordenador.</p>${C.some(c=>c.n)?'<p class="mut">Van de <b>fácil a difícil</b>: empieza por el nivel 1 y sube cuando lo tengas.</p>':""}</div>`;
@@ -3614,46 +3730,68 @@ function vComp(){
     const d=$(`<details class="th" ${i===(primera<0?0:primera)?"open":""}><summary>${esc(c.t)}${c.u?` <span class="mut">· ${esc(c.u)}</span>`:""}${good(key)?'<span class="done">Hecho</span>':""}</summary><div class="in">${c.ins?`<p style="margin:0 0 10px"><b>Enunciado.</b> ${esc(c.ins)}</p>`:""}<pre class="cz">${html}</pre>
       <div class="row"><button class="btn pri sm" data-a="ck">Comprobar</button><button class="btn sm" data-a="sol">Ver solución</button><button class="btn sm" data-a="rs">Borrar</button></div><div class="fbc" role="status" aria-live="polite"></div></div></details>`);
     const ins=[...d.querySelectorAll("pre.cz select,pre.cz input")];
-    const exact=v=>v.trim().replace(/\s+/g," ");
-    const okv=(v,a)=>a.split("|").some(x=>exact(x)===exact(v));
+    /* Compara ignorando espacios sobrantes */
+const exact=v=>v.trim().replace(/\s+/g," ");
+    /* Vale si coincide con alguna respuesta admitida (separadas por |) */
+const okv=(v,a)=>a.split("|").some(x=>exact(x)===exact(v));
+    /* Botón Comprobar: marca cada hueco en verde o rojo y guarda si está completo */
     d.querySelector('[data-a="ck"]').onclick=()=>{let all=true;ins.forEach((x,k)=>{const r=okv(x.value,ans[k]);x.classList.toggle("ok",r);x.classList.toggle("bad",!r);x.setAttribute("aria-invalid",String(!r));if(!r)all=false;});
       mark(key,all);d.querySelector(".fbc").innerHTML=`<div class="fb ${all?"ok":"bad"}"><b>${all?"¡Todo correcto!":"Revisa los huecos en rojo"}</b>${c.why?"<br>"+esc(c.why):""}</div>`;};
+    /* Ver solución: rellena los huecos con la respuesta (no cuenta como hecho) */
     d.querySelector('[data-a="sol"]').onclick=()=>{ins.forEach((x,k)=>{x.value=ans[k].split("|")[0];x.classList.remove("ok","bad");});mark(key,false);};
+    /* Borrar: vacía los huecos y el resultado */
     d.querySelector('[data-a="rs"]').onclick=()=>{ins.forEach(x=>{x.value="";x.style.width="6ch";x.classList.remove("ok","bad");x.removeAttribute("aria-invalid");});d.querySelector(".fbc").innerHTML="";if(good(key))mark(key,false);};
+    /* Enter salta al siguiente hueco; el hueco se ensancha según lo escrito */
     ins.forEach((x,k)=>{x.onkeydown=e=>{if(e.key==="Enter"&&x.tagName==="INPUT"){e.preventDefault();(ins[k+1]||x).focus();}};if(x.tagName==="INPUT")x.oninput=()=>{x.style.width=Math.max(6,x.value.length+2)+"ch";};});
     app.appendChild(d);});
 }
 
 /* mapa pregunta -> bloque de teoría (por palabras compartidas) */
+/* Palabras de 4 letras o más de un texto, en minúsculas (para relacionar preguntas y teoría) */
 const pal=s=>new Set((String(s).toLowerCase().replace(/<[^>]+>/g," ").match(/[a-záéíóúñü_$][a-záéíóúñü0-9_$]{3,}/g)||[]));
+/* THMAP: cada práctica -> bloque de teoría más parecido. SETS_TH: lo inverso */
 const THMAP={},SETS_TH={};
 UNITS.forEach(u=>{const ths=u.theory.map(t=>({id:t.id,w:pal(t.h+" "+t.html)}));
   u.sets.forEach(s=>{const w=pal(s.name+" "+s.qs.map(q=>q[1]+" "+(Array.isArray(q[2])?q[2].join(" "):"")).join(" "));let best=null,bs=0;
     ths.forEach(t=>{let c=0;w.forEach(x=>{if(t.w.has(x))c++;});if(c>bs){bs=c;best=t.id;}});
     if(best){THMAP[u.id+"."+s.id]=best;(SETS_TH[u.id+"."+best]=SETS_TH[u.id+"."+best]||[]).push(s.id);}});});
+/* Devuelve el bloque de teoría relacionado con una pregunta */
 window.THQ=it=>THMAP[it.u.id+"."+it.set.id]||"";
+/* Botón "Ha sido suerte": la pregunta vuelve a repasarse hoy */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-suerte]");if(!b)return;const sg=b.parentNode.querySelector("[data-seguro]");if(sg)sg.remove();mark(b.dataset.suerte,false);b.replaceWith(document.createTextNode("Vale: la repasarás hoy otra vez."));});
+/* Botón "Seguro": si ya la aciertas, cuenta como dominada */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-seguro]");if(!b)return;const k=b.dataset.seguro;if(!good(k))return;lv()[k]=2;S.d.srs.ts=now();save();
   const su=b.parentNode.querySelector("[data-suerte]");if(su)su.remove();b.replaceWith(document.createTextNode("Perfecto: ya cuenta como dominada. Volverá en 3 días para comprobarlo."));});
+/* Bloque de teoría que hay que abrir al llegar desde un enlace (#unidad/tema) */
 let abrirTh=null;
+/* Envoltura de unit(): añade a cada unidad sus botones de comprobación y práctica mixta */
 const _unit=unit;
 unit=function(u){_unit(u);const t=tab[u.id]||"teoria";const pane=document.getElementById("pane");if(!pane)return;
   if(t==="teoria"){const ds=[...pane.querySelectorAll("details.th")];
     u.theory.forEach((th,i)=>{const d=ds[i];if(!d)return;const sets=SETS_TH[u.id+"."+th.id]||[];
+      /* Preguntas relacionadas con este bloque de teoría */
       let items=u.sets.filter(s=>sets.includes(s.id)).flatMap(s=>s.qs.map((q,k)=>({id:u.id+"."+s.id+"."+k,q,set:s,u}))).filter(x=>x.q[0]!=="w"&&!x.set.text&&!x.q.oc&&(!window.MCORTO||x.q.imp));
+      /* Botón Comprueba lo leído: 3 preguntas al azar; si aciertas 2, el bloque queda repasado */
       if(!items.length)return;const row=$(`<div class="row" style="margin-top:8px"><button class="btn sm pri">Comprueba lo leído (3 preguntas)</button><span class="mut">Si aciertas 2 de 3 se marca como repasado.</span></div>`);
       row.querySelector("button").onclick=()=>{const tres=shuffle(items).slice(0,3);const t0=now();run(tres,"Comprobación · "+th.h,()=>{const bien=tres.filter(x=>S.k["q:"+x.id]>=t0).length;if(bien>=Math.min(2,tres.length))mark("t:"+u.id+"."+th.id,true);location.hash="#"+u.id;tab[u.id]="teoria";unit(u);});};
       const inn=d.querySelector(".in");if(inn)inn.appendChild(row);});
+    /* Si venimos de un enlace, abre ese bloque y lo lleva a la vista */
     if(abrirTh){const i=u.theory.findIndex(x=>x.id===abrirTh);abrirTh=null;if(i>=0&&ds[i]){ds.forEach((x,j)=>x.open=j===i);setTimeout(()=>{ds[i].scrollIntoView({block:"start"});window.scrollBy(0,-80);},30);}}}
+  /* Pestaña Práctica de la unidad: tarjeta de práctica mixta */
   else if(t==="practica"){const prev=UNITS.slice(0,UNITS.indexOf(u));
+    /* propia: preguntas de esta unidad no dominadas. otras: de unidades anteriores que toca repasar */
     const propia=allQ(u).filter(x=>x.q[0]!=="w"&&!dom("q:"+x.id));const otras=prev.flatMap(allQ).filter(x=>x.q[0]!=="w"&&dueAt("q:"+x.id)<=now());
     const r=$(`<div class="card" style="border-color:var(--acc)"><div class="row"><div class="grow"><b>Práctica mixta</b><div class="mut">15 preguntas: la mayoría de esta unidad y algunas de unidades anteriores que toca repasar. Mezclar temas cuesta un poco más y se recuerda mejor.</div></div><button class="btn pri">Empezar mixta</button></div></div>`);
     r.querySelector("button").onclick=()=>run(shuffle(shuffle(propia).slice(0,otras.length?11:15).concat(shuffle(otras).slice(0,4))),u.n+" · práctica mixta",()=>{location.hash="#"+u.id;unit(u);});
     pane.prepend(r);}};
+/* Bloque "Ejercicios de examen resueltos" de la chuleta */
 const EXG=typeof CHULETA!=="undefined"?CHULETA.find(g=>/Ejercicios de examen resueltos/.test(g.h)):null;
+/* Ejercicios de examen agrupados: enunciado y ficheros de solución */
 const EXS=[];if(EXG){EXG.items.forEach(([t,c])=>{const m2=t.match(/^(E\d+ · [^—]+?) — (.+)$/);if(!m2)return;let e=EXS.find(x=>x.n===m2[1]);if(!e){e={n:m2[1],enun:"",files:[]};EXS.push(e);}if(/ENUNCIADO/.test(m2[2]))e.enun=c;else e.files.push([m2[2],c]);});}
+/* Pantalla Examen práctico: enunciado, cronómetro de 25 min, lista de comprobación y solución */
 function vPract(){
   app.innerHTML=`<h1>Examen práctico</h1><div class="card"><p>Así se practica para el examen en ordenador: <b>lee el enunciado, cierra la chuleta y resuélvelo tú</b> en VS Code con el cronómetro. Solo al terminar compara con la solución y marca la lista de comprobación.</p><p class="mut">Es normal atascarse: intentarlo antes de ver la solución es lo que hace que se te quede.</p></div>`;
+  /* Un bloque por ejercicio. Las "Claves" del enunciado se usan como lista de comprobación */
   EXS.forEach((e,i)=>{const key="x:"+e.n;const claves=(e.enun.match(/(Claves?[^:]*:)([\s\S]*?)(\n\n|$)/)||[])[2]||"";
     const checks=claves.split(/[;,\n]+/).map(x=>x.trim().replace(/^[-*·]\s*/,"")).filter(x=>x.length>3).slice(0,10);
     const d=$(`<details class="th"><summary>${esc(e.n)}${good(key)?'<span class="done">Resuelto</span>':""}</summary><div class="in"><pre class="model"></pre>
@@ -3661,13 +3799,17 @@ function vPract(){
       ${checks.length?`<h3>Lista de comprobación</h3>${checks.map((c2,j)=>`<label style="display:flex;gap:8px;margin:4px 0"><input type="checkbox" data-c="${j}"> <span>${esc(c2)}</span></label>`).join("")}`:""}
       <div class="row" style="margin-top:8px"><button class="btn sm" data-a="sol">Ver la solución</button><button class="btn sm" data-a="ok">Lo he resuelto</button></div><div data-a="files"></div></div></details>`);
     d.querySelector("pre").textContent=e.enun;let t0=null,iv=null;
+    /* Empezar: cronómetro de 25 minutos */
     d.querySelector('[data-a="go"]').onclick=()=>{t0=Date.now();clearInterval(iv);(window.__piv=window.__piv||[]).push(iv=setInterval(()=>{const s=Math.max(0,1500-Math.round((Date.now()-t0)/1000));d.querySelector('[data-a="tm"]').textContent="Quedan "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(!s)clearInterval(iv);},1000));};
+    /* Ver la solución: pide intentarlo al menos 2 minutos antes; luego muestra los ficheros */
     d.querySelector('[data-a="sol"]').onclick=async()=>{if(!t0||Date.now()-t0<120000){if(!(await ask("¿Seguro? Inténtalo al menos 2 minutos más: el esfuerzo de recordar es lo que te prepara para el examen.","Ver la solución","Lo intento un poco más")))return;}
       const box=d.querySelector('[data-a="files"]');box.innerHTML="";e.files.forEach(([n,c2])=>{const f=$(`<div><h3>${esc(n)}</h3><pre class="model"></pre></div>`);f.querySelector("pre").textContent=c2;box.appendChild(f);});};
+    /* Marca el ejercicio como resuelto */
     d.querySelector('[data-a="ok"]').onclick=()=>{mark(key,true);clearInterval(iv);vPract();};
     app.appendChild(d);});
 }
 /* ---------- versión corta ---------- */
+/* Pantalla de la versión corta: activarla y practicar las imprescindibles por unidad */
 function vCorta(){
   const all=visAll().length,imp=impItems(),on=!!window.MCORTO;const di=imp.filter(x=>dom("q:"+x.id)).length;
   app.innerHTML=`<h1>Versión corta de estudio</h1>
@@ -3678,20 +3820,24 @@ function vCorta(){
   <div class="row" style="margin-top:10px"><button class="btn pri" id="ct">${on?"Volver a la versión completa":"Activar versión corta"}</button>${P.rapido?'<a class="btn" href="#rapido">Repaso rápido completo</a>':""}</div></div>
   <div class="card"><h2>Imprescindibles por unidad</h2>${UNITS.map(u=>{const it=imp.filter(x=>x.u===u);const d=it.filter(x=>dom("q:"+x.id)).length;
     return `<div class="row" style="margin:8px 0;flex-wrap:wrap"><div class="grow" style="min-width:180px"><b>${esc(u.n)}</b> · ${esc(u.title)}<div style="margin-top:4px">${meter(d,it.length)}</div></div><span class="mut">${d}/${it.length}</span><button class="btn sm" data-u="${u.id}" ${it.length?"":"disabled"}>Practicar</button></div>`;}).join("")}</div>`;
+  /* Activa o desactiva la versión corta y refresca la pantalla */
   $id("ct").onclick=()=>{window.MCORTO=!on;LSs("corto-"+SUBJ,window.MCORTO?"1":"0");resumen();vCorta();};
   app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const u=UNITS.find(x=>x.id===b.dataset.u);const it=imp.filter(x=>x.u===u);const pend=it.filter(x=>!dom("q:"+x.id));
     run(shuffle(pend.length?pend:it).slice(0,20),u.n+" · imprescindibles",()=>{location.hash="#corta";vCorta();});});
 }
 /* ---------- repaso rápido completo (el día antes del examen) ---------- */
+/* Pantalla del repaso rápido del día antes: secciones para leer y test final */
 function vRapido(){
   const R=P.rapido;const leidas=R.secs.filter((s,i)=>good("r:"+i)).length;const prim=Math.max(0,R.secs.findIndex((s,i)=>!good("r:"+i)));
   app.innerHTML=`<h1>${esc(R.t)}</h1>
   <div class="plan"><div class="grow"><span class="mut">Plan para el día antes del examen</span><b>1. Lee este repaso (unos ${R.min} min) · 2. Test de imprescindibles · 3. Un examen final cronometrado · 4. Repasa lo que falles</b></div></div>
   <div class="card"><b>${leidas} de ${R.secs.length}</b> secciones leídas ${meter(leidas,R.secs.length)}</div>`;
+  /* Redibuja manteniendo abiertas las secciones que ya lo estaban */
   const draw=()=>{const o=[...app.querySelectorAll("details.rap")].map(x=>x.open);vRapido();[...app.querySelectorAll("details.rap")].forEach((x,j)=>x.open=o[j]);};
   R.secs.forEach((s,i)=>{const key="r:"+i;
     const d=$(`<details class="th rap" ${i===prim?"open":""}><summary>${esc(s.h)}${good(key)?'<span class="done">Leído</span>':""}</summary><div class="in">${s.html.split("<h3").join("<h2").split("</h3>").join("</h2>")}<div class="row" style="margin-top:10px"><button class="btn sm">${good(key)?"Quitar marca":"Leído"}</button></div></div></details>`);
     d.querySelector("button").onclick=()=>{mark(key,!good(key));draw();};app.appendChild(d);});
+  /* Base del test: imprescindibles o, si no hay, todas las preguntas */
   const imp=impItems().filter(x=>!x.set.text);const base=imp.length?imp:allItems().filter(x=>x.q[0]!=="w"&&!x.set.text);
   const flojas=base.filter(x=>!dom("q:"+x.id));
   app.appendChild($(`<div class="card"><h2>Ahora ponte a prueba</h2><p class="mut">Preguntas imprescindibles de todo el temario, corregidas al momento con su explicación.</p>
@@ -3701,7 +3847,9 @@ function vRapido(){
   $id("rf").onclick=()=>run(shuffle(flojas).slice(0,40),"Imprescindibles que no domino",back);
 }
 /* ---------- buscador de código: recetas, programas completos, chuleta, ejercicios de examen y Completa ---------- */
+/* Normaliza texto para buscar: minúsculas, sin tildes ni signos */
 const nrm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9$#_.\-]+/g," ").trim();
+/* Grupos de sinónimos (agregar = añadir = crear...) para que la búsqueda encuentre lo mismo */
 const SIN=[["agregar","anadir","crear","insertar","meter","poner","nuevo","nueva","generar","append","add","alta"],["seleccionar","obtener","coger","leer","recoger","capturar","acceder","elegir","select","get","query"],["borrar","eliminar","quitar","remover","suprimir","limpiar","delete","remove","baja"],
  ["cambiar","modificar","editar","actualizar","update","set"],["mostrar","ver","imprimir","pintar","listar","ensenar","visualizar","show","echo","print","consultar"],["ocultar","esconder","hide"],["validar","comprobar","verificar","chequear","validacion","valid","filtrar","sanear"],
  ["rellenar","llenar","completar","autocompletar","precargar"],["boton","button","btn"],["formulario","form","campo","campos","input"],["texto","text","cadena","string","contenido"],["guardar","almacenar","persistir","save","store"],["enviar","submit","mandar","post"],
@@ -3710,14 +3858,18 @@ const SIN=[["agregar","anadir","crear","insertar","meter","poner","nuevo","nueva
  ["carpeta","directorio","dir","ruta","path"],["proteger","restringir","limitar","acceso","auth","autenticacion","seguridad"],["recorrer","iterar","bucle","for","foreach","while"],["ordenar","sort"],["buscar","search","find","encontrar"],["array","arreglo","vector","lista"],
  ["clase","class","objeto","poo","herencia","extends"],["temporizador","timer","settimeout","setinterval","intervalo"],["fecha","date","hora"],["peticion","fetch","ajax","api","json"],["cookie","cookies"],["estilo","css","style","color","clase"],["imagen","img","foto"],
  ["enlace","link","a","href"],["web","sitio","pagina","virtualhost","vhost"],["https","ssl","tls","certificado"],["redirigir","redireccion","redirect"],["log","logs","registro","registros"],["desplegar","despliegue","deploy","war"],["arrancar","levantar","iniciar","run","start","ejecutar"]];
+/* Mapa de cada palabra a todo su grupo de sinónimos */
 const SINMAP={};SIN.forEach(g=>g.forEach(w=>{(SINMAP[w]=SINMAP[w]||new Set());g.forEach(x=>SINMAP[w].add(x));}));
+/* Índice de búsqueda: se construye la primera vez que se usa */
 let IDX=null;
+/* Construye el índice con recetas, chuleta, ejercicios de examen y Completa */
 function idxCodigo(){if(IDX)return IDX;IDX=[];
   (P.recetas||[]).forEach(r=>IDX.push({k:r.tipo==="completo"?"completo":"corto",t:r.t,u:r.u||"",expl:r.expl||"",tags:r.tags||"",files:r.files||[["",r.code||""]]}));
   if(typeof CHULETA!=="undefined")CHULETA.forEach(g=>{if(/Ejercicios de examen resueltos/.test(g.h))return;g.items.forEach(([t,c])=>IDX.push({k:"chuleta",t,u:"",expl:g.h,tags:g.h,files:[["",c]]}));});
   EXS.forEach(e=>IDX.push({k:"examen",t:e.n,u:"",expl:e.enun.split("\n").slice(0,3).join(" "),tags:e.enun,files:e.files.concat([["Enunciado",e.enun]])}));
   (P.completa||[]).forEach(c=>IDX.push({k:"completa",t:c.t,u:c.u||"",expl:c.why||"",tags:"",files:[["",c.code.replace(/\[\[(.+?)\]\]/g,(m,a)=>a.split("|")[0])]]}));
   IDX.forEach(x=>{x.nt=nrm(x.t);x.ng=nrm(x.tags+" "+x.expl);x.nc=nrm(x.files.map(f=>f[1]).join(" "));});return IDX;}
+/* Busca por palabras: puntúa más si coinciden en el título, luego en la explicación y luego en el código */
 function buscaCodigo(q,tipo){const toks=nrm(q).split(" ").filter(w=>w.length>1);const I=idxCodigo().filter(x=>!tipo||x.k===tipo||(tipo==="corto"&&x.k==="chuleta"));
   if(!toks.length)return I.filter(x=>x.k==="completo"||x.k==="examen");
   const has=(txt,w)=>(" "+txt+" ").includes(" "+w)||(w.length>=4&&txt.includes(w));
@@ -3725,8 +3877,11 @@ function buscaCodigo(q,tipo){const toks=nrm(q).split(" ").filter(w=>w.length>1);
       g.forEach(v=>{if(has(x.nt,v))best=Math.max(best,v===w?6:5);else if(has(x.ng,v))best=Math.max(best,v===w?4:3);else if(has(x.nc,v))best=Math.max(best,v===w?2:1);});
       if(best){hit++;s+=best;}});
     return {x,s:hit*10+s+(x.k==="completo"&&hit===toks.length?2:0)};}).filter(r=>r.s>0&&r.s>=(toks.length>1?Math.min(toks.length,2)*10:10)).sort((a,b)=>b.s-a.s).map(r=>r.x);}
+/* Nombre que se muestra para cada tipo de resultado */
 const KLBL={corto:"Ejemplo corto",completo:"Programa completo",chuleta:"Chuleta",examen:"Ejercicio de examen resuelto",completa:"Solución de Completa"};
+/* Pantalla del buscador de código: escribe lo que necesitas y copia el ejemplo */
 function vCodigo(){
+  /* Ejemplos de búsqueda propuestos según la materia */
   const ej=SUBJ==="cliente"?["agregar botón","seleccionar texto","rellenar formulario","validar email","localStorage","fetch json","evento click","crear tabla"]:SUBJ==="servidor"?["recoger formulario","conectar base de datos","insertar registro","login sesión","subir fichero","cookie","clase herencia","crud laravel"]:SUBJ==="despliegue"?["crear virtualhost","proteger carpeta","https","docker apache","desplegar war","usuario ftp","ver logs","redirigir"]:["flex","grid","formulario accesible","media query"];
   const prev=(()=>{try{return sessionStorage.getItem("busca-"+SUBJ)||"";}catch(e){return "";}})();
   app.innerHTML=`<h1>Buscador de código</h1>
@@ -3735,6 +3890,7 @@ function vCodigo(){
   <div class="mut" style="margin-top:8px">Prueba: ${ej.map(x=>`<a href="#codigo" data-ej="${esc(x)}">${esc(x)}</a>`).join(" · ")}</div></div>
   <div id="br" aria-live="polite"></div>`;
   let tipo="";const bq=$id("bq"),br=$id("br");
+  /* Pinta los resultados según lo escrito y el tipo elegido */
   const pinta=()=>{const q=bq.value;try{sessionStorage.setItem("busca-"+SUBJ,q);}catch(e){}const R=buscaCodigo(q,tipo).slice(0,40);
     br.innerHTML=`<p class="mut">${q.trim()?R.length+" resultado"+(R.length===1?"":"s"):"Programas completos y ejercicios de examen (escribe arriba para buscar):"}</p>`;
     if(!R.length)br.insertAdjacentHTML("beforeend",`<div class="card">No hay resultados. Prueba con otra palabra (por ejemplo, el nombre de la función o del comando) o mira la Chuleta.</div>`);
@@ -3743,17 +3899,21 @@ function vCodigo(){
         b.querySelector("pre").textContent=code;b.querySelector("button").onclick=e=>copyText(e.currentTarget,code,"Copiar");inn.appendChild(b);});
       br.appendChild(c);});
     const f=br.querySelector("details");if(f&&q.trim())f.open=true;};
+  /* Espera 180 ms tras teclear antes de buscar */
   let tm=null;bq.oninput=()=>{clearTimeout(tm);tm=setTimeout(pinta,180);};
   app.querySelectorAll("#bt button").forEach(b=>b.onclick=()=>{tipo=b.dataset.k;app.querySelectorAll("#bt button").forEach(x=>x.classList.toggle("pri",x===b));pinta();});
   app.querySelectorAll("[data-ej]").forEach(a=>a.onclick=e=>{e.preventDefault();bq.value=a.dataset.ej;pinta();bq.focus();});
   pinta();if(window.matchMedia("(min-width:980px)").matches)bq.focus();
 }
+/* Pantallas de esta materia: nombre de la ruta -> función que la dibuja */
 const MY={hoy:vHoy,examen:vExamen,esquemas:vEsq,errores:vErr};
+/* Solo se añaden las pantallas que tengan contenido */
 if((P.recetas||[]).length||(typeof CHULETA!=="undefined"&&CHULETA.length))MY.codigo=vCodigo;
 if(HAY_IMP)MY.corta=vCorta;
 if(P.rapido&&P.rapido.secs&&P.rapido.secs.length)MY.rapido=vRapido;
 if(EXS.length)MY.practico=vPract;
 if((P.completa||[]).length)MY.completa=vComp;
+/* Entradas nuevas que se añaden al menú */
 const add=[];
 if(MY.codigo)add.push(["codigo","Buscador de código"]);
 if(MY.rapido)add.push(["rapido","Repaso rápido completo"]);
@@ -3762,25 +3922,35 @@ add.push(["hoy","Repaso de hoy"]);
 if(MY.completa)add.push(["completa","Completa"]);
 if(MY.practico)add.push(["practico","Examen práctico"]);
 add.push(["esquemas","Esquemas"],["errores","Errores"]);
+/* Inserta las entradas nuevas antes de las demás del menú */
 const ui=NAV.findIndex(n=>n[0]!=="inicio"&&!/^u\d+$/.test(n[0]));
 NAV.splice(ui<0?NAV.length:ui,0,...add);
+/* Quita el simulacro antiguo del menú */
 {const si=NAV.findIndex(n=>n[0]==="simulacro");if(si>=0)NAV.splice(si,1);}
 NAV.push(["examen","Examen final"]);
+/* Envoltura del enrutador: decide qué pantalla mostrar según el #hash de la URL */
 const _route=route;
 route=function(){
+  /* #unidad/tema: abre ese bloque de teoría */
   const mm=(location.hash||"").match(/^#(u\d+)\/(.+)$/);
   if(mm&&!examOn){const u=UNITS.find(x=>x.id===mm[1]);if(u){abrirTh=mm[2];tab[u.id]="teoria";history.replaceState(null,"","#"+u.id);}}
+  /* Con examen en curso, pide confirmación antes de salir de él */
   if(examOn){const h=location.hash||"#inicio";if(h===examHash)return;history.replaceState(null,"",examHash);
     ask("¿Abandonar el examen? Se perderán las respuestas.","Abandonar","Seguir en el examen").then(ok=>{if(ok){examOn=false;clearInterval(tick);running=false;history.replaceState(null,"",h);route();}});return;}
+  /* Limpia menús y temporizadores antes de dibujar la pantalla nueva */
   closeSheet();(window.__piv||[]).forEach(clearInterval);window.__piv=[];
   clearInterval(tick);shadow=Object.assign({},S.k);if(location.hash==="#simulacro")history.replaceState(null,"","#examen");const h=(location.hash||"").slice(1);
+  /* Pantalla de esta materia: se dibuja aquí; si no, lo hace la función original */
   if(MY[h]){running=false;nav(h);window.scrollTo(0,0);MY[h]();}else _route();
+  /* Muestra el aviso de versión corta (salvo en la propia pantalla corta) */
   modoC.hidden=!(window.MCORTO&&h!=="corta");
   resumen();};
+/* Aviso "Versión corta activada", encima del contenido */
 const modoC=document.createElement("div");modoC.className="modo-c";modoC.hidden=true;modoC.innerHTML='Versión corta activada: solo preguntas imprescindibles · <a href="#corta">cambiar</a>';app.before(modoC);
 
 
 /* ---------- menú: lateral en PC, barra inferior tipo app en móvil ---------- */
+/* Iconos del menú (trazos SVG) */
 const IC={
  inicio:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
  unidad:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',
@@ -3799,13 +3969,21 @@ const IC={
  examen:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 13l2 2 4-4"/>',
  mas:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
  temas:'<path d="M4 6h16M4 12h16M4 18h10"/>'};
+/* Devuelve el SVG del icono (o uno genérico si no existe) */
 const ico=k=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||IC.unidad}</svg>`;
+/* Nombre visible de cada pantalla */
 const LBL={};NAV.forEach(([h,t])=>LBL[h]=t);
+/* ¿Existe esta pantalla en el menú? */
 const has=h=>NAV.some(n=>n[0]===h);
+/* Ids de las unidades */
 const UN=UNITS.map(u=>u.id);
+/* Grupos del menú lateral: Estudiar, Practicar y Repasar */
 const GR=[["Estudiar",["inicio",...["codigo","rapido","corta"].filter(has),...UN]],["Practicar",["hoy","completa","practico","examen"].filter(has)],["Repasar",["esquemas","errores","chuleta","respuestas","writing"].filter(has)]];
+/* Nombre de una unidad para el menú (número y título) */
 const uname=id=>{const u=UNITS.find(x=>x.id===id);return u?`<span class="un">${esc(u.n)}</span>${esc(u.title)}`:esc(LBL[id]||id);};
+/* Marca de la cabecera, para copiarla al menú lateral */
 const brandEl=document.querySelector(".brand");
+/* Estilos del menú: lateral en PC, barra inferior y hoja deslizante en móvil */
 const st2=document.createElement("style");
 st2.textContent=`
 #nav{display:none!important}
@@ -3855,59 +4033,91 @@ st2.textContent=`
   .sheet .list a.on{color:var(--acc)}
 }`;
 document.head.appendChild(st2);
+/* Elementos del menú: lateral (PC), barra inferior (móvil), fondo y hoja deslizante */
 const side=document.createElement("nav");side.className="sidenav";side.setAttribute("aria-label","Menú");
 const tbar=document.createElement("nav");tbar.className="tabbar";tbar.setAttribute("aria-label","Menú principal");
 const sbg=document.createElement("div");sbg.className="sheet-bg";
 const sheet=document.createElement("div");sheet.className="sheet";sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");sheet.setAttribute("aria-labelledby","sh-t");sheet.inert=true;let opener=null;
 document.body.append(side,tbar,sbg,sheet);
 const closeSheet=()=>{if(!sheet.classList.contains("open"))return;sheet.classList.remove("open");sbg.classList.remove("open");sheet.inert=true;document.body.style.overflow="";if(opener){opener.setAttribute("aria-expanded","false");if(document.body.contains(opener))opener.focus();}};
+/* Mantiene el foco dentro de la hoja abierta (accesibilidad) */
 sheet.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=[...sheet.querySelectorAll("a,button")];if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}});
+/* Cierra la hoja al pulsar fuera de ella o Escape */
 sbg.onclick=closeSheet;document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
+/* Abre la hoja de Temas o de Más */
 const openSheet=kind=>{
   if(kind==="temas")sheet.innerHTML=`<div class="grab"></div><h3 id="sh-t">Unidades</h3><div class="list">${UN.map(id=>`<a href="#${id}" class="${cur===id?"on":""}">${uname(id)}</a>`).join("")}</div>`;
   else{const it=["codigo","rapido","corta","completa","practico","esquemas","errores","chuleta","respuestas","writing"].filter(has);
     sheet.innerHTML=`<div class="grab"></div><h3 id="sh-t">Más</h3><div class="grid">${it.map(h=>`<a href="#${h}" class="${cur===h?"on":""}">${ico(h)}<span>${esc(LBL[h])}</span></a>`).join("")}</div>`;}
   sheet.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeSheet));
   sheet.inert=false;sheet.classList.add("open");sbg.classList.add("open");document.body.style.overflow="hidden";opener=tbar.querySelector(`[data-s="${kind}"]`);if(opener)opener.setAttribute("aria-expanded","true");const f=sheet.querySelector("a");if(f)f.focus();};
+/* Pantalla actual: se marca en el menú */
 let cur="inicio";
+/* Dibuja el menú lateral y la barra inferior con la pantalla actual marcada */
 const drawMenus=()=>{
+  /* Coloca el indicador de sincronización en el lateral (PC) o en la cabecera (móvil) */
   {const sy=document.getElementById("sync");if(sy&&side.contains(sy)){const hb=document.querySelector("header .bar");if(hb)hb.appendChild(sy);}}
+  /* Contenido del menú lateral: marca, grupos de enlaces y pie */
   side.innerHTML=`<div class="sb-brand">${brandEl?brandEl.innerHTML.replace(/<small>/,"<small>"):""}</div><div class="sb-sync-slot"></div>`+
     GR.map(([g,items])=>`<div class="sb-g">${g}</div>`+items.map(h=>`<a href="#${h}" class="${cur===h?"on":""}" ${cur===h?'aria-current="page"':""}>${ico(UN.includes(h)?"unidad":h)}<span class="lbl">${UN.includes(h)?uname(h):esc(LBL[h]||h)}</span></a>`).join("")).join("")+
     `<div class="sb-tema"></div><div class="sb-foot">Material de estudio de 2º DAW · <a href="https://github.com/cristianvianey-es" target="_blank" rel="noopener">Cristian Cáceres Labrador</a></div>`;
   const st=side.querySelector(".sb-tema");if(st){st.style.cssText="padding:12px 10px 0";st.appendChild(botonTema());}
   const bar=document.querySelector("header .bar");if(bar&&!bar.querySelector(".tema"))bar.appendChild(botonTema(true));
+  /* Lupa (buscador de código) en la cabecera */
   if(bar&&MY.codigo&&!bar.querySelector(".lupa")){const a=document.createElement("a");a.href="#codigo";a.className="tema ico lupa";a.setAttribute("aria-label","Buscador de código");a.title="Buscador de código";a.innerHTML=ico("codigo");bar.insertBefore(a,bar.querySelector(".tema"));}
   const sync=document.getElementById("sync");if(sync&&window.matchMedia("(min-width:980px)").matches){sync.classList.add("sb-sync");side.querySelector(".sb-sync-slot").replaceWith(sync);}
   else if(sync&&!document.querySelector("header .bar #sync")){const bar=document.querySelector("header .bar");if(bar){sync.classList.remove("sb-sync");bar.appendChild(sync);}}
+  /* Pantallas que van dentro del botón Más de la barra inferior */
   const inMore=["codigo","rapido","corta","completa","practico","esquemas","errores","chuleta","respuestas","writing"].includes(cur);
   tbar.innerHTML=[["inicio","Inicio","inicio"],["temas","Temas","temas"],["hoy","Repaso","hoy"],["examen","Examen","examen"],["mas","Más","mas"]].map(([h,t,ic])=>{
     const on=h==="temas"?UN.includes(cur):h==="mas"?inMore:cur===h;
     return h==="temas"||h==="mas"?`<button type="button" data-s="${h}" class="${on?"on":""}" aria-haspopup="dialog" aria-expanded="false">${ico(ic)}<span>${t}</span></button>`:`<a href="#${h}" class="${on?"on":""}" ${on?'aria-current="page"':""}>${ico(ic)}<span>${t}</span></a>`;}).join("");
   tbar.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>openSheet(b.dataset.s));
 };
+/* Envoltura de nav(): guarda la pantalla actual y redibuja el menú */
 const _nav=nav;
 nav=function(c){cur=c||"inicio";_nav(c);drawMenus();};
+/* Al cambiar entre PC y móvil, cierra la hoja y redibuja el menú */
 {const mq=window.matchMedia("(min-width:980px)");const f=()=>{closeSheet();drawMenus();};if(mq.addEventListener)mq.addEventListener("change",f);else if(mq.addListener)mq.addListener(f);}
 
+/* Conectores en inglés que se cuentan en la redacción */
 const CONECT=/\b(however|moreover|furthermore|firstly|secondly|finally|in addition|therefore|although|because|as a result|for example|on the other hand|in conclusion)\b/gi;
+/* Oculta el modelo de respuesta hasta escribir un mínimo de palabras; en inglés añade la rúbrica */
 function ocultarModelos(min,esIngles){document.querySelectorAll("main details.th").forEach((d,i)=>{const pre=d.querySelector("pre.model");const ta=d.querySelector("textarea");if(!pre||!ta)return;
   const u=d.querySelector("[data-u]");if(u)u.remove();const cp=d.querySelector("[data-c]");
   const wrap=document.createElement("div");pre.before(wrap);wrap.appendChild(pre);
   const aviso=$(`<div class="card" style="margin:6px 0"><span class="mut">Escribe primero tu versión (al menos ${min} palabras). Después podrás ver el modelo y compararlo.</span> <button class="btn sm">Ver el modelo ya</button></div>`);
   const n=()=>(ta.value.trim().match(/\S+/g)||[]).length;const upd=()=>{const ver=n()>=min||d.dataset.ver==="1";wrap.hidden=!ver;if(cp)cp.hidden=!ver;aviso.hidden=ver;};
   aviso.querySelector("button").onclick=()=>{d.dataset.ver="1";upd();};wrap.before(aviso);ta.addEventListener("input",upd);upd();
+  /* Rúbrica de autoevaluación con casillas, solo en inglés */
   if(esIngles){const w=WRITING.find(x=>ta.id==="ta-"+x.id);if(!w)return;const key="rb:"+w.id;const st=(S.d[key]&&S.d[key].c)||[];
     const rb=$(`<div class="card" style="margin-top:8px"><b>Autoevaluación con rúbrica</b><div class="mut" data-auto></div>${w.req.map((r,j)=>`<label style="display:flex;gap:8px;margin:4px 0"><input type="checkbox" data-j="${j}" ${st[j]?"checked":""}> <span>${esc(r)}</span></label>`).join("")}<div class="mut" data-pt></div></div>`);
+    /* Cuenta palabras, conectores y contracciones, y actualiza la rúbrica */
     const auto=()=>{const t=ta.value,nw=n();const con=(t.match(CONECT)||[]).length;const contr=(t.match(/\b\w+'(s|re|ve|ll|d|m|t)\b/gi)||[]).length;
       rb.querySelector("[data-auto]").innerHTML=`Palabras: <b>${nw}</b>${w.max?` (objetivo ${w.min}–${w.max})`:""} · conectores: <b>${con}</b>${con<3?" (usa más: however, moreover, firstly…)":""} · contracciones: <b>${contr}</b>${contr?" (en un texto formal, mejor la forma completa)":""}`;
       const ok=[...rb.querySelectorAll("input")].filter(x=>x.checked).length;rb.querySelector("[data-pt]").textContent="Cumples "+ok+" de "+w.req.length+" puntos.";};
     rb.querySelectorAll("input").forEach(x=>x.onchange=()=>{S.d[key]={ts:now(),c:[...rb.querySelectorAll("input")].map(y=>y.checked)};save();auto();});
     ta.addEventListener("input",auto);auto();ta.after(rb);}});}
+/* Oculta modelos en Writing (mínimo 60 palabras) y en Respuestas (30) */
 if(typeof writing==="function"){const _w=writing;writing=function(){_w();ocultarModelos(60,true);};}
 if(typeof respuestas==="function"){const _r=respuestas;respuestas=function(){_r();ocultarModelos(30,false);};}
 
+/* ---------- sesión de práctica a medias: se guarda la pregunta en la que vas y se retoma ---------- */
+/* Guarda la práctica a medias: lista de preguntas y en cuál vas */
+window.SESSAVE=(items,i,okc,title)=>{if(!items||!items.length)return;S.d.sesion={ts:now(),t:title||"Práctica",ids:items.map(x=>x.id),i,okc,n:items.length};save();};
+/* Marca la práctica guardada como terminada */
+window.SESSCLEAR=()=>{if(S.d.sesion&&!S.d.sesion.done){S.d.sesion={ts:now(),done:1};save();}};
+/* Devuelve la práctica guardada si quedó a medias, o null */
+function sesionPendiente(){const s=S.d.sesion;return(s&&!s.done&&s.ids&&s.i<s.n)?s:null;}
+/* Reanuda la práctica guardada desde la pregunta donde se dejó */
+function retomar(){const s=sesionPendiente();if(!s)return;const byId=new Map(allItems().map(x=>[x.id,x]));
+  const items=s.ids.map(id=>byId.get(id)).filter(Boolean);if(!items.length){S.d.sesion={ts:now(),done:1};save();return;}
+  const pos=s.ids.slice(0,s.i).filter(id=>byId.has(id)).length;
+  window.RUNPOS=Math.min(pos,items.length-1);window.RUNOK=s.okc||0;
+  run(items,s.t||"Práctica",()=>{location.hash="#inicio";});}
+
 /* ---------- portada: accesos rápidos ---------- */
+/* Envoltura de home(): portada con accesos rápidos, plan de hoy y práctica a medias */
 const _home=home;
 home=function(){_home();app.querySelectorAll('a[href="#simulacro"]').forEach(a=>{a.href="#hoy";a.textContent="Repaso de hoy";});
   const d=Math.min(dueItems().length,TOPE),f=((S.d.final&&S.d.final.h)||[]).filter(x=>isFinite(x.nota));const best=f.length?Math.max(...f.map(x=>+x.nota)):null;
@@ -3921,6 +4131,9 @@ home=function(){_home();app.querySelectorAll('a[href="#simulacro"]').forEach(a=>
     <a class="tile" href="#esquemas"><span class="big">${(P.esquemas||[]).length}</span><b>Esquemas</b><span class="mut">lo difícil, en dibujo</span></a>
     <a class="tile" href="#errores"><span class="big">${(P.errores||[]).length}</span><b>Errores típicos</b><span class="mut">para la noche antes</span></a></div>`);
   const h1=app.querySelector("h1");if(h1)h1.after(t);else app.prepend(t);
+  const sp=sesionPendiente();
+  if(sp){const card=$(`<div class="card" style="margin-top:8px;border-color:var(--acc)"><b>Tienes una práctica a medias:</b> ${esc(sp.t)} · pregunta ${sp.i+1} de ${sp.n}. <button class="btn pri sm" id="retomar">Continuar donde lo dejaste</button></div>`);
+    t.before(card);card.querySelector("#retomar").onclick=retomar;}
   t.before(planHoy());};
 /* tarjeta "Tu plan de hoy": una sola acción clara según el estado */
 function planHoy(){
@@ -3940,7 +4153,9 @@ function planHoy(){
 /* modo sin conexión (solo en la web publicada) */
 if("serviceWorker" in navigator&&location.protocol==="https:"&&/.netlify.app$|.github.io$/.test(location.hostname)){navigator.serviceWorker.register(new URL("../sw.js",location.href).href).catch(()=>{});}
 
+/* Pie de página con el autor */
 document.body.insertAdjacentHTML("beforeend",'<footer class="pie">Material de estudio de 2º DAW · <a href="https://github.com/cristianvianey-es" target="_blank" rel="noopener">Cristian Cáceres Labrador</a></footer>');
+/* Arranca la app: dibuja la pantalla de la URL actual */
 route();
 })();
 
